@@ -13,7 +13,7 @@ import DataToolbar from '../ui/DataToolbar'
 import Pagination from '../ui/Pagination'
 import { paginateRows, parseTableState, serializeTableState } from '../ui/dataTableState'
 
-const inputClass = 'text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-2 w-full bg-white'
+const inputClass = 'text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full bg-white'
 
 export default function RegisterPage({
     title,

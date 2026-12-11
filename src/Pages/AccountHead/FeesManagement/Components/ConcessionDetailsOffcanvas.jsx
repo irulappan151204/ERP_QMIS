@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
+import { toast } from 'react-toastify'
 import { Download, FileText, ShieldCheck, X } from 'lucide-react'
 
 const SectionLabel = ({ children }) => (
-    <p className='text-[10px] font-semibold text-[#808080] uppercase tracking-wide mb-2'>{children}</p>
+    <p className='text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2'>{children}</p>
 )
 
 const TRANSITION_MS = 300
@@ -46,7 +47,7 @@ const ConcessionDetailsOffcanvas = ({ isOpen, onClose, concession }) => {
     const initials = concession.student.split(' ').map((part) => part[0]).join('').slice(0, 2)
 
     return (
-        <div className='fixed inset-0 z-[100] flex justify-end'>
+        <div role='dialog' aria-modal='true' aria-label='Concession details' className='fixed inset-0 z-[100] flex justify-end'>
             <div
                 className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ease-out ${
                     visible ? 'opacity-100' : 'opacity-0'
@@ -60,12 +61,12 @@ const ConcessionDetailsOffcanvas = ({ isOpen, onClose, concession }) => {
                     visible ? 'translate-x-0' : 'translate-x-full'
                 }`}
             >
-                <div className='flex items-center justify-between px-5 py-4 border-b border-[#F2F4F7] shrink-0'>
-                    <h2 className='text-lg font-semibold text-[#1E1E1E]'>Concession Details</h2>
+                <div className='flex items-center justify-between px-5 py-4 border-b border-[var(--erp-line)] shrink-0'>
+                    <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>Concession Details</h2>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='text-[#667085] hover:text-[#FF5722] transition-colors cursor-pointer'
+                        className='text-[var(--erp-slate)] hover:text-[#DC2626] transition-colors cursor-pointer'
                         aria-label='Close concession details'
                     >
                         <X size={20} />
@@ -78,11 +79,11 @@ const ConcessionDetailsOffcanvas = ({ isOpen, onClose, concession }) => {
                             {initials}
                         </div>
                         <div className='min-w-0'>
-                            <h3 className='text-xl font-semibold text-[#1E1E1E]'>{concession.student}</h3>
-                            <p className='text-sm text-[#667085] mt-0.5'>
+                            <h3 className='text-xl font-semibold text-[var(--erp-ink)]'>{concession.student}</h3>
+                            <p className='text-sm text-[var(--erp-slate)] mt-0.5'>
                                 Roll: {concession.rollNumber} · {concession.studentId}
                             </p>
-                            <span className='inline-block mt-2 text-xs font-medium px-2.5 py-1 rounded-full bg-[#4CAF501A] text-[#4CAF50]'>
+                            <span className='inline-block mt-2 text-xs font-medium px-2.5 py-1 rounded-full bg-[#EAF7EF] text-[#047857]'>
                                 {concession.gradeSection}
                             </span>
                         </div>
@@ -90,18 +91,18 @@ const ConcessionDetailsOffcanvas = ({ isOpen, onClose, concession }) => {
 
                     <div>
                         <SectionLabel>Applied Concession</SectionLabel>
-                        <div className='rounded-xl bg-[#F5F6FA] border border-[#EDEEF5] p-4 space-y-3'>
+                        <div className='rounded-xl bg-[var(--erp-canvas)] border border-[var(--erp-canvas)] p-4 space-y-3'>
                             <div className='flex items-center justify-between gap-3 text-sm'>
-                                <span className='text-[#667085]'>Type</span>
-                                <span className='font-semibold text-[#1E1E1E]'>{concession.concessionType}</span>
+                                <span className='text-[var(--erp-slate)]'>Type</span>
+                                <span className='font-semibold text-[var(--erp-ink)]'>{concession.concessionType}</span>
                             </div>
                             <div className='flex items-center justify-between gap-3 text-sm'>
-                                <span className='text-[#667085]'>Policy ID</span>
-                                <span className='font-semibold text-[#515DEF]'>{concession.policyId}</span>
+                                <span className='text-[var(--erp-slate)]'>Policy ID</span>
+                                <span className='font-semibold text-[var(--erp-indigo)]'>{concession.policyId}</span>
                             </div>
                             <div className='flex items-center justify-between gap-3 text-sm'>
-                                <span className='text-[#667085]'>Approval Date</span>
-                                <span className='font-semibold text-[#1E1E1E]'>{concession.approvalDate}</span>
+                                <span className='text-[var(--erp-slate)]'>Approval Date</span>
+                                <span className='font-semibold text-[var(--erp-ink)]'>{concession.approvalDate}</span>
                             </div>
                         </div>
                     </div>
@@ -109,13 +110,13 @@ const ConcessionDetailsOffcanvas = ({ isOpen, onClose, concession }) => {
                     <div>
                         <SectionLabel>Financial Impact</SectionLabel>
                         <div className='grid grid-cols-2 gap-3'>
-                            <div className='rounded-xl border border-[#EDEEF5] bg-white p-4'>
-                                <p className='text-[10px] font-semibold text-[#808080] uppercase tracking-wide'>Standard Fee</p>
-                                <p className='text-lg font-semibold text-[#1E1E1E] mt-1'>{concession.originalAmount}</p>
+                            <div className='rounded-xl border border-[var(--erp-canvas)] bg-white p-4'>
+                                <p className='text-xs font-semibold text-slate-600 uppercase tracking-wide'>Standard Fee</p>
+                                <p className='text-lg font-semibold text-[var(--erp-ink)] mt-1'>{concession.originalAmount}</p>
                             </div>
-                            <div className='rounded-xl border border-[#FF572233] bg-[#FF57220D] p-4'>
-                                <p className='text-[10px] font-semibold text-[#FF5722] uppercase tracking-wide'>Total Savings</p>
-                                <p className='text-lg font-semibold text-[#FF5722] mt-1'>{concession.totalSavings}</p>
+                            <div className='rounded-xl border border-[#F3B8C2] bg-[#FDECEF] p-4'>
+                                <p className='text-xs font-semibold text-[#DC2626] uppercase tracking-wide'>Total Savings</p>
+                                <p className='text-lg font-semibold text-[#DC2626] mt-1'>{concession.totalSavings}</p>
                             </div>
                         </div>
                     </div>
@@ -126,17 +127,18 @@ const ConcessionDetailsOffcanvas = ({ isOpen, onClose, concession }) => {
                             {concession.documents.map((doc) => (
                                 <div
                                     key={doc.name}
-                                    className='flex items-center gap-3 rounded-xl border border-[#EDEEF5] px-3 py-3 hover:bg-[#F9F9F9] transition-colors'
+                                    className='flex items-center gap-3 rounded-xl border border-[var(--erp-canvas)] px-3 py-3 hover:bg-slate-50 transition-colors'
                                 >
                                     <div className={`size-9 rounded-lg flex items-center justify-center shrink-0 ${
-                                        doc.icon === 'shield' ? 'bg-[#515DEF1A] text-[#515DEF]' : 'bg-[#EDEEF5] text-[#667085]'
+                                        doc.icon === 'shield' ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]' : 'bg-[var(--erp-canvas)] text-[var(--erp-slate)]'
                                     }`}>
                                         {doc.icon === 'shield' ? <ShieldCheck size={16} /> : <FileText size={16} />}
                                     </div>
-                                    <p className='flex-1 text-sm font-medium text-[#1E1E1E] truncate'>{doc.name}</p>
+                                    <p className='flex-1 text-sm font-medium text-[var(--erp-ink)] truncate'>{doc.name}</p>
                                     <button
                                         type='button'
-                                        className='text-[#667085] hover:text-[#515DEF] cursor-pointer shrink-0'
+                                        onClick={() => toast.info(`Downloading supporting document: ${doc.name}`)}
+                                        className='text-[var(--erp-slate)] hover:text-[var(--erp-indigo)] cursor-pointer shrink-0'
                                         aria-label={`Download ${doc.name}`}
                                     >
                                         <Download size={16} />
@@ -147,24 +149,32 @@ const ConcessionDetailsOffcanvas = ({ isOpen, onClose, concession }) => {
                     </div>
                 </div>
 
-                <div className='shrink-0 border-t border-[#F2F4F7] bg-[#FAFAFA] px-5 py-4 space-y-3'>
+                <div className='shrink-0 border-t border-[var(--erp-line)] bg-[var(--erp-canvas)] px-5 py-4 space-y-3'>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='w-full text-sm font-medium text-[#667085] border border-[#D9D9D9] bg-white px-4 py-2.5 rounded-md hover:bg-[#F9F9F9] transition-colors cursor-pointer'
+                        className='w-full text-sm font-medium text-[var(--erp-slate)] border border-[var(--erp-line-strong)] bg-white px-4 py-2.5 rounded-md hover:bg-slate-50 transition-colors cursor-pointer'
                     >
                         Close
                     </button>
                     <div className='flex gap-3'>
                         <button
                             type='button'
-                            className='flex-1 bg-[#515DEF] text-white text-sm font-medium px-4 py-2.5 rounded-md hover:opacity-90 transition-all cursor-pointer'
+                            onClick={() => {
+                                toast.success(`Concession ${concession.policyId || ''} renewed for ${concession.student}`.trim())
+                                onClose?.()
+                            }}
+                            className='flex-1 bg-[var(--erp-indigo)] text-white text-sm font-medium px-4 py-2.5 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer'
                         >
                             Renew Concession
                         </button>
                         <button
                             type='button'
-                            className='px-5 py-2.5 text-sm font-medium text-[#FF5722] border border-[#FF5722] rounded-md hover:bg-[#FF57220D] transition-colors cursor-pointer'
+                            onClick={() => {
+                                toast.success(`Concession revoked for ${concession.student}`)
+                                onClose?.()
+                            }}
+                            className='px-5 py-2.5 text-sm font-medium text-[#DC2626] border border-[#DC2626] rounded-md hover:bg-[#DC2626]/10 transition-colors cursor-pointer'
                         >
                             Revoke
                         </button>

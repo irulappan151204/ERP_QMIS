@@ -64,7 +64,7 @@ const EmployeeDocuments = () => {
             required: true,
             render: (row) => {
                 const employee = employees.find((item) => item.id === row.employeeId)
-                return <span className='block'><span className='block font-medium text-[#1E1E1E]'>{employee?.name || 'Unknown employee'}</span><span className='block text-xs text-[#667085]'>{row.employeeId}</span></span>
+                return <span className='block'><span className='block font-medium text-[var(--erp-ink)]'>{employee?.name || 'Unknown employee'}</span><span className='block text-xs text-[var(--erp-slate)]'>{row.employeeId}</span></span>
             },
         },
         { key: 'type', label: 'Type' },
@@ -100,7 +100,7 @@ const EmployeeDocuments = () => {
                     <input className={inputClass} placeholder='Document type' value={activeForm.type} onChange={(e) => setForm({ ...activeForm, type: e.target.value })} />
                     <input className={inputClass} placeholder='Document name' value={activeForm.name} onChange={(e) => setForm({ ...activeForm, name: e.target.value })} />
                     <input type='file' multiple onChange={onFile} />
-                    <ul className='text-sm text-[#667085]'>{(activeForm.files || []).map((file) => <li key={file.fileName} className='flex justify-between gap-2'><span>{file.fileName} · {file.fileSize}</span><button type='button' className='text-[#515DEF]' onClick={() => setForm({ ...activeForm, files: activeForm.files.filter((item) => item.fileName !== file.fileName) })}>Remove</button></li>)}</ul>
+                    <ul className='text-sm text-[var(--erp-slate)]'>{(activeForm.files || []).map((file) => <li key={file.fileName} className='flex justify-between gap-2'><span>{file.fileName} · {file.fileSize}</span><button type='button' className='text-[var(--erp-indigo)]' onClick={() => setForm({ ...activeForm, files: activeForm.files.filter((item) => item.fileName !== file.fileName) })}>Remove</button></li>)}</ul>
                     <input className={inputClass} type='date' value={activeForm.expiryDate} onChange={(e) => setForm({ ...activeForm, expiryDate: e.target.value })} />
                     {preview && <img src={preview} alt='Preview' className='max-h-40 object-contain' />}
                     <PrimaryButton type='submit'>Save metadata</PrimaryButton>

@@ -155,8 +155,8 @@ const FeesPayemnt = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <div className='flex gap-6 border-b border-[#F2F4F7]'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <div className='flex gap-6 border-b border-[var(--erp-line)]'>
                     {[
                         { id: 'pay', label: 'Make Payment' },
                         { id: 'history', label: 'Transaction History' },
@@ -166,14 +166,14 @@ const FeesPayemnt = () => {
                             key={tab.id}
                             type='button'
                             onClick={() => setView(tab.id)}
-                            className={`pb-3 text-sm font-medium cursor-pointer ${view === tab.id ? 'text-[#515DEF] border-b-2 border-[#515DEF]' : 'text-[#808080]'}`}
+                            className={`pb-3 text-sm font-medium cursor-pointer ${view === tab.id ? 'text-[var(--erp-indigo)] border-b-2 border-[var(--erp-indigo)]' : 'text-slate-600'}`}
                         >
                             {tab.label}
                         </button>
                     ))}
                 </div>
                 <div className='mt-4'>
-                    <select value={academicYear} readOnly className='w-full max-w-xs text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5'>
+                    <select value={academicYear} readOnly className='w-full max-w-xs text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2.5'>
                         <option>{academicYear}</option>
                     </select>
                 </div>
@@ -181,7 +181,7 @@ const FeesPayemnt = () => {
 
             <EntryClosureGate moduleName='Finance' actor={activeStudent?.name || 'Student'} />
             {!student && (
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Fee information is not available for the selected student.
                 </div>
             )}
@@ -204,10 +204,10 @@ const FeesPayemnt = () => {
                             ))}
                         </div>
                     ))}
-                    <div className='bg-white rounded-2xl shadow-md p-4 flex items-center justify-between gap-3'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 flex items-center justify-between gap-3'>
                         <p className='font-semibold'>Total Amount {formatCurrency(totalAmount)}</p>
                         <div className='flex gap-2'>
-                            <button type='button' onClick={() => setHistoryOpen(true)} className='inline-flex items-center gap-2 text-sm border border-[#515DEF] text-[#515DEF] px-3 py-2 rounded-md cursor-pointer'>
+                            <button type='button' onClick={() => setHistoryOpen(true)} className='inline-flex items-center gap-2 text-sm border border-[var(--erp-indigo)] text-[var(--erp-indigo)] px-3 py-2 rounded-xl cursor-pointer'>
                                 <History size={14} /> History
                             </button>
                             <button
@@ -224,20 +224,20 @@ const FeesPayemnt = () => {
             )}
 
             {view === 'history' && student && (
-                <div className='bg-white rounded-2xl shadow-md p-4 space-y-3'>
-                    {studentReceipts.length === 0 && <p className='text-sm text-[#667085]'>No transactions yet.</p>}
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 space-y-3'>
+                    {studentReceipts.length === 0 && <p className='text-sm text-[var(--erp-slate)]'>No transactions yet.</p>}
                     {studentReceipts.map((item) => (
-                        <button key={item.id} type='button' onClick={() => setReceipt(item)} className='w-full text-left border border-[#EDEEF5] rounded-xl p-3 cursor-pointer'>
+                        <button key={item.id} type='button' onClick={() => setReceipt(item)} className='w-full text-left border border-[var(--erp-canvas)] rounded-xl p-3 cursor-pointer'>
                             <p className='font-medium'>{item.receiptNo}</p>
-                            <p className='text-sm text-[#667085]'>{formatCurrency(item.amountPaid)} · {item.paymentMode}</p>
+                            <p className='text-sm text-[var(--erp-slate)]'>{formatCurrency(item.amountPaid)} · {item.paymentMode}</p>
                         </button>
                     ))}
                 </div>
             )}
 
             {view === 'refunds' && student && (
-                <div className='bg-white rounded-2xl shadow-md p-5 space-y-4'>
-                    <div className='flex flex-wrap items-center justify-between gap-3 border-b border-[#F2F4F7] pb-4'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-5 space-y-4'>
+                    <div className='flex flex-wrap items-center justify-between gap-3 border-b border-[var(--erp-line)] pb-4'>
                         <div>
                             <h3 className='text-base font-semibold text-[var(--erp-ink)]'>Fee Refund Applications</h3>
                             <p className='text-xs text-[var(--erp-muted)]'>
@@ -278,9 +278,9 @@ const FeesPayemnt = () => {
                                         <div className='text-right'>
                                             <div className='text-base font-bold text-[var(--erp-ink)]'>{formatCurrency(req.refundAmount)}</div>
                                             <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
-                                                req.status === 'Disbursed' ? 'bg-[#4CAF5022] text-[#4CAF50]' :
-                                                req.status === 'Approved' ? 'bg-[#515DEF22] text-[#515DEF]' :
-                                                req.status === 'Rejected' ? 'bg-[#FF572222] text-[#FF5722]' :
+                                                req.status === 'Disbursed' ? 'bg-[#4CAF5022] text-[#047857]' :
+                                                req.status === 'Approved' ? 'bg-[#515DEF22] text-[var(--erp-indigo)]' :
+                                                req.status === 'Rejected' ? 'bg-[#FF572222] text-[#DC2626]' :
                                                 'bg-[#FF980022] text-[#FF9800]'
                                             }`}>
                                                 {req.status}
@@ -306,7 +306,7 @@ const FeesPayemnt = () => {
 
             {/* Request Refund Modal */}
             {refundModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl'>
                         <div className='flex items-center justify-between border-b border-[var(--erp-line)] pb-3'>
                             <h3 className='text-base font-semibold text-[var(--erp-ink)]'>Request Fee Refund</h3>
@@ -360,7 +360,7 @@ const FeesPayemnt = () => {
                                 <p className='text-xs font-semibold text-[var(--erp-ink)]'>Beneficiary Bank Account Details</p>
                                 <div className='grid grid-cols-2 gap-2'>
                                     <div>
-                                        <label className='block text-[11px] text-[var(--erp-muted)]'>Account Holder Name</label>
+                                        <label className='block text-xs text-[var(--erp-muted)]'>Account Holder Name</label>
                                         <input
                                             type='text'
                                             placeholder={student?.name || 'Account Holder'}
@@ -370,7 +370,7 @@ const FeesPayemnt = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className='block text-[11px] text-[var(--erp-muted)]'>Bank Name</label>
+                                        <label className='block text-xs text-[var(--erp-muted)]'>Bank Name</label>
                                         <input
                                             type='text'
                                             placeholder='e.g. HDFC Bank'
@@ -380,7 +380,7 @@ const FeesPayemnt = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className='block text-[11px] text-[var(--erp-muted)]'>Account Number</label>
+                                        <label className='block text-xs text-[var(--erp-muted)]'>Account Number</label>
                                         <input
                                             type='text'
                                             placeholder='Account No.'
@@ -390,7 +390,7 @@ const FeesPayemnt = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className='block text-[11px] text-[var(--erp-muted)]'>IFSC Code</label>
+                                        <label className='block text-xs text-[var(--erp-muted)]'>IFSC Code</label>
                                         <input
                                             type='text'
                                             placeholder='e.g. HDFC0001234'

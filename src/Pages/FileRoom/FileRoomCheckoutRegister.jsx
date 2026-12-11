@@ -257,13 +257,13 @@ const FileRoomCheckoutRegister = () => {
                     <div>
                         <div className='font-bold text-slate-900 text-xs'>{row.fileName}</div>
                         <div className='flex items-center gap-1.5 mt-1'>
-                            <span className='font-mono text-[10px] text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded'>
+                            <span className='font-mono text-xs text-[var(--erp-indigo)] bg-[#EEF2FF] px-1.5 py-0.5 rounded'>
                                 {row.fileId}
                             </span>
                             <span
-                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                                className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                                     isNonReturnable
-                                        ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
                                         : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                 }`}
                             >
@@ -282,11 +282,11 @@ const FileRoomCheckoutRegister = () => {
                 <div className='text-xs space-y-0.5'>
                     <div className='font-semibold text-slate-900 flex items-center gap-1.5'>
                         <span>{row.requestedByName}</span>
-                        <span className='font-mono text-[10px] text-slate-400'>({row.requestedById || 'STAFF'})</span>
+                        <span className='font-mono text-xs text-slate-500'>({row.requestedById || 'STAFF'})</span>
                     </div>
-                    <div className='text-[11px] text-slate-500'>Dept: {row.department}</div>
-                    <div className='text-[10px] flex items-center gap-1 text-teal-700 font-medium'>
-                        <ShieldCheck className='w-3 h-3 text-teal-600' />
+                    <div className='text-xs text-slate-500'>Dept: {row.department}</div>
+                    <div className='text-xs flex items-center gap-1 text-[var(--erp-indigo)] font-medium'>
+                        <ShieldCheck className='w-3 h-3 text-[var(--erp-indigo)]' />
                         <span>HOD: {row.departmentHeadApprover || 'Approved by Dept Head'}</span>
                     </div>
                 </div>
@@ -299,14 +299,14 @@ const FileRoomCheckoutRegister = () => {
             render: (row) => (
                 <div>
                     {row.acknowledgementAttachment ? (
-                        <div className='flex items-center gap-1.5 text-xs text-teal-700 font-medium bg-teal-50/80 px-2 py-1 rounded-lg border border-teal-200 max-w-[150px] truncate'>
-                            <Paperclip className='w-3.5 h-3.5 shrink-0 text-teal-600' />
+                        <div className='flex items-center gap-1.5 text-xs text-[var(--erp-indigo)] font-medium bg-[#EEF2FF]/80 px-2 py-1 rounded-lg border border-[#C7D2FE] max-w-[150px] truncate'>
+                            <Paperclip className='w-3.5 h-3.5 shrink-0 text-[var(--erp-indigo)]' />
                             <span className='truncate' title={row.acknowledgementAttachment.fileName}>
                                 {row.acknowledgementAttachment.fileName}
                             </span>
                         </div>
                     ) : (
-                        <span className='text-[11px] text-slate-400'>No attachment</span>
+                        <span className='text-xs text-slate-500'>No attachment</span>
                     )}
                 </div>
             ),
@@ -320,10 +320,10 @@ const FileRoomCheckoutRegister = () => {
                 if (isNonReturnable) {
                     return (
                         <div className='text-xs'>
-                            <span className='font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100'>
+                            <span className='font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded border border-[#C7D2FE]'>
                                 Permanent Issue
                             </span>
-                            <div className='text-[10px] text-slate-400 mt-0.5 font-mono'>
+                            <div className='text-xs text-slate-500 mt-0.5 font-mono'>
                                 Dispatched: {row.issueDateTime?.split('T')[0]}
                             </div>
                         </div>
@@ -335,12 +335,12 @@ const FileRoomCheckoutRegister = () => {
                 return (
                     <div>
                         <div className='flex items-center gap-1.5 font-mono text-xs'>
-                            <Calendar className={`w-3.5 h-3.5 ${isOverdue ? 'text-rose-500' : 'text-slate-400'}`} />
+                            <Calendar className={`w-3.5 h-3.5 ${isOverdue ? 'text-rose-500' : 'text-slate-500'}`} />
                             <span className={isOverdue ? 'text-rose-700 font-bold' : 'text-slate-800'}>
                                 {row.expectedReturnDate || 'N/A'}
                             </span>
                         </div>
-                        <span className='text-[10px] text-slate-400'>Issued: {row.issueDateTime?.split('T')[0]}</span>
+                        <span className='text-xs text-slate-500'>Issued: {row.issueDateTime?.split('T')[0]}</span>
                     </div>
                 )
             },
@@ -353,7 +353,7 @@ const FileRoomCheckoutRegister = () => {
                 const isNonReturnable = row.isReturnable === 'Non-Returnable' || row.status === 'Dispatched / Non-Returnable'
                 if (isNonReturnable) {
                     return (
-                        <span className='px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200'>
+                        <span className='px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                             Dispatched / Non-Returnable
                         </span>
                     )
@@ -364,7 +364,7 @@ const FileRoomCheckoutRegister = () => {
                             row.status === 'Overdue'
                                 ? 'bg-rose-100 text-rose-800 border border-rose-200'
                                 : row.status === 'Issued'
-                                ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                                ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                 : 'bg-emerald-100 text-emerald-800'
                         }`}
                     >
@@ -380,7 +380,7 @@ const FileRoomCheckoutRegister = () => {
             render: (row) => {
                 const isNonReturnable = row.isReturnable === 'Non-Returnable' || row.status === 'Dispatched / Non-Returnable'
                 if (isNonReturnable) {
-                    return <span className='text-[11px] text-slate-400 font-medium'>No Return Required</span>
+                    return <span className='text-xs text-slate-500 font-medium'>No Return Required</span>
                 }
                 return (
                     <div>
@@ -391,13 +391,13 @@ const FileRoomCheckoutRegister = () => {
                                     setReturningIssue(row)
                                     setShowReturnModal(true)
                                 }}
-                                className='inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg bg-teal-600 text-white hover:bg-teal-700 font-semibold transition-colors shadow-xs'
+                                className='inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] font-semibold transition-colors shadow-xs'
                             >
                                 <RotateCcw className='w-3 h-3' />
                                 Process Return
                             </button>
                         ) : (
-                            <span className='text-[11px] text-emerald-700 font-semibold flex items-center gap-1'>
+                            <span className='text-xs text-emerald-700 font-semibold flex items-center gap-1'>
                                 <CheckCircle2 className='w-3 h-3' /> Returned
                             </span>
                         )}
@@ -425,7 +425,7 @@ const FileRoomCheckoutRegister = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.fileName}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>
+                    <div className='text-xs text-slate-500 mt-0.5'>
                         From: <span className='font-medium text-slate-700'>{row.receivedFrom}</span> ({row.department})
                     </div>
                 </div>
@@ -442,7 +442,7 @@ const FileRoomCheckoutRegister = () => {
             label: 'Assigned Storage Coordinates',
             required: true,
             render: (row) => (
-                <span className='font-mono text-xs text-teal-800 bg-teal-50 px-2 py-0.5 rounded'>
+                <span className='font-mono text-xs text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded'>
                     {row.storageRackAssigned}
                 </span>
             ),
@@ -461,7 +461,7 @@ const FileRoomCheckoutRegister = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <ArrowRightLeft className='w-4 h-4' />
                             Circulation &amp; Chain of Custody
                         </div>
@@ -492,7 +492,7 @@ const FileRoomCheckoutRegister = () => {
                         <button
                             type='button'
                             onClick={() => setShowIssueModal(true)}
-                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Issue File (Checkout)
@@ -501,8 +501,8 @@ const FileRoomCheckoutRegister = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -537,13 +537,13 @@ const FileRoomCheckoutRegister = () => {
                     </div>
 
                     <div className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search borrower, file, or dept...'
-                            className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
                 </div>
@@ -558,7 +558,7 @@ const FileRoomCheckoutRegister = () => {
                                 onClick={() => setStatusFilter(st)}
                                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
                                     statusFilter === st
-                                        ? 'bg-teal-700 text-white'
+                                        ? 'bg-[var(--erp-indigo)] text-white'
                                         : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
                                 }`}
                             >
@@ -597,7 +597,7 @@ const FileRoomCheckoutRegister = () => {
 
             {/* Issue File (Checkout) Modal */}
             {showIssueModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
@@ -607,7 +607,7 @@ const FileRoomCheckoutRegister = () => {
                             <button
                                 type='button'
                                 onClick={() => setShowIssueModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -619,7 +619,7 @@ const FileRoomCheckoutRegister = () => {
                                 <select
                                     value={issueForm.fileId}
                                     onChange={(e) => setIssueForm({ ...issueForm, fileId: e.target.value })}
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 bg-white'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] bg-white'
                                 >
                                     {(availableFiles || []).filter(Boolean).map((f) => (
                                         <option key={f.id || f.fileRefNo} value={f.id || f.fileRefNo}>
@@ -634,9 +634,9 @@ const FileRoomCheckoutRegister = () => {
                                 <label className='block font-semibold text-slate-800'>Loan Policy (Returnable vs Non-Returnable) *</label>
                                 <div className='grid grid-cols-2 gap-2'>
                                     <label
-                                        className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all ${
+                                        className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-colors ${
                                             issueForm.isReturnable === 'Returnable'
-                                                ? 'bg-teal-50 border-teal-500 text-teal-900 font-bold'
+                                                ? 'bg-[#EEF2FF] border-[var(--erp-indigo)] text-teal-900 font-bold'
                                                 : 'bg-white border-slate-200 text-slate-600'
                                         }`}
                                     >
@@ -652,15 +652,15 @@ const FileRoomCheckoutRegister = () => {
                                                     expectedReturnDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
                                                 }))
                                             }
-                                            className='text-teal-600 focus:ring-teal-500'
+                                            className='text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)]'
                                         />
                                         <span>Returnable Loan</span>
                                     </label>
 
                                     <label
-                                        className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all ${
+                                        className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-colors ${
                                             issueForm.isReturnable === 'Non-Returnable'
-                                                ? 'bg-indigo-50 border-indigo-500 text-indigo-900 font-bold'
+                                                ? 'bg-[#EEF2FF] border-[var(--erp-indigo)] text-[var(--erp-indigo)] font-bold'
                                                 : 'bg-white border-slate-200 text-slate-600'
                                         }`}
                                     >
@@ -676,12 +676,12 @@ const FileRoomCheckoutRegister = () => {
                                                     expectedReturnDate: '',
                                                 }))
                                             }
-                                            className='text-indigo-600 focus:ring-indigo-500'
+                                            className='text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)]'
                                         />
                                         <span>Non-Returnable (Permanent)</span>
                                     </label>
                                 </div>
-                                <span className='text-[11px] text-slate-500 block'>
+                                <span className='text-xs text-slate-500 block'>
                                     {issueForm.isReturnable === 'Non-Returnable'
                                         ? 'File will be permanently dispatched. Return date tracking is disabled.'
                                         : 'Temporary borrow loan requiring expected return date and condition inspection.'}
@@ -698,7 +698,7 @@ const FileRoomCheckoutRegister = () => {
                                         value={issueForm.requestedByName}
                                         onChange={(e) => setIssueForm({ ...issueForm, requestedByName: e.target.value })}
                                         placeholder='e.g. M. Anand'
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                     />
                                 </div>
                                 <div>
@@ -708,7 +708,7 @@ const FileRoomCheckoutRegister = () => {
                                         value={issueForm.requestedById}
                                         onChange={(e) => setIssueForm({ ...issueForm, requestedById: e.target.value })}
                                         placeholder='e.g. EMP-TCH-041'
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 font-mono'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] font-mono'
                                     />
                                 </div>
                             </div>
@@ -719,7 +719,7 @@ const FileRoomCheckoutRegister = () => {
                                     <select
                                         value={issueForm.department}
                                         onChange={(e) => setIssueForm({ ...issueForm, department: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 bg-white'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] bg-white'
                                     >
                                         <option value='Academics'>Academics</option>
                                         <option value='Administration'>Administration</option>
@@ -737,7 +737,7 @@ const FileRoomCheckoutRegister = () => {
                                         value={issueForm.departmentHeadApprover}
                                         onChange={(e) => setIssueForm({ ...issueForm, departmentHeadApprover: e.target.value })}
                                         placeholder='e.g. Dr. Aruna Ramesh (Academic Dean)'
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                     />
                                 </div>
                             </div>
@@ -750,7 +750,7 @@ const FileRoomCheckoutRegister = () => {
                                     value={issueForm.purpose}
                                     onChange={(e) => setIssueForm({ ...issueForm, purpose: e.target.value })}
                                     placeholder='State specific audit, review, or administrative purpose...'
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -767,8 +767,8 @@ const FileRoomCheckoutRegister = () => {
                                         onChange={(e) => setIssueForm({ ...issueForm, expectedReturnDate: e.target.value })}
                                         className={`w-full px-3 py-2 rounded-xl border border-slate-200 ${
                                             issueForm.isReturnable === 'Non-Returnable'
-                                                ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                                                : 'focus:ring-2 focus:ring-teal-500 bg-white'
+                                                ? 'bg-slate-100 text-slate-500 cursor-not-allowed'
+                                                : 'focus:ring-2 focus:ring-[var(--erp-indigo)] bg-white'
                                         }`}
                                     />
                                 </div>
@@ -777,7 +777,7 @@ const FileRoomCheckoutRegister = () => {
                                     <select
                                         value={issueForm.approvalRole}
                                         onChange={(e) => setIssueForm({ ...issueForm, approvalRole: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 bg-white'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] bg-white'
                                     >
                                         <option value='principal'>Principal / HOD</option>
                                         <option value='director'>Managing Director (MD)</option>
@@ -790,18 +790,18 @@ const FileRoomCheckoutRegister = () => {
                             {/* Acknowledgement File Upload (Receipt stub or Email Copy) */}
                             <div className='p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2'>
                                 <label className='block font-bold text-slate-800 flex items-center gap-1.5'>
-                                    <Paperclip className='w-3.5 h-3.5 text-teal-600' />
+                                    <Paperclip className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                                     Upload Acknowledgement (e.g. Email Copy, Signed Requisition Slip, Delivery Challan)
                                 </label>
                                 <input
                                     type='file'
                                     accept='.pdf,.jpg,.jpeg,.png,.doc,.docx,.msg,.eml'
                                     onChange={handleAcknowledgementUpload}
-                                    className='block w-full text-xs text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100'
+                                    className='block w-full text-xs text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#EEF2FF] file:text-[var(--erp-indigo)] hover:file:bg-[#EEF2FF]'
                                 />
                                 {issueForm.acknowledgementAttachment && (
-                                    <div className='text-[11px] text-teal-800 font-medium flex items-center gap-1.5 bg-white p-2 rounded border border-teal-100'>
-                                        <CheckCircle2 className='w-3.5 h-3.5 text-teal-600 shrink-0' />
+                                    <div className='text-xs text-[var(--erp-indigo)] font-medium flex items-center gap-1.5 bg-white p-2 rounded border border-[#C7D2FE]'>
+                                        <CheckCircle2 className='w-3.5 h-3.5 text-[var(--erp-indigo)] shrink-0' />
                                         <span>Attached: <strong>{issueForm.acknowledgementAttachment.fileName}</strong> ({issueForm.acknowledgementAttachment.fileSize})</span>
                                     </div>
                                 )}
@@ -817,7 +817,7 @@ const FileRoomCheckoutRegister = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs flex items-center gap-1.5'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs flex items-center gap-1.5'
                                 >
                                     <Send className='w-3.5 h-3.5' />
                                     Confirm Issue &amp; Handover
@@ -830,7 +830,7 @@ const FileRoomCheckoutRegister = () => {
 
             {/* Process Return Modal */}
             {showReturnModal && returningIssue && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
@@ -840,7 +840,7 @@ const FileRoomCheckoutRegister = () => {
                             <button
                                 type='button'
                                 onClick={() => setShowReturnModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -852,7 +852,7 @@ const FileRoomCheckoutRegister = () => {
                                 <select
                                     value={returnForm.returnCondition}
                                     onChange={(e) => setReturnForm({ ...returnForm, returnCondition: e.target.value })}
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 bg-white'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] bg-white'
                                 >
                                     <option value='Mint'>Mint (Perfect Condition)</option>
                                     <option value='Good'>Good (Normal Wear)</option>
@@ -867,7 +867,7 @@ const FileRoomCheckoutRegister = () => {
                                     rows={3}
                                     value={returnForm.custodianInspectionNotes}
                                     onChange={(e) => setReturnForm({ ...returnForm, custodianInspectionNotes: e.target.value })}
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -881,7 +881,7 @@ const FileRoomCheckoutRegister = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Confirm Return &amp; Relock in Vault
                                 </button>
@@ -893,14 +893,14 @@ const FileRoomCheckoutRegister = () => {
 
             {/* Inward Deposit Modal */}
             {showInwardModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <h3 className='text-base font-bold text-slate-900'>Log Inward Document / Courier Intake</h3>
                             <button
                                 type='button'
                                 onClick={() => setShowInwardModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -915,7 +915,7 @@ const FileRoomCheckoutRegister = () => {
                                     value={inwardForm.fileName}
                                     onChange={(e) => setInwardForm({ ...inwardForm, fileName: e.target.value })}
                                     placeholder='e.g. CBSE Affiliation Inspection Dossier 2026'
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -928,7 +928,7 @@ const FileRoomCheckoutRegister = () => {
                                         value={inwardForm.receivedFrom}
                                         onChange={(e) => setInwardForm({ ...inwardForm, receivedFrom: e.target.value })}
                                         placeholder='e.g. Speed Post / PRO Office'
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                     />
                                 </div>
                                 <div>
@@ -939,7 +939,7 @@ const FileRoomCheckoutRegister = () => {
                                         value={inwardForm.department}
                                         onChange={(e) => setInwardForm({ ...inwardForm, department: e.target.value })}
                                         placeholder='e.g. Administration'
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                     />
                                 </div>
                             </div>
@@ -952,7 +952,7 @@ const FileRoomCheckoutRegister = () => {
                                         value={inwardForm.storageRackAssigned}
                                         onChange={(e) => setInwardForm({ ...inwardForm, storageRackAssigned: e.target.value })}
                                         placeholder='Rack A, Shelf 01'
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 font-mono'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] font-mono'
                                     />
                                 </div>
                                 <div>
@@ -960,7 +960,7 @@ const FileRoomCheckoutRegister = () => {
                                     <select
                                         value={inwardForm.physicalCondition}
                                         onChange={(e) => setInwardForm({ ...inwardForm, physicalCondition: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 bg-white'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] bg-white'
                                     >
                                         <option value='Mint'>Mint</option>
                                         <option value='Good'>Good</option>
@@ -980,7 +980,7 @@ const FileRoomCheckoutRegister = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Save Inward Record
                                 </button>

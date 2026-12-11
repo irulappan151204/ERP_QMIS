@@ -16,8 +16,8 @@ import {
     requestStatusBadgeColor,
 } from './maintenanceRequestData'
 
-const thClass = 'px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'
-const tdClass = 'px-2 py-4 text-[#667085]'
+const thClass = 'px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'
+const tdClass = 'px-2 py-4 text-[var(--erp-slate)]'
 
 const MaintenanceRequest = () => {
     const { role } = useAuth()
@@ -48,19 +48,19 @@ const MaintenanceRequest = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center md:flex-row flex-col gap-y-4'>
                     <button
                         type='button'
                         onClick={clearFilters}
-                        className='bg-[#515DEF] text-white uppercase text-sm px-6 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors cursor-pointer'
                     >
                         Clear Filters
                     </button>
                     <select
                         value={period}
                         onChange={(event) => setPeriod(event.target.value)}
-                        className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full md:max-w-xs'
+                        className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full md:max-w-xs'
                     >
                         <option value=''>From Beginning</option>
                         <option value='month'>This Month</option>
@@ -70,23 +70,23 @@ const MaintenanceRequest = () => {
 
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='maintenance-search' className='text-base font-medium text-[#808080]'>Search</label>
+                        <label htmlFor='maintenance-search' className='text-sm font-medium text-slate-600'>Search</label>
                         <input
                             id='maintenance-search'
                             type='text'
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder='Request ID, vehicle, driver...'
-                            className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='status-filter' className='text-base font-medium text-[#808080]'>Status</label>
+                        <label htmlFor='status-filter' className='text-sm font-medium text-slate-600'>Status</label>
                         <select
                             id='status-filter'
                             value={requestStatus}
                             onChange={(event) => setRequestStatus(event.target.value)}
-                            className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             {REQUEST_STATUSES.map((item) => (
@@ -95,7 +95,7 @@ const MaintenanceRequest = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>From</label>
+                        <label className='text-sm font-medium text-slate-600'>From</label>
                         <div className='relative w-full'>
                             <DatePicker
                                 selected={fromDate}
@@ -105,13 +105,13 @@ const MaintenanceRequest = () => {
                                 scrollableMonthYearDropdown
                                 dateFormat='dd-MM-yyyy'
                                 placeholderText='Select date'
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>To</label>
+                        <label className='text-sm font-medium text-slate-600'>To</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={toDate}
@@ -121,21 +121,21 @@ const MaintenanceRequest = () => {
                                 scrollableMonthYearDropdown
                                 dateFormat='dd-MM-yyyy'
                                 placeholderText='Select date'
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4'>
-                    <h2 className='text-xl font-semibold text-black'>Maintenance Request List</h2>
+                    <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Maintenance Request List</h2>
                     <div className='flex flex-wrap items-center gap-2'>
                         <NavLink
                             to='/driver/maintenance-request/add'
-                            className='inline-flex items-center gap-2 bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all cursor-pointer'
+                            className='inline-flex items-center gap-2 bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer'
                         >
                             <Plus size={16} />
                             Add Maintenance
@@ -143,7 +143,7 @@ const MaintenanceRequest = () => {
                         <button
                             type='button'
                             onClick={() => setExportModal(true)}
-                            className='inline-flex items-center gap-2 bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all cursor-pointer uppercase'
+                            className='inline-flex items-center gap-2 bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer uppercase'
                         >
                             <Download size={16} />
                             Export
@@ -152,17 +152,17 @@ const MaintenanceRequest = () => {
                 </div>
 
                 <div className='flex gap-x-2 items-center mb-4'>
-                    <select className='px-2 py-1.5 bg-white text-[#515DEF] border border-[#515DEF] rounded-md text-sm'>
+                    <select className='px-2 py-1.5 bg-white text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl text-sm'>
                         <option value='10'>10</option>
                         <option value='20'>20</option>
                         <option value='30'>30</option>
                     </select>
-                    <span className='text-sm text-[#515DEF]'>Entries Per Page</span>
+                    <span className='text-sm text-[var(--erp-indigo)]'>Entries Per Page</span>
                 </div>
 
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left min-w-[1200px]'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left min-w-[1200px] tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Request ID</th>
                                 <th className={thClass}>Vehicle Number</th>
@@ -179,14 +179,14 @@ const MaintenanceRequest = () => {
                         <tbody>
                             {filteredRecords.length === 0 ? (
                                 <tr>
-                                    <td colSpan={10} className='px-2 py-8 text-center text-[#667085]'>
+                                    <td colSpan={10} className='px-2 py-8 text-center text-[var(--erp-slate)]'>
                                         No maintenance requests found for the selected filters.
                                     </td>
                                 </tr>
                             ) : (
                                 filteredRecords.map((record) => (
-                                    <tr key={record.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                        <td className={`${tdClass} rounded-s-lg font-medium text-[#1E1E1E]`}>
+                                    <tr key={record.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                        <td className={`${tdClass} rounded-s-lg font-medium text-[var(--erp-ink)]`}>
                                             {record.requestId}
                                         </td>
                                         <td className={tdClass}>{record.vehicleNumber}</td>
@@ -208,16 +208,16 @@ const MaintenanceRequest = () => {
                                             </span>
                                         </td>
                                         <td className={`${tdClass} rounded-e-lg text-center`}>
-                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-black' />}>
+                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-[var(--erp-ink)]' />}>
                                                 <NavLink
                                                     to={`/driver/maintenance-request/view/${record.id}`}
-                                                    className='block w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                                                    className='block w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                                                 >
                                                     View
                                                 </NavLink>
                                                 <NavLink
                                                     to={`/driver/maintenance-request/edit/${record.id}`}
-                                                    className='block w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                                                    className='block w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                                                 >
                                                     Edit
                                                 </NavLink>
@@ -225,7 +225,7 @@ const MaintenanceRequest = () => {
                                                     <button
                                                         type='button'
                                                         onClick={() => setDeleteRequestModal(true)}
-                                                        className='w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                                                        className='w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                                                     >
                                                         Delete
                                                     </button>
@@ -240,17 +240,17 @@ const MaintenanceRequest = () => {
                 </div>
 
                 <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-4 pt-2'>
-                    <p className='text-sm font-medium text-[#515DEF]'>
+                    <p className='text-sm font-medium text-[var(--erp-indigo)]'>
                         Showing 1 to {filteredRecords.length} of {filteredRecords.length} entries
                     </p>
                     <div className='flex items-center gap-2'>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                             <ChevronLeft size={16} />
                         </button>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-full bg-[#515DEF] text-white text-sm font-medium cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-full bg-[var(--erp-indigo)] text-white text-sm font-medium cursor-pointer'>
                             1
                         </button>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                             <ChevronRight size={16} />
                         </button>
                     </div>

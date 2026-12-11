@@ -103,9 +103,9 @@ const StockOperationsWorkspace = () => {
                             key={tab.id}
                             type='button'
                             onClick={() => setActiveTab(tab.id)}
-                            className={`flex items-center gap-2 shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                            className={`flex items-center gap-2 shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                                 isActive
-                                    ? 'bg-blue-600 text-white shadow-xs'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                             }`}
                         >
@@ -131,7 +131,7 @@ const StockOperationsWorkspace = () => {
                                     type='text'
                                     value={newInward.poNumber}
                                     onChange={(e) => setNewInward({ ...newInward, poNumber: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -140,7 +140,7 @@ const StockOperationsWorkspace = () => {
                                     type='text'
                                     value={newInward.vendor}
                                     onChange={(e) => setNewInward({ ...newInward, vendor: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -149,7 +149,7 @@ const StockOperationsWorkspace = () => {
                                     type='text'
                                     value={newInward.item}
                                     onChange={(e) => setNewInward({ ...newInward, item: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -159,7 +159,7 @@ const StockOperationsWorkspace = () => {
                                     min='1'
                                     value={newInward.qty}
                                     onChange={(e) => setNewInward({ ...newInward, qty: parseInt(e.target.value, 10) || 1 })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -168,13 +168,13 @@ const StockOperationsWorkspace = () => {
                                     type='text'
                                     value={newInward.bin}
                                     onChange={(e) => setNewInward({ ...newInward, bin: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div className='flex items-end'>
                                 <button
                                     type='submit'
-                                    className='w-full rounded-xl bg-blue-600 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition-colors cursor-pointer'
+                                    className='w-full rounded-xl bg-[var(--erp-indigo)] py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer'
                                 >
                                     Receive Stock
                                 </button>
@@ -188,9 +188,9 @@ const StockOperationsWorkspace = () => {
                             Recent Goods Receipt Notes (GRN Ledger)
                         </h2>
                         <div className='overflow-x-auto text-xs'>
-                            <table className='w-full text-left'>
+                            <table className='w-full text-left tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-200 text-slate-400 font-semibold'>
+                                    <tr className='border-b border-slate-200 text-slate-500 font-semibold'>
                                         <th className='py-2.5 px-3'>GRN #</th>
                                         <th className='py-2.5 px-3'>PO #</th>
                                         <th className='py-2.5 px-3'>Vendor</th>
@@ -204,14 +204,14 @@ const StockOperationsWorkspace = () => {
                                 <tbody className='divide-y divide-slate-100'>
                                     {inwards.map((row) => (
                                         <tr key={row.id} className='hover:bg-slate-50 transition-colors'>
-                                            <td className='py-2.5 px-3 font-mono font-bold text-blue-700'>{row.id}</td>
+                                            <td className='py-2.5 px-3 font-mono font-bold text-[var(--erp-indigo)]'>{row.id}</td>
                                             <td className='py-2.5 px-3 font-mono text-slate-600'>{row.poNumber}</td>
                                             <td className='py-2.5 px-3 font-semibold text-slate-800'>{row.vendor}</td>
                                             <td className='py-2.5 px-3 text-slate-700'>{row.item}</td>
                                             <td className='py-2.5 px-3 font-bold text-slate-900'>{row.qty}</td>
                                             <td className='py-2.5 px-3 font-mono text-slate-500'>{row.batchNo}</td>
                                             <td className='py-2.5 px-3 text-slate-500'>{row.bin}</td>
-                                            <td className='py-2.5 px-3 text-slate-400'>{row.date}</td>
+                                            <td className='py-2.5 px-3 text-slate-500'>{row.date}</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -228,9 +228,9 @@ const StockOperationsWorkspace = () => {
                         Department Stock Outward & Issue Register
                     </h2>
                     <div className='overflow-x-auto text-xs'>
-                        <table className='w-full text-left'>
+                        <table className='w-full text-left tabular-nums'>
                             <thead>
-                                <tr className='border-b border-slate-200 text-slate-400 font-semibold'>
+                                <tr className='border-b border-slate-200 text-slate-500 font-semibold'>
                                     <th className='py-2.5 px-3'>Issue Slip #</th>
                                     <th className='py-2.5 px-3'>Requisition Ref</th>
                                     <th className='py-2.5 px-3'>Department</th>
@@ -245,12 +245,12 @@ const StockOperationsWorkspace = () => {
                                 {issues.map((row) => (
                                     <tr key={row.id} className='hover:bg-slate-50 transition-colors'>
                                         <td className='py-2.5 px-3 font-mono font-bold text-slate-800'>{row.id}</td>
-                                        <td className='py-2.5 px-3 font-mono text-blue-600'>{row.requestNo}</td>
+                                        <td className='py-2.5 px-3 font-mono text-[var(--erp-indigo)]'>{row.requestNo}</td>
                                         <td className='py-2.5 px-3 font-semibold text-slate-700'>{row.department}</td>
                                         <td className='py-2.5 px-3 text-slate-700'>{row.issuedTo}</td>
                                         <td className='py-2.5 px-3 text-slate-800'>{row.item}</td>
                                         <td className='py-2.5 px-3 font-bold text-slate-900'>{row.qty}</td>
-                                        <td className='py-2.5 px-3 text-slate-400'>{row.date}</td>
+                                        <td className='py-2.5 px-3 text-slate-500'>{row.date}</td>
                                         <td className='py-2.5 px-3'>
                                             <span className='rounded bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700'>
                                                 {row.status}
@@ -277,12 +277,12 @@ const StockOperationsWorkspace = () => {
                         <div className='rounded-xl border border-slate-200 bg-slate-50/50 p-4'>
                             <p className='font-bold text-slate-900 mb-1'>Transfer #TR-2026-012</p>
                             <p className='text-slate-600'>From: Central Warehouse $\rightarrow$ To: Senior Science Chemistry Lab</p>
-                            <p className='text-slate-400 mt-1'>Items: 50 Glass Beakers (250ml) · Transferred by: Meena Kapoor · Status: Received</p>
+                            <p className='text-slate-500 mt-1'>Items: 50 Glass Beakers (250ml) · Transferred by: Meena Kapoor · Status: Received</p>
                         </div>
                         <div className='rounded-xl border border-slate-200 bg-slate-50/50 p-4'>
                             <p className='font-bold text-slate-900 mb-1'>Transfer #TR-2026-011</p>
                             <p className='text-slate-600'>From: Central Warehouse $\rightarrow$ To: Primary Wing Staff Room</p>
-                            <p className='text-slate-400 mt-1'>Items: 20 Reams A4 Paper, 100 Red Marking Pens · Status: Received</p>
+                            <p className='text-slate-500 mt-1'>Items: 20 Reams A4 Paper, 100 Red Marking Pens · Status: Received</p>
                         </div>
                     </div>
                 </div>
@@ -303,9 +303,9 @@ const StockOperationsWorkspace = () => {
                                     <div className='flex items-center gap-2'>
                                         <span className='font-mono font-bold text-slate-900 text-sm'>{gp.id}</span>
                                         <span
-                                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                            className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                                                 gp.type === 'Returnable'
-                                                    ? 'bg-blue-100 text-blue-700'
+                                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                     : 'bg-slate-200 text-slate-700'
                                             }`}
                                         >
@@ -319,7 +319,7 @@ const StockOperationsWorkspace = () => {
                                 <p className='font-semibold text-slate-800 text-sm mt-2'>{gp.item}</p>
                                 <p className='text-slate-500 mt-0.5'>Purpose: {gp.purpose} · Carrier: {gp.carrier} · Destination: {gp.destination}</p>
                                 {gp.type === 'Returnable' && (
-                                    <p className='text-blue-600 font-semibold mt-1'>Expected Return Date: {gp.expectedReturn}</p>
+                                    <p className='text-[var(--erp-indigo)] font-semibold mt-1'>Expected Return Date: {gp.expectedReturn}</p>
                                 )}
                             </div>
                         ))}

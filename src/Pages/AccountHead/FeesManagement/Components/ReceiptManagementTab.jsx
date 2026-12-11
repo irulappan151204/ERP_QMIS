@@ -30,14 +30,14 @@ import {
     reprintStatusBadgeColor,
 } from '../feesManagementData'
 
-const thClass = 'px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'
-const tdClass = 'px-2 py-4 text-[#667085]'
+const thClass = 'px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'
+const tdClass = 'px-2 py-4 text-[var(--erp-slate)]'
 
 const ICON_TONES = {
-    info: 'bg-[#515DEF1A] text-[#515DEF]',
-    success: 'bg-[#4CAF501A] text-[#4CAF50]',
+    info: 'bg-[#EEF2FF] text-[var(--erp-indigo)]',
+    success: 'bg-[#EAF7EF] text-[#047857]',
     warning: 'bg-[#FF98001A] text-[#FF9800]',
-    danger: 'bg-[#FF57221A] text-[#FF5722]',
+    danger: 'bg-[#FDECEF] text-[#DC2626]',
 }
 
 const SUMMARY_ICONS = {
@@ -48,15 +48,15 @@ const SUMMARY_ICONS = {
 }
 
 const ACTIVITY_DOT = {
-    success: 'bg-[#4CAF50]',
-    info: 'bg-[#515DEF]',
-    danger: 'bg-[#FF5722]',
+    success: 'bg-[#047857]',
+    info: 'bg-[var(--erp-indigo)]',
+    danger: 'bg-[#DC2626]',
 }
 
 const Panel = ({ title, action, children, className = '' }) => (
     <div className={`bg-white rounded-2xl shadow-md p-4 h-full ${className}`}>
         <div className='flex justify-between items-center mb-4 gap-3'>
-            <h3 className='text-base font-semibold text-[#1E1E1E]'>{title}</h3>
+            <h3 className='text-base font-semibold text-[var(--erp-ink)]'>{title}</h3>
             {action}
         </div>
         {children}
@@ -84,7 +84,7 @@ const ReceiptManagementTab = () => {
             student: student?.name ?? 'Student',
             studentId: student?.admissionNo ?? item.studentId,
             initials: student?.initials ?? 'ST',
-            avatarColor: 'bg-[#515DEF]',
+            avatarColor: 'bg-[var(--erp-indigo)]',
             className: item.className || `${student?.className ?? ''}-${student?.section ?? ''}`,
             feeHeads: (item.feeHeads || []).join(', '),
             amount: formatCurrency(item.amountPaid),
@@ -156,32 +156,32 @@ const ReceiptManagementTab = () => {
                 {RECEIPT_SUMMARY.map((card) => {
                     const Icon = SUMMARY_ICONS[card.label] ?? Receipt
                     return (
-                        <div key={card.label} className='bg-white rounded-2xl shadow-md p-4'>
+                        <div key={card.label} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                             <div className='flex items-start justify-between gap-2 mb-3'>
                                 <div className={`p-2 rounded-xl ${ICON_TONES[card.iconTone]}`}>
                                     <Icon size={18} />
                                 </div>
                                 {card.trend && (
-                                    <span className='inline-flex items-center gap-1 text-xs font-semibold text-[#4CAF50] bg-[#4CAF501A] px-2 py-0.5 rounded-full'>
+                                    <span className='inline-flex items-center gap-1 text-xs font-semibold text-[#047857] bg-[#EAF7EF] px-2 py-0.5 rounded-full'>
                                         <TrendingUp size={12} />
                                         {card.trend}
                                     </span>
                                 )}
                                 {card.badge && (
-                                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                                    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                                         card.badgeTone === 'success'
-                                            ? 'bg-[#4CAF501A] text-[#4CAF50]'
+                                            ? 'bg-[#EAF7EF] text-[#047857]'
                                             : card.badgeTone === 'warning'
                                                 ? 'bg-[#FF98001A] text-[#FF9800]'
-                                                : 'bg-[#FF57221A] text-[#FF5722]'
+                                                : 'bg-[#FDECEF] text-[#DC2626]'
                                     }`}>
                                         {card.badge}
                                     </span>
                                 )}
                             </div>
-                            <p className='text-xs text-[#808080]'>{card.label}</p>
-                            <p className='text-xl font-semibold text-[#1E1E1E] mt-1'>{card.value}</p>
-                            {card.sub && <p className='text-xs text-[#667085] mt-1'>{card.sub}</p>}
+                            <p className='text-xs text-slate-600'>{card.label}</p>
+                            <p className='text-xl font-semibold text-[var(--erp-ink)] mt-1'>{card.value}</p>
+                            {card.sub && <p className='text-xs text-[var(--erp-slate)] mt-1'>{card.sub}</p>}
                         </div>
                     )
                 })}
@@ -191,7 +191,7 @@ const ReceiptManagementTab = () => {
                 <Panel
                     title='Receipt Generation Trend'
                     action={(
-                        <select className='text-xs border border-[#D9D9D9] rounded-md px-2 py-1 text-[#667085]'>
+                        <select className='text-xs border border-[var(--erp-line-strong)] rounded-md px-2 py-1 text-[var(--erp-slate)]'>
                             <option>Current Month</option>
                         </select>
                     )}
@@ -210,8 +210,8 @@ const ReceiptManagementTab = () => {
                                     onClick={() => setPaymentPeriod(period)}
                                     className={`text-xs px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
                                         paymentPeriod === period
-                                            ? 'bg-[#515DEF] text-white'
-                                            : 'text-[#667085] hover:bg-[#515DEF1A] hover:text-[#515DEF]'
+                                            ? 'bg-[var(--erp-indigo)] text-white'
+                                            : 'text-[var(--erp-slate)] hover:bg-[#EEF2FF] hover:text-[var(--erp-indigo)]'
                                     }`}
                                 >
                                     {period}
@@ -228,8 +228,8 @@ const ReceiptManagementTab = () => {
                             {RECEIPT_PAYMENT_MODES.map((mode) => (
                                 <div key={mode.name} className='flex items-center gap-2 text-sm'>
                                     <span className='size-2.5 rounded-full shrink-0' style={{ backgroundColor: mode.color }} />
-                                    <span className='text-[#667085]'>{mode.name}</span>
-                                    <span className='font-semibold text-[#1E1E1E]'>{mode.percent}%</span>
+                                    <span className='text-[var(--erp-slate)]'>{mode.name}</span>
+                                    <span className='font-semibold text-[var(--erp-ink)]'>{mode.percent}%</span>
                                 </div>
                             ))}
                         </div>
@@ -237,36 +237,36 @@ const ReceiptManagementTab = () => {
                 </Panel>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 mb-4'>
-                    <h3 className='text-base font-semibold text-[#1E1E1E]'>Receipt Register</h3>
+                    <h3 className='text-base font-semibold text-[var(--erp-ink)]'>Receipt Register</h3>
                     <div className='flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3'>
                         <div className='relative min-w-[180px]'>
-                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-[#808080]' />
+                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-600' />
                             <input
                                 type='text'
                                 placeholder='Filter student...'
-                                className='w-full text-sm border border-[#D9D9D9] rounded-md pl-9 pr-3 py-2'
+                                className='w-full text-sm border border-[var(--erp-line-strong)] rounded-md pl-9 pr-3 py-2'
                             />
                         </div>
-                        <select className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[120px]'>
+                        <select className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[120px]'>
                             {RECEIPT_CLASSES.map((item) => (
                                 <option key={item} value={item}>{item}</option>
                             ))}
                         </select>
-                        <select className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[120px]'>
+                        <select className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[120px]'>
                             {RECEIPT_DATE_RANGES.map((item) => (
                                 <option key={item} value={item}>{item}</option>
                             ))}
                         </select>
-                        <select className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[130px]'>
+                        <select className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[130px]'>
                             {RECEIPT_PAYMENT_FILTERS.map((item) => (
                                 <option key={item} value={item}>{item}</option>
                             ))}
                         </select>
                         <button
                             type='button'
-                            className='size-10 flex items-center justify-center border border-[#D9D9D9] rounded-md text-[#667085] hover:text-[#515DEF] hover:border-[#515DEF] transition-colors cursor-pointer'
+                            className='size-10 flex items-center justify-center border border-[var(--erp-line-strong)] rounded-xl text-[var(--erp-slate)] hover:text-[var(--erp-indigo)] hover:border-[var(--erp-indigo)] transition-colors cursor-pointer'
                             aria-label='Filter receipts'
                         >
                             <Filter size={16} />
@@ -275,8 +275,8 @@ const ReceiptManagementTab = () => {
                 </div>
 
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Receipt #</th>
                                 <th className={thClass}>Student Name</th>
@@ -289,9 +289,9 @@ const ReceiptManagementTab = () => {
                         </thead>
                         <tbody>
                             {[...liveRows, ...RECEIPTS_REGISTER].map((row) => (
-                                <tr key={row.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                                <tr key={row.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
                                     <td className={`${tdClass} rounded-s-lg`}>
-                                        <button type='button' className='text-[#515DEF] font-medium hover:underline cursor-pointer'>
+                                        <button type='button' className='text-[var(--erp-indigo)] font-medium hover:underline cursor-pointer'>
                                             {row.receiptNo}
                                         </button>
                                     </td>
@@ -301,21 +301,21 @@ const ReceiptManagementTab = () => {
                                                 {row.initials}
                                             </div>
                                             <div>
-                                                <p className='font-medium text-[#1E1E1E]'>{row.student}</p>
+                                                <p className='font-medium text-[var(--erp-ink)]'>{row.student}</p>
                                                 <p className='text-xs'>{row.studentId}</p>
                                             </div>
                                         </div>
                                     </td>
                                     <td className={tdClass}>{row.className}</td>
                                     <td className={tdClass}>{row.feeHeads}</td>
-                                    <td className={`${tdClass} font-semibold text-[#1E1E1E]`}>{row.amount}</td>
+                                    <td className={`${tdClass} font-semibold text-[var(--erp-ink)]`}>{row.amount}</td>
                                     <td className={tdClass}>
                                         <span className={`px-2 py-1 rounded-lg text-xs font-semibold ${receiptStatusBadgeColor[row.status]}`}>
                                             {row.status}
                                         </span>
                                     </td>
                                     <td className={`${tdClass} rounded-e-lg`}>
-                                        <button type='button' className='p-1.5 rounded-md hover:bg-[#515DEF1A] text-[#667085] hover:text-[#515DEF] cursor-pointer' aria-label='Receipt actions'>
+                                        <button type='button' className='p-1.5 rounded-md hover:bg-[#EEF2FF] text-[var(--erp-slate)] hover:text-[var(--erp-indigo)] cursor-pointer' aria-label='Receipt actions'>
                                             <MoreVertical size={16} />
                                         </button>
                                     </td>
@@ -326,9 +326,9 @@ const ReceiptManagementTab = () => {
                 </div>
 
                 <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-4 pt-2'>
-                    <p className='text-sm text-[#667085]'>Showing 1 to 10 of 1,022 receipts</p>
+                    <p className='text-sm text-[var(--erp-slate)]'>Showing 1 to 10 of 1,022 receipts</p>
                     <div className='flex items-center gap-2'>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-md border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-xl border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                             <ChevronLeft size={16} />
                         </button>
                         {[1, 2, 3].map((page) => (
@@ -337,14 +337,14 @@ const ReceiptManagementTab = () => {
                                 type='button'
                                 className={`size-8 flex items-center justify-center rounded-md text-sm font-medium cursor-pointer transition-colors ${
                                     page === 1
-                                        ? 'bg-[#515DEF] text-white'
-                                        : 'border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white'
+                                        ? 'bg-[var(--erp-indigo)] text-white'
+                                        : 'border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white'
                                 }`}
                             >
                                 {page}
                             </button>
                         ))}
-                        <button type='button' className='size-8 flex items-center justify-center rounded-md border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-xl border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                             <ChevronRight size={16} />
                         </button>
                     </div>
@@ -358,15 +358,15 @@ const ReceiptManagementTab = () => {
                         <button
                             type='button'
                             onClick={() => setViewAllRequestsModal(true)}
-                            className='text-sm font-medium text-[#515DEF] hover:opacity-80 cursor-pointer'
+                            className='text-sm font-medium text-[var(--erp-indigo)] hover:opacity-80 cursor-pointer'
                         >
                             View All Requests
                         </button>
                     )}
                 >
                     <div className='relative overflow-x-auto'>
-                        <table className='w-full text-sm text-left'>
-                            <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                        <table className='w-full text-sm text-left tabular-nums'>
+                            <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                                 <tr>
                                     <th className={`${thClass} rounded-s-lg`}>Request ID</th>
                                     <th className={thClass}>Receipt No</th>
@@ -377,9 +377,9 @@ const ReceiptManagementTab = () => {
                             </thead>
                             <tbody>
                                 {reprintRequests.map((row) => (
-                                    <tr key={row.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                        <td className={`${tdClass} rounded-s-lg font-medium text-[#1E1E1E]`}>{row.id}</td>
-                                        <td className={`${tdClass} text-[#515DEF]`}>{row.receiptNo}</td>
+                                    <tr key={row.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                        <td className={`${tdClass} rounded-s-lg font-medium text-[var(--erp-ink)]`}>{row.id}</td>
+                                        <td className={`${tdClass} text-[var(--erp-indigo)]`}>{row.receiptNo}</td>
                                         <td className={tdClass}>{row.reason}</td>
                                         <td className={tdClass}>
                                             <span className={`px-2 py-1 rounded-lg text-xs font-semibold ${reprintStatusBadgeColor[row.status]}`}>
@@ -391,12 +391,12 @@ const ReceiptManagementTab = () => {
                                                 <button
                                                     type='button'
                                                     onClick={() => handleApproveReprint(row.id)}
-                                                    className='text-sm font-medium text-[#515DEF] hover:underline cursor-pointer'
+                                                    className='text-sm font-medium text-[var(--erp-indigo)] hover:underline cursor-pointer'
                                                 >
                                                     Approve
                                                 </button>
                                             ) : (
-                                                <span className='text-xs text-[#667085]'>—</span>
+                                                <span className='text-xs text-[var(--erp-slate)]'>—</span>
                                             )}
                                         </td>
                                     </tr>
@@ -417,8 +417,8 @@ const ReceiptManagementTab = () => {
                                     )}
                                 </div>
                                 <div className='pb-1'>
-                                    <p className='text-sm text-[#1E1E1E]'>{item.message}</p>
-                                    <p className='text-xs text-[#667085] mt-1'>
+                                    <p className='text-sm text-[var(--erp-ink)]'>{item.message}</p>
+                                    <p className='text-xs text-[var(--erp-slate)] mt-1'>
                                         {item.time}
                                         {' · '}
                                         {item.actor}

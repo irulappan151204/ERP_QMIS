@@ -173,7 +173,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
         <section className='space-y-6'>
             {/* Success / Status Notification */}
             {notification && (
-                <div className='p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-sm font-medium flex items-center justify-between shadow-xs transition-all animate-fadeIn'>
+                <div className='p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-sm font-medium flex items-center justify-between shadow-xs transition-colors animate-fadeIn'>
                     <div className='flex items-center gap-2'>
                         <CheckCircle2 size={16} className='text-emerald-600 shrink-0' />
                         <span>{notification}</span>
@@ -203,7 +203,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                         setFormErrors({})
                         setIsModalOpen(true)
                     }}
-                    className='inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-xs transition-colors cursor-pointer shrink-0'
+                    className='inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl text-sm font-semibold shadow-xs transition-colors cursor-pointer shrink-0'
                 >
                     <Plus size={16} />
                     + New Check-in Visitor
@@ -221,9 +221,9 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder='Search visitors by name, ID, phone, or person to meet...'
-                                className='w-full text-sm text-slate-800 border border-slate-300 rounded-lg pl-9 pr-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none'
+                                className='w-full text-sm text-slate-800 border border-slate-300 rounded-lg pl-9 pr-3 py-2 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none'
                             />
-                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
 
@@ -232,7 +232,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='w-full text-sm text-slate-800 border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white cursor-pointer'
+                            className='w-full text-sm text-slate-800 border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none bg-white cursor-pointer'
                         >
                             <option value='All'>All Visitors</option>
                             <option value='Checked In'>Currently Checked In</option>
@@ -245,7 +245,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                         <select
                             value={dateFilter}
                             onChange={(e) => setDateFilter(e.target.value)}
-                            className='w-full text-sm text-slate-800 border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white cursor-pointer'
+                            className='w-full text-sm text-slate-800 border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none bg-white cursor-pointer'
                         >
                             <option value='Today'>Today's Visits</option>
                             <option value='All Dates'>All Visit History</option>
@@ -278,7 +278,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                 </div>
 
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-sm text-left'>
+                    <table className='w-full text-sm text-left tabular-nums'>
                         <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold border-b border-slate-200'>
                             <tr>
                                 <th scope='col' className='px-4 py-3'>Visitor ID</th>
@@ -354,7 +354,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                             {/* Check-in Time */}
                                             <td className='px-4 py-3 font-mono text-xs text-slate-800'>
                                                 <div>{visitor.entryTime}</div>
-                                                <div className='text-[10px] text-slate-400'>{visitor.entryDate}</div>
+                                                <div className='text-xs text-slate-500'>{visitor.entryDate}</div>
                                             </td>
 
                                             {/* Check-out Time */}
@@ -362,10 +362,10 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                                 {visitor.exitTime ? (
                                                     <div>
                                                         <div>{visitor.exitTime}</div>
-                                                        <div className='text-[10px] text-slate-400'>{visitor.exitDate || visitor.entryDate}</div>
+                                                        <div className='text-xs text-slate-500'>{visitor.exitDate || visitor.entryDate}</div>
                                                     </div>
                                                 ) : (
-                                                    <span className='text-slate-400'>—</span>
+                                                    <span className='text-slate-500'>—</span>
                                                 )}
                                             </td>
 
@@ -373,13 +373,13 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                             <td className='px-4 py-3 text-xs font-semibold text-slate-700'>
                                                 <span
                                                     className={`inline-flex items-center gap-1.5 ${
-                                                        isCheckedIn ? 'text-indigo-600' : 'text-slate-700'
+                                                        isCheckedIn ? 'text-[var(--erp-indigo)]' : 'text-slate-700'
                                                     }`}
                                                     title={`Visit duration: ${duration}`}
                                                 >
-                                                    <Clock size={12} className={isCheckedIn ? 'animate-pulse text-indigo-500 shrink-0' : 'text-slate-400 shrink-0'} />
+                                                    <Clock size={12} className={isCheckedIn ? 'animate-pulse text-indigo-500 shrink-0' : 'text-slate-500 shrink-0'} />
                                                     <span className='font-mono font-bold'>{formatCompactDuration(duration)}</span>
-                                                    <span className='hidden sm:inline text-slate-400 font-normal text-[11px]'>({duration})</span>
+                                                    <span className='hidden sm:inline text-slate-500 font-normal text-xs'>({duration})</span>
                                                 </span>
                                             </td>
 
@@ -402,12 +402,12 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                                     <button
                                                         type='button'
                                                         onClick={() => handleCheckOut(visitor.id, visitor.visitorName)}
-                                                        className='inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold text-blue-600 hover:text-blue-800 hover:bg-blue-50 border border-blue-200 transition-colors cursor-pointer shadow-2xs'
+                                                        className='inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] hover:bg-[#EEF2FF] border border-[#C7D2FE] transition-colors cursor-pointer shadow-2xs'
                                                     >
                                                         Check Out
                                                     </button>
                                                 ) : (
-                                                    <span className='text-slate-400 font-medium text-sm'>—</span>
+                                                    <span className='text-slate-500 font-medium text-sm'>—</span>
                                                 )}
                                             </td>
                                         </tr>
@@ -421,14 +421,14 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                 {/* Footer Count & Mockup Footnote */}
                 <div className='p-3.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2'>
                     <span>Preserved visitor audit history synchronized with Gatekeeper register.</span>
-                    <span className='text-slate-400 italic text-[11px]'>Illustrative layout only. Visitor details and times are sample data.</span>
+                    <span className='text-slate-500 italic text-xs'>Illustrative layout only. Visitor details and times are sample data.</span>
                     <span>Total registered: <strong>{allVisitors.length}</strong></span>
                 </div>
             </div>
 
             {/* NEW CHECK-IN VISITOR MODAL */}
             {isModalOpen && (
-                <div className='fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl shadow-xl border border-slate-200 max-w-xl w-full p-6 space-y-5 my-8'>
                         {/* Modal Header */}
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
@@ -439,7 +439,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                             <button
                                 type='button'
                                 onClick={() => setIsModalOpen(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100 cursor-pointer'
                             >
                                 <X size={20} />
                             </button>
@@ -487,7 +487,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                         className={`w-full text-sm border rounded-lg px-3 py-2 focus:ring-2 focus:outline-none ${
                                             formErrors.visitorName
                                                 ? 'border-rose-300 focus:ring-rose-500 bg-rose-50/30'
-                                                : 'border-slate-300 focus:ring-indigo-500'
+                                                : 'border-slate-300 focus:ring-[var(--erp-indigo)]'
                                         }`}
                                     />
                                     {formErrors.visitorName && (
@@ -507,7 +507,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                         className={`w-full text-sm border rounded-lg px-3 py-2 focus:ring-2 focus:outline-none ${
                                             formErrors.phone
                                                 ? 'border-rose-300 focus:ring-rose-500 bg-rose-50/30'
-                                                : 'border-slate-300 focus:ring-indigo-500'
+                                                : 'border-slate-300 focus:ring-[var(--erp-indigo)]'
                                         }`}
                                     />
                                     {formErrors.phone && (
@@ -525,7 +525,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                     <select
                                         value={formData.personToMeet}
                                         onChange={(e) => handlePersonChange(e.target.value)}
-                                        className='w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white cursor-pointer'
+                                        className='w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none bg-white cursor-pointer'
                                     >
                                         {staffDirectory.map((staff) => (
                                             <option key={staff.id} value={staff.name}>
@@ -561,7 +561,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                     className={`w-full text-sm border rounded-lg px-3 py-2 focus:ring-2 focus:outline-none ${
                                         formErrors.purpose
                                             ? 'border-rose-300 focus:ring-rose-500 bg-rose-50/30'
-                                            : 'border-slate-300 focus:ring-indigo-500'
+                                            : 'border-slate-300 focus:ring-[var(--erp-indigo)]'
                                     }`}
                                 />
                                 {formErrors.purpose && (
@@ -580,7 +580,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                         value={formData.visitorOrganization}
                                         onChange={(e) => setFormData({ ...formData, visitorOrganization: e.target.value })}
                                         placeholder='Company or Parent'
-                                        className='w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none'
+                                        className='w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none'
                                     />
                                 </div>
                                 <div>
@@ -590,7 +590,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                     <select
                                         value={formData.idProofType}
                                         onChange={(e) => setFormData({ ...formData, idProofType: e.target.value })}
-                                        className='w-full text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white cursor-pointer'
+                                        className='w-full text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none bg-white cursor-pointer'
                                     >
                                         {ID_PROOF_TYPES.map((type) => (
                                             <option key={type} value={type}>
@@ -608,7 +608,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                         value={formData.idProofNumber}
                                         onChange={(e) => setFormData({ ...formData, idProofNumber: e.target.value })}
                                         placeholder='ID reference number'
-                                        className='w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none'
+                                        className='w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none'
                                     />
                                 </div>
                             </div>
@@ -623,7 +623,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                     value={formData.remarks}
                                     onChange={(e) => setFormData({ ...formData, remarks: e.target.value })}
                                     placeholder='Vehicle details, badge notes, special instructions...'
-                                    className='w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none'
+                                    className='w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
 
@@ -638,7 +638,7 @@ export default function VisitorsWorkspace({ roleOverride = null }) {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors cursor-pointer'
+                                    className='inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-xs transition-colors cursor-pointer'
                                 >
                                     <UserCheck size={16} />
                                     Check In Visitor

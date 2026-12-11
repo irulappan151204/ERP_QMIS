@@ -117,7 +117,7 @@ const AttendanceReport = () => {
     return (
         <section className='space-y-6'>
             {/* Filter Card */}
-            <div className='bg-white rounded-2xl shadow-md p-5'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-5'>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end'>
                     <div className='flex flex-col gap-y-1.5'>
                         <label className='text-xs font-bold text-slate-600 uppercase'>Select Month</label>
@@ -130,11 +130,11 @@ const AttendanceReport = () => {
                                 }}
                                 dateFormat='MMMM yyyy'
                                 showMonthYearPicker
-                                className='w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 pr-10 focus:outline-none focus:border-[#515DEF]'
+                                className='w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 pr-10 focus:outline-none focus:border-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none'
                             />
                         </div>
                     </div>
@@ -147,7 +147,7 @@ const AttendanceReport = () => {
                                 setStatusFilter(e.target.value)
                                 setCurrentPage(1)
                             }}
-                            className='text-xs font-semibold text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 w-full bg-white focus:outline-none focus:border-[#515DEF]'
+                            className='text-xs font-semibold text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 w-full bg-white focus:outline-none focus:border-[var(--erp-indigo)]'
                         >
                             <option value="ALL">All Statuses</option>
                             <option value="Present">Present</option>
@@ -160,7 +160,7 @@ const AttendanceReport = () => {
                     <button
                         type='button'
                         onClick={() => setExportModal(true)}
-                        className='bg-[#515DEF] text-white flex items-center gap-x-2 justify-center uppercase text-xs font-bold px-6 py-2.5 rounded-xl hover:opacity-90 transition-all cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white flex items-center gap-x-2 justify-center uppercase text-xs font-bold px-6 py-2.5 rounded-xl hover:opacity-90 transition-colors cursor-pointer'
                     >
                         <Download className='w-4 h-4' />
                         Export Log
@@ -169,7 +169,7 @@ const AttendanceReport = () => {
                     <button
                         type='button'
                         onClick={handleClearFilters}
-                        className='bg-slate-100 text-slate-700 uppercase text-xs font-bold px-6 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-200 transition-all cursor-pointer'
+                        className='bg-slate-100 text-slate-700 uppercase text-xs font-bold px-6 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-200 transition-colors cursor-pointer'
                     >
                         Clear Filters
                     </button>
@@ -177,7 +177,7 @@ const AttendanceReport = () => {
             </div>
 
             {/* Attendance Roster Table */}
-            <div className='bg-white rounded-2xl shadow-md p-5 space-y-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-5 space-y-4'>
                 <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
                     <div>
                         <h2 className='text-lg font-bold text-slate-900'>
@@ -206,8 +206,8 @@ const AttendanceReport = () => {
                 </div>
 
                 <div className="relative overflow-x-auto border border-slate-100 rounded-xl">
-                    <table className="w-full text-xs text-left">
-                        <thead className="bg-[#EDEEF5] text-slate-700 uppercase text-[10px] font-bold">
+                    <table className="w-full text-xs text-left tabular-nums">
+                        <thead className="bg-[var(--erp-canvas)] text-slate-700 uppercase text-xs font-bold">
                             <tr>
                                 <th className="px-4 py-3">Date</th>
                                 <th className="px-4 py-3 text-center">Status</th>
@@ -222,12 +222,12 @@ const AttendanceReport = () => {
                                 <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
                                     <td className="px-4 py-3.5 font-bold text-slate-900">{row.date}</td>
                                     <td className="px-4 py-3.5 text-center">
-                                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeStyle[row.status] || 'bg-slate-100 text-slate-700'}`}>
+                                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeStyle[row.status] || 'bg-slate-100 text-slate-700'}`}>
                                             {row.status}
                                         </span>
                                     </td>
                                     <td className="px-4 py-3.5 text-slate-600">{row.day}</td>
-                                    <td className="px-4 py-3.5 text-slate-600 font-mono text-[11px]">{row.timing}</td>
+                                    <td className="px-4 py-3.5 text-slate-600 font-mono text-xs">{row.timing}</td>
                                     <td className="px-4 py-3.5 text-slate-700">{row.remarks}</td>
                                 </tr>
                             ))}

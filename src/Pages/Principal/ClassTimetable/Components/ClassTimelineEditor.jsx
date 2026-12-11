@@ -3,10 +3,10 @@ import { Plus, Trash2 } from 'lucide-react'
 import { DAYS, SUBJECTS, TEACHERS, createTimelineRow } from '../classTimetableData'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const ClassTimelineEditor = ({ timelines, onChange, readOnly = false }) => {
     const updateRow = (index, key, value) => {
@@ -27,12 +27,12 @@ const ClassTimelineEditor = ({ timelines, onChange, readOnly = false }) => {
     return (
         <div>
             <div className='flex justify-between items-center mb-4'>
-                <h3 className='text-lg font-semibold text-black'>Timetable Timelines</h3>
+                <h3 className='text-lg font-semibold text-[var(--erp-ink)]'>Timetable Timelines</h3>
                 {!readOnly && (
                     <button
                         type='button'
                         onClick={addRow}
-                        className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-3 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                        className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-3 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                     >
                         <Plus size={16} />
                         Add More
@@ -41,23 +41,23 @@ const ClassTimelineEditor = ({ timelines, onChange, readOnly = false }) => {
             </div>
 
             <div className='overflow-x-auto'>
-                <table className='w-full text-sm text-left'>
-                    <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                <table className='w-full text-sm text-left tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                         <tr>
-                            <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Period</th>
-                            <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Day</th>
-                            <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Subject</th>
-                            <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Teacher</th>
-                            <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Start Time</th>
-                            <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>End Time</th>
+                            <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Period</th>
+                            <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Day</th>
+                            <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Subject</th>
+                            <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Teacher</th>
+                            <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Start Time</th>
+                            <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>End Time</th>
                             {!readOnly && (
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg'>Action</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg'>Action</th>
                             )}
                         </tr>
                     </thead>
                     <tbody>
                         {timelines.map((row, index) => (
-                            <tr key={row.id} className='border-b border-[#f2f4f7]'>
+                            <tr key={row.id} className='border-b border-[var(--erp-line)]'>
                                 <td className='px-2 py-3'>
                                     {readOnly ? (
                                         row.periodNumber || '—'

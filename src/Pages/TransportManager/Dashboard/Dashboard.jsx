@@ -42,11 +42,11 @@ const Dashboard = () => (
                 <NavLink
                     key={label}
                     to={to}
-                    className='group block rounded-2xl border border-[var(--erp-line)] bg-white p-4 shadow-[var(--erp-shadow-subtle)] hover:shadow-md hover:border-[#515DEF]/40 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer'
+                    className='group block rounded-2xl border border-[var(--erp-line)] bg-white p-4 shadow-[var(--erp-shadow-subtle)] hover:shadow-md hover:border-[var(--erp-indigo)]/40 hover:-translate-y-0.5 transition-[colors,transform] duration-200 cursor-pointer'
                 >
                     <div className='flex items-start justify-between gap-3'>
                         <div>
-                            <dt className='text-sm font-medium text-[var(--erp-muted)] group-hover:text-[#515DEF] transition-colors'>
+                            <dt className='text-sm font-medium text-[var(--erp-muted)] group-hover:text-[var(--erp-indigo)] transition-colors'>
                                 {label}
                             </dt>
                             <dd className='mt-1 text-2xl font-semibold text-[var(--erp-ink)]'>{value}</dd>

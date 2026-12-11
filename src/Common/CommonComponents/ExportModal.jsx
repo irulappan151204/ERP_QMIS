@@ -124,7 +124,7 @@ const ExportModal = ({
                     </legend>
                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1'>
                         <div>
-                            <label htmlFor={`${groupId}-from`} className='block text-[11px] font-medium text-slate-500 mb-1'>From Date</label>
+                            <label htmlFor={`${groupId}-from`} className='block text-xs font-medium text-slate-500 mb-1'>From Date</label>
                             <input
                                 id={`${groupId}-from`}
                                 type='date'
@@ -134,7 +134,7 @@ const ExportModal = ({
                             />
                         </div>
                         <div>
-                            <label htmlFor={`${groupId}-to`} className='block text-[11px] font-medium text-slate-500 mb-1'>To Date</label>
+                            <label htmlFor={`${groupId}-to`} className='block text-xs font-medium text-slate-500 mb-1'>To Date</label>
                             <input
                                 id={`${groupId}-to`}
                                 type='date'
@@ -154,7 +154,7 @@ const ExportModal = ({
                             htmlFor={`${groupId}-excel`}
                             className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border p-3 transition ${
                                 format === 'excel'
-                                    ? 'border-[var(--erp-indigo)] bg-[#F1F2FF] text-[var(--erp-indigo)] font-bold'
+                                    ? 'border-[var(--erp-indigo)] bg-[#EEF2FF] text-[var(--erp-indigo)] font-bold'
                                     : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                             }`}
                         >
@@ -170,7 +170,7 @@ const ExportModal = ({
                             <FileSpreadsheet size={18} className='shrink-0' />
                             <div className='leading-tight'>
                                 <span className='block text-xs font-semibold'>Excel (.xlsx)</span>
-                                <span className='text-[10px] opacity-75 font-normal'>Spreadsheet</span>
+                                <span className='text-xs opacity-75 font-normal'>Spreadsheet</span>
                             </div>
                         </label>
 
@@ -178,7 +178,7 @@ const ExportModal = ({
                             htmlFor={`${groupId}-pdf`}
                             className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border p-3 transition ${
                                 format === 'pdf'
-                                    ? 'border-[var(--erp-indigo)] bg-[#F1F2FF] text-[var(--erp-indigo)] font-bold'
+                                    ? 'border-[var(--erp-indigo)] bg-[#EEF2FF] text-[var(--erp-indigo)] font-bold'
                                     : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                             }`}
                         >
@@ -194,7 +194,7 @@ const ExportModal = ({
                             <FileText size={18} className='shrink-0' />
                             <div className='leading-tight'>
                                 <span className='block text-xs font-semibold'>PDF (.pdf)</span>
-                                <span className='text-[10px] opacity-75 font-normal'>Document</span>
+                                <span className='text-xs opacity-75 font-normal'>Document</span>
                             </div>
                         </label>
                     </div>

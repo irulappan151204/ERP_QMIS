@@ -1,18 +1,13 @@
 import React, { useState } from 'react'
 import {
-    ClipboardCheck,
     CheckCircle2,
     XCircle,
-    HelpCircle,
-    Filter,
-    Package,
-    ShoppingCart,
-    CalendarOff,
-    BookOpen,
-    FileText,
     Check,
-    AlertCircle
 } from 'lucide-react'
+import { useAuth } from '../../../context/AuthContext'
+import { captureActivityEvent } from '../../../Common/EmployeeActivityMonitoring/employeeActivityMonitoringData'
+
+const STORAGE_KEY = 'schoolerp-unified-approvals-v1'
 
 const INITIAL_APPROVALS = [
     {
@@ -77,8 +72,22 @@ const INITIAL_APPROVALS = [
     },
 ]
 
+const loadApprovals = () => {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY)
+        if (raw) {
+            const parsed = JSON.parse(raw)
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed
+        }
+    } catch {
+        /* ignore */
+    }
+    return INITIAL_APPROVALS
+}
+
 const ApprovalCenterPage = () => {
-    const [approvals, setApprovals] = useState(INITIAL_APPROVALS)
+    const { role, name, employeeId, department } = useAuth()
+    const [approvals, setApprovals] = useState(loadApprovals)
     const [selectedCategory, setSelectedCategory] = useState('All')
     const [selectedIds, setSelectedIds] = useState([])
     const [feedbackMessage, setFeedbackMessage] = useState(null)
@@ -88,6 +97,16 @@ const ApprovalCenterPage = () => {
     const filtered = approvals.filter((item) =>
         selectedCategory === 'All' || item.category === selectedCategory
     )
+    const pendingFiltered = filtered.filter((item) => item.status === 'Pending')
+
+    const persistApprovals = (nextList) => {
+        setApprovals(nextList)
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(nextList))
+        } catch {
+            /* ignore */
+        }
+    }
 
     const toggleSelect = (id) => {
         setSelectedIds((prev) =>
@@ -96,30 +115,60 @@ const ApprovalCenterPage = () => {
     }
 
     const selectAll = () => {
-        if (selectedIds.length === filtered.length) {
+        if (pendingFiltered.length > 0 && selectedIds.length === pendingFiltered.length) {
             setSelectedIds([])
         } else {
-            setSelectedIds(filtered.map((item) => item.id))
+            setSelectedIds(pendingFiltered.map((item) => item.id))
         }
     }
 
-    const handleAction = (id, newStatus, reason = '') => {
-        setApprovals((prev) =>
-            prev.map((item) =>
-                item.id === id ? { ...item, status: newStatus } : item
-            )
+    const handleAction = (id, newStatus) => {
+        const target = approvals.find((item) => item.id === id)
+        const nextList = approvals.map((item) =>
+            item.id === id ? { ...item, status: newStatus, decidedBy: name || role || 'Supervisor' } : item
         )
+        persistApprovals(nextList)
+        setSelectedIds((prev) => prev.filter((selId) => selId !== id))
+        captureActivityEvent({
+            employeeId: employeeId || 'EMP-SYS-001',
+            employeeName: name || 'Supervisor',
+            roleKey: role || 'admin',
+            department: department || 'Administration',
+            action: newStatus === 'Approved' ? 'APPROVE' : 'REJECT',
+            activityType: 'Approval Decision',
+            title: `${newStatus} ${target?.category || 'Request'} ${id}`,
+            description: target?.title || '',
+            moduleRef: 'Unified Approval Center',
+            referenceId: id,
+            statusBefore: 'Pending',
+            statusAfter: newStatus,
+        })
         setFeedbackMessage(`Request ${id} marked as ${newStatus}.`)
         setTimeout(() => setFeedbackMessage(null), 3000)
     }
 
     const handleBulkApprove = () => {
         if (!selectedIds.length) return
-        setApprovals((prev) =>
-            prev.map((item) =>
-                selectedIds.includes(item.id) ? { ...item, status: 'Approved' } : item
-            )
+        const nextList = approvals.map((item) =>
+            selectedIds.includes(item.id)
+                ? { ...item, status: 'Approved', decidedBy: name || role || 'Supervisor' }
+                : item
         )
+        persistApprovals(nextList)
+        captureActivityEvent({
+            employeeId: employeeId || 'EMP-SYS-001',
+            employeeName: name || 'Supervisor',
+            roleKey: role || 'admin',
+            department: department || 'Administration',
+            action: 'APPROVE',
+            activityType: 'Approval Decision',
+            title: `Bulk approved ${selectedIds.length} operational requests`,
+            description: selectedIds.join(', '),
+            moduleRef: 'Unified Approval Center',
+            referenceId: selectedIds[0],
+            statusBefore: 'Pending',
+            statusAfter: 'Approved',
+        })
         setFeedbackMessage(`Bulk approved ${selectedIds.length} requests successfully.`)
         setSelectedIds([])
         setTimeout(() => setFeedbackMessage(null), 3000)
@@ -134,7 +183,7 @@ const ApprovalCenterPage = () => {
                         <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                             Unified Approval Center
                         </h1>
-                        <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                        <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                             {approvals.filter((a) => a.status === 'Pending').length} Pending
                         </span>
                     </div>
@@ -156,7 +205,7 @@ const ApprovalCenterPage = () => {
             </div>
 
             {feedbackMessage && (
-                <div className='flex items-center gap-2 rounded-xl bg-blue-50 p-3 text-xs font-semibold text-blue-700 border border-blue-200'>
+                <div className='flex items-center gap-2 rounded-xl bg-[#EEF2FF] p-3 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                     <Check size={16} />
                     {feedbackMessage}
                 </div>
@@ -172,7 +221,7 @@ const ApprovalCenterPage = () => {
                             onClick={() => setSelectedCategory(cat)}
                             className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                                 selectedCategory === cat
-                                    ? 'bg-blue-600 text-white font-semibold shadow-xs'
+                                    ? 'bg-[var(--erp-indigo)] text-white font-semibold shadow-xs'
                                     : 'text-slate-600 hover:bg-slate-100'
                             }`}
                         >
@@ -185,11 +234,11 @@ const ApprovalCenterPage = () => {
                     <input
                         type='checkbox'
                         id='select-all'
-                        checked={selectedIds.length === filtered.length && filtered.length > 0}
+                        checked={pendingFiltered.length > 0 && selectedIds.length === pendingFiltered.length}
                         onChange={selectAll}
-                        className='size-4 accent-blue-600 rounded cursor-pointer'
+                        className='size-4 accent-[var(--erp-indigo)] rounded cursor-pointer'
                     />
-                    <label htmlFor='select-all' className='cursor-pointer'>Select All</label>
+                    <label htmlFor='select-all' className='cursor-pointer'>Select All Pending</label>
                 </div>
             </div>
 
@@ -202,10 +251,10 @@ const ApprovalCenterPage = () => {
                     return (
                         <div
                             key={item.id}
-                            className={`rounded-[1.25rem] border bg-white p-5 shadow-xs transition-all ${
+                            className={`rounded-[1.25rem] border bg-white p-5 shadow-xs transition-colors ${
                                 isSelected
-                                    ? 'border-blue-400 ring-2 ring-blue-500/10'
-                                    : 'border-slate-200/80 hover:border-slate-300'
+                                    ? 'border-[var(--erp-indigo)] ring-2 ring-[#C7D2FE]/40'
+                                    : 'border-[var(--erp-line)] hover:border-slate-300'
                             }`}
                         >
                             <div className='flex flex-col sm:flex-row sm:items-start justify-between gap-4'>
@@ -215,25 +264,26 @@ const ApprovalCenterPage = () => {
                                             type='checkbox'
                                             checked={isSelected}
                                             onChange={() => toggleSelect(item.id)}
-                                            className='mt-1 size-4 accent-blue-600 rounded cursor-pointer'
+                                            aria-label={`Select ${item.title}`}
+                                            className='mt-1 size-4 accent-[var(--erp-indigo)] rounded cursor-pointer'
                                         />
                                     )}
 
                                     <div className='min-w-0'>
                                         <div className='flex items-center gap-2 flex-wrap'>
-                                            <span className='rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600'>
+                                            <span className='rounded bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600'>
                                                 {item.category}
                                             </span>
                                             <span className='font-mono text-xs font-semibold text-slate-500'>
                                                 {item.id}
                                             </span>
                                             <span
-                                                className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                                                className={`rounded px-1.5 py-0.5 text-xs font-bold ${
                                                     item.priority === 'Urgent'
                                                         ? 'bg-red-100 text-red-700'
                                                         : item.priority === 'High'
                                                         ? 'bg-amber-100 text-amber-700'
-                                                        : 'bg-blue-100 text-blue-700'
+                                                        : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                 }`}
                                             >
                                                 {item.priority}
@@ -248,7 +298,7 @@ const ApprovalCenterPage = () => {
                                             {item.details}
                                         </p>
 
-                                        <div className='mt-2.5 flex items-center gap-x-4 gap-y-1 flex-wrap text-[11px] text-slate-400'>
+                                        <div className='mt-2.5 flex items-center gap-x-4 gap-y-1 flex-wrap text-xs text-slate-500'>
                                             <span>Dept: <strong className='text-slate-600'>{item.department}</strong></span>
                                             <span>·</span>
                                             <span>Requester: <strong className='text-slate-600'>{item.requester}</strong></span>

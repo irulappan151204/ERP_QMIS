@@ -81,23 +81,20 @@ const Attendance = () => {
     return (
         <section>
             {/* ESSL Biometric Server Live Sync Card */}
-            <div className='flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-200 p-4 mb-5 shadow-xs'>
+            <div className='flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[var(--erp-paper)] border border-[var(--erp-line)] border-l-4 border-l-emerald-600 p-4 mb-5 shadow-2xs'>
                 <div className='flex items-center gap-3'>
-                    <span className='relative flex h-3.5 w-3.5'>
-                        <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75'></span>
-                        <span className='relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-600'></span>
-                    </span>
+                    <span className='inline-flex h-3 w-3 rounded-full bg-emerald-600 shrink-0' />
                     <div>
                         <div className='flex items-center gap-2'>
-                            <p className='text-sm font-bold text-emerald-950'>
+                            <p className='text-sm font-bold text-[var(--erp-ink)]'>
                                 ESSL Biometric Ingestion Server: Active &amp; Synchronized
                             </p>
-                            <span className='inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800'>
+                            <span className='inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-xs font-semibold text-emerald-700'>
                                 <ShieldCheck size={13} />
                                 eTimeTrackLive v14
                             </span>
                         </div>
-                        <p className='text-xs text-emerald-700 mt-0.5'>
+                        <p className='text-xs text-[var(--erp-slate)] mt-0.5'>
                             Device: ESSL SilkBio-101TC · Main Gate &amp; Academic Block · Auto-Sync: 08:35 AM · 1,248 Attendance Punches Logged
                         </p>
                     </div>
@@ -109,7 +106,7 @@ const Attendance = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
                     <button
                         type='button'
@@ -119,33 +116,33 @@ const Attendance = () => {
                             setSectionFilter('')
                             setStatusFilter('')
                         }}
-                        className='bg-[#515DEF] text-white uppercase text-sm px-6 py-1.5 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-1.5 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'
                     >
                         Clear Filters
                     </button>
-                    <select className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full md:max-w-xs sm:max-w-full'>
+                    <select className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full md:max-w-xs sm:max-w-full'>
                         <option value=''>From Beginning</option>
                     </select>
                 </div>
                 <div className='grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='search' className='text-base font-medium text-[#808080]'>Search</label>
+                        <label htmlFor='search' className='text-sm font-medium text-slate-600'>Search</label>
                         <input
                             type='text'
                             id='search'
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             placeholder='Student ID, name...'
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='class-filter' className='text-base font-medium text-[#808080]'>Class</label>
+                        <label htmlFor='class-filter' className='text-sm font-medium text-slate-600'>Class</label>
                         <select
                             id='class-filter'
                             value={classFilter}
                             onChange={(e) => setClassFilter(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             {CLASSES.map((item) => (
@@ -154,12 +151,12 @@ const Attendance = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='section-filter' className='text-base font-medium text-[#808080]'>Section</label>
+                        <label htmlFor='section-filter' className='text-sm font-medium text-slate-600'>Section</label>
                         <select
                             id='section-filter'
                             value={sectionFilter}
                             onChange={(e) => setSectionFilter(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             {SECTIONS.map((item) => (
@@ -168,12 +165,12 @@ const Attendance = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='status-filter' className='text-base font-medium text-[#808080]'>Attendance Status</label>
+                        <label htmlFor='status-filter' className='text-sm font-medium text-slate-600'>Attendance Status</label>
                         <select
                             id='status-filter'
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             {ATTENDANCE_STATUSES.map((status) => (
@@ -182,7 +179,7 @@ const Attendance = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>Date</label>
+                        <label className='text-sm font-medium text-slate-600'>Date</label>
                         <div className='relative w-full'>
                             <DatePicker
                                 selected={selectedDate}
@@ -190,21 +187,21 @@ const Attendance = () => {
                                 isClearable
                                 showMonthYearDropdown
                                 scrollableMonthYearDropdown
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
-                    <h2 className='text-xl font-medium text-black'>Attendance List</h2>
+                    <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Attendance List</h2>
                     <button
                         type='button'
                         onClick={() => setExportModal(true)}
-                        className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                        className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                     >
                         <Download size={16} />
                         Export
@@ -214,7 +211,7 @@ const Attendance = () => {
                     <select
                         value={entriesPerPage}
                         onChange={(e) => setEntriesPerPage(Number(e.target.value))}
-                        className='px-2 py-1.5 bg-white text-[#515DEF] border border-[#515DEF] rounded-md'
+                        className='px-2 py-1.5 bg-white text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl'
                     >
                         <option value='10'>10</option>
                         <option value='20'>20</option>
@@ -222,31 +219,30 @@ const Attendance = () => {
                         <option value='40'>40</option>
                         <option value='50'>50</option>
                     </select>
-                    <span className='text-sm font-normal text-[#515DEF]'>Entries Per Page</span>
+                    <span className='text-sm font-normal text-[var(--erp-indigo)]'>Entries Per Page</span>
                 </div>
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left rtl:text-right'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr className='rounded-lg'>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Student ID</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Student Name</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Class</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Section</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Time</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Attendance Status</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>In &amp; out Status</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg'>Class Mentor Action</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Student ID</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Student Name</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Class</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Section</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Time</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Attendance Status</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>In &amp; out Status</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg'>Class Mentor Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             {filteredRecords.slice(0, entriesPerPage).map((record) => (
-                                <tr key={record.id} className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7] rounded-lg'>
-                                    <td className='px-2 py-4 font-medium text-[#1E1E1E] rounded-s-lg'>{record.studentId}</td>
-                                    <td className='px-2 py-4 font-medium text-[#1E1E1E]'>
+                                <tr key={record.id} className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50 rounded-lg'>
+                                    <td className='px-2 py-4 font-medium text-[var(--erp-ink)] rounded-s-lg'>{record.studentId}</td>
+                                    <td className='px-2 py-4 font-medium text-[var(--erp-ink)]'>
                                         {record.studentName}
                                         {record.isOverridden && (
-                                            <span className='block text-[11px] font-semibold text-[#515DEF]' title={`Overridden at ${record.overriddenAt}: ${record.overrideNote}`}>
-                                                ★ Mentor Override: {record.overrideNote}
+                                            <span className='block text-xs font-semibold text-[var(--erp-indigo)]' title={`Overridden at ${record.overriddenAt}: ${record.overrideNote}`}> Mentor Override: {record.overrideNote}
                                             </span>
                                         )}
                                     </td>
@@ -271,7 +267,7 @@ const Attendance = () => {
                                         <button
                                             type='button'
                                             onClick={() => handleOpenOverride(record)}
-                                            className='inline-flex items-center rounded border border-[#515DEF] px-2.5 py-1 text-xs font-semibold text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                                            className='inline-flex items-center rounded border border-[var(--erp-indigo)] px-2.5 py-1 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                                         >
                                             Override
                                         </button>
@@ -326,7 +322,7 @@ const Attendance = () => {
                                 <select
                                     value={overrideDialog.newStatus}
                                     onChange={(e) => setOverrideDialog((prev) => ({ ...prev, newStatus: e.target.value }))}
-                                    className='w-full rounded-lg border border-[var(--erp-line-strong)] bg-white px-3 py-2 text-sm text-[var(--erp-ink)] focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                    className='w-full rounded-lg border border-[var(--erp-line-strong)] bg-white px-3 py-2 text-sm text-[var(--erp-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 >
                                     <option value='Present'>Present</option>
                                     <option value='Late Present'>Late Present</option>
@@ -346,7 +342,7 @@ const Attendance = () => {
                                     value={overrideDialog.reason}
                                     onChange={(e) => setOverrideDialog((prev) => ({ ...prev, reason: e.target.value }))}
                                     placeholder='State reason for override (e.g., Biometric sensor failure, Inter-school competition on-duty)...'
-                                    className='w-full rounded-lg border border-[var(--erp-line-strong)] bg-white px-3 py-2 text-sm text-[var(--erp-ink)] focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                    className='w-full rounded-lg border border-[var(--erp-line-strong)] bg-white px-3 py-2 text-sm text-[var(--erp-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -360,7 +356,7 @@ const Attendance = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-lg bg-[#515DEF] px-5 py-2 text-sm font-semibold text-white hover:bg-[#434dbd]'
+                                    className='rounded-lg bg-[var(--erp-indigo)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                 >
                                     Submit Override
                                 </button>

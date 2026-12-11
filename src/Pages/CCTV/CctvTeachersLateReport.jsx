@@ -189,7 +189,7 @@ const CctvTeachersLateReport = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.teacherName}</div>
-                    <div className='text-[10px] text-slate-400 font-mono mt-0.5'>{row.teacherId} · {row.department}</div>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>{row.teacherId} · {row.department}</div>
                 </div>
             ),
         },
@@ -200,7 +200,7 @@ const CctvTeachersLateReport = () => {
             render: (row) => (
                 <div className='text-xs'>
                     <div className='font-mono font-bold text-slate-900'>{row.date}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>Shift: {row.shiftInTime}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Shift: {row.shiftInTime}</div>
                 </div>
             ),
         },
@@ -213,7 +213,7 @@ const CctvTeachersLateReport = () => {
                     <span className='font-mono font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded'>
                         {row.actualArrivalTime}
                     </span>
-                    <div className='text-[10px] text-rose-600 font-bold mt-1'>
+                    <div className='text-xs text-rose-600 font-bold mt-1'>
                         +{row.lateMinutes} mins late
                     </div>
                 </div>
@@ -226,8 +226,8 @@ const CctvTeachersLateReport = () => {
             render: (row) => (
                 <div className='text-xs'>
                     <div className='font-medium text-slate-800'>{row.gateNo}</div>
-                    <div className='inline-flex items-center gap-1 text-[10px] text-teal-700 font-mono mt-0.5'>
-                        <Camera className='w-3 h-3 text-teal-600' /> {row.cameraId}
+                    <div className='inline-flex items-center gap-1 text-xs text-[var(--erp-indigo)] font-mono mt-0.5'>
+                        <Camera className='w-3 h-3 text-[var(--erp-indigo)]' /> {row.cameraId}
                     </div>
                 </div>
             ),
@@ -239,7 +239,7 @@ const CctvTeachersLateReport = () => {
             render: (row) => (
                 <div className='max-w-xs text-xs'>
                     <div className='text-slate-800 font-medium truncate' title={row.reason}>{row.reason || 'No reason specified'}</div>
-                    <div className='text-[10px] text-slate-500 mt-0.5 truncate' title={row.actionTaken}>Action: {row.actionTaken}</div>
+                    <div className='text-xs text-slate-500 mt-0.5 truncate' title={row.actionTaken}>Action: {row.actionTaken}</div>
                 </div>
             ),
         },
@@ -271,7 +271,7 @@ const CctvTeachersLateReport = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Clock className='w-4 h-4' />
                             Perimeter &amp; Gate Surveillance Logs
                         </div>
@@ -310,7 +310,7 @@ const CctvTeachersLateReport = () => {
                         <button
                             type='button'
                             onClick={() => setShowLogModal(true)}
-                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Log Late Arrival
@@ -319,8 +319,8 @@ const CctvTeachersLateReport = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -331,22 +331,22 @@ const CctvTeachersLateReport = () => {
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Late Arrivals Logged</div>
                     <div className='text-2xl font-bold text-slate-900 mt-1 font-mono'>{kpiMetrics.total}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Across active filters</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Across active filters</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Avg Delay Duration</div>
                     <div className='text-2xl font-bold text-rose-600 mt-1 font-mono'>+{kpiMetrics.avgDelay} <span className='text-xs font-normal text-slate-500'>mins</span></div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Per late entry</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Per late entry</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Pending Acknowledgment</div>
                     <div className='text-2xl font-bold text-amber-600 mt-1 font-mono'>{kpiMetrics.pendingAck}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Slips awaiting teacher review</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Slips awaiting teacher review</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Approved / Cleared</div>
                     <div className='text-2xl font-bold text-emerald-600 mt-1 font-mono'>{kpiMetrics.approvedCount}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Permitted by Coordinator / Principal</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Permitted by Coordinator / Principal</div>
                 </div>
             </div>
 
@@ -354,20 +354,20 @@ const CctvTeachersLateReport = () => {
             <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3'>
                 <div className='flex items-center gap-2 w-full md:w-auto flex-wrap'>
                     <div className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search teacher or ID...'
-                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
 
                     <select
                         value={selectedDept}
                         onChange={(e) => setSelectedDept(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         {DEPARTMENTS.map((d) => (
                             <option key={d} value={d}>{d}</option>
@@ -377,7 +377,7 @@ const CctvTeachersLateReport = () => {
                     <select
                         value={selectedGate}
                         onChange={(e) => setSelectedGate(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         <option value='ALL'>All Gates</option>
                         {GATES.map((g) => (
@@ -389,7 +389,7 @@ const CctvTeachersLateReport = () => {
                         type='date'
                         value={dateFilter}
                         onChange={(e) => setDateFilter(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
 
                     {dateFilter && (
@@ -426,17 +426,17 @@ const CctvTeachersLateReport = () => {
 
             {/* Log Late Arrival Modal */}
             {showLogModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div className='flex items-center gap-2'>
-                                <Clock className='w-5 h-5 text-teal-600' />
+                                <Clock className='w-5 h-5 text-[var(--erp-indigo)]' />
                                 <h3 className='text-base font-bold text-slate-900'>Log Teacher Gate Late Entry</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setShowLogModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -451,7 +451,7 @@ const CctvTeachersLateReport = () => {
                                         required
                                         value={form.date}
                                         onChange={(e) => setForm({ ...form, date: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -459,7 +459,7 @@ const CctvTeachersLateReport = () => {
                                     <select
                                         value={form.department}
                                         onChange={(e) => setForm({ ...form, department: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {DEPARTMENTS.filter((d) => d !== 'All Departments').map((d) => (
                                             <option key={d} value={d}>{d}</option>
@@ -477,7 +477,7 @@ const CctvTeachersLateReport = () => {
                                         value={form.teacherName}
                                         onChange={(e) => setForm({ ...form, teacherName: e.target.value })}
                                         placeholder='e.g. Mrs. S. Meenakshi'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -486,7 +486,7 @@ const CctvTeachersLateReport = () => {
                                         type='text'
                                         value={form.teacherId}
                                         onChange={(e) => setForm({ ...form, teacherId: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -500,7 +500,7 @@ const CctvTeachersLateReport = () => {
                                         value={form.shiftInTime}
                                         onChange={(e) => setForm({ ...form, shiftInTime: e.target.value })}
                                         placeholder='08:00 AM'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -511,7 +511,7 @@ const CctvTeachersLateReport = () => {
                                         value={form.actualArrivalTime}
                                         onChange={(e) => setForm({ ...form, actualArrivalTime: e.target.value })}
                                         placeholder='08:25 AM'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -520,7 +520,7 @@ const CctvTeachersLateReport = () => {
                                         type='number'
                                         value={form.lateMinutes}
                                         onChange={(e) => setForm({ ...form, lateMinutes: Number(e.target.value) })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -531,7 +531,7 @@ const CctvTeachersLateReport = () => {
                                     <select
                                         value={form.gateNo}
                                         onChange={(e) => setForm({ ...form, gateNo: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {GATES.map((g) => (
                                             <option key={g} value={g}>{g}</option>
@@ -544,7 +544,7 @@ const CctvTeachersLateReport = () => {
                                         type='text'
                                         value={form.cameraId}
                                         onChange={(e) => setForm({ ...form, cameraId: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -556,7 +556,7 @@ const CctvTeachersLateReport = () => {
                                     value={form.reason}
                                     onChange={(e) => setForm({ ...form, reason: e.target.value })}
                                     placeholder='Specify reason stated by teacher or verified by gate keeper...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -567,7 +567,7 @@ const CctvTeachersLateReport = () => {
                                         type='text'
                                         value={form.actionTaken}
                                         onChange={(e) => setForm({ ...form, actionTaken: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -575,7 +575,7 @@ const CctvTeachersLateReport = () => {
                                     <select
                                         value={form.status}
                                         onChange={(e) => setForm({ ...form, status: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Logged'>Logged / Pending Review</option>
                                         <option value='Acknowledged'>Acknowledged by Staff</option>
@@ -594,7 +594,7 @@ const CctvTeachersLateReport = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Record Late Entry
                                 </button>
@@ -606,11 +606,11 @@ const CctvTeachersLateReport = () => {
 
             {/* Review Slip Modal */}
             {selectedReport && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className='text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded font-mono'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded font-mono'>
                                     {selectedReport.id}
                                 </span>
                                 <h3 className='text-sm font-bold text-slate-900 mt-1'>Gate Entry Late Slip</h3>
@@ -618,7 +618,7 @@ const CctvTeachersLateReport = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedReport(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -646,7 +646,7 @@ const CctvTeachersLateReport = () => {
 
                             <div className='p-3 bg-rose-50 rounded-xl border border-rose-100 flex items-center justify-between'>
                                 <div>
-                                    <div className='text-[11px] text-rose-700'>Shift: {selectedReport.shiftInTime}</div>
+                                    <div className='text-xs text-rose-700'>Shift: {selectedReport.shiftInTime}</div>
                                     <div className='font-bold text-rose-900 text-sm'>Arrival: {selectedReport.actualArrivalTime}</div>
                                 </div>
                                 <span className='px-2.5 py-1 rounded-full text-xs font-bold bg-rose-200 text-rose-800'>
@@ -655,12 +655,12 @@ const CctvTeachersLateReport = () => {
                             </div>
 
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1'>
-                                <span className='text-[11px] text-slate-500 block font-medium'>Stated Reason:</span>
+                                <span className='text-xs text-slate-500 block font-medium'>Stated Reason:</span>
                                 <p className='text-slate-900 italic'>{selectedReport.reason || 'No reason specified'}</p>
                             </div>
 
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1'>
-                                <span className='text-[11px] text-slate-500 block font-medium'>Action Taken:</span>
+                                <span className='text-xs text-slate-500 block font-medium'>Action Taken:</span>
                                 <p className='text-slate-900 font-semibold'>{selectedReport.actionTaken}</p>
                             </div>
                         </div>

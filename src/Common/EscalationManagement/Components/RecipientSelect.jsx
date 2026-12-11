@@ -34,8 +34,8 @@ const selectStyles = {
 
 const formatOptionLabel = ({ label, subLabel }) => (
     <div>
-        <div className='text-sm text-[#1E1E1E]'>{label}</div>
-        {subLabel && <div className='text-xs text-[#808080]'>{subLabel}</div>}
+        <div className='text-sm text-[var(--erp-ink)]'>{label}</div>
+        {subLabel && <div className='text-xs text-slate-600'>{subLabel}</div>}
     </div>
 )
 
@@ -58,7 +58,7 @@ const RecipientSelect = ({
 
     return (
         <div className='flex flex-col gap-y-2 sm:col-span-2'>
-            <label htmlFor='escalation-recipient' className='text-base font-medium text-[#808080]'>
+            <label htmlFor='escalation-recipient' className='text-sm font-medium text-slate-600'>
                 Select {roleLabel || 'Recipient'}
             </label>
             <Select
@@ -74,7 +74,7 @@ const RecipientSelect = ({
                 noOptionsMessage={() => 'No matching users found'}
             />
             {options.length > 1 && (
-                <span className='text-xs text-[#667085]'>
+                <span className='text-xs text-[var(--erp-slate)]'>
                     Multiple {roleLabel?.toLowerCase() || 'recipient'} accounts found — choose the specific person who should receive this escalation.
                 </span>
             )}

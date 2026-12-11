@@ -46,8 +46,8 @@ const MetricCard = ({ metric }) => {
             onKeyDown={isInteractive ? handleKeyDown : undefined}
             role={isInteractive ? 'button' : undefined}
             tabIndex={isInteractive ? 0 : undefined}
-            className={`group rounded-[var(--erp-radius-surface)] border border-[var(--erp-line)] bg-white p-4 transition-all duration-200 ${
-                isInteractive ? 'cursor-pointer hover:shadow-md hover:border-[#515DEF]/40 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#515DEF]/40' : ''
+            className={`group rounded-[var(--erp-radius-surface)] border border-[var(--erp-line)] bg-white p-4 transition-[colors,transform] duration-200 ${
+                isInteractive ? 'cursor-pointer hover:shadow-md hover:border-[var(--erp-indigo)]/40 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/40' : ''
             }`}
         >
             <div className='flex items-start justify-between gap-3'>
@@ -55,7 +55,7 @@ const MetricCard = ({ metric }) => {
                     <div className='flex items-center gap-1.5'>
                         <p className='text-sm font-medium text-[var(--erp-slate)]'>{metric.label}</p>
                         {isInteractive && (
-                            <ArrowUpRight size={13} className='text-slate-400 group-hover:text-[#515DEF] transition-colors' />
+                            <ArrowUpRight size={13} className='text-slate-500 group-hover:text-[var(--erp-indigo)] transition-colors' />
                         )}
                     </div>
                     <p className='mt-2 text-3xl font-semibold tracking-tight text-[var(--erp-ink)]'>{metric.value}</p>

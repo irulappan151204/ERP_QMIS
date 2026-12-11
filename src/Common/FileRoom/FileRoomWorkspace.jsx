@@ -369,7 +369,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                         <Lock size={30} />
                     </div>
                     <div>
-                        <span className='inline-block text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200'>
+                        <span className='inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200'>
                             Access Restricted
                         </span>
                         <h2 className='text-lg font-bold text-slate-900 mt-2'>Physical File Room Access Restricted</h2>
@@ -377,7 +377,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                             The Physical File Room and institutional master rack index are restricted to authorized records custodians, department managers, and executive leadership. Your current user profile ({roleLabel}) does not possess clearance for physical dossier check-in/out.
                         </p>
                     </div>
-                    <div className='pt-3 border-t border-slate-100 text-[11px] text-slate-400'>
+                    <div className='pt-3 border-t border-slate-100 text-xs text-slate-500'>
                         To request or inspect physical archived records, submit an authorized request to Central Administration or the Records Officer.
                     </div>
                 </div>
@@ -386,7 +386,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
     }
 
     return (
-        <div className='space-y-6 p-4 md:p-6 bg-slate-50/50 min-h-screen'>
+        <div className='space-y-6 p-4 md:p-6'>
             {/* Feedback Alert Toast */}
             {actionMessage && (
                 <div className='flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-semibold text-emerald-800 shadow-2xs'>
@@ -398,7 +398,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
             {/* Header: Title, Role Badge, Primary Action */}
             <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
                 <div className='flex items-center gap-3'>
-                    <div className='p-2.5 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 shadow-2xs'>
+                    <div className='p-2.5 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs'>
                         <Archive size={22} />
                     </div>
                     <div>
@@ -406,7 +406,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                             <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                                 Physical File Room & Archives
                             </h1>
-                            <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                            <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                 {roleLabel}
                             </span>
                         </div>
@@ -419,7 +419,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                 <div className='flex items-center gap-2.5'>
                     <button
                         onClick={() => setIsInwardModalOpen(true)}
-                        className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition'
+                        className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition'
                     >
                         <Plus size={14} /> Docket Inward Document
                     </button>
@@ -438,14 +438,14 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition whitespace-nowrap ${
                                     isActive
-                                        ? 'border-blue-600 text-blue-600'
+                                        ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                         : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
                                 }`}
                             >
-                                <Icon size={14} className={isActive ? 'text-blue-600' : 'text-slate-400'} />
+                                <Icon size={14} className={isActive ? 'text-[var(--erp-indigo)]' : 'text-slate-500'} />
                                 <span>{tab.label}</span>
                                 {tab.id === 'outward-register' && kpis.overdue > 0 && (
-                                    <span className='rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold px-1.5 py-0.2'>
+                                    <span className='rounded-full bg-rose-100 text-rose-800 text-xs font-bold px-1.5 py-0.2'>
                                         {kpis.overdue} overdue
                                     </span>
                                 )}
@@ -462,14 +462,14 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                 <div className='space-y-6'>
                     {/* KPI Cards */}
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5'>
-                        <div className='rounded-[1.25rem] border border-blue-100 bg-[#E8F1FD]/60 p-4 shadow-2xs'>
+                        <div className='rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/60 p-4 shadow-2xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-600'>Total Physical Files</span>
-                                <Folder size={16} className='text-blue-600' />
+                                <Folder size={16} className='text-[var(--erp-indigo)]' />
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-slate-900'>{kpis.totalFiles}</span>
-                                <span className='text-[11px] font-medium text-blue-700'>Indexed in Master</span>
+                                <span className='text-xs font-medium text-[var(--erp-indigo)]'>Indexed in Master</span>
                             </div>
                         </div>
 
@@ -480,7 +480,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-emerald-700'>{kpis.availableInRoom}</span>
-                                <span className='text-[11px] font-medium text-emerald-800'>Ready to Access</span>
+                                <span className='text-xs font-medium text-emerald-800'>Ready to Access</span>
                             </div>
                         </div>
 
@@ -491,18 +491,18 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-amber-700'>{kpis.checkedOut}</span>
-                                <span className='text-[11px] font-medium text-amber-800'>With Faculty/Dept</span>
+                                <span className='text-xs font-medium text-amber-800'>With Faculty/Dept</span>
                             </div>
                         </div>
 
-                        <div className='rounded-[1.25rem] border border-indigo-100 bg-indigo-50/50 p-4 shadow-2xs'>
+                        <div className='rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/50 p-4 shadow-2xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-600'>Strictly Confidential</span>
-                                <Lock size={16} className='text-indigo-600' />
+                                <Lock size={16} className='text-[var(--erp-indigo)]' />
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
-                                <span className='text-2xl font-bold text-indigo-700'>{kpis.strictlyConfidential}</span>
-                                <span className='text-[11px] font-medium text-indigo-800'>Director Sign-off Gate</span>
+                                <span className='text-2xl font-bold text-[var(--erp-indigo)]'>{kpis.strictlyConfidential}</span>
+                                <span className='text-xs font-medium text-[var(--erp-indigo)]'>Director Sign-off Gate</span>
                             </div>
                         </div>
 
@@ -513,7 +513,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-rose-600'>{kpis.overdue}</span>
-                                <span className='text-[11px] font-medium text-rose-700'>Reconciliation Alert</span>
+                                <span className='text-xs font-medium text-rose-700'>Reconciliation Alert</span>
                             </div>
                         </div>
                     </div>
@@ -529,16 +529,16 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                 </div>
                                 <button
                                     onClick={() => setActiveTab('outward-register')}
-                                    className='text-xs font-semibold text-blue-600 hover:text-blue-700'
+                                    className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'
                                 >
                                     Full Register →
                                 </button>
                             </div>
 
                             <div className='overflow-x-auto'>
-                                <table className='w-full text-left text-xs'>
+                                <table className='w-full text-left text-xs tabular-nums'>
                                     <thead>
-                                        <tr className='border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                        <tr className='border-b border-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                             <th className='py-2.5 px-3'>File Number & Title</th>
                                             <th className='py-2.5 px-3'>Custodian</th>
                                             <th className='py-2.5 px-3'>Issue Date</th>
@@ -556,12 +556,12 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                                 </td>
                                                 <td className='py-2.5 px-3'>
                                                     <div className='font-semibold text-slate-900'>{rec.issuedToEmployeeName}</div>
-                                                    <div className='text-[11px] text-slate-400'>{rec.issuedToDepartment}</div>
+                                                    <div className='text-xs text-slate-500'>{rec.issuedToDepartment}</div>
                                                 </td>
                                                 <td className='py-2.5 px-3 text-slate-500'>{rec.issueDate}</td>
                                                 <td className='py-2.5 px-3 font-semibold text-slate-900'>{rec.expectedReturnDate}</td>
                                                 <td className='py-2.5 px-3 text-center'>
-                                                    <span className={`rounded px-2 py-0.5 text-[10px] font-bold ${
+                                                    <span className={`rounded px-2 py-0.5 text-xs font-bold ${
                                                         rec.status === 'Overdue Return' ? 'bg-rose-100 text-rose-800' : 'bg-amber-50 text-amber-700'
                                                     }`}>
                                                         {rec.status}
@@ -573,7 +573,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                                             setSelectedRecordForReturn(rec)
                                                             setIsReturnModalOpen(true)
                                                         }}
-                                                        className='rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700'
+                                                        className='rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700'
                                                     >
                                                         Receive Back
                                                     </button>
@@ -594,7 +594,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                 </div>
                                 <button
                                     onClick={() => setActiveTab('inward-register')}
-                                    className='text-xs font-semibold text-blue-600 hover:text-blue-700'
+                                    className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'
                                 >
                                     All ({inwardRecords.length})
                                 </button>
@@ -605,11 +605,11 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                     <div key={inw.id} className='rounded-xl border border-slate-100 p-3 hover:bg-slate-50 space-y-1'>
                                         <div className='flex items-center justify-between'>
                                             <span className='font-mono font-bold text-slate-900'>{inw.fileNumber}</span>
-                                            <span className='font-mono text-[10px] text-slate-400'>{inw.inwardDate}</span>
+                                            <span className='font-mono text-xs text-slate-500'>{inw.inwardDate}</span>
                                         </div>
                                         <div className='font-semibold text-slate-800'>{inw.title}</div>
-                                        <div className='text-slate-500 text-[11px]'>From: {inw.sourceSender}</div>
-                                        <div className='text-blue-700 font-mono text-[10px]'>
+                                        <div className='text-slate-500 text-xs'>From: {inw.sourceSender}</div>
+                                        <div className='text-[var(--erp-indigo)] font-mono text-xs'>
                                             Location: {inw.storageCoordinates.rackNumber} / {inw.storageCoordinates.shelfLevel}
                                         </div>
                                     </div>
@@ -628,13 +628,13 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                     {/* Filters Bar */}
                     <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-3'>
                         <div className='relative flex-1 min-w-[220px]'>
-                            <Search className='absolute left-3 top-2.5 text-slate-400' size={14} />
+                            <Search className='absolute left-3 top-2.5 text-slate-500' size={14} />
                             <input
                                 type='text'
                                 placeholder='Search file number, title, barcode, rack or box coordinates...'
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className='w-full rounded-xl border border-slate-200 pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-hidden'
+                                className='w-full rounded-xl border border-slate-200 pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                             />
                         </div>
 
@@ -642,7 +642,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                             <select
                                 value={deptFilter}
                                 onChange={(e) => setDeptFilter(e.target.value)}
-                                className='rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-hidden'
+                                className='rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                             >
                                 <option value='ALL'>All Departments</option>
                                 <option value='Administration'>Administration</option>
@@ -655,7 +655,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                             <select
                                 value={confidentialityFilter}
                                 onChange={(e) => setConfidentialityFilter(e.target.value)}
-                                className='rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-hidden'
+                                className='rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                             >
                                 <option value='ALL'>All Classifications</option>
                                 <option value='Normal'>Normal</option>
@@ -666,7 +666,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                             <select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value)}
-                                className='rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-hidden'
+                                className='rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                             >
                                 <option value='ALL'>All Statuses</option>
                                 <option value='Available in File Room'>Available on Shelf</option>
@@ -678,9 +678,9 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                     {/* Files Master Table */}
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>File Number & Barcode</th>
                                         <th className='py-3 px-4'>Document Title</th>
                                         <th className='py-3 px-4'>Department</th>
@@ -695,15 +695,15 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                         <tr key={f.fileNumber} className='hover:bg-slate-50/70'>
                                             <td className='py-3 px-4'>
                                                 <div className='font-mono font-bold text-slate-900'>{f.fileNumber}</div>
-                                                <div className='font-mono text-[11px] text-slate-400'>{f.barcode}</div>
+                                                <div className='font-mono text-xs text-slate-500'>{f.barcode}</div>
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-semibold text-slate-900'>{f.title}</div>
-                                                <div className='text-[11px] text-slate-400'>{f.category}</div>
+                                                <div className='text-xs text-slate-500'>{f.category}</div>
                                             </td>
                                             <td className='py-3 px-4 text-slate-600'>{f.department}</td>
                                             <td className='py-3 px-4'>
-                                                <span className={`rounded px-2 py-0.5 text-[10px] font-bold ${
+                                                <span className={`rounded px-2 py-0.5 text-xs font-bold ${
                                                     f.confidentialityLevel === 'Strictly Confidential'
                                                         ? 'bg-rose-100 text-rose-800'
                                                         : f.confidentialityLevel === 'Confidential'
@@ -713,11 +713,11 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                                     {f.confidentialityLevel}
                                                 </span>
                                             </td>
-                                            <td className='py-3 px-4 font-mono text-blue-700 font-semibold'>
+                                            <td className='py-3 px-4 font-mono text-[var(--erp-indigo)] font-semibold'>
                                                 {f.storageCoordinates.rackNumber} • {f.storageCoordinates.shelfLevel} • {f.storageCoordinates.boxNumber}
                                             </td>
                                             <td className='py-3 px-4 text-center'>
-                                                <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                                                     f.currentStatus === 'Available in File Room'
                                                         ? 'bg-emerald-50 text-emerald-700'
                                                         : 'bg-amber-50 text-amber-700'
@@ -730,10 +730,10 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                                     <button
                                                         type='button'
                                                         onClick={() => setViewingFileRecord(f)}
-                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition shadow-2xs'
+                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition shadow-2xs'
                                                         title='View Complete File Record'
                                                     >
-                                                        <Eye size={12} className='text-blue-600' /> View
+                                                        <Eye size={12} className='text-[var(--erp-indigo)]' /> View
                                                     </button>
                                                     {f.currentStatus === 'Available in File Room' && (
                                                         <button
@@ -745,13 +745,13 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                                                 }))
                                                                 setIsIssueModalOpen(true)
                                                             }}
-                                                            className='rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-700'
+                                                            className='rounded-lg bg-[var(--erp-indigo)] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                                         >
                                                             Issue File →
                                                         </button>
                                                     )}
                                                     {f.currentStatus === 'Checked Out' && (
-                                                        <span className='text-[11px] text-amber-700 font-medium px-2 py-1 bg-amber-50 rounded-lg border border-amber-200'>
+                                                        <span className='text-xs text-amber-700 font-medium px-2 py-1 bg-amber-50 rounded-lg border border-amber-200'>
                                                             Checked Out
                                                         </span>
                                                     )}
@@ -780,7 +780,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                         </div>
                         <button
                             onClick={() => setIsInwardModalOpen(true)}
-                            className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700'
+                            className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                         >
                             <Plus size={14} /> Log Inward Letter
                         </button>
@@ -788,9 +788,9 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
 
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>Inward ID</th>
                                         <th className='py-3 px-4'>Date Received</th>
                                         <th className='py-3 px-4'>File Number & Subject</th>
@@ -807,13 +807,13 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                             <td className='py-3 px-4 font-mono font-bold text-slate-900'>{inw.id}</td>
                                             <td className='py-3 px-4 text-slate-500'>{inw.inwardDate}</td>
                                             <td className='py-3 px-4'>
-                                                <div className='font-mono font-semibold text-blue-700'>{inw.fileNumber}</div>
+                                                <div className='font-mono font-semibold text-[var(--erp-indigo)]'>{inw.fileNumber}</div>
                                                 <div className='text-slate-900 font-medium'>{inw.title}</div>
                                             </td>
                                             <td className='py-3 px-4 text-slate-600'>{inw.sourceSender}</td>
                                             <td className='py-3 px-4 text-slate-600'>
                                                 <div>{inw.medium}</div>
-                                                <div className='font-mono text-[11px] text-slate-400'>{inw.trackingNumber}</div>
+                                                <div className='font-mono text-xs text-slate-500'>{inw.trackingNumber}</div>
                                             </td>
                                             <td className='py-3 px-4 font-mono font-bold text-slate-700'>
                                                 {inw.storageCoordinates.rackNumber} / {inw.storageCoordinates.shelfLevel}
@@ -823,10 +823,10 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                                 <button
                                                     type='button'
                                                     onClick={() => setViewingFileRecord(inw)}
-                                                    className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition shadow-2xs'
+                                                    className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition shadow-2xs'
                                                     title='View Inward Docket'
                                                 >
-                                                    <Eye size={12} className='text-blue-600' /> View
+                                                    <Eye size={12} className='text-[var(--erp-indigo)]' /> View
                                                 </button>
                                             </td>
                                         </tr>
@@ -854,9 +854,9 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
 
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>Outward Slip</th>
                                         <th className='py-3 px-4'>File Number & Title</th>
                                         <th className='py-3 px-4'>Borrower Details</th>
@@ -873,17 +873,17 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                             <td className='py-3 px-4 font-mono font-bold text-slate-900'>{out.id}</td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-mono font-semibold text-slate-900'>{out.fileNumber}</div>
-                                                <div className='text-slate-600 text-[11px]'>{out.fileTitle}</div>
+                                                <div className='text-slate-600 text-xs'>{out.fileTitle}</div>
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-semibold text-slate-900'>{out.issuedToEmployeeName}</div>
-                                                <div className='text-[11px] text-slate-400'>{out.issuedToDepartment}</div>
+                                                <div className='text-xs text-slate-500'>{out.issuedToDepartment}</div>
                                             </td>
                                             <td className='py-3 px-4 text-slate-500'>{out.issuedByEmployeeName}</td>
                                             <td className='py-3 px-4 font-semibold text-slate-900'>{out.expectedReturnDate}</td>
                                             <td className='py-3 px-4 text-slate-600'>{out.purpose}</td>
                                             <td className='py-3 px-4 text-center'>
-                                                <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                                                     out.status === 'Returned'
                                                         ? 'bg-emerald-50 text-emerald-700'
                                                         : out.status === 'Overdue Return'
@@ -898,10 +898,10 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                                     <button
                                                         type='button'
                                                         onClick={() => setViewingFileRecord(out)}
-                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition shadow-2xs'
+                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition shadow-2xs'
                                                         title='View Custody Slip'
                                                     >
-                                                        <Eye size={12} className='text-blue-600' /> View
+                                                        <Eye size={12} className='text-[var(--erp-indigo)]' /> View
                                                     </button>
                                                     {out.status !== 'Returned' && (
                                                         <button
@@ -909,7 +909,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                                                 setSelectedRecordForReturn(out)
                                                                 setIsReturnModalOpen(true)
                                                             }}
-                                                            className='rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700'
+                                                            className='rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700'
                                                         >
                                                             Receive Back
                                                         </button>
@@ -930,10 +930,10 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
             {/* ========================================================================= */}
             {activeTab === 'return-reconciliation' && (
                 <div className='space-y-4'>
-                    <div className='rounded-2xl border border-blue-100 bg-[#E8F1FD]/40 p-4 shadow-xs flex items-center justify-between'>
+                    <div className='rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF]/40 p-4 shadow-xs flex items-center justify-between'>
                         <div>
                             <h3 className='text-sm font-bold text-blue-950'>Physical Return Reconciliation & Condition Check</h3>
-                            <p className='text-xs text-blue-800'>
+                            <p className='text-xs text-[var(--erp-indigo)]'>
                                 Inspect returned files for page completeness, stamp integrity, and restored storage shelf locations.
                             </p>
                         </div>
@@ -992,7 +992,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                 <div key={o.id} className='flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:bg-slate-50'>
                                     <div>
                                         <div className='font-semibold text-slate-900'>{o.id} • {o.fileNumber} ({o.fileTitle})</div>
-                                        <div className='text-slate-500 text-[11px]'>
+                                        <div className='text-slate-500 text-xs'>
                                             Custodian: {o.issuedToEmployeeName} • Issue Date: {o.issueDate} • Status: {o.status}
                                         </div>
                                     </div>
@@ -1008,11 +1008,11 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
             {/* MODAL: DOCKET INWARD FILE                                                 */}
             {/* ========================================================================= */}
             {isInwardModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Docket New Inward Document / File</h3>
-                            <button onClick={() => setIsInwardModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsInwardModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -1025,7 +1025,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                     placeholder='e.g., Annual Fire Safety Compliance Certificate'
                                     value={inwardFormData.title}
                                     onChange={(e) => setInwardFormData({ ...inwardFormData, title: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     required
                                 />
                             </div>
@@ -1086,7 +1086,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                 <label className='font-semibold text-slate-700 block'>Assign Physical Storage Coordinates</label>
                                 <div className='grid grid-cols-1 sm:grid-cols-3 gap-2'>
                                     <div>
-                                        <label className='text-[10px] text-slate-500 block'>Rack Number</label>
+                                        <label className='text-xs text-slate-500 block'>Rack Number</label>
                                         <input
                                             type='text'
                                             value={inwardFormData.storageCoordinates.rackNumber}
@@ -1099,7 +1099,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                         />
                                     </div>
                                     <div>
-                                        <label className='text-[10px] text-slate-500 block'>Shelf Level</label>
+                                        <label className='text-xs text-slate-500 block'>Shelf Level</label>
                                         <input
                                             type='text'
                                             value={inwardFormData.storageCoordinates.shelfLevel}
@@ -1112,7 +1112,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                         />
                                     </div>
                                     <div>
-                                        <label className='text-[10px] text-slate-500 block'>Box / Bundle</label>
+                                        <label className='text-xs text-slate-500 block'>Box / Bundle</label>
                                         <input
                                             type='text'
                                             value={inwardFormData.storageCoordinates.boxNumber}
@@ -1137,7 +1137,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                 >
                                     Docket Inward & Assign Rack
                                 </button>
@@ -1151,11 +1151,11 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
             {/* MODAL: ISSUE FILE                                                         */}
             {/* ========================================================================= */}
             {isIssueModalOpen && selectedFileForIssue && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Issue Physical Document</h3>
-                            <button onClick={() => setIsIssueModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsIssueModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -1164,7 +1164,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1'>
                                 <div className='font-mono font-bold text-slate-900'>{selectedFileForIssue.fileNumber}</div>
                                 <div className='font-semibold text-slate-800'>{selectedFileForIssue.title}</div>
-                                <div className='text-blue-700 font-mono text-[11px]'>
+                                <div className='text-[var(--erp-indigo)] font-mono text-xs'>
                                     Location: {selectedFileForIssue.storageCoordinates.rackNumber} • {selectedFileForIssue.storageCoordinates.shelfLevel}
                                 </div>
                             </div>
@@ -1174,7 +1174,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                     <div className='font-bold flex items-center gap-1.5'>
                                         <Lock size={14} className='text-rose-600' /> Strictly Confidential Document Gate
                                     </div>
-                                    <p className='text-[11px] text-rose-800'>
+                                    <p className='text-xs text-rose-800'>
                                         Requires written or explicit digital consent from the Director/Principal prior to physical handover.
                                     </p>
                                     <label className='flex items-center gap-2 pt-1 font-bold text-rose-950 cursor-pointer'>
@@ -1244,7 +1244,7 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                 >
                                     Confirm Custody Checkout
                                 </button>
@@ -1258,11 +1258,11 @@ export default function FileRoomWorkspace({ defaultTab = 'overview', roleOverrid
             {/* MODAL: RETURN FILE                                                        */}
             {/* ========================================================================= */}
             {isReturnModalOpen && selectedRecordForReturn && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Verify Document Return</h3>
-                            <button onClick={() => setIsReturnModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsReturnModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>

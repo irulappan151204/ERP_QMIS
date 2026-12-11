@@ -249,7 +249,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        <span className="p-2.5 rounded-2xl bg-indigo-50 text-[#515DEF] border border-indigo-100">
+                        <span className="p-2.5 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]">
                             <Library className="w-6 h-6" />
                         </span>
                         <div>
@@ -268,7 +268,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                     <div className="flex items-center gap-2">
                         <Link
                             to="/librarian/book-management/add-book"
-                            className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#515DEF] hover:bg-indigo-600 text-white flex items-center gap-1.5 transition-colors shadow-xs"
+                            className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white flex items-center gap-1.5 transition-colors shadow-xs"
                         >
                             <Plus className="w-4 h-4" /> Add New Book
                         </Link>
@@ -276,7 +276,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                             to="/librarian/book-requests"
                             className="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 hover:bg-slate-50 text-slate-700 flex items-center gap-1.5 transition-colors"
                         >
-                            <BookOpen className="w-4 h-4 text-[#515DEF]" /> Requisitions
+                            <BookOpen className="w-4 h-4 text-[var(--erp-indigo)]" /> Requisitions
                         </Link>
                     </div>
                 </div>
@@ -286,15 +286,15 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                     <button
                         type="button"
                         onClick={() => handleTabChange('catalog')}
-                        className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-all ${
+                        className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
                             activeTab === 'catalog'
-                                ? 'border-[#515DEF] text-[#515DEF] bg-indigo-50/50 rounded-t-lg'
+                                ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] bg-[#EEF2FF]/50 rounded-t-lg'
                                 : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                         }`}
                     >
                         <BookOpen className="w-4 h-4" />
                         Book Catalog &amp; Inventory
-                        <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-100 text-slate-700">
+                        <span className="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700">
                             {totalTitles}
                         </span>
                     </button>
@@ -302,15 +302,15 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                     <button
                         type="button"
                         onClick={() => handleTabChange('circulation')}
-                        className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-all ${
+                        className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
                             activeTab === 'circulation'
-                                ? 'border-[#515DEF] text-[#515DEF] bg-indigo-50/50 rounded-t-lg'
+                                ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] bg-[#EEF2FF]/50 rounded-t-lg'
                                 : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                         }`}
                     >
                         <BookMarked className="w-4 h-4" />
                         Book Circulation &amp; Issue/Return
-                        <span className="px-2 py-0.5 rounded-full text-[10px] bg-indigo-100 text-[#515DEF]">
+                        <span className="px-2 py-0.5 rounded-full text-xs bg-[#EEF2FF] text-[var(--erp-indigo)]">
                             {totalActiveLoans} Active
                         </span>
                     </button>
@@ -318,9 +318,9 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                     <button
                         type="button"
                         onClick={() => handleTabChange('history')}
-                        className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-all ${
+                        className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
                             activeTab === 'history'
-                                ? 'border-[#515DEF] text-[#515DEF] bg-indigo-50/50 rounded-t-lg'
+                                ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] bg-[#EEF2FF]/50 rounded-t-lg'
                                 : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                         }`}
                     >
@@ -350,7 +350,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                     <button
                         type="button"
                         onClick={() => setNotification(null)}
-                        className="text-slate-400 hover:text-slate-700"
+                        className="text-slate-500 hover:text-slate-700"
                     >
                         <X className="w-4 h-4" />
                     </button>
@@ -368,9 +368,9 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                             <div>
                                 <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Titles</div>
                                 <div className="text-2xl font-black text-slate-800 mt-1">{totalTitles}</div>
-                                <div className="text-[11px] text-slate-400 mt-0.5">Across {categories.length} categories</div>
+                                <div className="text-xs text-slate-500 mt-0.5">Across {categories.length} categories</div>
                             </div>
-                            <span className="p-3 rounded-2xl bg-indigo-50 text-[#515DEF]">
+                            <span className="p-3 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)]">
                                 <BookOpen className="w-5 h-5" />
                             </span>
                         </div>
@@ -379,9 +379,9 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                             <div>
                                 <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Stock / Copies</div>
                                 <div className="text-2xl font-black text-slate-800 mt-1">{totalCopies}</div>
-                                <div className="text-[11px] text-slate-400 mt-0.5">Physical books cataloged</div>
+                                <div className="text-xs text-slate-500 mt-0.5">Physical books cataloged</div>
                             </div>
-                            <span className="p-3 rounded-2xl bg-blue-50 text-blue-600">
+                            <span className="p-3 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)]">
                                 <Layers className="w-5 h-5" />
                             </span>
                         </div>
@@ -390,7 +390,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                             <div>
                                 <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Available on Shelves</div>
                                 <div className="text-2xl font-black text-emerald-600 mt-1">{availableCopies}</div>
-                                <div className="text-[11px] text-slate-400 mt-0.5">Ready for immediate issue</div>
+                                <div className="text-xs text-slate-500 mt-0.5">Ready for immediate issue</div>
                             </div>
                             <span className="p-3 rounded-2xl bg-emerald-50 text-emerald-600">
                                 <CheckCircle2 className="w-5 h-5" />
@@ -401,7 +401,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                             <div>
                                 <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Currently Issued</div>
                                 <div className="text-2xl font-black text-amber-600 mt-1">{issuedCopies}</div>
-                                <div className="text-[11px] text-slate-400 mt-0.5">Out on member loans</div>
+                                <div className="text-xs text-slate-500 mt-0.5">Out on member loans</div>
                             </div>
                             <span className="p-3 rounded-2xl bg-amber-50 text-amber-600">
                                 <BookMarked className="w-5 h-5" />
@@ -413,13 +413,13 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                             <div className="relative flex-1">
-                                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                                 <input
                                     type="text"
                                     value={catalogSearch}
                                     onChange={(e) => setCatalogSearch(e.target.value)}
                                     placeholder="Search by title, author, ISBN, or shelf..."
-                                    className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-xs focus:outline-hidden focus:border-[#515DEF]"
+                                    className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-xs focus:outline-hidden focus:border-[var(--erp-indigo)]"
                                 />
                             </div>
 
@@ -466,7 +466,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                     {/* Book Catalog Table */}
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left text-xs">
+                            <table className="w-full text-left text-xs tabular-nums">
                                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
                                     <tr>
                                         <th className="px-4 py-3.5">Book Code / ISBN</th>
@@ -481,7 +481,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                 <tbody className="divide-y divide-slate-100">
                                     {filteredCatalog.length === 0 ? (
                                         <tr>
-                                            <td colSpan="7" className="px-4 py-8 text-center text-slate-400">
+                                            <td colSpan="7" className="px-4 py-8 text-center text-slate-500">
                                                 No books matched your criteria.
                                             </td>
                                         </tr>
@@ -494,14 +494,14 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                                 <tr key={book.id} className="hover:bg-slate-50/70 transition-colors">
                                                     <td className="px-4 py-3.5 font-mono">
                                                         <div className="font-bold text-slate-800">{book.id}</div>
-                                                        <div className="text-[11px] text-slate-400">{book.isbn}</div>
+                                                        <div className="text-xs text-slate-500">{book.isbn}</div>
                                                     </td>
                                                     <td className="px-4 py-3.5">
                                                         <div className="font-bold text-slate-800">{book.title}</div>
-                                                        <div className="text-slate-500 text-[11px]">{book.author}</div>
+                                                        <div className="text-slate-500 text-xs">{book.author}</div>
                                                     </td>
                                                     <td className="px-4 py-3.5">
-                                                        <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+                                                        <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
                                                             {book.category}
                                                         </span>
                                                     </td>
@@ -529,10 +529,10 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                                             type="button"
                                                             disabled={!isAvailable}
                                                             onClick={() => handleQuickIssueFromCatalog(book.id)}
-                                                            className={`px-3 py-1.5 rounded-lg font-bold text-xs transition-all ${
+                                                            className={`px-3 py-1.5 rounded-lg font-bold text-xs transition-colors ${
                                                                 isAvailable
-                                                                    ? 'bg-[#515DEF] text-white hover:bg-indigo-600 shadow-xs'
-                                                                    : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                                                    ? 'bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] shadow-xs'
+                                                                    : 'bg-slate-100 text-slate-500 cursor-not-allowed'
                                                             }`}
                                                         >
                                                             Issue Book →
@@ -555,10 +555,10 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
             {activeTab === 'circulation' && (
                 <div className="space-y-6">
                     {/* Decision 10 Policy Enforcing Banner */}
-                    <div className="bg-gradient-to-r from-indigo-50 via-blue-50 to-indigo-50 border border-indigo-200/80 rounded-2xl p-4.5">
+                    <div className="bg-[var(--erp-paper)] border border-[var(--erp-line)] border-l-4 border-l-[var(--erp-indigo)] rounded-2xl p-4.5">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                             <div className="flex items-start gap-3">
-                                <span className="p-2 rounded-xl bg-[#515DEF] text-white shrink-0 mt-0.5">
+                                <span className="p-2 rounded-xl bg-[var(--erp-indigo)] text-white shrink-0 mt-0.5">
                                     <ShieldAlert className="w-5 h-5" />
                                 </span>
                                 <div>
@@ -570,7 +570,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                     </p>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-white/80 px-3 py-1.5 rounded-xl border border-indigo-100 shrink-0">
+                            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-white/80 px-3 py-1.5 rounded-xl border border-[#C7D2FE] shrink-0">
                                 <span>Student Fine: <strong>₹5/day</strong></span>
                                 <span className="text-slate-300">|</span>
                                 <span>Staff Fine: <strong>₹2/day</strong></span>
@@ -581,7 +581,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                     {/* Issue Book Desk (Interactive Loan Panel) */}
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                         <h2 className="text-sm font-bold text-slate-800 flex items-center gap-2 pb-3 border-b border-slate-100">
-                            <BookMarked className="w-4 h-4 text-[#515DEF]" />
+                            <BookMarked className="w-4 h-4 text-[var(--erp-indigo)]" />
                             Issue Book to Member (Desk Live Dispatch)
                         </h2>
 
@@ -595,7 +595,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                     <select
                                         value={selectedMemberId}
                                         onChange={(e) => handleMemberSelect(e.target.value)}
-                                        className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white focus:outline-hidden focus:border-[#515DEF]"
+                                        className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white focus:outline-hidden focus:border-[var(--erp-indigo)]"
                                     >
                                         {REGISTERED_MEMBERS.map((m) => (
                                             <option key={m.id} value={m.id}>
@@ -610,7 +610,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                             Limit: <strong className="text-slate-700">{allowedLimit} Book{allowedLimit > 1 ? 's' : ''}</strong>
                                         </span>
                                         <span
-                                            className={`font-bold px-2 py-0.5 rounded text-[11px] ${
+                                            className={`font-bold px-2 py-0.5 rounded text-xs ${
                                                 isMemberLimitReached
                                                     ? 'bg-rose-100 text-rose-700 border border-rose-200'
                                                     : 'bg-emerald-100 text-emerald-800'
@@ -629,7 +629,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                     <select
                                         value={selectedBookId}
                                         onChange={(e) => setSelectedBookId(e.target.value)}
-                                        className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white focus:outline-hidden focus:border-[#515DEF]"
+                                        className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white focus:outline-hidden focus:border-[var(--erp-indigo)]"
                                     >
                                         {catalogBooks.map((b) => (
                                             <option key={b.id} value={b.id} disabled={b.availableCopies <= 0}>
@@ -643,7 +643,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                         <span className="text-slate-500">
                                             Stock: <strong className="text-slate-700">{selectedBook?.availableCopies} / {selectedBook?.totalCopies} Copies</strong>
                                         </span>
-                                        <span className={`font-bold text-[11px] ${isBookOutOfStock ? 'text-rose-600' : 'text-emerald-600'}`}>
+                                        <span className={`font-bold text-xs ${isBookOutOfStock ? 'text-rose-600' : 'text-emerald-600'}`}>
                                             {isBookOutOfStock ? 'Out of Stock' : 'Available'}
                                         </span>
                                     </div>
@@ -659,11 +659,11 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                             selected={issueDueDate}
                                             onChange={(date) => setIssueDueDate(date)}
                                             dateFormat="dd-MM-yyyy"
-                                            className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white focus:outline-hidden focus:border-[#515DEF]"
+                                            className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white focus:outline-hidden focus:border-[var(--erp-indigo)]"
                                         />
                                     </div>
 
-                                    <div className="mt-2 text-[11px] text-slate-500">
+                                    <div className="mt-2 text-xs text-slate-500">
                                         Default: {isStudentBorrower ? '14 Days (Student)' : '30 Days (Staff)'}
                                     </div>
                                 </div>
@@ -683,10 +683,10 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                 <button
                                     type="submit"
                                     disabled={isMemberLimitReached || isBookOutOfStock}
-                                    className={`px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide transition-all shadow-xs flex items-center gap-2 ${
+                                    className={`px-5 py-2.5 rounded-xl font-bold text-xs tracking-wide transition-colors shadow-xs flex items-center gap-2 ${
                                         isMemberLimitReached || isBookOutOfStock
-                                            ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                                            : 'bg-[#515DEF] text-white hover:bg-indigo-600'
+                                            ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                                            : 'bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)]'
                                     }`}
                                 >
                                     <CheckCircle2 className="w-4 h-4" />
@@ -710,7 +710,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
 
                             <div className="flex items-center gap-2 flex-wrap">
                                 <div className="relative">
-                                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                                    <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                                     <input
                                         type="text"
                                         value={circulationSearch}
@@ -734,7 +734,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                         </div>
 
                         <div className="overflow-x-auto rounded-xl border border-slate-200">
-                            <table className="w-full text-left text-xs">
+                            <table className="w-full text-left text-xs tabular-nums">
                                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
                                     <tr>
                                         <th className="px-4 py-3">Loan ID</th>
@@ -750,7 +750,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                 <tbody className="divide-y divide-slate-100">
                                     {filteredIssuedBooks.length === 0 ? (
                                         <tr>
-                                            <td colSpan="8" className="px-4 py-8 text-center text-slate-400">
+                                            <td colSpan="8" className="px-4 py-8 text-center text-slate-500">
                                                 No circulation records found.
                                             </td>
                                         </tr>
@@ -766,11 +766,11 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                                     </td>
                                                     <td className="px-4 py-3">
                                                         <div className="font-bold text-slate-800">{item.bookTitle}</div>
-                                                        <div className="text-[11px] text-slate-500">{item.author}</div>
+                                                        <div className="text-xs text-slate-500">{item.author}</div>
                                                     </td>
                                                     <td className="px-4 py-3">
                                                         <div className="font-bold text-slate-800">{item.memberName}</div>
-                                                        <div className="text-[11px] text-slate-500">
+                                                        <div className="text-xs text-slate-500">
                                                             {item.memberType || 'Member'} • {item.admissionNumber || item.memberId}
                                                         </div>
                                                     </td>
@@ -778,12 +778,12 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                                     <td className="px-4 py-3 text-slate-600 font-medium">{item.dueDate}</td>
                                                     <td className="px-4 py-3">
                                                         <span
-                                                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                                                            className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                                                                 isReturned
                                                                     ? 'bg-emerald-100 text-emerald-800'
                                                                     : isOverdue
                                                                     ? 'bg-rose-100 text-rose-800 animate-pulse'
-                                                                    : 'bg-blue-100 text-blue-800'
+                                                                    : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                             }`}
                                                         >
                                                             {item.status}
@@ -794,7 +794,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                                     </td>
                                                     <td className="px-4 py-3 text-center">
                                                         {isReturned ? (
-                                                            <span className="text-[11px] text-slate-400 font-medium">
+                                                            <span className="text-xs text-slate-500 font-medium">
                                                                 Returned ({item.returnDate || 'Done'})
                                                             </span>
                                                         ) : (
@@ -828,25 +828,25 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
                             <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Completed Returns</div>
                             <div className="text-2xl font-black text-slate-800 mt-1">{totalReturned}</div>
-                            <div className="text-[11px] text-emerald-600 font-medium mt-0.5">Returned in good condition</div>
+                            <div className="text-xs text-emerald-600 font-medium mt-0.5">Returned in good condition</div>
                         </div>
 
                         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
                             <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Overdue Alerts</div>
                             <div className="text-2xl font-black text-rose-600 mt-1">{totalOverdue}</div>
-                            <div className="text-[11px] text-slate-400 mt-0.5">Pending fine settlement</div>
+                            <div className="text-xs text-slate-500 mt-0.5">Pending fine settlement</div>
                         </div>
 
                         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
                             <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Fines Collected</div>
                             <div className="text-2xl font-black text-slate-800 mt-1">₹{totalFinesCollected}</div>
-                            <div className="text-[11px] text-slate-400 mt-0.5">Automated late fee revenue</div>
+                            <div className="text-xs text-slate-500 mt-0.5">Automated late fee revenue</div>
                         </div>
 
                         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
                             <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Compliance Rate</div>
                             <div className="text-2xl font-black text-emerald-600 mt-1">94.8%</div>
-                            <div className="text-[11px] text-slate-400 mt-0.5">Timely return ratio</div>
+                            <div className="text-xs text-slate-500 mt-0.5">Timely return ratio</div>
                         </div>
                     </div>
 
@@ -855,7 +855,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                         {/* Circulation Distribution by Member Role */}
                         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
                             <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                                <BarChart3 className="w-4 h-4 text-[#515DEF]" />
+                                <BarChart3 className="w-4 h-4 text-[var(--erp-indigo)]" />
                                 Circulation Demographics by Member Role
                             </h3>
 
@@ -863,10 +863,10 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                 <div>
                                     <div className="flex justify-between font-semibold mb-1">
                                         <span>Teachers &amp; Academic Staff (Limit: 5)</span>
-                                        <span className="text-[#515DEF]">55% of loans</span>
+                                        <span className="text-[var(--erp-indigo)]">55% of loans</span>
                                     </div>
                                     <div className="w-full bg-slate-100 rounded-full h-2">
-                                        <div className="bg-[#515DEF] h-2 rounded-full" style={{ width: '55%' }} />
+                                        <div className="bg-[var(--erp-indigo)] h-2 rounded-full" style={{ width: '55%' }} />
                                     </div>
                                 </div>
 
@@ -883,7 +883,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                 <div>
                                     <div className="flex justify-between font-semibold mb-1">
                                         <span>Coordinators &amp; Leadership (Limit: 5)</span>
-                                        <span className="text-purple-600">10% of loans</span>
+                                        <span className="text-[var(--erp-indigo)]">10% of loans</span>
                                     </div>
                                     <div className="w-full bg-slate-100 rounded-full h-2">
                                         <div className="bg-purple-500 h-2 rounded-full" style={{ width: '10%' }} />
@@ -895,7 +895,7 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                         {/* Top Most Borrowed Books */}
                         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
                             <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                                <BookOpen className="w-4 h-4 text-[#515DEF]" />
+                                <BookOpen className="w-4 h-4 text-[var(--erp-indigo)]" />
                                 Top Borrowed Titles this Term
                             </h3>
 
@@ -903,25 +903,25 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                                 <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
                                     <div>
                                         <div className="font-bold text-slate-800">Concepts of Physics (Vol 1)</div>
-                                        <div className="text-[11px] text-slate-500">H.C. Verma • Science</div>
+                                        <div className="text-xs text-slate-500">H.C. Verma • Science</div>
                                     </div>
-                                    <span className="font-bold text-[#515DEF]">42 Loans</span>
+                                    <span className="font-bold text-[var(--erp-indigo)]">42 Loans</span>
                                 </div>
 
                                 <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
                                     <div>
                                         <div className="font-bold text-slate-800">Wings of Fire: An Autobiography</div>
-                                        <div className="text-[11px] text-slate-500">Dr. A.P.J. Abdul Kalam • Biography</div>
+                                        <div className="text-xs text-slate-500">Dr. A.P.J. Abdul Kalam • Biography</div>
                                     </div>
-                                    <span className="font-bold text-[#515DEF]">38 Loans</span>
+                                    <span className="font-bold text-[var(--erp-indigo)]">38 Loans</span>
                                 </div>
 
                                 <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
                                     <div>
                                         <div className="font-bold text-slate-800">Computer Science with Python</div>
-                                        <div className="text-[11px] text-slate-500">Sumita Arora • CS</div>
+                                        <div className="text-xs text-slate-500">Sumita Arora • CS</div>
                                     </div>
-                                    <span className="font-bold text-[#515DEF]">29 Loans</span>
+                                    <span className="font-bold text-[var(--erp-indigo)]">29 Loans</span>
                                 </div>
                             </div>
                         </div>
@@ -931,11 +931,11 @@ const LibraryManagementWorkspace = ({ defaultTab = 'catalog' }) => {
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
                         <div className="flex items-center justify-between">
                             <h3 className="text-sm font-bold text-slate-800">Circulation Audit Trail</h3>
-                            <span className="text-xs text-slate-400">All historical issue and return entries</span>
+                            <span className="text-xs text-slate-500">All historical issue and return entries</span>
                         </div>
 
                         <div className="overflow-x-auto rounded-xl border border-slate-200">
-                            <table className="w-full text-left text-xs">
+                            <table className="w-full text-left text-xs tabular-nums">
                                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase">
                                     <tr>
                                         <th className="px-4 py-2.5">Loan ID</th>

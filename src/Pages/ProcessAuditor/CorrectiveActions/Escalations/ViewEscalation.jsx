@@ -15,12 +15,12 @@ const ViewEscalation = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/process-auditor/corrective-actions/escalations')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Escalation not found.
                 </div>
             </section>
@@ -32,22 +32,22 @@ const ViewEscalation = () => {
             <button
                 type='button'
                 onClick={() => navigate('/process-auditor/corrective-actions/escalations')}
-                className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
             >
                 <ArrowLeft size={18} />
                 Back to Escalations
             </button>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-wrap items-start justify-between gap-3 mb-6'>
                     <div>
-                        <p className='text-sm font-medium text-[#515DEF]'>{record.escalationId}</p>
-                        <h1 className='text-2xl font-semibold text-black mt-1'>{record.observationTitle}</h1>
-                        <p className='text-sm text-[#667085] mt-1'>
+                        <p className='text-sm font-medium text-[var(--erp-indigo)]'>{record.escalationId}</p>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)] mt-1'>{record.observationTitle}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>
                             Observation:{' '}
                             <NavLink
                                 to={`/process-auditor/observations/view/${record.observationId}`}
-                                className='text-[#515DEF] hover:underline'
+                                className='text-[var(--erp-indigo)] hover:underline'
                             >
                                 {record.observationId}
                             </NavLink>

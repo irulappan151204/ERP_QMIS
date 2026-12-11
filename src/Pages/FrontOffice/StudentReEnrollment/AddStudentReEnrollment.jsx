@@ -48,9 +48,9 @@ const AddStudentReEnrollment = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4 mb-6'>
-                <h2 className='text-xl font-semibold text-black'>Student Re-Enrollment</h2>
-                <p className='text-sm text-[#667085] mt-1'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mb-6'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Student Re-Enrollment</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>
                     Student completed Grade 10, received TC, returned original TC, and continues in Grade 11 at the same school.
                 </p>
             </div>
@@ -71,28 +71,28 @@ const AddStudentReEnrollment = () => {
                 <button
                     type='button'
                     onClick={() => navigate(ROUTE_BASE)}
-                    className='bg-white text-[#515DEF] text-sm px-8 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-all duration-200 cursor-pointer'
+                    className='bg-white text-[var(--erp-indigo)] text-sm px-8 py-2 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors duration-200 cursor-pointer'
                 >
                     Discard Changes
                 </button>
                 <button
                     type='button'
                     onClick={handleSave}
-                    className='bg-white text-[#515DEF] text-sm px-8 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-all duration-200 cursor-pointer'
+                    className='bg-white text-[var(--erp-indigo)] text-sm px-8 py-2 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors duration-200 cursor-pointer'
                 >
                     Save
                 </button>
                 <button
                     type='button'
                     onClick={handleSubmit}
-                    className='bg-[#515DEF] text-white text-sm px-8 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer'
+                    className='bg-[var(--erp-indigo)] text-white text-sm px-8 py-2 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer'
                 >
                     Submit
                 </button>
                 <button
                     type='button'
                     onClick={handlePrint}
-                    className='bg-[#515DEF] text-white text-sm px-8 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer inline-flex items-center gap-2'
+                    className='bg-[var(--erp-indigo)] text-white text-sm px-8 py-2 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer inline-flex items-center gap-2'
                 >
                     <Printer size={16} />
                     Print Acknowledgement

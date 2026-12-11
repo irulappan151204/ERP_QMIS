@@ -117,8 +117,8 @@ const LessonPlanGroupDetail = () => {
     if (!decodedTeacher || !decodedSubject) {
         return (
             <section className='space-y-6'>
-                <p className='text-[#667085]'>Invalid lesson plan group.</p>
-                <NavLink to={listBackPath} className='text-[#515DEF] hover:underline'>
+                <p className='text-[var(--erp-slate)]'>Invalid lesson plan group.</p>
+                <NavLink to={listBackPath} className='text-[var(--erp-indigo)] hover:underline'>
                     Back to list
                 </NavLink>
             </section>
@@ -129,7 +129,7 @@ const LessonPlanGroupDetail = () => {
         <section className='space-y-6'>
             <NavLink
                 to={listBackPath}
-                className='inline-flex items-center gap-2 text-sm font-medium text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors'
+                className='inline-flex items-center gap-2 text-sm font-medium text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors'
             >
                 <ArrowLeft size={16} />
                 Back
@@ -149,11 +149,11 @@ const LessonPlanGroupDetail = () => {
                 />
             ) : null}
 
-            <div className='bg-white rounded-2xl shadow-md p-4 space-y-4'>
-                <h2 className='text-xl font-medium text-black'>Lesson Plans</h2>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 space-y-4'>
+                <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Lesson Plans</h2>
 
                 {sortedPlans.length === 0 ? (
-                    <p className='text-center text-[#667085] py-8'>No lesson plans found in this group.</p>
+                    <p className='text-center text-[var(--erp-slate)] py-8'>No lesson plans found in this group.</p>
                 ) : (
                     sortedPlans.map((plan, index) => {
                         const isExpanded = expandedPlanId === plan.id
@@ -162,18 +162,18 @@ const LessonPlanGroupDetail = () => {
                         return (
                             <div
                                 key={plan.id}
-                                className='border border-[#E8ECFF] rounded-xl p-4 hover:border-[#515DEF]/40 transition-colors'
+                                className='border border-[#E8ECFF] rounded-xl p-4 hover:border-[var(--erp-indigo)]/40 transition-colors'
                             >
                                 <div className='flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between'>
                                     <div className='flex-1 min-w-0 space-y-2'>
                                         <div className='flex flex-wrap items-center gap-2'>
-                                            <h3 className='text-lg font-semibold text-[#1E1E1E]'>{planTitle}</h3>
-                                            <span className='text-xs text-[#808080]'>{plan.id}</span>
+                                            <h3 className='text-lg font-semibold text-[var(--erp-ink)]'>{planTitle}</h3>
+                                            <span className='text-xs text-slate-600'>{plan.id}</span>
                                         </div>
-                                        <p className='text-sm text-[#667085]'>
-                                            From: <span className='text-[#1E1E1E]'>{plan.fromDate ?? '—'}</span>
+                                        <p className='text-sm text-[var(--erp-slate)]'>
+                                            From: <span className='text-[var(--erp-ink)]'>{plan.fromDate ?? '—'}</span>
                                             {' → '}
-                                            To: <span className='text-[#1E1E1E]'>{plan.toDate ?? '—'}</span>
+                                            To: <span className='text-[var(--erp-ink)]'>{plan.toDate ?? '—'}</span>
                                         </p>
                                         <div className='flex flex-wrap items-center gap-2'>
                                             <StatusBadge status={plan.approvalStatus} type='approval' />
@@ -185,7 +185,7 @@ const LessonPlanGroupDetail = () => {
                                             ) : null}
                                         </div>
                                         {!isExpanded ? (
-                                            <p className='text-sm text-[#667085] line-clamp-2'>{plan.description}</p>
+                                            <p className='text-sm text-[var(--erp-slate)] line-clamp-2'>{plan.description}</p>
                                         ) : null}
                                     </div>
 
@@ -195,14 +195,14 @@ const LessonPlanGroupDetail = () => {
                                                 <button
                                                     type='button'
                                                     onClick={() => openDecision(plan, 'approve')}
-                                                    className='bg-[#4CAF50] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all cursor-pointer'
+                                                    className='bg-[#047857] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-colors cursor-pointer'
                                                 >
                                                     Approve
                                                 </button>
                                                 <button
                                                     type='button'
                                                     onClick={() => openDecision(plan, 'reject')}
-                                                    className='bg-white text-[#FF0000] text-sm px-4 py-2 rounded-md border border-[#FF0000] hover:bg-[#FF0000] hover:text-white transition-all cursor-pointer'
+                                                    className='bg-white text-[#DC2626] text-sm px-4 py-2 rounded-md border border-[#DC2626] hover:bg-[#DC2626] hover:text-white transition-colors cursor-pointer'
                                                 >
                                                     Reject
                                                 </button>
@@ -212,7 +212,7 @@ const LessonPlanGroupDetail = () => {
                                         <button
                                             type='button'
                                             onClick={() => togglePlanDetails(plan.id)}
-                                            className='inline-flex items-center gap-1 text-sm font-medium text-[#515DEF] hover:underline cursor-pointer'
+                                            className='inline-flex items-center gap-1 text-sm font-medium text-[var(--erp-indigo)] hover:underline cursor-pointer'
                                         >
                                             {isExpanded ? 'Hide' : 'View'}
                                             <ChevronRight size={16} className={isExpanded ? 'rotate-90' : ''} />
@@ -225,9 +225,9 @@ const LessonPlanGroupDetail = () => {
                                                     checked={Boolean(plan.markAsDone)}
                                                     disabled={Boolean(plan.markAsDone)}
                                                     onChange={() => handleMarkAsDoneClick(plan)}
-                                                    className='size-4 accent-[#515DEF] cursor-pointer disabled:cursor-default'
+                                                    className='size-4 accent-[var(--erp-indigo)] cursor-pointer disabled:cursor-default'
                                                 />
-                                                <span className='text-sm text-[#1E1E1E]'>
+                                                <span className='text-sm text-[var(--erp-ink)]'>
                                                     {plan.markAsDone ? 'Done' : 'Mark as Done'}
                                                 </span>
                                             </label>
@@ -236,15 +236,15 @@ const LessonPlanGroupDetail = () => {
                                 </div>
 
                                 {isExpanded ? (
-                                    <div className='mt-4 pt-4 border-t border-[#f2f4f7] space-y-3'>
+                                    <div className='mt-4 pt-4 border-t border-[var(--erp-line)] space-y-3'>
                                         <div className='grid grid-cols-1 md:grid-cols-2 gap-3 text-sm'>
-                                            <p><span className='text-[#808080]'>Submitted At:</span> <span className='text-[#1E1E1E]'>{plan.submittedAt}</span></p>
+                                            <p><span className='text-slate-600'>Submitted At:</span> <span className='text-[var(--erp-ink)]'>{plan.submittedAt}</span></p>
                                             <p className='flex flex-col gap-1'>
-                                                <span className='text-[#808080]'>Attachment:</span>
+                                                <span className='text-slate-600'>Attachment:</span>
                                                 {plan.attachment ? <AttachmentChip filename={plan.attachment} /> : <span>None</span>}
                                             </p>
                                             {plan.completionRemarks ? (
-                                                <p className='md:col-span-2'><span className='text-[#808080]'>Completion Remarks:</span> <span className='text-[#1E1E1E]'>{plan.completionRemarks}</span></p>
+                                                <p className='md:col-span-2'><span className='text-slate-600'>Completion Remarks:</span> <span className='text-[var(--erp-ink)]'>{plan.completionRemarks}</span></p>
                                             ) : null}
                                         </div>
                                         <LessonPlanTemplateView plan={plan} />

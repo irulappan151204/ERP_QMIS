@@ -48,7 +48,7 @@ const DataToolbar = ({
                     </label>
                     {filters}
                     {onReset && (
-                        <button type='button' onClick={onReset} className='inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold text-[var(--erp-indigo)] hover:bg-[#F1F2FF] cursor-pointer'>
+                        <button type='button' onClick={onReset} className='inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] cursor-pointer'>
                             <RotateCcw aria-hidden='true' size={15} /> Reset
                         </button>
                     )}
@@ -64,7 +64,7 @@ const DataToolbar = ({
                             >
                                 <Download size={14} className='text-slate-600' />
                                 <span>Export</span>
-                                <ChevronDown size={13} className='text-slate-400' />
+                                <ChevronDown size={13} className='text-slate-500' />
                             </button>
                             {exportOpen && (
                                 <div className='absolute right-0 z-50 mt-1.5 w-44 rounded-xl border border-slate-200 bg-white py-1 shadow-lg font-inter'>
@@ -88,9 +88,9 @@ const DataToolbar = ({
                                                 setExportOpen(false)
                                                 onExport('csv')
                                             }}
-                                            className='flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer'
+                                            className='flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-[#EEF2FF] hover:text-[var(--erp-indigo)] cursor-pointer'
                                         >
-                                            <FileText size={15} className='text-blue-600' />
+                                            <FileText size={15} className='text-[var(--erp-indigo)]' />
                                             <span>CSV (.csv)</span>
                                         </button>
                                     )}

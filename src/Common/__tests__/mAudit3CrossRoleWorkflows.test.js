@@ -355,13 +355,14 @@ test('Milestone M-AUDIT-3: Cross-Role Workflow Completion & Sync Test Suite', as
     // FEATURE 15: ASSIGNMENT SUBMISSION & REVIEW WORKFLOW
     // =========================================================================
     await t.test('F15-01: Student submits homework assignment and stores in persistent submission store', () => {
+        const futureDueDate = new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0]
         const submission = saveStudentSubmission({
             assignmentId: 'HF-1001',
             assignmentTitle: 'Quadratic Equations Homework',
             fileName: 'Aarav-Quadratic-HW.pdf',
             fileSize: '750 KB',
             additionalNote: 'Completed all 10 problem sets with graph sketches.',
-            dueDate: '2026-11-25',
+            dueDate: futureDueDate,
         }, 'STU-2025-1001')
 
         assert.equal(submission.assignmentId, 'HF-1001')

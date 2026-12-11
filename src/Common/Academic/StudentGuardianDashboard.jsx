@@ -41,7 +41,7 @@ const StudentGuardianDashboard = () => {
         return (
             <section className='p-8 max-w-xl mx-auto text-center space-y-4 font-inter'>
                 <div className='p-6 bg-white border border-slate-200 rounded-3xl shadow-sm space-y-3'>
-                    <div className='size-12 mx-auto rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center'>
+                    <div className='size-12 mx-auto rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center'>
                         <GraduationCap size={24} />
                     </div>
                     <h2 className='text-lg font-bold text-slate-900'>No Active Student Profile Selected</h2>
@@ -51,7 +51,7 @@ const StudentGuardianDashboard = () => {
                     {isParentPortal && (
                         <NavLink
                             to='/parent/select-child'
-                            className='inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 shadow-sm'
+                            className='inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-xl bg-[var(--erp-indigo)] text-white text-xs font-semibold hover:bg-[var(--erp-indigo-strong)] shadow-sm'
                         >
                             Select Child Profile
                         </NavLink>
@@ -70,7 +70,7 @@ const StudentGuardianDashboard = () => {
                         <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                             {isParentPortal ? `${activeStudent?.name || 'Student'} · Family Portal` : `Welcome, ${activeStudent?.name || 'Student'}`}
                         </h1>
-                        <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                        <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                             {isParentPortal ? 'Guardian Overview' : 'Student Workspace'}
                         </span>
                     </div>
@@ -84,7 +84,7 @@ const StudentGuardianDashboard = () => {
                         to={`${routePrefix}/profile`}
                         className='inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs'
                     >
-                        <UsersRound size={14} className='text-blue-600' /> Student Profile
+                        <UsersRound size={14} className='text-[var(--erp-indigo)]' /> Student Profile
                     </NavLink>
                     {isParentPortal && (
                         <NavLink
@@ -105,7 +105,7 @@ const StudentGuardianDashboard = () => {
                     change='+0.6%'
                     isPositive={true}
                     context='Biometric ESSL Gate sync verified'
-                    to={`${routePrefix}/attendance`}
+                    to={`${routePrefix}/class/attendance-list`}
                 />
                 <EnterpriseKpiCard
                     title='Overall Academic Grade'
@@ -113,7 +113,7 @@ const StudentGuardianDashboard = () => {
                     change='Top 5%'
                     isPositive={true}
                     context={`Average: ${resultSummary.averagePercent}% across all subjects`}
-                    to={`${routePrefix}/examination`}
+                    to={`${routePrefix}/student-evaluation/exam-result`}
                 />
                 <EnterpriseKpiCard
                     title='Due Assignments & Tasks'
@@ -121,7 +121,7 @@ const StudentGuardianDashboard = () => {
                     change='Due Tomorrow'
                     isPositive={false}
                     context='Mathematics Worksheet & Science Lab Report'
-                    to={`${routePrefix}/assessment-list/assignment`}
+                    to={`${routePrefix}/student-deliverables/home-fun`}
                 />
                 <EnterpriseKpiCard
                     title='Tuition & Transport Fee'
@@ -129,29 +129,29 @@ const StudentGuardianDashboard = () => {
                     change='All Cleared'
                     isPositive={true}
                     context='Term 1 & Term 2 paid up to date'
-                    to={`${routePrefix}/fees`}
+                    to={`${routePrefix}/payment/fees-payment`}
                 />
             </div>
 
-            {/* Guardian & Parent Access Bridge (Confirmed Decision 8.5) */}
-            <div className='rounded-[1.25rem] border border-blue-200/80 bg-gradient-to-r from-blue-50/70 via-indigo-50/50 to-white p-5 shadow-xs'>
-                <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-blue-100 pb-3 mb-4'>
+            {/* Guardian & Parent Quick Access */}
+            <div className='rounded-[1.25rem] border border-[var(--erp-line)] bg-[var(--erp-paper)] p-5 shadow-2xs'>
+                <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[var(--erp-line)] pb-3 mb-4'>
                     <div className='flex items-center gap-2.5'>
-                        <div className='p-2 rounded-xl bg-blue-600 text-white'>
+                        <div className='p-2 rounded-xl bg-[var(--erp-indigo-soft)] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                             <Shield size={18} />
                         </div>
                         <div>
                             <h3 className='text-sm font-bold text-slate-900'>
-                                Guardian & Parent Portal Bridge
+                                Guardian & Parent Quick Access
                             </h3>
                             <p className='text-xs text-slate-500'>
-                                Confirmed Decision 8.5: Direct parent access via student profile without separate fragmented logins.
+                                Direct access to exam results, report cards, fee receipts, and daily attendance logs.
                             </p>
                         </div>
                     </div>
                     <NavLink
                         to={`${routePrefix}/profile`}
-                        className='inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800'
+                        className='inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo-strong)]'
                     >
                         View Full Student Profile <ArrowRight size={13} />
                     </NavLink>
@@ -160,56 +160,56 @@ const StudentGuardianDashboard = () => {
                 <div className='grid grid-cols-2 sm:grid-cols-4 gap-3'>
                     <NavLink
                         to={`${routePrefix}/student-evaluation/exam-result`}
-                        className='flex flex-col rounded-xl border border-slate-200/80 bg-white p-3 hover:border-blue-400 hover:shadow-xs transition-all'
+                        className='flex flex-col rounded-xl border border-slate-200/80 bg-white p-3 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors'
                     >
-                        <span className='text-[10px] font-bold uppercase text-slate-400'>Academic Progress</span>
+                        <span className='text-xs font-semibold text-slate-500'>Academic progress</span>
                         <span className='mt-1 text-sm font-bold text-slate-900 flex items-center justify-between'>
                             <span>Term Results</span>
                             <Award size={15} className='text-amber-500' />
                         </span>
-                        <span className='mt-1 text-[11px] text-blue-600 font-semibold'>View Exam Marks →</span>
+                        <span className='mt-1 text-xs text-[var(--erp-indigo)] font-semibold'>View Exam Marks</span>
                     </NavLink>
 
                     <NavLink
                         to={`${routePrefix}/student-evaluation/report-cards`}
-                        className='flex flex-col rounded-xl border border-slate-200/80 bg-white p-3 hover:border-blue-400 hover:shadow-xs transition-all'
+                        className='flex flex-col rounded-xl border border-slate-200/80 bg-white p-3 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors'
                     >
-                        <span className='text-[10px] font-bold uppercase text-slate-400'>Progress Report</span>
+                        <span className='text-xs font-semibold text-slate-500'>Progress report</span>
                         <span className='mt-1 text-sm font-bold text-slate-900 flex items-center justify-between'>
                             <span>CBSE Card</span>
-                            <FileText size={15} className='text-blue-500' />
+                            <FileText size={15} className='text-[var(--erp-indigo)]' />
                         </span>
-                        <span className='mt-1 text-[11px] text-blue-600 font-semibold'>Download PDF →</span>
+                        <span className='mt-1 text-xs text-[var(--erp-indigo)] font-semibold'>Download PDF</span>
                     </NavLink>
 
                     <NavLink
                         to={`${routePrefix}/payment/fees-payment`}
-                        className='flex flex-col rounded-xl border border-slate-200/80 bg-white p-3 hover:border-blue-400 hover:shadow-xs transition-all'
+                        className='flex flex-col rounded-xl border border-slate-200/80 bg-white p-3 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors'
                     >
-                        <span className='text-[10px] font-bold uppercase text-slate-400'>Tuition & Transport</span>
+                        <span className='text-xs font-semibold text-slate-500'>Tuition & transport</span>
                         <span className='mt-1 text-sm font-bold text-slate-900 flex items-center justify-between'>
                             <span>Fee Receipts</span>
-                            <CreditCard size={15} className='text-emerald-500' />
+                            <CreditCard size={15} className='text-emerald-600' />
                         </span>
-                        <span className='mt-1 text-[11px] text-emerald-600 font-semibold'>₹0 Balance (Cleared) →</span>
+                        <span className='mt-1 text-xs text-emerald-700 font-semibold'>₹0 Balance (Cleared)</span>
                     </NavLink>
 
                     <NavLink
                         to={`${routePrefix}/class/attendance-report`}
-                        className='flex flex-col rounded-xl border border-slate-200/80 bg-white p-3 hover:border-blue-400 hover:shadow-xs transition-all'
+                        className='flex flex-col rounded-xl border border-slate-200/80 bg-white p-3 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors'
                     >
-                        <span className='text-[10px] font-bold uppercase text-slate-400'>Punch Logs</span>
+                        <span className='text-xs font-semibold text-slate-500'>Punch logs</span>
                         <span className='mt-1 text-sm font-bold text-slate-900 flex items-center justify-between'>
                             <span>Attendance</span>
-                            <Calendar size={15} className='text-purple-500' />
+                            <Calendar size={15} className='text-[var(--erp-teal)]' />
                         </span>
-                        <span className='mt-1 text-[11px] text-purple-600 font-semibold'>97.8% Biometric →</span>
+                        <span className='mt-1 text-xs text-[var(--erp-teal)] font-semibold'>97.8% Biometric</span>
                     </NavLink>
                 </div>
             </div>
 
             {/* Star of the Month Official Accolade Banner */}
-            <div className='rounded-[1.25rem] border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-amber-100/40 to-white p-5 shadow-xs'>
+            <div className='rounded-[1.25rem] border border-[var(--erp-line)] border-l-4 border-l-[var(--erp-amber)] bg-[var(--erp-paper)] p-5 shadow-2xs'>
                 <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
                     <div className='flex items-center gap-3'>
                         <div className='p-2.5 rounded-xl bg-amber-500 text-white shadow-2xs'>
@@ -220,7 +220,7 @@ const StudentGuardianDashboard = () => {
                                 <h3 className='text-sm font-bold text-slate-900'>
                                     Star of the Month Recognition
                                 </h3>
-                                <span className='px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white uppercase'>
+                                <span className='px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white uppercase'>
                                     {somRecord?.awardTier || 'Award Winner'}
                                 </span>
                             </div>
@@ -232,13 +232,13 @@ const StudentGuardianDashboard = () => {
 
                     <div className='flex items-center gap-2'>
                         <div className='px-3 py-1.5 bg-white rounded-xl border border-amber-200 text-center shadow-2xs'>
-                            <div className='text-[10px] font-bold uppercase text-slate-400'>Rating</div>
+                            <div className='text-xs font-bold uppercase text-slate-500'>Rating</div>
                             <div className='text-sm font-extrabold text-amber-600'>
                                 {'⭐'.repeat(somRecord?.ratingStars || 3)}
                             </div>
                         </div>
                         <div className='px-3 py-1.5 bg-white rounded-xl border border-amber-200 text-center shadow-2xs'>
-                            <div className='text-[10px] font-bold uppercase text-slate-400'>Score</div>
+                            <div className='text-xs font-bold uppercase text-slate-500'>Score</div>
                             <div className='text-sm font-extrabold text-slate-900'>
                                 {somRecord?.score || 98}%
                             </div>
@@ -264,10 +264,10 @@ const StudentGuardianDashboard = () => {
                 <div className='lg:col-span-2 rounded-[1.25rem] border border-slate-200/80 bg-white p-5 shadow-xs'>
                     <div className='flex items-center justify-between border-b border-slate-100 pb-3 mb-3'>
                         <div className='flex items-center gap-2'>
-                            <CalendarDays size={16} className='text-blue-600' />
+                            <CalendarDays size={16} className='text-[var(--erp-indigo)]' />
                             <h3 className='text-sm font-semibold text-slate-900'>Today's Class Schedule</h3>
                         </div>
-                        <NavLink to={`${routePrefix}/class/timetable-list`} className='text-xs font-semibold text-blue-600 hover:underline'>
+                        <NavLink to={`${routePrefix}/class/timetable-list`} className='text-xs font-semibold text-[var(--erp-indigo)] hover:underline'>
                             Full Timetable
                         </NavLink>
                     </div>
@@ -280,15 +280,15 @@ const StudentGuardianDashboard = () => {
                                 className='flex items-center justify-between rounded-xl p-3 hover:bg-slate-50 transition-colors text-xs border border-slate-100'
                             >
                                 <div className='flex items-center gap-3 min-w-0'>
-                                    <span className='font-bold text-blue-600 w-16 shrink-0'>{item.time}</span>
+                                    <span className='font-bold text-[var(--erp-indigo)] w-16 shrink-0'>{item.time}</span>
                                     <div className='min-w-0'>
                                         <p className='font-semibold text-slate-800 truncate'>{item.title}</p>
-                                        <p className='text-slate-400 mt-0.5 truncate'>{item.description}</p>
+                                        <p className='text-slate-500 mt-0.5 truncate'>{item.description}</p>
                                     </div>
                                 </div>
                                 <div className='flex items-center gap-2 shrink-0'>
                                     <StatusBadge status={item.status} />
-                                    <ArrowRight size={14} className='text-slate-400' />
+                                    <ArrowRight size={14} className='text-slate-500' />
                                 </div>
                             </NavLink>
                         ))}
@@ -299,7 +299,7 @@ const StudentGuardianDashboard = () => {
                     <div>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3 mb-4'>
                             <div className='flex items-center gap-2'>
-                                <GraduationCap size={16} className='text-blue-600' />
+                                <GraduationCap size={16} className='text-[var(--erp-indigo)]' />
                                 <h3 className='text-sm font-semibold text-slate-900'>Published Results</h3>
                             </div>
                         </div>
@@ -312,7 +312,7 @@ const StudentGuardianDashboard = () => {
                                 ['Overall Standing', resultSummary.overallGrade || 'A1 Distinction'],
                             ].map(([label, value]) => (
                                 <div key={label} className='rounded-xl bg-slate-50 p-3'>
-                                    <p className='text-[10px] font-semibold text-slate-400 uppercase tracking-wider'>{label}</p>
+                                    <p className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>{label}</p>
                                     <p className='mt-1 text-base font-bold text-slate-800'>{value}</p>
                                 </div>
                             ))}
@@ -321,7 +321,7 @@ const StudentGuardianDashboard = () => {
 
                     <NavLink
                         to={`${routePrefix}/student-evaluation/exam-result`}
-                        className='inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-blue-50 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100 transition-colors'
+                        className='inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#EEF2FF] py-2 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition-colors'
                     >
                         View Comprehensive Report Card <ArrowRight size={14} />
                     </NavLink>
@@ -338,13 +338,13 @@ const StudentGuardianDashboard = () => {
                     <NavLink
                         key={item.label}
                         to={item.to}
-                        className='flex items-center justify-between rounded-[1.25rem] border border-slate-200/80 bg-white p-4 text-xs font-semibold text-slate-800 hover:border-blue-400 hover:shadow-xs transition-all'
+                        className='flex items-center justify-between rounded-[1.25rem] border border-slate-200/80 bg-white p-4 text-xs font-semibold text-slate-800 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors'
                     >
                         <div>
                             <p className='text-slate-900 font-bold'>{item.label}</p>
-                            <p className='text-slate-400 font-normal mt-0.5'>{item.desc}</p>
+                            <p className='text-slate-500 font-normal mt-0.5'>{item.desc}</p>
                         </div>
-                        <ArrowRight size={16} className='text-blue-600 shrink-0 ml-3' />
+                        <ArrowRight size={16} className='text-[var(--erp-indigo)] shrink-0 ml-3' />
                     </NavLink>
                 ))}
             </nav>

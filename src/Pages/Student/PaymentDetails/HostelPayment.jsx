@@ -18,10 +18,10 @@ const HostelPayment = () => {
     const [toDate, setToDate] = useState(null)
 
     const bagdeColor = {
-        "Paid": "bg-[#4CAF5033] text-[#4CAF50]",
+        "Paid": "bg-[#4CAF5033] text-[#047857]",
         "Pending": "bg-[#FF980033] text-[#FF9800]",
         "Partially Paid": "bg-[#FF980033] text-[#FF9800]",
-        "Not Paid": "bg-[#FF000033] text-[#FF0000]",
+        "Not Paid": "bg-[#FF000033] text-[#DC2626]",
     }
 
     const loadHostelInvoices = async () => {
@@ -81,7 +81,7 @@ const HostelPayment = () => {
                 transactionReference: `UPI-HSTL-${Date.now().toString().slice(-6)}`,
             })
             if (res.success) {
-                toast.success(`✓ Payment of ₹${Number(invoice.balanceAmount || invoice.totalAmount).toLocaleString('en-IN')} recorded successfully! Receipt generated.`)
+                toast.success(`Payment of ₹${Number(invoice.balanceAmount || invoice.totalAmount).toLocaleString('en-IN')} recorded successfully! Receipt generated.`)
                 loadHostelInvoices()
             }
         } catch (err) {
@@ -107,7 +107,7 @@ const HostelPayment = () => {
     return (
         <section className='space-y-6'>
             {/* Filter Section */}
-            <div className='bg-white rounded-2xl shadow-md p-6'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6'>
                 <div className='flex justify-between md:items-center flex-col sm:flex-row gap-4'>
                     <button
                         type='button'
@@ -117,7 +117,7 @@ const HostelPayment = () => {
                             setFromDate(null)
                             setToDate(null)
                         }}
-                        className='bg-[#515DEF] text-white text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-lg hover:opacity-90 transition-all cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-lg hover:opacity-90 transition-colors cursor-pointer'
                     >
                         Clear Filters
                     </button>
@@ -130,13 +130,13 @@ const HostelPayment = () => {
                     <div className='flex flex-col gap-y-1.5'>
                         <label className='text-xs font-bold text-slate-500 uppercase'>Search Invoice / Term</label>
                         <div className='relative'>
-                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' />
+                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500' />
                             <input
                                 type="text"
                                 placeholder='Search by invoice no or term...'
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className='text-sm text-slate-800 border border-slate-200 rounded-lg pl-9 pr-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500'
+                                className='text-sm text-slate-800 border border-slate-200 rounded-lg pl-9 pr-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             />
                         </div>
                     </div>
@@ -146,7 +146,7 @@ const HostelPayment = () => {
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='text-sm text-slate-800 border border-slate-200 rounded-lg px-3 py-2 w-full bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500'
+                            className='text-sm text-slate-800 border border-slate-200 rounded-lg px-3 py-2 w-full bg-white focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             <option value="All">All Invoices</option>
                             <option value="Paid">Paid</option>
@@ -166,7 +166,7 @@ const HostelPayment = () => {
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none'
                             />
                         </div>
                     </div>
@@ -183,7 +183,7 @@ const HostelPayment = () => {
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none'
                             />
                         </div>
                     </div>
@@ -191,7 +191,7 @@ const HostelPayment = () => {
             </div>
 
             {/* Invoices List */}
-            <div className='bg-white rounded-2xl shadow-md p-6'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6'>
                 <div className='flex justify-between items-center mb-4'>
                     <h2 className='text-lg font-bold text-slate-900'>Hostel Fees & Boarding Installments</h2>
                     <span className='text-xs font-semibold text-slate-500'>
@@ -200,8 +200,8 @@ const HostelPayment = () => {
                 </div>
 
                 <div className="relative overflow-x-auto border border-slate-200 rounded-xl">
-                    <table className="w-full text-sm text-left">
-                        <thead className="text-xs bg-[#EDEEF5] text-[#0C1E5B] uppercase font-bold border-b border-slate-200">
+                    <table className="w-full text-sm text-left tabular-nums">
+                        <thead className="text-xs bg-[var(--erp-canvas)] text-[var(--erp-ink)] uppercase font-bold border-b border-slate-200">
                             <tr>
                                 <th className="px-4 py-3.5">Invoice / Fee Type</th>
                                 <th className="px-4 py-3.5">Total Amount</th>
@@ -216,7 +216,7 @@ const HostelPayment = () => {
                         <tbody className='divide-y divide-slate-100'>
                             {filteredInvoices.length === 0 ? (
                                 <tr>
-                                    <td colSpan={7} className='px-4 py-8 text-center text-slate-400'>
+                                    <td colSpan={7} className='px-4 py-8 text-center text-slate-500'>
                                         No hostel fee installment records found.
                                     </td>
                                 </tr>
@@ -225,7 +225,7 @@ const HostelPayment = () => {
                                     <tr key={inv.id} className="hover:bg-slate-50/50">
                                         <td className="px-4 py-3.5">
                                             <span className='font-bold text-slate-900 block'>{inv.feeHeadName || 'Hostel Fee'}</span>
-                                            <span className='text-xs text-slate-400 font-mono'>{inv.invoiceNumber}</span>
+                                            <span className='text-xs text-slate-500 font-mono'>{inv.invoiceNumber}</span>
                                         </td>
                                         <td className="px-4 py-3.5 font-bold text-slate-900">
                                             ₹{Number(inv.totalAmount).toLocaleString('en-IN')}
@@ -249,7 +249,7 @@ const HostelPayment = () => {
                                                 <button
                                                     type='button'
                                                     onClick={() => handlePayNow(inv)}
-                                                    className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm cursor-pointer'
+                                                    className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-sm cursor-pointer'
                                                 >
                                                     <CreditCard size={14} />
                                                     Pay Now

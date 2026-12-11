@@ -37,7 +37,7 @@ const RejectRequestModal = ({
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overflow-y-auto">
             <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-slate-100 animate-in fade-in zoom-in-95 duration-150">
                 <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
                     <div className="flex items-center gap-2.5">
@@ -54,7 +54,7 @@ const RejectRequestModal = ({
                     <button
                         type="button"
                         onClick={handleClose}
-                        className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
+                        className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-600 transition"
                     >
                         <X size={18} />
                     </button>
@@ -82,7 +82,7 @@ const RejectRequestModal = ({
                             }`}
                         />
                         {error && (
-                            <p className="text-[11px] text-rose-600 mt-1 font-medium">{error}</p>
+                            <p className="text-xs text-rose-600 mt-1 font-medium">{error}</p>
                         )}
                     </div>
                 </div>

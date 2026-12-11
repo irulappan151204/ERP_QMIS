@@ -81,7 +81,7 @@ const EmployeesList = () => {
             <TableWrap title='Employees List' action={(
                 <>
                     <PrimaryButton onClick={() => setForm({ ...emptyForm })}>Add Employee</PrimaryButton>
-                    <button type='button' onClick={() => setExportOpen(true)} className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md flex items-center gap-2 cursor-pointer'><Download size={16} /> Export</button>
+                    <button type='button' onClick={() => setExportOpen(true)} className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl flex items-center gap-2 cursor-pointer'><Download size={16} /> Export</button>
                 </>
             )}>
                 <DataTable
@@ -93,8 +93,8 @@ const EmployeesList = () => {
                     emptyDescription='Clear one or more filters, or add an employee if you have permission.'
                     renderActions={(employee) => (
                         <>
-                            <NavLink to={`/hr/employee-management/employee-profile/${employee.id}`} className='inline-flex min-h-9 items-center rounded-md border border-[#D9D9D9] px-3 text-xs font-semibold text-[#344054] hover:bg-[#F2F4F7]'>View</NavLink>
-                            <button type='button' className='min-h-9 rounded-md border border-[#515DEF] px-3 text-xs font-semibold text-[#515DEF] hover:bg-[#F1F2FF]' onClick={() => setForm(employee)}>Edit</button>
+                            <NavLink to={`/hr/employee-management/employee-profile/${employee.id}`} className='inline-flex min-h-9 items-center rounded-md border border-[var(--erp-line-strong)] px-3 text-xs font-semibold text-[var(--erp-ink)] hover:bg-slate-50'>View</NavLink>
+                            <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF]' onClick={() => setForm(employee)}>Edit</button>
                             <button
                                 type='button'
                                 className={`min-h-9 rounded-md px-3 text-xs font-semibold ${employee.status === 'Inactive' ? 'border border-[#039855] text-[#027A48] hover:bg-[#ECFDF3]' : 'border border-[#D92D20] text-[#B42318] hover:bg-[#FEF3F2]'}`}
@@ -105,20 +105,20 @@ const EmployeesList = () => {
                         </>
                     )}
                 />
-                <p className='text-sm text-[#515DEF] mt-4'>Showing {filtered.length} of {rows.length} employees</p>
+                <p className='text-sm text-[var(--erp-indigo)] mt-4'>Showing {filtered.length} of {rows.length} employees</p>
             </TableWrap>
             {form && (
                 <Modal title={form.id ? 'Edit Employee' : 'Add Employee'} onClose={() => setForm(null)} wide>
                     <form onSubmit={save} className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                         {['name', 'gender', 'dateOfBirth', 'contact', 'email', 'address', 'designation', 'joiningDate', 'reportingManager', 'role', 'qualification', 'experience', 'emergencyContact', 'grossSalary'].map((key) => (
-                            <label key={key} className='text-sm text-[#808080] capitalize'>{key}
+                            <label key={key} className='text-sm text-slate-600 capitalize'>{key}
                                 <input className={`${inputClass} mt-1`} value={form[key] || ''} onChange={(event) => setForm({ ...form, [key]: event.target.value })} />
                             </label>
                         ))}
                         <Select label='Department' value={form.department} onChange={(event) => setForm({ ...form, department: event.target.value })} options={DEPARTMENTS} allLabel='Select' />
                         <Select label='Category' value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} options={EMPLOYEE_CATEGORIES} allLabel='Select' />
                         <Select label='Status' value={form.status} onChange={(event) => setForm({ ...form, status: event.target.value })} options={EMPLOYEE_STATUSES} allLabel='Select' />
-                        <label className='text-sm text-[#808080]'>Employment Type
+                        <label className='text-sm text-slate-600'>Employment Type
                             <select className={`${inputClass} mt-1`} value={form.employmentType} onChange={(event) => setForm({ ...form, employmentType: event.target.value })}>
                                 <option>Full Time</option><option>Part Time</option>
                             </select>

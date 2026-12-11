@@ -3,13 +3,13 @@ import { Upload } from 'lucide-react'
 import { CLASSES, SECTIONS, SUBJECTS } from '../studyMaterialsData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const textareaClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full min-h-[100px] resize-y'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full min-h-[100px] resize-y'
 
 const getFileType = (fileName) => {
     const extension = fileName.split('.').pop()?.toLowerCase() ?? ''
@@ -48,7 +48,7 @@ const StudyMaterialForm = ({ record, onSubmit, formId = 'study-material-form', r
         <form id={formId} onSubmit={handleSubmit}>
             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 lg:mt-8 mt-2'>
                 <div className='flex flex-col gap-y-2 sm:col-span-2 lg:col-span-3'>
-                    <label htmlFor='title' className='text-base font-medium text-[#1E1E1E]'>Title:</label>
+                    <label htmlFor='title' className='text-sm font-medium text-[var(--erp-ink)]'>Title:</label>
                     <input
                         type='text'
                         id='title'
@@ -61,7 +61,7 @@ const StudyMaterialForm = ({ record, onSubmit, formId = 'study-material-form', r
                     />
                 </div>
                 <div className='flex flex-col gap-y-2 sm:col-span-2 lg:col-span-3'>
-                    <label htmlFor='description' className='text-base font-medium text-[#1E1E1E]'>Description:</label>
+                    <label htmlFor='description' className='text-sm font-medium text-[var(--erp-ink)]'>Description:</label>
                     <textarea
                         id='description'
                         name='description'
@@ -73,7 +73,7 @@ const StudyMaterialForm = ({ record, onSubmit, formId = 'study-material-form', r
                     />
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='subject' className='text-base font-medium text-[#1E1E1E]'>Subject:</label>
+                    <label htmlFor='subject' className='text-sm font-medium text-[var(--erp-ink)]'>Subject:</label>
                     <select
                         id='subject'
                         name='subject'
@@ -89,7 +89,7 @@ const StudyMaterialForm = ({ record, onSubmit, formId = 'study-material-form', r
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='class-name' className='text-base font-medium text-[#1E1E1E]'>Class:</label>
+                    <label htmlFor='class-name' className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
                     <select
                         id='class-name'
                         name='className'
@@ -105,7 +105,7 @@ const StudyMaterialForm = ({ record, onSubmit, formId = 'study-material-form', r
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='section' className='text-base font-medium text-[#1E1E1E]'>Section:</label>
+                    <label htmlFor='section' className='text-sm font-medium text-[var(--erp-ink)]'>Section:</label>
                     <select
                         id='section'
                         name='section'
@@ -122,13 +122,13 @@ const StudyMaterialForm = ({ record, onSubmit, formId = 'study-material-form', r
                 </div>
                 {!readOnly && (
                     <div className='flex flex-col gap-y-2 sm:col-span-2 lg:col-span-3'>
-                        <label htmlFor='upload-document' className='text-base font-medium text-[#1E1E1E]'>Upload File:</label>
+                        <label htmlFor='upload-document' className='text-sm font-medium text-[var(--erp-ink)]'>Upload File:</label>
                         <label
                             htmlFor='upload-document'
-                            className='flex items-center justify-center gap-2 border border-dashed border-[#D9D9D9] rounded-md px-4 py-6 cursor-pointer hover:border-[#515DEF] transition-colors'
+                            className='flex items-center justify-center gap-2 border border-dashed border-[var(--erp-line-strong)] rounded-xl px-4 py-6 cursor-pointer hover:border-[var(--erp-indigo)] transition-colors'
                         >
-                            <Upload size={20} className='text-[#808080]' />
-                            <span className='text-sm text-[#808080]'>
+                            <Upload size={20} className='text-slate-600' />
+                            <span className='text-sm text-slate-600'>
                                 {fileName || 'Choose file (PDF, DOC, PPT, images, video)'}
                             </span>
                             <input

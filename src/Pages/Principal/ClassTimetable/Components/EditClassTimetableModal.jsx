@@ -64,7 +64,7 @@ const EditClassTimetableModal = ({ open, onClose, record, onSaved }) => {
     }
 
     return (
-        <div className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs'>
+        <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs overflow-y-auto'>
             <div className='relative z-10 w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl overflow-hidden'>
                 <div className='flex justify-between items-center px-6 py-4 border-b border-slate-200 bg-slate-50'>
                     <div>
@@ -78,7 +78,7 @@ const EditClassTimetableModal = ({ open, onClose, record, onSaved }) => {
                     <button
                         type='button'
                         onClick={onClose}
-                        className='p-1.5 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer'
+                        className='p-1.5 text-slate-500 hover:text-slate-600 rounded-lg cursor-pointer'
                     >
                         <X size={20} />
                     </button>
@@ -90,7 +90,7 @@ const EditClassTimetableModal = ({ open, onClose, record, onSaved }) => {
                         <button
                             type='button'
                             onClick={handleAddRow}
-                            className='flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-xs rounded-lg transition-colors cursor-pointer'
+                            className='flex items-center gap-1.5 px-3 py-1.5 bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] font-semibold text-xs rounded-lg transition-colors cursor-pointer'
                         >
                             <Plus size={14} />
                             Add Period
@@ -99,7 +99,7 @@ const EditClassTimetableModal = ({ open, onClose, record, onSaved }) => {
 
                     <div className='space-y-3'>
                         {timelines.length === 0 ? (
-                            <p className='text-xs text-slate-400 text-center py-6'>No periods scheduled. Click &quot;Add Period&quot; to configure timetable.</p>
+                            <p className='text-xs text-slate-500 text-center py-6'>No periods scheduled. Click &quot;Add Period&quot; to configure timetable.</p>
                         ) : (
                             timelines.map((row, idx) => (
                                 <div
@@ -107,7 +107,7 @@ const EditClassTimetableModal = ({ open, onClose, record, onSaved }) => {
                                     className='grid grid-cols-1 sm:grid-cols-6 gap-2 p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs items-center'
                                 >
                                     <div>
-                                        <label className='block text-[10px] font-bold text-slate-500 uppercase mb-1'>Day</label>
+                                        <label className='block text-xs font-bold text-slate-500 uppercase mb-1'>Day</label>
                                         <select
                                             value={row.day}
                                             onChange={(e) => handleUpdateRow(idx, 'day', e.target.value)}
@@ -119,7 +119,7 @@ const EditClassTimetableModal = ({ open, onClose, record, onSaved }) => {
                                         </select>
                                     </div>
                                     <div>
-                                        <label className='block text-[10px] font-bold text-slate-500 uppercase mb-1'>Period</label>
+                                        <label className='block text-xs font-bold text-slate-500 uppercase mb-1'>Period</label>
                                         <input
                                             type='text'
                                             value={row.periodNumber || ''}
@@ -129,7 +129,7 @@ const EditClassTimetableModal = ({ open, onClose, record, onSaved }) => {
                                         />
                                     </div>
                                     <div>
-                                        <label className='block text-[10px] font-bold text-slate-500 uppercase mb-1'>Subject</label>
+                                        <label className='block text-xs font-bold text-slate-500 uppercase mb-1'>Subject</label>
                                         <select
                                             value={row.subject}
                                             onChange={(e) => handleUpdateRow(idx, 'subject', e.target.value)}
@@ -141,7 +141,7 @@ const EditClassTimetableModal = ({ open, onClose, record, onSaved }) => {
                                         </select>
                                     </div>
                                     <div>
-                                        <label className='block text-[10px] font-bold text-slate-500 uppercase mb-1'>Teacher</label>
+                                        <label className='block text-xs font-bold text-slate-500 uppercase mb-1'>Teacher</label>
                                         <select
                                             value={row.teacher}
                                             onChange={(e) => handleUpdateRow(idx, 'teacher', e.target.value)}
@@ -154,21 +154,21 @@ const EditClassTimetableModal = ({ open, onClose, record, onSaved }) => {
                                     </div>
                                     <div className='grid grid-cols-2 gap-1'>
                                         <div>
-                                            <label className='block text-[10px] font-bold text-slate-500 uppercase mb-1'>Start</label>
+                                            <label className='block text-xs font-bold text-slate-500 uppercase mb-1'>Start</label>
                                             <input
                                                 type='time'
                                                 value={row.startTime || ''}
                                                 onChange={(e) => handleUpdateRow(idx, 'startTime', e.target.value)}
-                                                className='w-full px-1.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 text-[11px]'
+                                                className='w-full px-1.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 text-xs'
                                             />
                                         </div>
                                         <div>
-                                            <label className='block text-[10px] font-bold text-slate-500 uppercase mb-1'>End</label>
+                                            <label className='block text-xs font-bold text-slate-500 uppercase mb-1'>End</label>
                                             <input
                                                 type='time'
                                                 value={row.endTime || ''}
                                                 onChange={(e) => handleUpdateRow(idx, 'endTime', e.target.value)}
-                                                className='w-full px-1.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 text-[11px]'
+                                                className='w-full px-1.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 text-xs'
                                             />
                                         </div>
                                     </div>
@@ -199,7 +199,7 @@ const EditClassTimetableModal = ({ open, onClose, record, onSaved }) => {
                     <button
                         type='button'
                         onClick={handleSave}
-                        className='flex items-center gap-1.5 px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-colors cursor-pointer'
+                        className='flex items-center gap-1.5 px-5 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-xs transition-colors cursor-pointer'
                     >
                         <Save size={14} />
                         Save Timetable Changes

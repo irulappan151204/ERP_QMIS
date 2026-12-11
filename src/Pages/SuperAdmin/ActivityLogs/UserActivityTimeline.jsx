@@ -284,17 +284,17 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
     const getCategoryIcon = (category) => {
         switch (category) {
             case 'Logins & Sessions':
-                return <LogIn size={15} className="text-blue-600" />
+                return <LogIn size={15} className="text-[var(--erp-indigo)]" />
             case 'Module Navigation':
-                return <Compass size={15} className="text-purple-600" />
+                return <Compass size={15} className="text-[var(--erp-indigo)]" />
             case 'Form Submissions & Edits':
                 return <Edit3 size={15} className="text-amber-600" />
             case 'Records Viewed & Updated':
-                return <Eye size={15} className="text-cyan-600" />
+                return <Eye size={15} className="text-[var(--erp-indigo)]" />
             case 'Tasks & Approvals':
                 return <CheckCircle2 size={15} className="text-emerald-600" />
             case 'File & Document Actions':
-                return <FileText size={15} className="text-indigo-600" />
+                return <FileText size={15} className="text-[var(--erp-indigo)]" />
             default:
                 return <Activity size={15} className="text-slate-600" />
         }
@@ -307,7 +307,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
             case 'Approved':
                 return 'bg-emerald-50 text-emerald-700 border-emerald-200'
             case 'In Progress':
-                return 'bg-blue-50 text-blue-700 border-blue-200'
+                return 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
             case 'Failed':
             case 'Rejected':
                 return 'bg-rose-50 text-rose-700 border-rose-200'
@@ -327,7 +327,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                     <div>
                         <div className="flex items-center gap-2">
                             <h2 className="text-lg font-bold text-slate-900">User Activity Timeline Directory</h2>
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]">
                                 29 Institutional Users
                             </span>
                         </div>
@@ -350,13 +350,13 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                 {/* Filter & Search Bar */}
                 <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row items-center gap-3">
                     <div className="relative flex-1 w-full">
-                        <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                         <input
                             type="text"
                             placeholder="Search by staff name, email, employee ID, role, or department..."
                             value={userSearchTerm}
                             onChange={(e) => setUserSearchTerm(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2.5 text-xs bg-slate-50/60 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:bg-white text-slate-800"
+                            className="w-full pl-10 pr-4 py-2.5 text-xs bg-slate-50/60 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] focus:bg-white text-slate-800"
                         />
                     </div>
 
@@ -368,7 +368,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                                 onClick={() => setSelectedCategoryTab(tab)}
                                 className={`px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                                     selectedCategoryTab === tab
-                                        ? 'bg-blue-600 text-white shadow-xs'
+                                        ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'
                                 }`}
                             >
@@ -381,9 +381,9 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                 {/* User Cards / Table */}
                 <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse">
+                        <table className="w-full text-left border-collapse tabular-nums">
                             <thead>
-                                <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                                <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-bold uppercase tracking-wider text-slate-600">
                                     <th className="px-5 py-3.5">User Identity</th>
                                     <th className="px-5 py-3.5">Role & Department</th>
                                     <th className="px-5 py-3.5">Campus Unit</th>
@@ -395,7 +395,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                             <tbody className="divide-y divide-slate-100 text-xs">
                                 {filteredUsers.length === 0 ? (
                                     <tr>
-                                        <td colSpan={6} className="px-5 py-10 text-center text-slate-400">
+                                        <td colSpan={6} className="px-5 py-10 text-center text-slate-500">
                                             No institutional users found matching your search criteria.
                                         </td>
                                     </tr>
@@ -404,7 +404,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                                         <tr
                                             key={u.id}
                                             onClick={() => setSelectedUserId(u.id)}
-                                            className="hover:bg-blue-50/40 transition cursor-pointer group"
+                                            className="hover:bg-[#EEF2FF]/40 transition cursor-pointer group"
                                         >
                                             <td className="px-5 py-3.5">
                                                 <div className="flex items-center gap-3">
@@ -415,10 +415,10 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                                                         {u.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
                                                     </div>
                                                     <div>
-                                                        <p className="font-bold text-slate-900 group-hover:text-blue-600 transition">
+                                                        <p className="font-bold text-slate-900 group-hover:text-[var(--erp-indigo)] transition">
                                                             {u.name}
                                                         </p>
-                                                        <p className="text-[11px] text-slate-500 font-mono">
+                                                        <p className="text-xs text-slate-500 font-mono">
                                                             {u.email} · #{u.employeeId}
                                                         </p>
                                                     </div>
@@ -426,20 +426,20 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                                             </td>
                                             <td className="px-5 py-3.5">
                                                 <p className="font-semibold text-slate-800">{u.roleLabel}</p>
-                                                <p className="text-[11px] text-slate-500">{u.department}</p>
+                                                <p className="text-xs text-slate-500">{u.department}</p>
                                             </td>
                                             <td className="px-5 py-3.5 text-slate-600 font-medium">
                                                 {u.campus || 'Central Headquarters'}
                                             </td>
                                             <td className="px-5 py-3.5">
                                                 <div className="flex items-center gap-1.5 text-slate-700">
-                                                    <Clock size={13} className="text-slate-400" />
+                                                    <Clock size={13} className="text-slate-500" />
                                                     <span>Today, 08:30 AM</span>
                                                 </div>
-                                                <span className="text-[10px] text-slate-400">Chrome · Win 11</span>
+                                                <span className="text-xs text-slate-500">Chrome · Win 11</span>
                                             </td>
                                             <td className="px-5 py-3.5">
-                                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                                     <span className="size-1.5 rounded-full bg-emerald-500"></span> Active
                                                 </span>
                                             </td>
@@ -450,7 +450,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                                                         e.stopPropagation()
                                                         setSelectedUserId(u.id)
                                                     }}
-                                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-blue-600 hover:bg-blue-50 font-bold text-xs shadow-2xs transition"
+                                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[var(--erp-indigo)] hover:bg-[#EEF2FF] font-bold text-xs shadow-2xs transition"
                                                 >
                                                     View Timeline <ChevronRight size={14} />
                                                 </button>
@@ -479,7 +479,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                         onClick={() => setSelectedUserId(null)}
                         className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition cursor-pointer shadow-2xs"
                     >
-                        <ArrowLeft size={16} className="text-blue-600" /> Back to User Directory
+                        <ArrowLeft size={16} className="text-[var(--erp-indigo)]" /> Back to User Directory
                     </button>
 
                     <div className="flex items-center gap-2">
@@ -490,7 +490,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                             <button
                                 type="button"
                                 onClick={onClose}
-                                className="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer"
+                                className="p-2 text-slate-500 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer"
                                 title="Close"
                             >
                                 <X size={18} />
@@ -511,7 +511,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                         <div>
                             <div className="flex items-center gap-2.5">
                                 <h1 className="text-xl font-bold text-slate-900">{selectedUser.name}</h1>
-                                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]">
                                     {selectedUser.roleLabel}
                                 </span>
                             </div>
@@ -523,13 +523,13 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
 
                     <div className="flex items-center gap-3">
                         <div className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-left">
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                            <span className="text-xs uppercase font-bold text-slate-500 block tracking-wider">
                                 Total Logged Events
                             </span>
                             <span className="text-base font-bold text-slate-900">{rawEvents.length} Actions</span>
                         </div>
                         <div className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-left">
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                            <span className="text-xs uppercase font-bold text-slate-500 block tracking-wider">
                                 Client Session
                             </span>
                             <span className="text-xs font-bold text-emerald-700 flex items-center gap-1.5 mt-0.5">
@@ -547,7 +547,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                     <div>
                         <label className="block text-slate-600 font-semibold mb-1">Search Events</label>
                         <div className="relative">
-                            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                             <input
                                 type="text"
                                 placeholder="Action, target, module..."
@@ -610,7 +610,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                                 setDateFrom('')
                                 setDateTo('')
                             }}
-                            className="text-blue-600 hover:text-blue-800 font-semibold cursor-pointer"
+                            className="text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] font-semibold cursor-pointer"
                         >
                             Reset Filters
                         </button>
@@ -621,18 +621,18 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
             {/* Interactive Timeline Feed */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6">
                 {filteredEvents.length === 0 ? (
-                    <div className="py-12 text-center text-slate-400">
+                    <div className="py-12 text-center text-slate-500">
                         <Clock size={36} className="mx-auto text-slate-300 mb-2" />
                         <p className="font-semibold text-slate-600">No activity events found for the selected filters.</p>
-                        <p className="text-xs text-slate-400 mt-1">Try resetting the date range or action type filter.</p>
+                        <p className="text-xs text-slate-500 mt-1">Try resetting the date range or action type filter.</p>
                     </div>
                 ) : (
                     <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-200">
                         {filteredEvents.map((ev) => (
                             <div key={ev.id} className="relative group">
                                 {/* Connector Dot */}
-                                <div className="absolute -left-6 sm:-left-8 top-1.5 size-6 rounded-full bg-white border-2 border-slate-300 group-hover:border-blue-500 flex items-center justify-center transition shadow-2xs">
-                                    <div className="size-2 rounded-full bg-slate-400 group-hover:bg-blue-600 transition" />
+                                <div className="absolute -left-6 sm:-left-8 top-1.5 size-6 rounded-full bg-white border-2 border-slate-300 group-hover:border-[var(--erp-indigo)] flex items-center justify-center transition shadow-2xs">
+                                    <div className="size-2 rounded-full bg-slate-400 group-hover:bg-[var(--erp-indigo)] transition" />
                                 </div>
 
                                 {/* Event Card */}
@@ -645,15 +645,15 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                                             <h4 className="font-bold text-slate-900 text-xs sm:text-sm">
                                                 {ev.title}
                                             </h4>
-                                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+                                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
                                                 {ev.module}
                                             </span>
                                         </div>
 
-                                        <div className="flex items-center gap-2 text-[11px] text-slate-500 shrink-0">
-                                            <Clock size={12} className="text-slate-400" />
+                                        <div className="flex items-center gap-2 text-xs text-slate-500 shrink-0">
+                                            <Clock size={12} className="text-slate-500" />
                                             <span className="font-medium text-slate-700">{ev.timestamp}</span>
-                                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getStatusBadge(ev.status)}`}>
+                                            <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${getStatusBadge(ev.status)}`}>
                                                 {ev.status}
                                             </span>
                                         </div>
@@ -664,20 +664,20 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                                     </p>
 
                                     {/* Event Details Grid */}
-                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 border-t border-slate-100 text-xs text-slate-500">
                                         <span className="flex items-center gap-1">
-                                            <Laptop size={12} className="text-slate-400" /> {ev.device}
+                                            <Laptop size={12} className="text-slate-500" /> {ev.device}
                                         </span>
                                         <span className="flex items-center gap-1">
-                                            <Globe size={12} className="text-slate-400" /> {ev.ip}
+                                            <Globe size={12} className="text-slate-500" /> {ev.ip}
                                         </span>
                                         {ev.sessionDuration && ev.sessionDuration !== '—' && (
                                             <span className="flex items-center gap-1 text-slate-700 font-medium">
-                                                <Clock size={12} className="text-blue-500" /> Duration: {ev.sessionDuration}
+                                                <Clock size={12} className="text-[var(--erp-indigo)]" /> Duration: {ev.sessionDuration}
                                             </span>
                                         )}
                                         {ev.target && (
-                                            <span className="font-mono text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded text-[10px]">
+                                            <span className="font-mono text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded text-xs">
                                                 ref: {ev.target}
                                             </span>
                                         )}
@@ -687,7 +687,7 @@ export default function UserActivityTimeline({ initialUserId = null, onClose = n
                                     {ev.details && Object.keys(ev.details).length > 0 && (
                                         <div className="flex flex-wrap gap-2 pt-1">
                                             {Object.entries(ev.details).map(([k, v]) => (
-                                                <span key={k} className="text-[10px] text-slate-600 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded font-mono">
+                                                <span key={k} className="text-xs text-slate-600 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded font-mono">
                                                     <strong>{k}:</strong> {String(v)}
                                                 </span>
                                             ))}

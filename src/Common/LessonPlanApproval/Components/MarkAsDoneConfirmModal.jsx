@@ -31,8 +31,8 @@ const MarkAsDoneConfirmModal = ({ open, plan, onCancel, onConfirm }) => {
             )}
         >
                     <div>
-                        <label htmlFor='completion-remarks' className='block text-sm font-medium text-[#1E1E1E] mb-2'>
-                            Remarks <span className='text-[#808080] font-normal'>(optional)</span>
+                        <label htmlFor='completion-remarks' className='block text-sm font-medium text-[var(--erp-ink)] mb-2'>
+                            Remarks <span className='text-slate-600 font-normal'>(optional)</span>
                         </label>
                         <textarea
                             id='completion-remarks'
@@ -40,7 +40,7 @@ const MarkAsDoneConfirmModal = ({ open, plan, onCancel, onConfirm }) => {
                             onChange={(e) => setRemarks(e.target.value)}
                             rows={3}
                             placeholder='Add a note about how this went…'
-                            className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-2 focus:outline-none focus:border-[#515DEF] resize-none'
+                            className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--erp-indigo)] resize-none'
                         />
                     </div>
         </Dialog>

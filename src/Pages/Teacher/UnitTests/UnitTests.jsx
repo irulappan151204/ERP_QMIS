@@ -139,11 +139,11 @@ const UnitTests = () => {
                         <div className='flex items-center gap-2'>
                             <h2 className='text-xl font-bold text-slate-800'>CA / PCA Assessment Management</h2>
                             {isTeacher ? (
-                                <span className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200'>
+                                <span className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                     Teacher Scope: Mathematics (Anita Verma)
                                 </span>
                             ) : (
-                                <span className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200'>
+                                <span className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                     Institution Oversight: All Academic Wings
                                 </span>
                             )}
@@ -156,7 +156,7 @@ const UnitTests = () => {
                     <div className='flex items-center gap-2'>
                         <NavLink
                             to={`${ROUTE_BASE}/add`}
-                            className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                            className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                         >
                             <Plus size={16} />
                             Create CA / PCA Test
@@ -166,12 +166,12 @@ const UnitTests = () => {
             </div>
 
             {/* Filter Bar */}
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
                     <button
                         type='button'
                         onClick={clearFilters}
-                        className='bg-[#515DEF] text-white uppercase text-sm px-6 py-1.5 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-1.5 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'
                     >
                         Clear Filters
                     </button>
@@ -181,23 +181,23 @@ const UnitTests = () => {
                 </div>
                 <div className='grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='search' className='text-base font-medium text-[#808080]'>Search</label>
+                        <label htmlFor='search' className='text-sm font-medium text-slate-600'>Search</label>
                         <input
                             type='text'
                             id='search'
                             value={filters.search}
                             onChange={(event) => updateFilter('search', event.target.value)}
                             placeholder='Entry ID, title, teacher...'
-                            className='text-sm font-normal text-slate-700 border border-[#D9D9D9] rounded-md px-3 py-2 w-full focus:outline-[#515DEF]'
+                            className='text-sm font-normal text-slate-700 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 w-full focus:outline-[var(--erp-indigo)]'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='subject-filter' className='text-base font-medium text-[#808080]'>Subject</label>
+                        <label htmlFor='subject-filter' className='text-sm font-medium text-slate-600'>Subject</label>
                         <select
                             id='subject-filter'
                             value={filters.subject}
                             onChange={(event) => updateFilter('subject', event.target.value)}
-                            className='text-sm font-normal text-slate-700 border border-[#D9D9D9] rounded-md px-3 py-2 w-full focus:outline-[#515DEF]'
+                            className='text-sm font-normal text-slate-700 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 w-full focus:outline-[var(--erp-indigo)]'
                         >
                             <option value=''>All Subjects</option>
                             {SUBJECTS.map((subject) => (
@@ -206,12 +206,12 @@ const UnitTests = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='class-filter' className='text-base font-medium text-[#808080]'>Class</label>
+                        <label htmlFor='class-filter' className='text-sm font-medium text-slate-600'>Class</label>
                         <select
                             id='class-filter'
                             value={filters.className}
                             onChange={(event) => updateFilter('className', event.target.value)}
-                            className='text-sm font-normal text-slate-700 border border-[#D9D9D9] rounded-md px-3 py-2 w-full focus:outline-[#515DEF]'
+                            className='text-sm font-normal text-slate-700 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 w-full focus:outline-[var(--erp-indigo)]'
                         >
                             <option value=''>All Classes</option>
                             {CLASSES.map((item) => (
@@ -220,12 +220,12 @@ const UnitTests = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='section-filter' className='text-base font-medium text-[#808080]'>Section</label>
+                        <label htmlFor='section-filter' className='text-sm font-medium text-slate-600'>Section</label>
                         <select
                             id='section-filter'
                             value={filters.section}
                             onChange={(event) => updateFilter('section', event.target.value)}
-                            className='text-sm font-normal text-slate-700 border border-[#D9D9D9] rounded-md px-3 py-2 w-full focus:outline-[#515DEF]'
+                            className='text-sm font-normal text-slate-700 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 w-full focus:outline-[var(--erp-indigo)]'
                         >
                             <option value=''>All Sections</option>
                             {SECTIONS.map((item) => (
@@ -237,10 +237,10 @@ const UnitTests = () => {
             </div>
 
             {/* List Table */}
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
                     <div>
-                        <h2 className='text-xl font-medium text-black'>CA / PCA Assessment List</h2>
+                        <h2 className='text-xl font-medium text-[var(--erp-ink)]'>CA / PCA Assessment List</h2>
                         <p className='text-xs text-slate-500 mt-0.5'>
                             {isTeacher
                                 ? 'Showing assessments allotted to your teaching profile'
@@ -252,7 +252,7 @@ const UnitTests = () => {
                         <button
                             type='button'
                             onClick={() => setExportModal(true)}
-                            className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                            className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                         >
                             <Download size={16} />
                             Export
@@ -261,33 +261,33 @@ const UnitTests = () => {
                 </div>
 
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left rtl:text-right'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Entry ID & Type</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Subject & Faculty</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Class & Sec</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Assessment Title</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Test Date</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Marks / Time</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Marks Status</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase text-center rounded-e-lg'>Actions</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Entry ID & Type</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Subject & Faculty</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Class & Sec</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Assessment Title</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Test Date</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Marks / Time</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Marks Status</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase text-center rounded-e-lg'>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             {filteredItems.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className='text-center py-8 text-slate-400'>
+                                    <td colSpan={8} className='text-center py-8 text-slate-500'>
                                         No CA / PCA assessments found for current filter criteria.
                                     </td>
                                 </tr>
                             ) : (
                                 filteredItems.slice(0, entriesPerPage).map((record) => (
-                                    <tr key={record.id} className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                                    <tr key={record.id} className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50'>
                                         <td className='px-3 py-4 font-semibold text-slate-800 rounded-s-lg whitespace-nowrap'>
                                             {record.entryId}
                                             <span className={`block text-xs font-bold ${
-                                                record.type === 'PCA' ? 'text-purple-600' : 'text-blue-600'
+                                                record.type === 'PCA' ? 'text-[var(--erp-indigo)]' : 'text-[var(--erp-indigo)]'
                                             }`}>
                                                 {record.type || 'CA'}
                                             </span>
@@ -301,12 +301,12 @@ const UnitTests = () => {
                                         </td>
                                         <td className='px-3 py-4 max-w-xs'>
                                             <span className='font-medium text-slate-900 block line-clamp-1'>{record.title}</span>
-                                            <span className='text-xs text-slate-400 line-clamp-1'>{record.description}</span>
+                                            <span className='text-xs text-slate-500 line-clamp-1'>{record.description}</span>
                                         </td>
                                         <td className='px-3 py-4 whitespace-nowrap'>{formatTestDate(record.testDate)}</td>
                                         <td className='px-3 py-4 whitespace-nowrap'>
                                             <span className='font-bold text-slate-800 block'>{record.totalMarks} Marks</span>
-                                            <span className='text-xs text-slate-400'>{record.duration} mins</span>
+                                            <span className='text-xs text-slate-500'>{record.duration} mins</span>
                                         </td>
                                         <td className='px-3 py-4 whitespace-nowrap'>
                                             {record.marksEntered ? (
@@ -325,7 +325,7 @@ const UnitTests = () => {
                                                 <button
                                                     type='button'
                                                     onClick={() => handleOpenMarkEntry(record)}
-                                                    className='inline-flex items-center gap-1 text-xs font-bold text-[#515DEF] bg-indigo-50 hover:bg-[#515DEF] hover:text-white px-2.5 py-1 rounded-lg border border-indigo-200 transition-all'
+                                                    className='inline-flex items-center gap-1 text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] hover:bg-[var(--erp-indigo)] hover:text-white px-2.5 py-1 rounded-lg border border-[#C7D2FE] transition-colors'
                                                 >
                                                     <ClipboardPen size={12} />
                                                     Enter Marks
@@ -333,10 +333,10 @@ const UnitTests = () => {
                                             )}
                                         </td>
                                         <td className='px-3 py-4 text-center rounded-e-lg whitespace-nowrap'>
-                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-black' />}>
+                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-[var(--erp-ink)]' />}>
                                                 <NavLink
                                                     to={`${ROUTE_BASE}/view/${record.id}`}
-                                                    className='flex items-center gap-2 w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer text-xs'
+                                                    className='flex items-center gap-2 w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer text-xs'
                                                 >
                                                     <Eye size={13} />
                                                     View Details
@@ -344,7 +344,7 @@ const UnitTests = () => {
                                                 <button
                                                     type='button'
                                                     onClick={() => handleOpenMarkEntry(record)}
-                                                    className='flex items-center gap-2 w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer text-xs font-semibold text-[#515DEF]'
+                                                    className='flex items-center gap-2 w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer text-xs font-semibold text-[var(--erp-indigo)]'
                                                 >
                                                     <ClipboardPen size={13} />
                                                     {record.marksEntered ? 'Edit Marks & Grades' : 'Enter Marks / Grades'}
@@ -352,7 +352,7 @@ const UnitTests = () => {
                                                 <button
                                                     type='button'
                                                     onClick={() => setEditRequestModal(true)}
-                                                    className='flex items-center gap-2 w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer text-xs'
+                                                    className='flex items-center gap-2 w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer text-xs'
                                                 >
                                                     <Edit2 size={13} />
                                                     Edit Schedule
@@ -379,17 +379,17 @@ const UnitTests = () => {
 
             {/* Pagination */}
             <div className='flex justify-between items-center px-4 mt-4'>
-                <p className='text-sm font-medium text-[#515DEF]'>
+                <p className='text-sm font-medium text-[var(--erp-indigo)]'>
                     Showing 1 to {Math.min(filteredItems.length, entriesPerPage)} of {filteredItems.length} entries
                 </p>
                 <div className='flex justify-center gap-x-2 flex-wrap'>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer'>
                         <ChevronLeft size={16} />
                     </button>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-[#515DEF] text-white border border-[#515DEF] rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-[var(--erp-indigo)] text-white border border-[var(--erp-indigo)] rounded-full cursor-pointer'>
                         1
                     </button>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer'>
                         <ChevronRight size={16} />
                     </button>
                 </div>
@@ -397,11 +397,11 @@ const UnitTests = () => {
 
             {/* ENTER MARKS / GRADES MODAL */}
             {markEntryModalTest && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <div className='flex items-center gap-2'>
-                                <ClipboardPen className='text-[#515DEF]' size={22} />
+                                <ClipboardPen className='text-[var(--erp-indigo)]' size={22} />
                                 <div>
                                     <h3 className='text-lg font-bold text-slate-800'>Enter Assessment Marks & Grades</h3>
                                     <p className='text-xs text-slate-500'>
@@ -412,7 +412,7 @@ const UnitTests = () => {
                             <button
                                 type='button'
                                 onClick={() => setMarkEntryModalTest(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+                                className='p-1 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-600'
                             >
                                 <X size={20} />
                             </button>
@@ -420,7 +420,7 @@ const UnitTests = () => {
 
                         <form onSubmit={handleSaveMarks} className='space-y-4'>
                             <div className='overflow-x-auto'>
-                                <table className='w-full text-xs text-left'>
+                                <table className='w-full text-xs text-left tabular-nums'>
                                     <thead className='bg-slate-50 border-b border-slate-200 text-slate-600 uppercase font-semibold'>
                                         <tr>
                                             <th className='px-3 py-2.5'>Roll & Student Name</th>
@@ -441,7 +441,7 @@ const UnitTests = () => {
                                                 <tr key={student.studentId} className='hover:bg-slate-50/50'>
                                                     <td className='px-3 py-3 font-medium text-slate-800'>
                                                         <span className='font-bold block'>{student.name}</span>
-                                                        <span className='text-slate-400'>{student.roll}</span>
+                                                        <span className='text-slate-500'>{student.roll}</span>
                                                     </td>
                                                     <td className='px-3 py-3 text-slate-600 font-semibold'>
                                                         {total}
@@ -455,7 +455,7 @@ const UnitTests = () => {
                                                             required
                                                             value={student.marks}
                                                             onChange={(e) => handleScoreChange(student.studentId, e.target.value)}
-                                                            className='w-24 px-2.5 py-1.5 text-sm font-semibold border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                                            className='w-24 px-2.5 py-1.5 text-sm font-semibold border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                                             placeholder='0 - 50'
                                                         />
                                                     </td>
@@ -467,7 +467,7 @@ const UnitTests = () => {
                                                             grade === 'A+' || grade === 'A'
                                                                 ? 'bg-emerald-100 text-emerald-800'
                                                                 : grade === 'B+' || grade === 'B'
-                                                                ? 'bg-blue-100 text-blue-800'
+                                                                ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                                 : grade === 'C'
                                                                 ? 'bg-amber-100 text-amber-800'
                                                                 : 'bg-rose-100 text-rose-800'
@@ -483,7 +483,7 @@ const UnitTests = () => {
                             </div>
 
                             <div className='flex justify-between items-center pt-3 border-t'>
-                                <span className='text-xs text-slate-400'>
+                                <span className='text-xs text-slate-500'>
                                     Grades are automatically determined by institutional percentage scale.
                                 </span>
                                 <div className='flex items-center gap-2'>
@@ -496,7 +496,7 @@ const UnitTests = () => {
                                     </button>
                                     <button
                                         type='submit'
-                                        className='px-4 py-2 bg-[#515DEF] hover:bg-[#434ecb] text-white rounded-lg text-sm font-semibold shadow-sm'
+                                        className='px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg text-sm font-semibold shadow-sm'
                                     >
                                         Save Marks & Calculate Grades
                                     </button>

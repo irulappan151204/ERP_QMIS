@@ -137,6 +137,19 @@ const FileRoomReportsActivity = () => {
         })
     }, [files, selectedDept, selectedCat, fromDate, toDate, searchQuery])
 
+    const downloadCsvBlob = (headers, rows, baseName) => {
+        const fromStr = fromDate || 'Start'
+        const toStr = toDate || 'Current'
+        const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n')
+        const encodedUri = encodeURI(csvContent)
+        const link = document.createElement('a')
+        link.setAttribute('href', encodedUri)
+        link.setAttribute('download', `${baseName}_${fromStr}_${toStr}.csv`)
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+    }
+
     // CSV Download
     const exportCSV = () => {
         if (activeTab === 'ACTIVITY') {
@@ -173,19 +186,6 @@ const FileRoomReportsActivity = () => {
         }
     }
 
-    const downloadCsvBlob = (headers, rows, baseName) => {
-        const fromStr = fromDate || 'Start'
-        const toStr = toDate || 'Current'
-        const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n')
-        const encodedUri = encodeURI(csvContent)
-        const link = document.createElement('a')
-        link.setAttribute('href', encodedUri)
-        link.setAttribute('download', `${baseName}_${fromStr}_${toStr}.csv`)
-        document.body.appendChild(link)
-        link.click()
-        document.body.removeChild(link)
-    }
-
     const triggerPrint = () => {
         window.print()
     }
@@ -201,10 +201,10 @@ const FileRoomReportsActivity = () => {
                     <div className='font-mono text-xs font-bold text-slate-900'>
                         {row.timestamp ? new Date(row.timestamp).toLocaleDateString() : 'N/A'}
                     </div>
-                    <div className='text-[10px] text-slate-400 font-mono'>
+                    <div className='text-xs text-slate-500 font-mono'>
                         {row.timestamp ? new Date(row.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}
                     </div>
-                    <div className='text-[11px] text-slate-600 font-semibold mt-0.5'>{row.actor}</div>
+                    <div className='text-xs text-slate-600 font-semibold mt-0.5'>{row.actor}</div>
                 </div>
             ),
         },
@@ -214,12 +214,12 @@ const FileRoomReportsActivity = () => {
             required: true,
             render: (row) => {
                 let badgeClass = 'bg-slate-100 text-slate-800'
-                if (row.action.includes('REGISTERED')) badgeClass = 'bg-teal-100 text-teal-800 border border-teal-200'
-                else if (row.action.includes('CHECKOUT')) badgeClass = 'bg-blue-100 text-blue-800 border border-blue-200'
+                if (row.action.includes('REGISTERED')) badgeClass = 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
+                else if (row.action.includes('CHECKOUT')) badgeClass = 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                 else if (row.action.includes('RETURNED')) badgeClass = 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                 else if (row.action.includes('RENAMED')) badgeClass = 'bg-amber-100 text-amber-800 border border-amber-200'
                 else if (row.action.includes('DISPOSAL')) badgeClass = 'bg-rose-100 text-rose-800 border border-rose-200'
-                else if (row.action.includes('REQUISITION')) badgeClass = 'bg-purple-100 text-purple-800 border border-purple-200'
+                else if (row.action.includes('REQUISITION')) badgeClass = 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
 
                 return (
                     <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeClass}`}>
@@ -235,7 +235,7 @@ const FileRoomReportsActivity = () => {
             render: (row) => (
                 <div className='max-w-md'>
                     <div className='font-bold text-slate-900 text-xs'>{row.fileName}</div>
-                    <div className='text-[11px] text-slate-500 font-mono mt-0.5'>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>
                         {row.fileRefNo} · Dept: <span className='text-slate-800 font-sans font-semibold'>{row.department}</span>
                     </div>
                 </div>
@@ -264,7 +264,7 @@ const FileRoomReportsActivity = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.fileName}</div>
-                    <div className='text-[11px] text-slate-500'>{row.category}</div>
+                    <div className='text-xs text-slate-500'>{row.category}</div>
                 </div>
             ),
         },
@@ -294,7 +294,7 @@ const FileRoomReportsActivity = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Activity className='w-4 h-4' />
                             Central File Room Auditing &amp; Telemetry
                         </div>
@@ -339,27 +339,27 @@ const FileRoomReportsActivity = () => {
                 <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs'>
                     <span className='text-xs font-medium text-slate-500 uppercase tracking-wider block'>Cataloged Dossiers</span>
                     <span className='text-2xl font-black text-slate-900 mt-1 block'>{stats?.totalFiles ?? files.length}</span>
-                    <span className='text-[11px] text-slate-400 mt-0.5 block'>In Master Inventory</span>
+                    <span className='text-xs text-slate-500 mt-0.5 block'>In Master Inventory</span>
                 </div>
                 <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs'>
                     <span className='text-xs font-medium text-slate-500 uppercase tracking-wider block'>Available in Archive</span>
-                    <span className='text-2xl font-black text-teal-600 mt-1 block'>{stats?.availableFiles ?? 0}</span>
-                    <span className='text-[11px] text-teal-600 font-medium mt-0.5 block'>Ready for issue</span>
+                    <span className='text-2xl font-black text-[var(--erp-indigo)] mt-1 block'>{stats?.availableFiles ?? 0}</span>
+                    <span className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5 block'>Ready for issue</span>
                 </div>
                 <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs'>
                     <span className='text-xs font-medium text-slate-500 uppercase tracking-wider block'>Active Issued Loans</span>
-                    <span className='text-2xl font-black text-blue-600 mt-1 block'>{stats?.checkedOutFiles ?? 0}</span>
-                    <span className='text-[11px] text-blue-600 font-medium mt-0.5 block'>Under circulation</span>
+                    <span className='text-2xl font-black text-[var(--erp-indigo)] mt-1 block'>{stats?.checkedOutFiles ?? 0}</span>
+                    <span className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5 block'>Under circulation</span>
                 </div>
                 <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs'>
                     <span className='text-xs font-medium text-slate-500 uppercase tracking-wider block'>Overdue Borrows</span>
                     <span className='text-2xl font-black text-rose-600 mt-1 block'>{stats?.overdueCount ?? 0}</span>
-                    <span className='text-[11px] text-rose-600 font-medium mt-0.5 block'>Action required</span>
+                    <span className='text-xs text-rose-600 font-medium mt-0.5 block'>Action required</span>
                 </div>
                 <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs'>
                     <span className='text-xs font-medium text-slate-500 uppercase tracking-wider block'>Disposed / Destroyed</span>
-                    <span className='text-2xl font-black text-purple-700 mt-1 block'>{stats?.totalDisposals ?? disposals.length}</span>
-                    <span className='text-[11px] text-purple-700 font-medium mt-0.5 block'>Board authorized</span>
+                    <span className='text-2xl font-black text-[var(--erp-indigo)] mt-1 block'>{stats?.totalDisposals ?? disposals.length}</span>
+                    <span className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5 block'>Board authorized</span>
                 </div>
             </div>
 
@@ -392,13 +392,13 @@ const FileRoomReportsActivity = () => {
                     </div>
 
                     <form onSubmit={handleSearchSubmit} className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search file, actor, details...'
-                            className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </form>
                 </div>
@@ -406,7 +406,7 @@ const FileRoomReportsActivity = () => {
                 {/* Filter Controls */}
                 <div className='flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100'>
                     <div className='flex items-center gap-1.5 text-xs text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200'>
-                        <Calendar className='w-3.5 h-3.5 text-teal-600' />
+                        <Calendar className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                         <span className='font-semibold text-slate-500'>Date:</span>
                         <input
                             type='date'
@@ -414,7 +414,7 @@ const FileRoomReportsActivity = () => {
                             onChange={(e) => setFromDate(e.target.value)}
                             className='px-1.5 py-0.5 text-xs rounded border border-slate-200 bg-white font-mono'
                         />
-                        <span className='text-slate-400'>to</span>
+                        <span className='text-slate-500'>to</span>
                         <input
                             type='date'
                             value={toDate}
@@ -428,7 +428,7 @@ const FileRoomReportsActivity = () => {
                         <select
                             value={selectedDept}
                             onChange={(e) => setSelectedDept(e.target.value)}
-                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             {DEPARTMENTS.map((d) => (
                                 <option key={d} value={d}>{d === 'ALL' ? 'All Departments' : d}</option>
@@ -442,7 +442,7 @@ const FileRoomReportsActivity = () => {
                             <select
                                 value={selectedAction}
                                 onChange={(e) => setSelectedAction(e.target.value)}
-                                className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                                className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             >
                                 {ACTION_TYPES.map((a) => (
                                     <option key={a} value={a}>{a === 'ALL' ? 'All Activity Types' : a}</option>
@@ -455,7 +455,7 @@ const FileRoomReportsActivity = () => {
                             <select
                                 value={selectedCat}
                                 onChange={(e) => setSelectedCat(e.target.value)}
-                                className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500 max-w-[200px] truncate'
+                                className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] max-w-[200px] truncate'
                             >
                                 {CATEGORIES.map((c) => (
                                     <option key={c} value={c}>{c === 'ALL' ? 'All Categories' : c}</option>

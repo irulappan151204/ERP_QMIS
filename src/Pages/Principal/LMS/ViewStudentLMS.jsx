@@ -102,58 +102,58 @@ const ViewStudentLMS = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/principal/lms/student-lms')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
                     <img
                         src={student.profileImage || mo_user}
                         alt=""
-                        className='w-20 h-20 rounded-full object-cover ring-2 ring-indigo-100'
+                        className='w-20 h-20 rounded-full object-cover ring-2 ring-[#C7D2FE]'
                     />
                     <div>
-                        <h1 className='text-2xl font-semibold text-black'>{student.studentName}</h1>
-                        <p className='text-sm text-[#667085] mt-1'>
-                            <span className='font-medium text-[#1E1E1E]'>Student ID: {student.studentId}</span>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{student.studentName}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>
+                            <span className='font-medium text-[var(--erp-ink)]'>Student ID: {student.studentId}</span>
                             {' · '}
-                            <span className='text-[#808080]'>{student.class} · {student.section}</span>
+                            <span className='text-slate-600'>{student.class} · {student.section}</span>
                         </p>
                     </div>
                 </div>
             </div>
 
             {SUBJECT_HOMEWORK.map((subjectBlock) => (
-                <div key={subjectBlock.subject} className='bg-white rounded-2xl shadow-md p-4'>
-                    <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6 pb-4 border-b border-[#EEF0F6]'>
-                        <h2 className='text-xl font-semibold text-[#0C1E5B]'>{subjectBlock.subject}</h2>
-                        <p className='text-sm text-[#808080]'>
-                            Subject Teacher: <span className='font-medium text-[#1E1E1E]'>{subjectBlock.teacherName}</span>
+                <div key={subjectBlock.subject} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                    <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6 pb-4 border-b border-[var(--erp-line)]'>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>{subjectBlock.subject}</h2>
+                        <p className='text-sm text-slate-600'>
+                            Subject Teacher: <span className='font-medium text-[var(--erp-ink)]'>{subjectBlock.teacherName}</span>
                         </p>
                     </div>
 
                     <div className="relative overflow-x-auto">
-                        <table className="w-full text-sm text-left rtl:text-right">
-                            <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                        <table className="w-full text-sm text-left rtl:text-right tabular-nums">
+                            <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                                 <tr>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg">Homework Title</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Given By</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Given Date</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Uploaded Date</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg">Uploaded Documents</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg">Homework Title</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Given By</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Given Date</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Uploaded Date</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg">Uploaded Documents</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {subjectBlock.homework.map((item) => (
                                     <tr
                                         key={item.title}
-                                        className="border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7]"
+                                        className="border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50"
                                     >
-                                        <td className="px-2 py-4 font-medium text-[#1E1E1E] rounded-s-lg">{item.title}</td>
+                                        <td className="px-2 py-4 font-medium text-[var(--erp-ink)] rounded-s-lg">{item.title}</td>
                                         <td className="px-2 py-4">{subjectBlock.teacherName}</td>
                                         <td className="px-2 py-4">{item.givenDate}</td>
                                         <td className="px-2 py-4">{item.uploadedDate}</td>
@@ -163,23 +163,23 @@ const ViewStudentLMS = () => {
                                                     {item.documents.map((doc) => (
                                                         <div
                                                             key={doc.name}
-                                                            className='flex items-center justify-between gap-3 rounded-lg border border-[#E8ECF4] bg-[#FAFBFD] px-3 py-2'
+                                                            className='flex items-center justify-between gap-3 rounded-lg border border-[#C7D2FE] bg-[var(--erp-canvas)] px-3 py-2'
                                                         >
                                                             <span className='flex items-center gap-2 min-w-0'>
                                                                 <DocumentIcon type={doc.type} />
-                                                                <span className='text-sm font-normal text-[#515DEF] truncate'>{doc.name}</span>
+                                                                <span className='text-sm font-normal text-[var(--erp-indigo)] truncate'>{doc.name}</span>
                                                             </span>
                                                             <span className='flex items-center gap-1 shrink-0'>
                                                                 <button
                                                                     type='button'
-                                                                    className='p-1.5 rounded-md text-[#515DEF] hover:bg-[#515DEF]/10 cursor-pointer'
+                                                                    className='p-1.5 rounded-md text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)]/10 cursor-pointer'
                                                                     title='View'
                                                                 >
                                                                     <Eye size={16} />
                                                                 </button>
                                                                 <button
                                                                     type='button'
-                                                                    className='p-1.5 rounded-md text-[#515DEF] hover:bg-[#515DEF]/10 cursor-pointer'
+                                                                    className='p-1.5 rounded-md text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)]/10 cursor-pointer'
                                                                     title='Download'
                                                                 >
                                                                     <Download size={16} />
@@ -189,7 +189,7 @@ const ViewStudentLMS = () => {
                                                     ))}
                                                 </div>
                                             ) : (
-                                                <span className='text-sm text-[#808080]'>Not uploaded yet</span>
+                                                <span className='text-sm text-slate-600'>Not uploaded yet</span>
                                             )}
                                         </td>
                                     </tr>

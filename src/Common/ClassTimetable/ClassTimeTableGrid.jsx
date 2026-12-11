@@ -45,15 +45,15 @@ const DEFAULT_SCHEDULE = {
 
 const DEFAULT_SUBJECT_COLORS = {
     English: 'bg-rose-50 text-rose-700',
-    Mathematics: 'bg-blue-50 text-blue-700',
-    Science: 'bg-purple-50 text-purple-700',
+    Mathematics: 'bg-[#EEF2FF] text-[var(--erp-indigo)]',
+    Science: 'bg-[#EEF2FF] text-[var(--erp-indigo)]',
     'Social Science': 'bg-amber-50 text-amber-700',
     Hindi: 'bg-orange-50 text-orange-700',
-    Computer: 'bg-sky-50 text-sky-700',
+    Computer: 'bg-[#EEF2FF] text-[var(--erp-indigo)]',
     'Physical Education': 'bg-emerald-50 text-emerald-700',
     Art: 'bg-fuchsia-50 text-fuchsia-700',
-    Library: 'bg-teal-50 text-teal-700',
-    'Science Lab': 'bg-indigo-50 text-indigo-700',
+    Library: 'bg-[#EEF2FF] text-[var(--erp-indigo)]',
+    'Science Lab': 'bg-[#EEF2FF] text-[var(--erp-indigo)]',
     'Moral Science': 'bg-gray-50 text-gray-700',
 }
 
@@ -75,22 +75,22 @@ export default function ClassTimeTableGrid({
         subjectColors[subject] ?? 'bg-gray-50 text-gray-700'
 
     return (
-        <div className='w-full bg-white rounded-2xl border border-gray-200 overflow-hidden font-sans'>
+        <div className='w-full bg-white rounded-2xl border border-[var(--erp-line)] overflow-hidden font-sans'>
             <div className='overflow-x-auto'>
-                <table className='w-full min-w-[700px] border-collapse'>
+                <table className='w-full min-w-[700px] border-collapse tabular-nums'>
                     <thead>
                         <tr>
-                            <th className='w-[140px] border-r border-b border-gray-200' />
+                            <th className='w-[140px] border-r border-b border-[var(--erp-line)]' />
                             {days.map((day, index) => {
                                 const date = dayDates[index]
                                 const today = isToday(date)
                                 return (
                                     <th
                                         key={day}
-                                        className='border-r border-b border-gray-200 py-4 px-3 text-center last:border-r-0'
+                                        className='border-r border-b border-[var(--erp-line)] py-4 px-3 text-center last:border-r-0'
                                     >
                                         <div className='flex flex-col items-center gap-1'>
-                                            <span className={`text-sm font-semibold tracking-wide ${today ? 'text-indigo-600' : 'text-gray-700'}`}>
+                                            <span className={`text-sm font-semibold tracking-wide ${today ? 'text-[var(--erp-indigo)]' : 'text-gray-700'}`}>
                                                 {day}
                                             </span>
                                             <span className={`text-xs font-medium ${today ? 'rounded-full bg-indigo-500 px-2.5 py-0.5 text-white' : 'text-gray-400'}`}>
@@ -105,7 +105,7 @@ export default function ClassTimeTableGrid({
                     <tbody>
                         {timeSlots.map((slot, rowIdx) => (
                             <tr key={slot.label}>
-                                <td className='border-r border-b border-gray-200 px-4 py-6 text-center align-middle'>
+                                <td className='border-r border-b border-[var(--erp-line)] px-4 py-6 text-center align-middle'>
                                     <span className='text-xs font-semibold text-indigo-500 leading-relaxed whitespace-pre-line'>
                                         {slot.time}
                                     </span>
@@ -121,7 +121,7 @@ export default function ClassTimeTableGrid({
                                     return (
                                         <td
                                             key={day}
-                                            className='border-r border-b border-gray-200 p-2 text-center align-middle last:border-r-0'
+                                            className='border-r border-b border-[var(--erp-line)] p-2 text-center align-middle last:border-r-0'
                                             onMouseEnter={() => setHoveredCell(cellKey)}
                                             onMouseLeave={() => setHoveredCell(null)}
                                         >
@@ -130,7 +130,7 @@ export default function ClassTimeTableGrid({
                                                     subject={subject}
                                                     date={cellDate}
                                                     teacher={teacher}
-                                                    className={`transition-all duration-200 ${getSubjectStyle(subject)} ${isHovered ? 'shadow-sm scale-[1.03]' : ''}`}
+                                                    className={`transition-[colors,transform] duration-200 ${getSubjectStyle(subject)} ${isHovered ? 'shadow-sm scale-[1.03]' : ''}`}
                                                 />
                                             ) : (
                                                 <span className='text-gray-300 text-xs'>—</span>

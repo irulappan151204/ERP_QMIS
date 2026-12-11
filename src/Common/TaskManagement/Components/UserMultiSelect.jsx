@@ -21,7 +21,7 @@ const UserMultiSelect = ({ roleKey, selectedUserIds, onChange, disabled = false 
 
     if (!roleKey) {
         return (
-            <div className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-3 bg-[#F9FAFB]'>
+            <div className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-3 bg-[var(--erp-canvas)]'>
                 Select a role to choose users
             </div>
         )
@@ -29,36 +29,36 @@ const UserMultiSelect = ({ roleKey, selectedUserIds, onChange, disabled = false 
 
     if (!users.length) {
         return (
-            <div className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-3 bg-[#F9FAFB]'>
+            <div className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-3 bg-[var(--erp-canvas)]'>
                 No users available for this role
             </div>
         )
     }
 
     return (
-        <div className={`border border-[#D9D9D9] rounded-md ${disabled ? 'opacity-60 pointer-events-none' : ''}`}>
-            <div className='px-3 py-2 border-b border-[#EDEEF5] bg-[#F8F9FF] text-xs font-semibold text-slate-700'>
+        <div className={`border border-[var(--erp-line-strong)] rounded-md ${disabled ? 'opacity-60 pointer-events-none' : ''}`}>
+            <div className='px-3 py-2 border-b border-[var(--erp-canvas)] bg-[#EEF2FF] text-xs font-semibold text-slate-700'>
                 Select Individual Assignee ({users.length} available)
             </div>
             <div className='max-h-44 overflow-y-auto p-2 space-y-1'>
                 {users.map((user) => (
                     <label
                         key={user.id}
-                        className='flex items-center gap-3 px-2 py-2 rounded-md hover:bg-[#F2F4F7] cursor-pointer'
+                        className='flex items-center gap-3 px-2 py-2 rounded-md hover:bg-slate-50 cursor-pointer'
                     >
                         <input
                             type='checkbox'
                             checked={selectedUserIds.includes(user.id)}
                             onChange={() => toggleUser(user.id)}
-                            className='size-4 accent-[#515DEF] cursor-pointer'
+                            className='size-4 accent-[var(--erp-indigo)] cursor-pointer'
                         />
-                        <span className='text-sm text-[#1E1E1E]'>{user.name}</span>
-                        <span className='text-xs text-[#808080]'>({user.id})</span>
+                        <span className='text-sm text-[var(--erp-ink)]'>{user.name}</span>
+                        <span className='text-xs text-slate-600'>({user.id})</span>
                     </label>
                 ))}
             </div>
             {selectedUserIds.length > 0 && (
-                <p className='text-xs text-[#515DEF] px-3 py-2 border-t border-[#EDEEF5]'>
+                <p className='text-xs text-[var(--erp-indigo)] px-3 py-2 border-t border-[var(--erp-canvas)]'>
                     {selectedUserIds.length} user(s) selected
                 </p>
             )}

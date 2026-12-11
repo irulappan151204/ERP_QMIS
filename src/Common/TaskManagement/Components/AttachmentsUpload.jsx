@@ -51,7 +51,7 @@ const AttachmentsUpload = () => {
                 onDragOver={(event) => { event.preventDefault(); setIsDragging(true) }}
                 onDragLeave={(event) => { event.preventDefault(); setIsDragging(false) }}
                 onDrop={handleDrop}
-                className={`relative flex min-h-36 w-full flex-col items-center justify-center rounded-[var(--erp-radius-surface)] border-2 border-dashed p-4 ${isDragging ? 'border-[var(--erp-indigo)] bg-[#F1F2FF]' : 'border-[var(--erp-line-strong)] bg-white'}`}
+                className={`relative flex min-h-36 w-full flex-col items-center justify-center rounded-[var(--erp-radius-surface)] border-2 border-dashed p-4 ${isDragging ? 'border-[var(--erp-indigo)] bg-[#EEF2FF]' : 'border-[var(--erp-line-strong)] bg-white'}`}
             >
                 {fileData ? (
                     <div className='flex flex-col items-center gap-2 text-center'>

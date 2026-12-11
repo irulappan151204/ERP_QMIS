@@ -60,25 +60,25 @@ const ClassTimetableList = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='search' className='text-base font-medium text-[#808080]'>Search</label>
+                        <label htmlFor='search' className='text-sm font-medium text-slate-600'>Search</label>
                         <input
                             type='text'
                             id='search'
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='class-filter' className='text-base font-medium text-[#808080]'>Class</label>
+                        <label htmlFor='class-filter' className='text-sm font-medium text-slate-600'>Class</label>
                         <select
                             id='class-filter'
                             value={classFilter}
                             onChange={(e) => setClassFilter(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             <option value='Grade 9'>Grade 9</option>
@@ -86,12 +86,12 @@ const ClassTimetableList = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='section-filter' className='text-base font-medium text-[#808080]'>Section</label>
+                        <label htmlFor='section-filter' className='text-sm font-medium text-slate-600'>Section</label>
                         <select
                             id='section-filter'
                             value={sectionFilter}
                             onChange={(e) => setSectionFilter(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             <option value='A'>A</option>
@@ -101,19 +101,19 @@ const ClassTimetableList = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
-                <h2 className='text-xl font-medium text-black'>Timetable change requests</h2>
-                <p className='text-sm text-[#667085] mt-1 mb-3'>Only the Principal approves or rejects these requests.</p>
-                <input value={rejectReason} onChange={(event) => setRejectReason(event.target.value)} placeholder='Rejection reason' className='text-sm border border-[#D9D9D9] rounded-md px-2 py-2 w-full max-w-md mb-3' />
-                {changes.length === 0 && <p className='text-sm text-[#667085]'>No change requests yet.</p>}
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
+                <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Timetable change requests</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1 mb-3'>Only the Principal approves or rejects these requests.</p>
+                <input value={rejectReason} onChange={(event) => setRejectReason(event.target.value)} placeholder='Rejection reason' className='text-sm border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full max-w-md mb-3' />
+                {changes.length === 0 && <p className='text-sm text-[var(--erp-slate)]'>No change requests yet.</p>}
                 <ul className='space-y-2'>
                     {changes.map((item) => (
-                        <li key={item.id} className='border border-[#EDEEF5] rounded-md p-3 text-sm flex flex-wrap justify-between gap-2'>
+                        <li key={item.id} className='border border-[var(--erp-canvas)] rounded-md p-3 text-sm flex flex-wrap justify-between gap-2'>
                             <span>{item.requestedByRole} · {item.className} {item.section} · {item.day} · {item.currentSubject} → {item.requestedSubject} · {item.status}</span>
                             {item.status === 'Pending' && (
                                 <span className='flex gap-2'>
-                                    <button type='button' onClick={() => reviewChange(item.id, true)} className='text-[#515DEF] cursor-pointer'>Approve</button>
-                                    <button type='button' onClick={() => reviewChange(item.id, false)} className='text-[#FF5722] cursor-pointer'>Reject</button>
+                                    <button type='button' onClick={() => reviewChange(item.id, true)} className='text-[var(--erp-indigo)] cursor-pointer'>Approve</button>
+                                    <button type='button' onClick={() => reviewChange(item.id, false)} className='text-[#DC2626] cursor-pointer'>Reject</button>
                                 </span>
                             )}
                         </li>
@@ -121,18 +121,18 @@ const ClassTimetableList = () => {
                 </ul>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
                     <div>
-                        <h2 className='text-xl font-medium text-black'>Class Timetable List</h2>
-                        <p className='text-sm text-[#667085] mt-1'>
+                        <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Class Timetable List</h2>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>
                             Class timetables are owned by the Principal. Teacher and Coordinator change requests are approved here.
                         </p>
                     </div>
                     <div className='flex gap-x-2'>
                         <NavLink
                             to={CREATE_ROUTE}
-                            className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                            className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                         >
                             <Plus size={16} />
                             Create Timetable
@@ -140,7 +140,7 @@ const ClassTimetableList = () => {
                         <button
                             type='button'
                             onClick={() => setExportModal(true)}
-                            className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                            className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                         >
                             <Download size={16} />
                             Export
@@ -149,29 +149,29 @@ const ClassTimetableList = () => {
                 </div>
 
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left rtl:text-right'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Timetable ID</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Class & Section</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Academic Year</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Timelines</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Submitted Date</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Approval Status</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>View Timetable</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg'>Actions</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Timetable ID</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Class & Section</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Academic Year</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Timelines</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Submitted Date</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Approval Status</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>View Timetable</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg'>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             {filteredRecords.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className='px-2 py-8 text-center text-[#667085]'>
+                                    <td colSpan={8} className='px-2 py-8 text-center text-[var(--erp-slate)]'>
                                         No class timetables found.
                                     </td>
                                 </tr>
                             ) : (
                                 filteredRecords.map((record) => (
-                                    <tr key={record.id} className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                                    <tr key={record.id} className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50'>
                                         <td className='px-2 py-4 rounded-s-lg'>{record.id}</td>
                                         <td className='px-2 py-4'>{getClassSectionLabel(record)}</td>
                                         <td className='px-2 py-4'>{record.academicYear}</td>
@@ -186,25 +186,25 @@ const ClassTimetableList = () => {
                                             <button
                                                 type='button'
                                                 onClick={() => setSelectedRecord(record)}
-                                                className='bg-[#515DEF] text-white text-sm px-2 py-1.5 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                                                className='bg-[var(--erp-indigo)] text-white text-sm px-2 py-1.5 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                                             >
                                                 <Eye size={16} />
                                                 View Timetable
                                             </button>
                                         </td>
                                         <td className='px-2 py-4 rounded-e-lg'>
-                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-black' />}>
+                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-[var(--erp-ink)]' />}>
                                                 <button
                                                     type='button'
                                                     onClick={() => setSelectedRecord(record)}
-                                                    className='w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                                                    className='w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                                                 >
                                                     View
                                                 </button>
                                                 <button
                                                     type='button'
                                                     onClick={() => setRecordToEdit(record)}
-                                                    className='w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                                                    className='w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                                                 >
                                                     Edit
                                                 </button>
@@ -212,7 +212,7 @@ const ClassTimetableList = () => {
                                                     <button
                                                         type='button'
                                                         onClick={() => setDeleteRequestModal(true)}
-                                                        className='w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                                                        className='w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                                                     >
                                                         Delete
                                                     </button>
@@ -228,14 +228,14 @@ const ClassTimetableList = () => {
             </div>
 
             <div className='flex justify-between items-center px-4 mt-4'>
-                <p className='text-sm font-medium text-[#515DEF]'>
+                <p className='text-sm font-medium text-[var(--erp-indigo)]'>
                     Showing {filteredRecords.length} entries
                 </p>
                 <div className='flex justify-center gap-x-2'>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-[#EDEDF5] text-[#515DEF] rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-full cursor-pointer'>
                         1
                     </button>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] rounded-full cursor-pointer'>
                         <ChevronRight size={16} />
                     </button>
                 </div>

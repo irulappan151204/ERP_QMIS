@@ -14,13 +14,13 @@ import {
 } from '../questionBanksData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const textareaClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full min-h-[100px] resize-y'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full min-h-[100px] resize-y'
 
 const QuestionBankForm = ({ onSubmit }) => {
     const [uploadDate, setUploadDate] = useState(new Date())
@@ -51,7 +51,7 @@ const QuestionBankForm = ({ onSubmit }) => {
         <form id='question-bank-form' onSubmit={handleSubmit}>
             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:mt-8 mt-2'>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='subject' className='text-base font-medium text-[#1E1E1E]'>Subject:</label>
+                    <label htmlFor='subject' className='text-sm font-medium text-[var(--erp-ink)]'>Subject:</label>
                     <select id='subject' name='subject' required className={selectClass}>
                         <option value=''>--Select--</option>
                         {SUBJECTS.map((subject) => (
@@ -60,7 +60,7 @@ const QuestionBankForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='class-name' className='text-base font-medium text-[#1E1E1E]'>Class:</label>
+                    <label htmlFor='class-name' className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
                     <select id='class-name' name='className' required className={selectClass}>
                         <option value=''>--Select--</option>
                         {CLASSES.map((item) => (
@@ -69,7 +69,7 @@ const QuestionBankForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='section' className='text-base font-medium text-[#1E1E1E]'>Section:</label>
+                    <label htmlFor='section' className='text-sm font-medium text-[var(--erp-ink)]'>Section:</label>
                     <select id='section' name='section' required className={selectClass}>
                         <option value=''>--Select--</option>
                         {SECTIONS.map((item) => (
@@ -78,11 +78,11 @@ const QuestionBankForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='chapter-name' className='text-base font-medium text-[#1E1E1E]'>Chapter / Unit Name:</label>
+                    <label htmlFor='chapter-name' className='text-sm font-medium text-[var(--erp-ink)]'>Chapter / Unit Name:</label>
                     <input type='text' id='chapter-name' name='chapterName' required placeholder='e.g. Unit 3: Trigonometric Identities' className={inputClass} />
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='cognitive-level' className='text-base font-medium text-[#1E1E1E]'>Cognitive Level (Bloom’s Taxonomy):</label>
+                    <label htmlFor='cognitive-level' className='text-sm font-medium text-[var(--erp-ink)]'>Cognitive Level (Bloom’s Taxonomy):</label>
                     <select id='cognitive-level' name='cognitiveLevel' required className={selectClass}>
                         {COGNITIVE_LEVELS.map((level) => (
                             <option key={level} value={level}>{level}</option>
@@ -90,7 +90,7 @@ const QuestionBankForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='difficulty' className='text-base font-medium text-[#1E1E1E]'>Difficulty Level:</label>
+                    <label htmlFor='difficulty' className='text-sm font-medium text-[var(--erp-ink)]'>Difficulty Level:</label>
                     <select id='difficulty' name='difficulty' required className={selectClass}>
                         {DIFFICULTY_LEVELS.map((diff) => (
                             <option key={diff} value={diff}>{diff}</option>
@@ -98,7 +98,7 @@ const QuestionBankForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='question-type' className='text-base font-medium text-[#1E1E1E]'>Question Type:</label>
+                    <label htmlFor='question-type' className='text-sm font-medium text-[var(--erp-ink)]'>Question Type:</label>
                     <select id='question-type' name='questionType' required className={selectClass}>
                         {QUESTION_TYPES.map((type) => (
                             <option key={type} value={type}>{type}</option>
@@ -106,15 +106,15 @@ const QuestionBankForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2 lg:col-span-2'>
-                    <label htmlFor='paper-title' className='text-base font-medium text-[#1E1E1E]'>Paper / Question Title:</label>
+                    <label htmlFor='paper-title' className='text-sm font-medium text-[var(--erp-ink)]'>Paper / Question Title:</label>
                     <input type='text' id='paper-title' name='paperTitle' required placeholder='e.g. Quadratic Equations — Question Paper' className={inputClass} />
                 </div>
                 <div className='flex flex-col gap-y-2 lg:col-span-3'>
-                    <label htmlFor='description' className='text-base font-medium text-[#1E1E1E]'>Description &amp; Question Text:</label>
+                    <label htmlFor='description' className='text-sm font-medium text-[var(--erp-ink)]'>Description &amp; Question Text:</label>
                     <textarea id='description' name='description' required placeholder='Enter question details, marking rubric, or instructions...' className={textareaClass} />
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='exam-type' className='text-base font-medium text-[#1E1E1E]'>Exam Tracker:</label>
+                    <label htmlFor='exam-type' className='text-sm font-medium text-[var(--erp-ink)]'>Exam Tracker:</label>
                     <select id='exam-type' name='examType' required className={selectClass}>
                         <option value=''>--Select--</option>
                         {EXAM_TYPES.map((type) => (
@@ -123,26 +123,26 @@ const QuestionBankForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label className='text-base font-medium text-[#1E1E1E]'>Upload Date:</label>
+                    <label className='text-sm font-medium text-[var(--erp-ink)]'>Upload Date:</label>
                     <div className='relative'>
                         <DatePicker
                             selected={uploadDate}
                             onChange={(date) => setUploadDate(date)}
                             dateFormat='dd/MM/yyyy'
                             isClearable
-                            className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                            className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                         />
-                        <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                        <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                     </div>
                 </div>
                 <div className='flex flex-col gap-y-2 lg:col-span-3'>
-                    <label htmlFor='upload-document' className='text-base font-medium text-[#1E1E1E]'>Upload Document / Diagram Image:</label>
+                    <label htmlFor='upload-document' className='text-sm font-medium text-[var(--erp-ink)]'>Upload Document / Diagram Image:</label>
                     <label
                         htmlFor='upload-document'
-                        className='flex items-center justify-center gap-2 border border-dashed border-[#D9D9D9] rounded-md px-4 py-6 cursor-pointer hover:border-[#515DEF] transition-colors'
+                        className='flex items-center justify-center gap-2 border border-dashed border-[var(--erp-line-strong)] rounded-xl px-4 py-6 cursor-pointer hover:border-[var(--erp-indigo)] transition-colors'
                     >
-                        <Upload size={20} className='text-[#808080]' />
-                        <span className='text-sm text-[#808080]'>
+                        <Upload size={20} className='text-slate-600' />
+                        <span className='text-sm text-slate-600'>
                             {fileName || 'Choose document (PDF, DOCX) or diagram image (PNG, JPG, SVG)'}
                         </span>
                         <input

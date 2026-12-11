@@ -14,7 +14,7 @@ import { getClasses } from '../../../../../Common/RBAC/academicsCatalogData'
 import { CLASS_LEVEL_OPTIONS } from '../../../Class/ClassDetails/classDetailsOptions'
 import { TEACHERS } from '../../../../Principal/TeacherAllocation/teacherAllocationData'
 
-const inputClass = 'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+const inputClass = 'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
     // Dynamic teacher options for reference = Teacher
@@ -46,7 +46,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
     return (
         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 lg:mt-8 mt-2'>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='name' className='text-base font-medium text-[#1E1E1E]'>Name:</label>
+                <label htmlFor='name' className='text-sm font-medium text-[var(--erp-ink)]'>Name:</label>
                 <input
                     id='name'
                     type='text'
@@ -58,7 +58,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
                 />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='mobileNumber' className='text-base font-medium text-[#1E1E1E]'>Mobile Number:</label>
+                <label htmlFor='mobileNumber' className='text-sm font-medium text-[var(--erp-ink)]'>Mobile Number:</label>
                 <input
                     id='mobileNumber'
                     type='text'
@@ -70,7 +70,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
                 />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='email' className='text-base font-medium text-[#1E1E1E]'>Email:</label>
+                <label htmlFor='email' className='text-sm font-medium text-[var(--erp-ink)]'>Email:</label>
                 <input
                     id='email'
                     type='email'
@@ -82,7 +82,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
                 />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='gender' className='text-base font-medium text-[#1E1E1E]'>Gender:</label>
+                <label htmlFor='gender' className='text-sm font-medium text-[var(--erp-ink)]'>Gender:</label>
                 <select
                     id='gender'
                     value={form.gender}
@@ -97,7 +97,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
                 </select>
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='address' className='text-base font-medium text-[#1E1E1E]'>Address:</label>
+                <label htmlFor='address' className='text-sm font-medium text-[var(--erp-ink)]'>Address:</label>
                 <input
                     id='address'
                     type='text'
@@ -108,7 +108,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
                 />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='description' className='text-base font-medium text-[#1E1E1E]'>Description:</label>
+                <label htmlFor='description' className='text-sm font-medium text-[var(--erp-ink)]'>Description:</label>
                 <input
                     id='description'
                     type='text'
@@ -119,7 +119,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
                 />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='note' className='text-base font-medium text-[#1E1E1E]'>Note:</label>
+                <label htmlFor='note' className='text-sm font-medium text-[var(--erp-ink)]'>Note:</label>
                 <input
                     id='note'
                     type='text'
@@ -130,7 +130,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
                 />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label className='text-base font-medium text-[#1E1E1E]'>Date:</label>
+                <label className='text-sm font-medium text-[var(--erp-ink)]'>Date:</label>
                 <div className='relative'>
                     <DatePicker
                         selected={form.enquiryDate}
@@ -138,13 +138,13 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
                         dateFormat='dd/MM/yyyy'
                         isClearable={!readOnly}
                         disabled={readOnly}
-                        className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                        className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                     />
-                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                 </div>
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label className='text-base font-medium text-[#1E1E1E]'>Next Follow Up Date:</label>
+                <label className='text-sm font-medium text-[var(--erp-ink)]'>Next Follow Up Date:</label>
                 <div className='relative'>
                     <DatePicker
                         selected={form.nextFollowUpDate}
@@ -152,15 +152,15 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
                         dateFormat='dd/MM/yyyy'
                         isClearable={!readOnly}
                         disabled={readOnly}
-                        className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                        className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                     />
-                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                 </div>
             </div>
 
             {/* Reference field */}
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='reference' className='text-base font-medium text-[#1E1E1E]'>Reference:</label>
+                <label htmlFor='reference' className='text-sm font-medium text-[var(--erp-ink)]'>Reference:</label>
                 <select
                     id='reference'
                     value={form.reference}
@@ -177,10 +177,10 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
 
             {/* Dynamically open new column when Reference is Teacher */}
             {isTeacherReference && (
-                <div className='flex flex-col gap-y-2 transition-all duration-300'>
-                    <label htmlFor='referredTeacher' className='text-base font-medium text-[#1E1E1E] flex items-center gap-1.5'>
+                <div className='flex flex-col gap-y-2 transition-colors duration-300'>
+                    <label htmlFor='referredTeacher' className='text-sm font-medium text-[var(--erp-ink)] flex items-center gap-1.5'>
                         <span>Referred Teacher Name / Staff:</span>
-                        <span className='text-xs text-[#3B5CEB] font-semibold bg-blue-50 px-2 py-0.5 rounded'>Teacher Ref</span>
+                        <span className='text-xs text-[var(--erp-indigo)] font-semibold bg-[#EEF2FF] px-2 py-0.5 rounded'>Teacher Ref</span>
                     </label>
                     <div className='relative'>
                         <input
@@ -203,7 +203,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
             )}
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='source' className='text-base font-medium text-[#1E1E1E]'>Source:</label>
+                <label htmlFor='source' className='text-sm font-medium text-[var(--erp-ink)]'>Source:</label>
                 <select
                     id='source'
                     value={form.source}
@@ -220,7 +220,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
 
             {/* Dynamic Class field */}
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='className' className='text-base font-medium text-[#1E1E1E]'>Class:</label>
+                <label htmlFor='className' className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
                 <select
                     id='className'
                     value={form.className}
@@ -236,7 +236,7 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='numberOfChild' className='text-base font-medium text-[#1E1E1E]'>Number Of Child:</label>
+                <label htmlFor='numberOfChild' className='text-sm font-medium text-[var(--erp-ink)]'>Number Of Child:</label>
                 <input
                     id='numberOfChild'
                     type='text'
@@ -261,12 +261,12 @@ const AdmissionEnquiryInfo = ({ form, onChange, readOnly = false }) => {
 
             <div className='cols-span-1 md:col-span-3 lg:col-span-3'>
                 <div className='flex flex-col gap-y-2'>
-                    <label className='text-base font-medium text-[#1E1E1E]'>Profile Image:</label>
+                    <label className='text-sm font-medium text-[var(--erp-ink)]'>Profile Image:</label>
                     {readOnly ? (
                         form.profileImage ? (
                             <img src={form.profileImage} alt={form.name} className='w-20 h-20 rounded-full object-cover' />
                         ) : (
-                            <p className='text-sm text-[#667085]'>No profile image</p>
+                            <p className='text-sm text-[var(--erp-slate)]'>No profile image</p>
                         )
                     ) : (
                         <ProfileUpload

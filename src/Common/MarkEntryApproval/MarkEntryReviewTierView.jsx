@@ -105,7 +105,7 @@ const MarkEntryReviewTierView = ({
                 actions={(
                     <NavLink
                         to={reportCardPath}
-                        className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-blue-600 bg-blue-50 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-100 transition-colors'
+                        className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--erp-indigo)] bg-[#EEF2FF] px-4 text-sm font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition-colors'
                     >
                         <FileText size={16} /> Progress Report Cards
                     </NavLink>
@@ -120,14 +120,14 @@ const MarkEntryReviewTierView = ({
 
             {/* Assessment Session Metadata */}
             <div className='bg-white rounded-2xl shadow-sm border border-slate-200 p-5'>
-                <div className='rounded-xl border border-[#EEF0F6] bg-[#FAFBFD] p-4'>
+                <div className='rounded-xl border border-[var(--erp-line)] bg-[var(--erp-canvas)] p-4'>
                     <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 text-sm'>
-                        <p><span className='text-slate-400'>Academic Year:</span> <strong className='text-slate-800 ml-1'>{session.academicYear}</strong></p>
-                        <p><span className='text-slate-400'>Term:</span> <strong className='text-slate-800 ml-1'>{session.term}</strong></p>
-                        <p><span className='text-slate-400'>Exam Date:</span> <strong className='text-slate-800 ml-1'>{session.examDate || '2026-10-15'}</strong></p>
-                        <p><span className='text-slate-400'>Class & Section:</span> <strong className='text-slate-800 ml-1'>{formatClassLabel(session.className)} Section {session.section}</strong></p>
-                        <p><span className='text-slate-400'>Maximum Marks:</span> <strong className='text-slate-800 ml-1'>{session.maxMarks}</strong></p>
-                        <p className='flex items-center gap-2'><span className='text-slate-400'>Approval Stage:</span> <StatusBadge status={session.approvalStatus} /></p>
+                        <p><span className='text-slate-500'>Academic Year:</span> <strong className='text-slate-800 ml-1'>{session.academicYear}</strong></p>
+                        <p><span className='text-slate-500'>Term:</span> <strong className='text-slate-800 ml-1'>{session.term}</strong></p>
+                        <p><span className='text-slate-500'>Exam Date:</span> <strong className='text-slate-800 ml-1'>{session.examDate || '2026-10-15'}</strong></p>
+                        <p><span className='text-slate-500'>Class & Section:</span> <strong className='text-slate-800 ml-1'>{formatClassLabel(session.className)} Section {session.section}</strong></p>
+                        <p><span className='text-slate-500'>Maximum Marks:</span> <strong className='text-slate-800 ml-1'>{session.maxMarks}</strong></p>
+                        <p className='flex items-center gap-2'><span className='text-slate-500'>Approval Stage:</span> <StatusBadge status={session.approvalStatus} /></p>
                     </div>
                 </div>
 
@@ -142,7 +142,7 @@ const MarkEntryReviewTierView = ({
                             { label: 'Highest Mark', value: stats.highestMark },
                         ].map((item) => (
                             <div key={item.label} className='rounded-xl border border-slate-100 bg-slate-50/60 p-3 text-center'>
-                                <span className='text-[11px] font-semibold uppercase text-slate-400'>{item.label}</span>
+                                <span className='text-xs font-semibold uppercase text-slate-500'>{item.label}</span>
                                 <p className='text-xl font-bold text-slate-900 mt-1'>{item.value}</p>
                             </div>
                         ))}
@@ -168,7 +168,7 @@ const MarkEntryReviewTierView = ({
                             onClick={() => setViewTab('marks')}
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                                 viewTab === 'marks'
-                                    ? 'bg-blue-600 text-white'
+                                    ? 'bg-[var(--erp-indigo)] text-white'
                                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                             }`}
                         >
@@ -179,7 +179,7 @@ const MarkEntryReviewTierView = ({
                             onClick={() => setViewTab('ranks')}
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                                 viewTab === 'ranks'
-                                    ? 'bg-blue-600 text-white'
+                                    ? 'bg-[var(--erp-indigo)] text-white'
                                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                             }`}
                         >
@@ -187,14 +187,14 @@ const MarkEntryReviewTierView = ({
                         </button>
                     </div>
 
-                    <span className='text-xs text-slate-400'>
+                    <span className='text-xs text-slate-500'>
                         Subject: <strong>{session.subject}</strong> · Pass Marks: 33%
                     </span>
                 </div>
 
                 {viewTab === 'marks' ? (
                     <div className='relative overflow-x-auto'>
-                        <table className='w-full text-sm text-left'>
+                        <table className='w-full text-sm text-left tabular-nums'>
                             <thead className='text-xs bg-slate-100 uppercase text-slate-700 whitespace-nowrap'>
                                 <tr>
                                     <th className='px-3 py-3 rounded-s-lg'>Roll No.</th>
@@ -220,7 +220,7 @@ const MarkEntryReviewTierView = ({
                                         <tr key={student.id} className='border-b border-slate-100 text-slate-700 hover:bg-slate-50/50'>
                                             <td className='px-3 py-3 font-semibold text-slate-900'>{rollDisplay}</td>
                                             <td className='px-3 py-3 font-medium text-slate-900'>{student.name}</td>
-                                            <td className='px-3 py-3 font-bold text-blue-700'>
+                                            <td className='px-3 py-3 font-bold text-[var(--erp-indigo)]'>
                                                 {entry.absent ? <span className='text-amber-600'>Absent</span> : (entry.obtainedMarks ?? '—')}
                                             </td>
                                             <td className='px-3 py-3 text-slate-500'>{session.maxMarks}</td>
@@ -240,7 +240,7 @@ const MarkEntryReviewTierView = ({
                     </div>
                 ) : (
                     <div className='relative overflow-x-auto'>
-                        <table className='w-full text-sm text-left'>
+                        <table className='w-full text-sm text-left tabular-nums'>
                             <thead className='text-xs bg-slate-100 uppercase text-slate-700 whitespace-nowrap'>
                                 <tr>
                                     <th className='px-3 py-3 rounded-s-lg'>Class Standing</th>
@@ -255,7 +255,7 @@ const MarkEntryReviewTierView = ({
                             <tbody>
                                 {rankList.map((item) => (
                                     <tr key={item.studentId} className='border-b border-slate-100 text-slate-700 hover:bg-slate-50/50'>
-                                        <td className='px-3 py-3 font-bold text-indigo-700 flex items-center gap-1.5'>
+                                        <td className='px-3 py-3 font-bold text-[var(--erp-indigo)] flex items-center gap-1.5'>
                                             {item.classRank.includes('Rank 1') && <Trophy size={14} className='text-amber-500' />}
                                             {item.classRank}
                                         </td>
@@ -265,7 +265,7 @@ const MarkEntryReviewTierView = ({
                                             {item.obtainedMarks} / {item.maxMarks}
                                         </td>
                                         <td className='px-3 py-3 font-semibold text-slate-700'>{item.displayPercent}</td>
-                                        <td className='px-3 py-3 font-bold text-blue-600'>{item.grade}</td>
+                                        <td className='px-3 py-3 font-bold text-[var(--erp-indigo)]'>{item.grade}</td>
                                         <td className='px-3 py-3'>
                                             <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${resultBadgeColor[item.result] ?? resultBadgeColor['—']}`}>
                                                 {item.result}
@@ -300,7 +300,7 @@ const MarkEntryReviewTierView = ({
                         <button
                             type='button'
                             onClick={() => setDecisionType('approve')}
-                            className='inline-flex items-center gap-1.5 min-h-10 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors shadow-sm'
+                            className='inline-flex items-center gap-1.5 min-h-10 rounded-lg bg-[var(--erp-indigo)] px-5 text-sm font-semibold text-white hover:bg-[var(--erp-indigo-strong)] transition-colors shadow-sm'
                         >
                             <CheckCircle2 size={16} /> {forwardActionLabel}
                         </button>
@@ -350,7 +350,7 @@ const MarkEntryReviewTierView = ({
                     rows={3}
                     required={decisionType === 'reject'}
                     placeholder={decisionType === 'reject' ? 'Explain what needs correction before resubmission…' : 'Add approval remarks…'}
-                    className='mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none'
+                    className='mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[var(--erp-indigo)] focus:outline-none'
                 />
                 {decisionType === 'reject' && !decisionRemarks.trim() && (
                     <p className='mt-1 text-xs text-rose-600'>A rationale is required before returning submissions.</p>

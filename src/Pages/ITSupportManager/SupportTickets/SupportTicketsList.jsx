@@ -88,7 +88,7 @@ const SupportTicketsList = () => {
                     }
                     actions={<button type='button' disabled title='Export requires the connected service desk API.' className='min-h-10 rounded-lg border border-[var(--erp-line-strong)] px-4 text-sm font-semibold text-[var(--erp-muted)] opacity-60'>Export unavailable</button>}
                 />
-                <DataTable caption='IT support ticket queue' rows={visible} columns={columns} rowKey='ticketId' emptyTitle='No tickets match these filters' emptyDescription='Reset the filters to review the active support queue.' renderActions={(ticket) => <NavLink to={`/it-support-manager/support-tickets/view-ticket/${ticket.ticketId}`} className='inline-flex min-h-9 items-center rounded-md border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)]'>View ticket</NavLink>} />
+                <DataTable caption='IT support ticket queue' rows={visible} columns={columns} rowKey='ticketId' emptyTitle='No tickets match these filters' emptyDescription='Reset the filters to review the active support queue.' renderActions={(ticket) => <NavLink to={`/it-support-manager/support-tickets/view-ticket/${ticket.ticketId}`} className='inline-flex min-h-9 items-center rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)]'>View ticket</NavLink>} />
                 <p className='border-t border-[var(--erp-line)] px-4 py-3 text-xs text-[var(--erp-muted)]'>Showing {visible.length} of {filtered.length} matching tickets. Critical and high priority work is listed first.</p>
             </div>
         </section>

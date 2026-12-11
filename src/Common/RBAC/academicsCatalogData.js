@@ -33,6 +33,11 @@ const saveCatalog = (catalog) => {
 
 export const getClasses = () => loadCatalog().classes
 
+export const getClassDetails = () => loadCatalog().classDetails
+
+export const getClassDetailsById = (id) =>
+    getClassDetails().find((item) => item.id === id) ?? null
+
 export const getClassSelectOptions = () => {
     const labelByClass = new Map(
         getClassDetails().map((item) => [
@@ -60,11 +65,6 @@ export const getSections = () => loadCatalog().sections
 export const getSubjects = () => loadCatalog().subjects
 
 export const getAssignments = () => loadCatalog().assignments
-
-export const getClassDetails = () => loadCatalog().classDetails
-
-export const getClassDetailsById = (id) =>
-    getClassDetails().find((item) => item.id === id) ?? null
 
 const syncClassAndSectionLists = (catalog) => {
     const classSet = new Set(catalog.classes)

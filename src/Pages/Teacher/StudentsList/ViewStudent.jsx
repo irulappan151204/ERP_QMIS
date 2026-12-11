@@ -37,7 +37,7 @@ const ViewStudent = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/teacher/user-management/students-list')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-lg px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer font-medium'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-lg px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer font-medium'
                 >
                     <ArrowLeft size={18} />
                     Back to Students List
@@ -53,7 +53,7 @@ const ViewStudent = () => {
                     </button>
                     <NavLink
                         to={`/teacher/user-management/students-list/view/${id}/full`}
-                        className='inline-flex items-center gap-2 text-sm bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-lg px-4 py-2 hover:bg-indigo-100 transition-colors font-semibold cursor-pointer'
+                        className='inline-flex items-center gap-2 text-sm bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] rounded-lg px-4 py-2 hover:bg-[#EEF2FF] transition-colors font-semibold cursor-pointer'
                     >
                         Detailed Administrative Dossier
                         <ChevronRight size={16} />
@@ -62,24 +62,24 @@ const ViewStudent = () => {
             </div>
 
             {!student ? (
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-slate-500'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-slate-500'>
                     Student record not found or could not be loaded.
                 </div>
             ) : (
                 <>
                     {/* Header Card */}
-                    <div className='bg-white rounded-2xl shadow-md p-6'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6'>
                         <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
                             <div className='flex items-center gap-4'>
                                 <img
                                     src={student.profile}
                                     alt={student.name}
-                                    className='w-18 h-18 rounded-full object-cover ring-4 ring-indigo-50'
+                                    className='w-18 h-18 rounded-full object-cover ring-4 ring-[#C7D2FE]'
                                 />
                                 <div>
                                     <div className='flex items-center gap-2'>
                                         <h1 className='text-2xl font-bold text-slate-900'>{student.name}</h1>
-                                        <span className='px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#515DEF] text-white'>
+                                        <span className='px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--erp-indigo)] text-white'>
                                             Roll: {student.rollNumber}
                                         </span>
                                     </div>
@@ -118,9 +118,9 @@ const ViewStudent = () => {
                     </div>
 
                     {/* Consolidated Parent & Guardian Information */}
-                    <div className='bg-white rounded-2xl shadow-md p-6'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6'>
                         <div className='flex items-center gap-2 mb-4'>
-                            <Users className='text-[#515DEF]' size={20} />
+                            <Users className='text-[var(--erp-indigo)]' size={20} />
                             <h2 className='text-lg font-bold text-slate-900'>Parent & Guardian Information</h2>
                         </div>
                         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-slate-50 p-5 rounded-xl border border-slate-100'>
@@ -137,7 +137,7 @@ const ViewStudent = () => {
                             <div className='space-y-1'>
                                 <span className='text-xs font-semibold text-slate-500 uppercase'>Primary Contact Phone</span>
                                 <div className='flex items-center gap-1.5 text-sm font-bold text-slate-900'>
-                                    <Phone size={14} className='text-slate-400' />
+                                    <Phone size={14} className='text-slate-500' />
                                     {student.parentContact || student.mobileNumber}
                                 </div>
                                 <p className='text-xs text-slate-500'>Available during school hours</p>
@@ -145,7 +145,7 @@ const ViewStudent = () => {
                             <div className='space-y-1'>
                                 <span className='text-xs font-semibold text-slate-500 uppercase'>Parent Email</span>
                                 <div className='flex items-center gap-1.5 text-sm font-medium text-slate-800'>
-                                    <Mail size={14} className='text-slate-400' />
+                                    <Mail size={14} className='text-slate-500' />
                                     {student.parentEmail || 'parent.contact@email.com'}
                                 </div>
                             </div>
@@ -165,10 +165,10 @@ const ViewStudent = () => {
                     </div>
 
                     {/* Fee Payment History & Status */}
-                    <div className='bg-white rounded-2xl shadow-md p-6'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6'>
                         <div className='flex items-center justify-between mb-4'>
                             <div className='flex items-center gap-2'>
-                                <CreditCard className='text-[#515DEF]' size={20} />
+                                <CreditCard className='text-[var(--erp-indigo)]' size={20} />
                                 <h2 className='text-lg font-bold text-slate-900'>Fee Status & Payment History</h2>
                             </div>
                             <span className={`px-3 py-1 rounded-full text-xs font-bold ${
@@ -202,9 +202,9 @@ const ViewStudent = () => {
                     </div>
 
                     {/* Student History & Conduct Card */}
-                    <div className='bg-white rounded-2xl shadow-md p-6'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6'>
                         <div className='flex items-center gap-2 mb-4'>
-                            <BookOpen className='text-[#515DEF]' size={20} />
+                            <BookOpen className='text-[var(--erp-indigo)]' size={20} />
                             <h2 className='text-lg font-bold text-slate-900'>Student History & Academic Profile</h2>
                         </div>
                         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
@@ -218,7 +218,7 @@ const ViewStudent = () => {
                             </div>
                             <div className='p-3.5 rounded-xl bg-slate-50 border border-slate-100'>
                                 <span className='text-xs text-slate-500 block uppercase font-semibold'>Academic Standing</span>
-                                <span className='text-sm font-bold text-indigo-700'>{student.studentHistory?.academicStanding || 'A Grade (Distinction)'}</span>
+                                <span className='text-sm font-bold text-[var(--erp-indigo)]'>{student.studentHistory?.academicStanding || 'A Grade (Distinction)'}</span>
                             </div>
                             <div className='p-3.5 rounded-xl bg-slate-50 border border-slate-100'>
                                 <span className='text-xs text-slate-500 block uppercase font-semibold'>Overall Attendance Rate</span>
@@ -238,13 +238,13 @@ const ViewStudent = () => {
 
                     {/* Attendance Information */}
                     <div>
-                        <h2 className='text-xl font-semibold text-black mb-4'>Recent Attendance History</h2>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-4'>Recent Attendance History</h2>
                         <StudentAttendanceDetails studentId={student.id || id} studentName={student.name} />
                     </div>
 
                     {/* Results */}
                     <div>
-                        <h2 className='text-xl font-semibold text-black mb-4'>Academic Results & Assessments</h2>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-4'>Academic Results & Assessments</h2>
                         <StudentResultDetails studentId={student.id || id} studentName={student.name} />
                     </div>
                 </>

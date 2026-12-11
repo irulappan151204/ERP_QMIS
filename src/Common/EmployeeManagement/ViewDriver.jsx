@@ -6,21 +6,21 @@ import { getDriverById, getDriverDisplayName, statusBadgeColor } from './drivers
 import { Button } from '../ui'
 
 const Section = ({ title, icon: Icon, children }) => (
-    <div className='bg-white rounded-2xl shadow-sm border border-[#EEF0F6] overflow-hidden'>
-        <div className='flex items-center gap-3 px-6 py-4 border-b border-[#EEF0F6] bg-linear-to-r from-[#F8F9FF] to-white'>
-            <div className='p-2.5 rounded-xl bg-[#515DEF]/10'>
-                <Icon className='w-5 h-5 text-[#515DEF]' />
+    <div className='bg-[var(--erp-paper)] rounded-2xl shadow-2xs border border-[var(--erp-line)] overflow-hidden'>
+        <div className='flex items-center gap-3 px-6 py-4 border-b border-[var(--erp-line)] bg-[var(--erp-canvas)]/70'>
+            <div className='p-2.5 rounded-xl bg-[var(--erp-indigo-soft)]'>
+                <Icon className='w-5 h-5 text-[var(--erp-indigo)]' />
             </div>
-            <h2 className='text-lg font-semibold text-[#0C1E5B]'>{title}</h2>
+            <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>{title}</h2>
         </div>
         <div className='p-6'>{children}</div>
     </div>
 )
 
 const InfoCard = ({ label, value }) => (
-    <div className='rounded-xl border border-[#E8ECF4] bg-[#FAFBFD] px-4 py-3.5 hover:border-[#515DEF]/25 transition-colors'>
-        <span className='text-xs font-medium uppercase tracking-wide text-[#808080]'>{label}</span>
-        <p className='text-sm font-medium text-[#1E1E1E] mt-1 whitespace-pre-wrap wrap-break-word'>{value}</p>
+    <div className='rounded-xl border border-[#C7D2FE] bg-[var(--erp-canvas)] px-4 py-3.5 hover:border-[var(--erp-indigo)]/25 transition-colors'>
+        <span className='text-xs font-medium uppercase tracking-wide text-slate-600'>{label}</span>
+        <p className='text-sm font-medium text-[var(--erp-ink)] mt-1 whitespace-pre-wrap wrap-break-word'>{value}</p>
     </div>
 )
 
@@ -39,7 +39,7 @@ const ViewDriver = ({ basePath }) => {
                 >
                     Back to list
                 </Button>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Driver not found or could not be loaded.
                 </div>
             </section>
@@ -58,24 +58,23 @@ const ViewDriver = ({ basePath }) => {
                 Back to list
             </Button>
 
-            <div className='relative overflow-hidden rounded-2xl shadow-md bg-linear-to-br from-[#515DEF] via-[#6366F1] to-[#7C3AED] p-6 sm:p-8'>
-                <div className='absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3' />
+            <div className='relative overflow-hidden rounded-2xl border border-[var(--erp-line)] shadow-2xs bg-[var(--erp-paper)] p-6 sm:p-8'>
                 <div className='relative flex flex-col sm:flex-row sm:items-center gap-6'>
                     <div className='relative shrink-0'>
                         <img
                             src={driver.profileImage || mo_user}
                             alt=''
-                            className='w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover ring-4 ring-white/30 shadow-lg'
+                            className='w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover ring-4 ring-[var(--erp-indigo-soft)]'
                         />
-                        <div className='absolute -bottom-2 -right-2 p-2 rounded-xl bg-white shadow-md'>
-                            <Bus className='w-5 h-5 text-[#515DEF]' />
+                        <div className='absolute -bottom-2 -right-2 p-2 rounded-xl bg-[var(--erp-indigo)] text-white shadow-xs'>
+                            <Bus className='w-5 h-5' />
                         </div>
                     </div>
                     <div className='flex-1 min-w-0'>
-                        <p className='text-white/70 text-sm font-medium uppercase tracking-wider'>Driver Profile</p>
-                        <h1 className='text-2xl sm:text-3xl font-bold text-white mt-1'>{displayName}</h1>
-                        <p className='text-white/80 text-sm mt-2'>
-                            Driver ID: <span className='font-semibold text-white'>{driver.id}</span>
+                        <p className='text-[var(--erp-slate)] text-xs font-semibold uppercase tracking-wider'>Driver Profile</p>
+                        <h1 className='text-2xl sm:text-3xl font-bold text-[var(--erp-ink)] mt-1'>{displayName}</h1>
+                        <p className='text-[var(--erp-slate)] text-sm mt-2'>
+                            Driver ID: <span className='font-semibold text-[var(--erp-ink)]'>{driver.id}</span>
                             {' · '}
                             {driver.routeAssigned}
                         </p>

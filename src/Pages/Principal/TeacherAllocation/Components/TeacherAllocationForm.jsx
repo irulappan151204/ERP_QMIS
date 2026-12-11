@@ -11,17 +11,17 @@ import {
 } from '../teacherAllocationData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const readOnlyClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#E4E7EC] rounded-md px-2 py-3 w-full bg-[#F9FAFB]'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line)] rounded-md px-2 py-3 w-full bg-[var(--erp-canvas)]'
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-2'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
         <span className={readOnlyClass}>{value || '—'}</span>
     </div>
 )
@@ -94,7 +94,7 @@ const TeacherAllocationForm = ({
     return (
         <form id={formId} onSubmit={handleSubmit} className='space-y-8'>
             <div>
-                <h3 className='text-lg font-semibold text-black mb-4'>Teacher Information</h3>
+                <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Teacher Information</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <Field label='Employee ID' value={teacher.employeeId} />
                     <Field label='Teacher Name' value={teacher.name} />
@@ -121,10 +121,10 @@ const TeacherAllocationForm = ({
             )}
 
             <div>
-                <h3 className='text-lg font-semibold text-black mb-4'>Class Teacher Assignment</h3>
+                <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Class Teacher Assignment</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Academic Year</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Academic Year</label>
                         {readOnly ? (
                             <span className={readOnlyClass}>{formState.classTeacher?.academicYear || '—'}</span>
                         ) : (
@@ -140,7 +140,7 @@ const TeacherAllocationForm = ({
                         )}
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Class</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Class</label>
                         {readOnly ? (
                             <span className={readOnlyClass}>{formState.classTeacher?.className || '—'}</span>
                         ) : (
@@ -157,7 +157,7 @@ const TeacherAllocationForm = ({
                         )}
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Section</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Section</label>
                         {readOnly ? (
                             <span className={readOnlyClass}>{formState.classTeacher?.section || '—'}</span>
                         ) : (
@@ -177,15 +177,15 @@ const TeacherAllocationForm = ({
             </div>
 
             <div>
-                <h3 className='text-lg font-semibold text-black mb-4'>Teaching Class Allocation</h3>
+                <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Teaching Class Allocation</h3>
                 <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3'>
                     {GRADES.map((grade) => (
                         <label
                             key={grade}
                             className={`flex items-center gap-2 rounded-md border px-3 py-2 text-sm ${
                                 formState.teachingClasses.includes(grade)
-                                    ? 'border-[#515DEF] bg-[#F0F1FF] text-[#515DEF]'
-                                    : 'border-[#D9D9D9] text-[#667085]'
+                                    ? 'border-[var(--erp-indigo)] bg-[#EEF2FF] text-[var(--erp-indigo)]'
+                                    : 'border-[var(--erp-line-strong)] text-[var(--erp-slate)]'
                             } ${readOnly ? 'cursor-default' : 'cursor-pointer'}`}
                         >
                             <input
@@ -193,7 +193,7 @@ const TeacherAllocationForm = ({
                                 checked={formState.teachingClasses.includes(grade)}
                                 disabled={readOnly}
                                 onChange={() => toggleArrayValue('teachingClasses', grade)}
-                                className='accent-[#515DEF]'
+                                className='accent-[var(--erp-indigo)]'
                             />
                             {grade}
                         </label>
@@ -202,15 +202,15 @@ const TeacherAllocationForm = ({
             </div>
 
             <div>
-                <h3 className='text-lg font-semibold text-black mb-4'>Subject Allocation</h3>
+                <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Subject Allocation</h3>
                 <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3'>
                     {SUBJECTS.map((subject) => (
                         <label
                             key={subject}
                             className={`flex items-center gap-2 rounded-md border px-3 py-2 text-sm ${
                                 formState.subjects.includes(subject)
-                                    ? 'border-[#515DEF] bg-[#F0F1FF] text-[#515DEF]'
-                                    : 'border-[#D9D9D9] text-[#667085]'
+                                    ? 'border-[var(--erp-indigo)] bg-[#EEF2FF] text-[var(--erp-indigo)]'
+                                    : 'border-[var(--erp-line-strong)] text-[var(--erp-slate)]'
                             } ${readOnly ? 'cursor-default' : 'cursor-pointer'}`}
                         >
                             <input
@@ -218,7 +218,7 @@ const TeacherAllocationForm = ({
                                 checked={formState.subjects.includes(subject)}
                                 disabled={readOnly}
                                 onChange={() => toggleArrayValue('subjects', subject)}
-                                className='accent-[#515DEF]'
+                                className='accent-[var(--erp-indigo)]'
                             />
                             {subject}
                         </label>
@@ -228,12 +228,12 @@ const TeacherAllocationForm = ({
 
             <div>
                 <div className='flex justify-between items-center mb-4'>
-                    <h3 className='text-lg font-semibold text-black'>Class–Subject Mapping</h3>
+                    <h3 className='text-lg font-semibold text-[var(--erp-ink)]'>Class–Subject Mapping</h3>
                     {!readOnly && (
                         <button
                             type='button'
                             onClick={addMappingRow}
-                            className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-3 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                            className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-3 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                         >
                             <Plus size={16} />
                             Add More
@@ -241,20 +241,20 @@ const TeacherAllocationForm = ({
                     )}
                 </div>
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Class</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Section</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Subject</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Class</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Section</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Subject</th>
                                 {!readOnly && (
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg'>Action</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg'>Action</th>
                                 )}
                             </tr>
                         </thead>
                         <tbody>
                             {formState.mappings.map((row, index) => (
-                                <tr key={row.id} className='border-b border-[#f2f4f7]'>
+                                <tr key={row.id} className='border-b border-[var(--erp-line)]'>
                                     <td className='px-2 py-3'>
                                         {readOnly ? (
                                             row.className || '—'
@@ -325,7 +325,7 @@ const TeacherAllocationForm = ({
 
             {showStatus && (
                 <div>
-                    <h3 className='text-lg font-semibold text-black mb-4'>Status</h3>
+                    <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Status</h3>
                     {readOnly ? (
                         <span className={readOnlyClass}>{formState.status}</span>
                     ) : (

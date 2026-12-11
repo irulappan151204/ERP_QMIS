@@ -17,10 +17,10 @@ import {
 } from './examinationTimetableData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const CreateExaminationTimetable = () => {
     const navigate = useNavigate()
@@ -59,10 +59,10 @@ const CreateExaminationTimetable = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4 space-y-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 space-y-8'>
                 <div>
-                    <h2 className='text-xl font-semibold text-black'>Create Examination Timetable</h2>
-                    <p className='text-sm text-[#667085] mt-1'>
+                    <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Create Examination Timetable</h2>
+                    <p className='text-sm text-[var(--erp-slate)] mt-1'>
                         Enter exam details once, then add multiple exam timelines using Add More.
                     </p>
                 </div>
@@ -78,14 +78,14 @@ const CreateExaminationTimetable = () => {
                 )}
 
                 <div>
-                    <h3 className='text-lg font-semibold text-black mb-4'>Examination Information</h3>
+                    <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Examination Information</h3>
                     <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6'>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='exam-id' className='text-base font-medium text-[#1E1E1E]'>Exam ID:</label>
+                            <label htmlFor='exam-id' className='text-sm font-medium text-[var(--erp-ink)]'>Exam ID:</label>
                             <input type='text' id='exam-id' value={form.examId} readOnly className={inputClass} />
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='exam-name' className='text-base font-medium text-[#1E1E1E]'>Exam Name:</label>
+                            <label htmlFor='exam-name' className='text-sm font-medium text-[var(--erp-ink)]'>Exam Name:</label>
                             <input
                                 type='text'
                                 id='exam-name'
@@ -96,7 +96,7 @@ const CreateExaminationTimetable = () => {
                             />
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='class' className='text-base font-medium text-[#1E1E1E]'>Class:</label>
+                            <label htmlFor='class' className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
                             <select id='class' value={form.className} onChange={(e) => updateField('className', e.target.value)} className={selectClass}>
                                 <option value=''>Select class</option>
                                 {GRADES.map((grade) => (
@@ -105,7 +105,7 @@ const CreateExaminationTimetable = () => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='section' className='text-base font-medium text-[#1E1E1E]'>Section:</label>
+                            <label htmlFor='section' className='text-sm font-medium text-[var(--erp-ink)]'>Section:</label>
                             <select id='section' value={form.section} onChange={(e) => updateField('section', e.target.value)} className={selectClass}>
                                 <option value=''>Select section</option>
                                 {SECTIONS.map((section) => (
@@ -114,7 +114,7 @@ const CreateExaminationTimetable = () => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='teacher-name' className='text-base font-medium text-[#1E1E1E]'>Teacher Name:</label>
+                            <label htmlFor='teacher-name' className='text-sm font-medium text-[var(--erp-ink)]'>Teacher Name:</label>
                             <select id='teacher-name' value={form.teacherName} onChange={(e) => updateField('teacherName', e.target.value)} className={selectClass}>
                                 <option value=''>Select teacher</option>
                                 {TEACHERS.map((teacher) => (
@@ -123,7 +123,7 @@ const CreateExaminationTimetable = () => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='status' className='text-base font-medium text-[#1E1E1E]'>Status:</label>
+                            <label htmlFor='status' className='text-sm font-medium text-[var(--erp-ink)]'>Status:</label>
                             <select id='status' value={form.status} onChange={(e) => updateField('status', e.target.value)} className={selectClass}>
                                 {EXAM_STATUSES.map((status) => (
                                     <option key={status} value={status}>{status}</option>
@@ -131,7 +131,7 @@ const CreateExaminationTimetable = () => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-base font-medium text-[#1E1E1E]'>Start Date:</label>
+                            <label className='text-sm font-medium text-[var(--erp-ink)]'>Start Date:</label>
                             <div className='relative w-full'>
                                 <DatePicker
                                     selected={form.startDate}
@@ -140,13 +140,13 @@ const CreateExaminationTimetable = () => {
                                     showMonthYearDropdown
                                     scrollableMonthYearDropdown
                                     dateFormat='dd/MM/yyyy'
-                                    className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                    className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                                 />
-                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                             </div>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-base font-medium text-[#1E1E1E]'>End Date:</label>
+                            <label className='text-sm font-medium text-[var(--erp-ink)]'>End Date:</label>
                             <div className='relative w-full'>
                                 <DatePicker
                                     selected={form.endDate}
@@ -155,9 +155,9 @@ const CreateExaminationTimetable = () => {
                                     showMonthYearDropdown
                                     scrollableMonthYearDropdown
                                     dateFormat='dd/MM/yyyy'
-                                    className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                    className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                                 />
-                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                             </div>
                         </div>
                     </div>
@@ -173,14 +173,14 @@ const CreateExaminationTimetable = () => {
                 <button
                     type='button'
                     onClick={() => navigate(ROUTE_BASE)}
-                    className='bg-white text-[#515DEF] text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white hover:border-[#515DEF] transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-white text-[var(--erp-indigo)] text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white hover:border-[var(--erp-indigo)] transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Discard Changes
                 </button>
                 <button
                     type='button'
                     onClick={handleSubmit}
-                    className='bg-[#515DEF] text-white text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-[var(--erp-indigo)] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Save Timetable
                 </button>

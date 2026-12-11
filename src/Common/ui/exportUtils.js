@@ -206,6 +206,8 @@ export const exportToPdf = (title = 'Institutional Report', subtitle = '', colum
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;')
     }
 
     const tableHeadersHtml = columnDefs
@@ -280,6 +282,7 @@ export const exportToPdf = (title = 'Institutional Report', subtitle = '', colum
     if (typeof window !== 'undefined') {
         const printWindow = window.open('', '_blank', 'width=1000,height=750')
         if (printWindow) {
+            printWindow.opener = null
             printWindow.document.write(html)
             printWindow.document.close()
             printWindow.focus()

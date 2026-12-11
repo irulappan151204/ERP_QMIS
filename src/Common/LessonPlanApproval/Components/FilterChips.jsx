@@ -8,13 +8,13 @@ const FilterChips = ({ filters, onFiltersChange }) => {
 
     return (
         <div className='flex flex-wrap items-center gap-2 mb-4'>
-            <span className='text-xs font-medium text-[#808080] uppercase tracking-wide'>Active filters</span>
+            <span className='text-xs font-medium text-slate-600 uppercase tracking-wide'>Active filters</span>
             {chips.map((chip) => (
                 <button
                     key={chip.key}
                     type='button'
                     onClick={() => onFiltersChange(clearFilterChip(filters, chip.key))}
-                    className='inline-flex items-center gap-1.5 rounded-full border border-[#515DEF33] bg-[#515DEF08] px-3 py-1 text-xs font-medium text-[#515DEF] hover:bg-[#515DEF15] transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-1.5 rounded-full border border-[#515DEF33] bg-[#515DEF08] px-3 py-1 text-xs font-medium text-[var(--erp-indigo)] hover:bg-[#515DEF15] transition-colors cursor-pointer'
                 >
                     {chip.label}
                     <X size={12} />

@@ -115,7 +115,7 @@ const BankReconciliationTab = ({
                     emptyTitle='No reconciliation entries found'
                     emptyDescription='Reset the filters or wait for an authorised statement import.'
                     renderActions={(row) => (
-                        <button type='button' onClick={() => onReview(row.id)} className='min-h-9 rounded-md border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)]'>
+                        <button type='button' onClick={() => onReview(row.id)} className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)]'>
                             {row.status === 'Matched' ? 'View match' : 'Review match'}
                         </button>
                     )}

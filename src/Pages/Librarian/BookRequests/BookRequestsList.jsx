@@ -217,7 +217,7 @@ export default function BookRequestsList() {
     const getStatusBadge = (status) => {
         switch (status) {
             case 'Approved & Reserved':
-                return 'bg-blue-50 text-blue-700 border-blue-200'
+                return 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
             case 'Procured':
                 return 'bg-emerald-50 text-emerald-700 border-emerald-200'
             case 'Rejected':
@@ -245,7 +245,7 @@ export default function BookRequestsList() {
                 </NavLink>
                 <NavLink
                     to='/librarian/book-requests'
-                    className='px-4 py-2 rounded-xl text-xs font-bold bg-[#515DEF] text-white shadow-xs'
+                    className='px-4 py-2 rounded-xl text-xs font-bold bg-[var(--erp-indigo)] text-white shadow-xs'
                 >
                     Book Requests & Requisitions
                 </NavLink>
@@ -263,7 +263,7 @@ export default function BookRequestsList() {
                     <button
                         type='button'
                         onClick={() => setIsAddModalOpen(true)}
-                        className='inline-flex items-center gap-2 bg-[#515DEF] text-white px-4 py-2 rounded-xl text-xs font-semibold hover:bg-[#434ec9] shadow-xs cursor-pointer'
+                        className='inline-flex items-center gap-2 bg-[var(--erp-indigo)] text-white px-4 py-2 rounded-xl text-xs font-semibold hover:bg-[var(--erp-indigo-strong)] shadow-xs cursor-pointer'
                     >
                         <Plus size={16} />
                         Submit Book Requisition
@@ -289,9 +289,9 @@ export default function BookRequestsList() {
                     <span className='text-xs font-medium text-amber-700'>Pending Review</span>
                     <p className='text-2xl font-bold text-amber-700 mt-1'>{stats.pending}</p>
                 </div>
-                <div className='bg-white p-4 rounded-2xl border border-blue-200 shadow-xs bg-blue-50/20'>
-                    <span className='text-xs font-medium text-blue-700'>Approved &amp; Reserved</span>
-                    <p className='text-2xl font-bold text-blue-700 mt-1'>{stats.approved}</p>
+                <div className='bg-white p-4 rounded-2xl border border-[#C7D2FE] shadow-xs bg-[#EEF2FF]/20'>
+                    <span className='text-xs font-medium text-[var(--erp-indigo)]'>Approved &amp; Reserved</span>
+                    <p className='text-2xl font-bold text-[var(--erp-indigo)] mt-1'>{stats.approved}</p>
                 </div>
                 <div className='bg-white p-4 rounded-2xl border border-emerald-200 shadow-xs bg-emerald-50/20'>
                     <span className='text-xs font-medium text-emerald-700'>Procured to Catalog</span>
@@ -302,20 +302,20 @@ export default function BookRequestsList() {
             {/* Filters Bar */}
             <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-center gap-4 justify-between'>
                 <div className='relative w-full md:w-80'>
-                    <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' />
+                    <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500' />
                     <input
                         type='text'
                         placeholder='Search title, author, requester...'
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className='w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-[#515DEF]'
+                        className='w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-[var(--erp-indigo)]'
                     />
                 </div>
                 <div className='flex items-center gap-2 w-full md:w-auto overflow-x-auto'>
                     <select
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className='text-xs border border-slate-200 rounded-xl px-3 py-2 bg-white text-slate-700 focus:outline-[#515DEF]'
+                        className='text-xs border border-slate-200 rounded-xl px-3 py-2 bg-white text-slate-700 focus:outline-[var(--erp-indigo)]'
                     >
                         <option value='ALL'>All Statuses</option>
                         <option value='Pending Review'>Pending Review</option>
@@ -327,7 +327,7 @@ export default function BookRequestsList() {
                     <select
                         value={typeFilter}
                         onChange={(e) => setTypeFilter(e.target.value)}
-                        className='text-xs border border-slate-200 rounded-xl px-3 py-2 bg-white text-slate-700 focus:outline-[#515DEF]'
+                        className='text-xs border border-slate-200 rounded-xl px-3 py-2 bg-white text-slate-700 focus:outline-[var(--erp-indigo)]'
                     >
                         <option value='ALL'>All Members</option>
                         <option value='Student'>Students</option>
@@ -339,8 +339,8 @@ export default function BookRequestsList() {
             {/* Requisitions Table */}
             <div className='bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden'>
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-left text-xs'>
-                        <thead className='bg-slate-50 border-b border-slate-100 text-slate-500 font-semibold uppercase text-[11px]'>
+                    <table className='w-full text-left text-xs tabular-nums'>
+                        <thead className='bg-slate-50 border-b border-slate-100 text-slate-500 font-semibold uppercase text-xs'>
                             <tr>
                                 <th className='px-4 py-3.5'>Req ID &amp; Date</th>
                                 <th className='px-4 py-3.5'>Book Title &amp; Details</th>
@@ -353,7 +353,7 @@ export default function BookRequestsList() {
                         <tbody className='divide-y divide-slate-100'>
                             {filteredRequests.length === 0 ? (
                                 <tr>
-                                    <td colSpan={6} className='p-8 text-center text-slate-400'>
+                                    <td colSpan={6} className='p-8 text-center text-slate-500'>
                                         No book requests match the selected filters.
                                     </td>
                                 </tr>
@@ -362,38 +362,38 @@ export default function BookRequestsList() {
                                     <tr key={req.id} className='hover:bg-slate-50/60 transition-colors'>
                                         <td className='px-4 py-3.5 whitespace-nowrap'>
                                             <span className='font-mono font-bold text-slate-800'>{req.id}</span>
-                                            <div className='text-[11px] text-slate-400 mt-0.5'>{req.requestDate}</div>
+                                            <div className='text-xs text-slate-500 mt-0.5'>{req.requestDate}</div>
                                         </td>
                                         <td className='px-4 py-3.5 max-w-xs'>
                                             <div className='font-semibold text-slate-900'>{req.bookTitle}</div>
-                                            <div className='text-[11px] text-slate-500 mt-0.5'>
+                                            <div className='text-xs text-slate-500 mt-0.5'>
                                                 By {req.author} {req.isbn && `· ISBN: ${req.isbn}`}
                                             </div>
                                             {req.purpose && (
-                                                <div className='text-[11px] text-slate-400 italic line-clamp-1 mt-0.5'>
+                                                <div className='text-xs text-slate-500 italic line-clamp-1 mt-0.5'>
                                                     &ldquo;{req.purpose}&rdquo;
                                                 </div>
                                             )}
                                         </td>
                                         <td className='px-4 py-3.5 whitespace-nowrap'>
                                             <div className='font-medium text-slate-800 flex items-center gap-1.5'>
-                                                <User size={12} className='text-slate-400' />
+                                                <User size={12} className='text-slate-500' />
                                                 {req.requesterName}
                                             </div>
-                                            <div className='text-[11px] text-slate-400 mt-0.5'>
-                                                <span className={`inline-block px-1.5 py-0.2 rounded text-[10px] font-semibold ${req.requesterType === 'Student' ? 'bg-indigo-50 text-indigo-700' : 'bg-emerald-50 text-emerald-700'}`}>
+                                            <div className='text-xs text-slate-500 mt-0.5'>
+                                                <span className={`inline-block px-1.5 py-0.2 rounded text-xs font-semibold ${req.requesterType === 'Student' ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]' : 'bg-emerald-50 text-emerald-700'}`}>
                                                     {req.requesterType}
                                                 </span>
                                                 {' · '}{req.classSection || req.department}
                                             </div>
                                         </td>
                                         <td className='px-4 py-3.5 whitespace-nowrap'>
-                                            <span className={`text-[11px] font-semibold ${req.priority === 'High' ? 'text-rose-600' : req.priority === 'Low' ? 'text-slate-400' : 'text-slate-600'}`}>
+                                            <span className={`text-xs font-semibold ${req.priority === 'High' ? 'text-rose-600' : req.priority === 'Low' ? 'text-slate-500' : 'text-slate-600'}`}>
                                                 {req.priority}
                                             </span>
                                         </td>
                                         <td className='px-4 py-3.5 whitespace-nowrap'>
-                                            <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${getStatusBadge(req.status)}`}>
+                                            <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border ${getStatusBadge(req.status)}`}>
                                                 {req.status}
                                             </span>
                                         </td>
@@ -403,7 +403,7 @@ export default function BookRequestsList() {
                                                     <button
                                                         type='button'
                                                         onClick={() => setSelectedRequest(req)}
-                                                        className='px-2.5 py-1 bg-[#515DEF] text-white rounded-lg text-xs font-semibold hover:bg-[#434ec9]'
+                                                        className='px-2.5 py-1 bg-[var(--erp-indigo)] text-white rounded-lg text-xs font-semibold hover:bg-[var(--erp-indigo-strong)]'
                                                     >
                                                         Review &amp; Action
                                                     </button>
@@ -419,12 +419,12 @@ export default function BookRequestsList() {
                                                 </button>
                                             )}
                                             {req.status === 'Procured' && (
-                                                <span className='text-[11px] text-emerald-700 font-semibold inline-flex items-center gap-1'>
+                                                <span className='text-xs text-emerald-700 font-semibold inline-flex items-center gap-1'>
                                                     <CheckCircle2 size={12} /> Available
                                                 </span>
                                             )}
                                             {req.status === 'Rejected' && (
-                                                <span className='text-[11px] text-slate-400'>
+                                                <span className='text-xs text-slate-500'>
                                                     Closed
                                                 </span>
                                             )}
@@ -439,7 +439,7 @@ export default function BookRequestsList() {
 
             {/* ACTION MODAL */}
             {selectedRequest && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <h3 className='text-sm font-bold text-slate-800'>
@@ -448,7 +448,7 @@ export default function BookRequestsList() {
                             <button
                                 type='button'
                                 onClick={() => setSelectedRequest(null)}
-                                className='p-1 text-slate-400 hover:text-slate-600 rounded-lg'
+                                className='p-1 text-slate-500 hover:text-slate-600 rounded-lg'
                             >
                                 <X size={18} />
                             </button>
@@ -470,7 +470,7 @@ export default function BookRequestsList() {
                                 value={actionNotes}
                                 onChange={(e) => setActionNotes(e.target.value)}
                                 placeholder='e.g., Authorized for Q2 library acquisition fund...'
-                                className='w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                className='w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                             />
                         </div>
 
@@ -485,7 +485,7 @@ export default function BookRequestsList() {
                             <button
                                 type='button'
                                 onClick={() => handleUpdateStatus(selectedRequest.id, 'Approved & Reserved', actionNotes || 'Approved. Requisition forwarded to acquisition department.')}
-                                className='px-4 py-2 bg-[#515DEF] hover:bg-[#434ec9] text-white rounded-lg text-xs font-semibold shadow-xs'
+                                className='px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg text-xs font-semibold shadow-xs'
                             >
                                 Approve &amp; Reserve
                             </button>
@@ -496,17 +496,17 @@ export default function BookRequestsList() {
 
             {/* NEW REQUISITION MODAL */}
             {isAddModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <div className='flex items-center gap-2'>
-                                <BookOpen className='text-[#515DEF]' size={18} />
+                                <BookOpen className='text-[var(--erp-indigo)]' size={18} />
                                 <h3 className='text-sm font-bold text-slate-800'>Submit Book Requisition</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setIsAddModalOpen(false)}
-                                className='p-1 text-slate-400 hover:text-slate-600 rounded-lg'
+                                className='p-1 text-slate-500 hover:text-slate-600 rounded-lg'
                             >
                                 <X size={18} />
                             </button>
@@ -521,7 +521,7 @@ export default function BookRequestsList() {
                                         required
                                         value={newForm.bookTitle}
                                         onChange={(e) => setNewForm({ ...newForm, bookTitle: e.target.value })}
-                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                         placeholder='e.g., Organic Chemistry'
                                     />
                                 </div>
@@ -532,7 +532,7 @@ export default function BookRequestsList() {
                                         required
                                         value={newForm.author}
                                         onChange={(e) => setNewForm({ ...newForm, author: e.target.value })}
-                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                         placeholder='e.g., Morrison & Boyd'
                                     />
                                 </div>
@@ -545,7 +545,7 @@ export default function BookRequestsList() {
                                         type='text'
                                         value={newForm.isbn}
                                         onChange={(e) => setNewForm({ ...newForm, isbn: e.target.value })}
-                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                         placeholder='978-XXXXXXXXXX'
                                     />
                                 </div>
@@ -555,7 +555,7 @@ export default function BookRequestsList() {
                                         type='text'
                                         value={newForm.department}
                                         onChange={(e) => setNewForm({ ...newForm, department: e.target.value })}
-                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                         placeholder='e.g., Science / Chemistry'
                                     />
                                 </div>
@@ -569,7 +569,7 @@ export default function BookRequestsList() {
                                         required
                                         value={newForm.requesterName}
                                         onChange={(e) => setNewForm({ ...newForm, requesterName: e.target.value })}
-                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                         placeholder='Member full name'
                                     />
                                 </div>
@@ -578,7 +578,7 @@ export default function BookRequestsList() {
                                     <select
                                         value={newForm.requesterType}
                                         onChange={(e) => setNewForm({ ...newForm, requesterType: e.target.value })}
-                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-[var(--erp-indigo)]'
                                     >
                                         <option value='Student'>Student</option>
                                         <option value='Staff'>Staff / Faculty</option>
@@ -593,7 +593,7 @@ export default function BookRequestsList() {
                                         type='text'
                                         value={newForm.classSection}
                                         onChange={(e) => setNewForm({ ...newForm, classSection: e.target.value })}
-                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                         placeholder='e.g., Grade 10-A or Math Faculty'
                                     />
                                 </div>
@@ -602,7 +602,7 @@ export default function BookRequestsList() {
                                     <select
                                         value={newForm.priority}
                                         onChange={(e) => setNewForm({ ...newForm, priority: e.target.value })}
-                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-[var(--erp-indigo)]'
                                     >
                                         <option value='Standard'>Standard</option>
                                         <option value='High'>High (Urgent Curriculum)</option>
@@ -617,7 +617,7 @@ export default function BookRequestsList() {
                                     rows={2}
                                     value={newForm.purpose}
                                     onChange={(e) => setNewForm({ ...newForm, purpose: e.target.value })}
-                                    className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                    className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     placeholder='Describe why this book is requested...'
                                 />
                             </div>
@@ -632,7 +632,7 @@ export default function BookRequestsList() {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 bg-[#515DEF] hover:bg-[#434ec9] text-white rounded-lg font-semibold shadow-xs'
+                                    className='px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg font-semibold shadow-xs'
                                 >
                                     Submit Request
                                 </button>

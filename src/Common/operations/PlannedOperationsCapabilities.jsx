@@ -34,7 +34,7 @@ const capabilities = [
 
 const PlannedOperationsCapabilities = () => (
     <section className='space-y-5'>
-        <div className='rounded-2xl bg-white p-4 shadow-md sm:p-5'>
+        <div className='rounded-2xl bg-white p-4 shadow-2xs sm:p-5'>
             <div className='flex flex-wrap items-start gap-3'>
                 <div className='min-w-0 flex-1'>
                     <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Planned operations capabilities</h2>
@@ -49,9 +49,9 @@ const PlannedOperationsCapabilities = () => (
             {capabilities.map((capability) => {
                 const Icon = capability.icon
                 return (
-                    <article key={capability.title} className='rounded-2xl bg-white p-4 shadow-md sm:p-5'>
+                    <article key={capability.title} className='rounded-2xl bg-white p-4 shadow-2xs sm:p-5'>
                         <div className='flex items-start gap-3'>
-                            <span className='inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F1F2FF] text-[var(--erp-indigo)]'><Icon aria-hidden='true' size={20} /></span>
+                            <span className='inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)]'><Icon aria-hidden='true' size={20} /></span>
                             <div className='min-w-0 flex-1'><h3 className='font-semibold text-[var(--erp-ink)]'>{capability.title}</h3><p className='mt-0.5 text-xs text-[var(--erp-muted)]'>Proposed owner: {capability.owner}</p></div>
                             <StatusBadge status='Planned' />
                         </div>

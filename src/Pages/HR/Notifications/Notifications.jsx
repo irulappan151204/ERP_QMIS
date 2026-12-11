@@ -6,13 +6,13 @@ import { useHrTick } from '../components/hrUiState'
 const TYPES = ['Training', 'Recruitment', 'Payroll', 'Internal Job', 'Leave', 'Disciplinary', 'Exit', 'Onboarding']
 
 const badge = {
-    Training: 'bg-[#4CAF5033] text-[#4CAF50]',
+    Training: 'bg-[#4CAF5033] text-[#047857]',
     Recruitment: 'bg-[#2196F333] text-[#2196F3]',
     Payroll: 'bg-[#FF980033] text-[#FF9800]',
-    'Internal Job': 'bg-[#515DEF33] text-[#515DEF]',
+    'Internal Job': 'bg-[#515DEF33] text-[var(--erp-indigo)]',
     Leave: 'bg-[#9C27B033] text-[#9C27B0]',
-    Disciplinary: 'bg-[#FF000033] text-[#FF0000]',
-    Exit: 'bg-[#66708533] text-[#667085]',
+    Disciplinary: 'bg-[#FF000033] text-[#DC2626]',
+    Exit: 'bg-[#66708533] text-[var(--erp-slate)]',
     Onboarding: 'bg-[#2196F333] text-[#2196F3]',
 }
 

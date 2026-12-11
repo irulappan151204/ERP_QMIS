@@ -6,21 +6,21 @@ import { getTicketById, updateTicket } from '../../../Common/demoDomain/itTicket
 import { STATUS_OPTIONS, priorityBadgeColor, statusBadgeColor } from './supportTicketsData'
 
 const Section = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h2 className='text-xl font-semibold text-black mb-6'>{title}</h2>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-6'>{title}</h2>
         {children}
     </div>
 )
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] whitespace-pre-wrap wrap-break-word'>{value}</span>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] whitespace-pre-wrap wrap-break-word'>{value}</span>
     </div>
 )
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full max-w-xs bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full max-w-xs bg-white'
 
 const ViewSupportTicket = () => {
     const navigate = useNavigate()
@@ -52,23 +52,23 @@ const ViewSupportTicket = () => {
     return (
         <section className='space-y-6'>
             <div className='flex flex-wrap items-center gap-3'>
-                <button type='button' onClick={() => navigate('/it-support-manager/support-tickets')} className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                <button type='button' onClick={() => navigate('/it-support-manager/support-tickets')} className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
             </div>
 
             {!ticket ? (
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Ticket not found or could not be loaded.
                 </div>
             ) : (
                 <>
-                    <div className='bg-white rounded-2xl shadow-md p-4'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                         <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
                             <div>
-                                <h1 className='text-2xl font-semibold text-black'>{ticket.subject}</h1>
-                                <p className='text-sm text-[#667085] mt-1'>{ticket.ticketId} · {ticket.issueType}</p>
+                                <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{ticket.subject}</h1>
+                                <p className='text-sm text-[var(--erp-slate)] mt-1'>{ticket.ticketId} · {ticket.issueType}</p>
                             </div>
                             <div className='flex flex-wrap gap-2'>
                                 <span className={`px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap ${priorityBadgeColor[ticket.priority]}`}>{ticket.priority}</span>
@@ -97,7 +97,7 @@ const ViewSupportTicket = () => {
                     <Section title='Update Status'>
                         <div className='flex flex-col sm:flex-row sm:items-end gap-4'>
                             <div className='flex flex-col gap-y-2'>
-                                <label htmlFor="ticket-status" className='text-base font-medium text-[#1E1E1E]'>Status</label>
+                                <label htmlFor="ticket-status" className='text-sm font-medium text-[var(--erp-ink)]'>Status</label>
                                 <select
                                     id="ticket-status"
                                     className={selectClass}
@@ -115,13 +115,13 @@ const ViewSupportTicket = () => {
                             <button
                                 type='button'
                                 onClick={handleUpdateStatus}
-                                className='bg-[#515DEF] text-white text-sm px-8 py-3 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer'
+                                className='bg-[var(--erp-indigo)] text-white text-sm px-8 py-3 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer'
                             >
                                 Update Status
                             </button>
                         </div>
                         <label className='flex flex-col gap-2 mt-4 text-sm'>Remarks
-                            <textarea value={remarks} onChange={(event) => setRemarks(event.target.value)} rows={3} className='border border-[#D9D9D9] rounded-md px-2 py-2' />
+                            <textarea value={remarks} onChange={(event) => setRemarks(event.target.value)} rows={3} className='border border-[var(--erp-line-strong)] rounded-md px-2 py-2' />
                         </label>
                         <div className='flex gap-4 mt-3 text-sm'>
                             <label className='flex items-center gap-2'><input type='checkbox' checked={outsideService} onChange={(event) => setOutsideService(event.target.checked)} /> Outside Service Maintenance</label>
@@ -130,20 +130,20 @@ const ViewSupportTicket = () => {
                         {(outsideService || printerMaintenance) && (
                             <div className='grid md:grid-cols-2 gap-3 mt-3 text-sm'>
                                 {[['asset', 'Asset / printer'], ['vendor', 'Vendor / service center'], ['sentDate', 'Sent date'], ['expectedReturn', 'Expected return'], ['returnedDate', 'Returned date'], ['cost', 'Cost'], ['serviceRemarks', 'Remarks']].map(([key, label]) => (
-                                    <label key={key} className='flex flex-col gap-1'>{label}<input className='border border-[#D9D9D9] rounded-md px-2 py-2' value={service[key]} onChange={(event) => setService({ ...service, [key]: event.target.value })} /></label>
+                                    <label key={key} className='flex flex-col gap-1'>{label}<input className='border border-[var(--erp-line-strong)] rounded-md px-2 py-2' value={service[key]} onChange={(event) => setService({ ...service, [key]: event.target.value })} /></label>
                                 ))}
-                                <label className='flex flex-col gap-1'>Status<select className='border border-[#D9D9D9] rounded-md px-2 py-2' value={service.serviceStatus} onChange={(event) => setService({ ...service, serviceStatus: event.target.value })}><option>Sent</option><option>In Service</option><option>Returned</option></select></label>
+                                <label className='flex flex-col gap-1'>Status<select className='border border-[var(--erp-line-strong)] rounded-md px-2 py-2' value={service.serviceStatus} onChange={(event) => setService({ ...service, serviceStatus: event.target.value })}><option>Sent</option><option>In Service</option><option>Returned</option></select></label>
                             </div>
                         )}
                         {ticket.history?.length > 0 && (
-                            <ul className='mt-4 text-sm text-[#667085] space-y-1'>
+                            <ul className='mt-4 text-sm text-[var(--erp-slate)] space-y-1'>
                                 {ticket.history.map((event, index) => (
                                     <li key={`${event.event}-${index}`}>{event.event}: {event.note}</li>
                                 ))}
                             </ul>
                         )}
                         {saved && (
-                            <div className='flex items-center gap-2 mt-4 text-sm text-[#4CAF50] font-medium'>
+                            <div className='flex items-center gap-2 mt-4 text-sm text-[#047857] font-medium'>
                                 <CircleCheck size={18} />
                                 Ticket status updated successfully.
                             </div>

@@ -24,7 +24,7 @@ import { proService } from '../../services/modules/proService'
 const correspondenceColumns = [
     { key: 'referenceNumber', label: 'Reference No.', required: true },
     { key: 'direction', label: 'Direction', required: true, render: (row) => (
-        <span className={`px-2 py-0.5 rounded text-xs font-semibold ${row.direction === 'Inward' ? 'bg-blue-50 text-blue-700' : 'bg-purple-50 text-purple-700'}`}>
+        <span className={`px-2 py-0.5 rounded text-xs font-semibold ${row.direction === 'Inward' ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]' : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'}`}>
             {row.direction}
         </span>
     )},
@@ -99,7 +99,7 @@ const ProDashboard = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Building2 className='w-4 h-4' />
                             Public Relations &amp; Government Licensing Office
                         </div>
@@ -125,13 +125,13 @@ const ProDashboard = () => {
 
             {/* KPI Summary Cards */}
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
-                <Link to="/pro/correspondence" className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-center justify-between hover:border-blue-300 transition-colors'>
+                <Link to="/pro/correspondence" className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-center justify-between hover:border-[var(--erp-indigo)] transition-colors'>
                     <div>
                         <div className='text-xs font-medium text-slate-500 uppercase tracking-wider'>Govt Correspondence</div>
                         <div className='text-2xl font-black text-slate-900 mt-1'>{stats.totalCorrespondence}</div>
-                        <div className='text-[11px] text-amber-600 font-semibold mt-0.5'>{stats.pendingCorrespondence} Pending Review</div>
+                        <div className='text-xs text-amber-600 font-semibold mt-0.5'>{stats.pendingCorrespondence} Pending Review</div>
                     </div>
-                    <span className='p-3 rounded-2xl bg-blue-50 text-blue-600'>
+                    <span className='p-3 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)]'>
                         <FileText className='w-5 h-5' />
                     </span>
                 </Link>
@@ -140,7 +140,7 @@ const ProDashboard = () => {
                     <div>
                         <div className='text-xs font-medium text-slate-500 uppercase tracking-wider'>Statutory Permits</div>
                         <div className='text-2xl font-black text-slate-900 mt-1'>{stats.activePermits}</div>
-                        <div className='text-[11px] text-emerald-600 font-semibold mt-0.5'>Active &amp; Valid in Archive</div>
+                        <div className='text-xs text-emerald-600 font-semibold mt-0.5'>Active &amp; Valid in Archive</div>
                     </div>
                     <span className='p-3 rounded-2xl bg-emerald-50 text-emerald-600'>
                         <ShieldCheck className='w-5 h-5' />
@@ -151,20 +151,20 @@ const ProDashboard = () => {
                     <div>
                         <div className='text-xs font-medium text-slate-500 uppercase tracking-wider'>Permit Renewals Due</div>
                         <div className='text-2xl font-black text-rose-600 mt-1'>{stats.permitsNeedingAttention}</div>
-                        <div className='text-[11px] text-rose-500 font-semibold mt-0.5'>Action Required / Renewal</div>
+                        <div className='text-xs text-rose-500 font-semibold mt-0.5'>Action Required / Renewal</div>
                     </div>
                     <span className='p-3 rounded-2xl bg-rose-50 text-rose-600'>
                         <AlertTriangle className='w-5 h-5' />
                     </span>
                 </Link>
 
-                <Link to="/pro/inspections" className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-center justify-between hover:border-purple-300 transition-colors'>
+                <Link to="/pro/inspections" className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-center justify-between hover:border-[var(--erp-indigo)] transition-colors'>
                     <div>
                         <div className='text-xs font-medium text-slate-500 uppercase tracking-wider'>Board Inspections</div>
-                        <div className='text-2xl font-black text-purple-900 mt-1'>{stats.totalInspections}</div>
-                        <div className='text-[11px] text-purple-600 font-semibold mt-0.5'>{stats.actionRequiredInspections} Follow-ups Cleared</div>
+                        <div className='text-2xl font-black text-[var(--erp-indigo)] mt-1'>{stats.totalInspections}</div>
+                        <div className='text-xs text-[var(--erp-indigo)] font-semibold mt-0.5'>{stats.actionRequiredInspections} Follow-ups Cleared</div>
                     </div>
-                    <span className='p-3 rounded-2xl bg-purple-50 text-purple-600'>
+                    <span className='p-3 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)]'>
                         <Award className='w-5 h-5' />
                     </span>
                 </Link>
@@ -180,7 +180,7 @@ const ProDashboard = () => {
                         </div>
                         <Link
                             to="/pro/statutory-calendar"
-                            className='inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 transition-colors'
+                            className='inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition-colors'
                         >
                             <Calendar className='w-3.5 h-3.5' />
                             Open Compliance Calendar
@@ -203,57 +203,57 @@ const ProDashboard = () => {
                         <div className='mt-4 space-y-3'>
                             <Link to="/pro/file-room" className='block p-3 rounded-xl bg-slate-50 border border-slate-100 hover:bg-slate-100 transition-colors'>
                                 <div className='flex items-center justify-between text-xs font-bold text-slate-800'>
-                                    <span className='flex items-center gap-1.5'><Archive className='w-3.5 h-3.5 text-teal-600' /> File Room Archive Custody</span>
+                                    <span className='flex items-center gap-1.5'><Archive className='w-3.5 h-3.5 text-[var(--erp-indigo)]' /> File Room Archive Custody</span>
                                     <span className='text-emerald-700 font-semibold'>Linked →</span>
                                 </div>
-                                <p className='text-[11px] text-slate-500 mt-1'>
+                                <p className='text-xs text-slate-500 mt-1'>
                                     Government permits, affiliation sanction letters, and inspection clearance orders stored with physical coordinates.
                                 </p>
                             </Link>
 
                             <Link to="/pro/challans" className='block p-3 rounded-xl bg-slate-50 border border-slate-100 hover:bg-slate-100 transition-colors'>
                                 <div className='flex items-center justify-between text-xs font-bold text-slate-800'>
-                                    <span className='flex items-center gap-1.5'><Receipt className='w-3.5 h-3.5 text-indigo-600' /> Finance Treasury Verification</span>
+                                    <span className='flex items-center gap-1.5'><Receipt className='w-3.5 h-3.5 text-[var(--erp-indigo)]' /> Finance Treasury Verification</span>
                                     <span className='text-emerald-700 font-semibold'>Synchronized →</span>
                                 </div>
-                                <p className='text-[11px] text-slate-500 mt-1'>
+                                <p className='text-xs text-slate-500 mt-1'>
                                     Treasury challans, board affiliation fees, and municipal inspection charges cross-referenced with Finance vouchers.
                                 </p>
                             </Link>
 
                             <Link to="/pro/affiliations" className='block p-3 rounded-xl bg-slate-50 border border-slate-100 hover:bg-slate-100 transition-colors'>
                                 <div className='flex items-center justify-between text-xs font-bold text-slate-800'>
-                                    <span className='flex items-center gap-1.5'><Award className='w-3.5 h-3.5 text-purple-600' /> Board Affiliations (CBSE/CAIE)</span>
-                                    <span className='text-purple-700 font-semibold'>View Roster →</span>
+                                    <span className='flex items-center gap-1.5'><Award className='w-3.5 h-3.5 text-[var(--erp-indigo)]' /> Board Affiliations (CBSE/CAIE)</span>
+                                    <span className='text-[var(--erp-indigo)] font-semibold'>View Roster →</span>
                                 </div>
-                                <p className='text-[11px] text-slate-500 mt-1'>
+                                <p className='text-xs text-slate-500 mt-1'>
                                     Recognition codes, renewal cycles, and stipulated inspection conditions tracking.
                                 </p>
                             </Link>
 
-                            <Link to="/pro/erp-data-handover" className='block p-3 rounded-xl bg-teal-50/50 border border-teal-100 hover:bg-teal-100/50 transition-colors'>
+                            <Link to="/pro/erp-data-handover" className='block p-3 rounded-xl bg-[#EEF2FF]/50 border border-[#C7D2FE] hover:bg-[#EEF2FF]/50 transition-colors'>
                                 <div className='flex items-center justify-between text-xs font-bold text-teal-900'>
-                                    <span className='flex items-center gap-1.5'><Database className='w-3.5 h-3.5 text-teal-600' /> PRO Data Given For ERP Team</span>
-                                    <span className='text-teal-700 font-semibold'>Handover Workspace →</span>
+                                    <span className='flex items-center gap-1.5'><Database className='w-3.5 h-3.5 text-[var(--erp-indigo)]' /> PRO Data Given For ERP Team</span>
+                                    <span className='text-[var(--erp-indigo)] font-semibold'>Handover Workspace →</span>
                                 </div>
-                                <p className='text-[11px] text-slate-500 mt-1'>
+                                <p className='text-xs text-slate-500 mt-1'>
                                     Batch tracking for regulatory, affiliation, licensing, and fee structures transferred to the ERP tech team.
                                 </p>
                             </Link>
 
-                            <Link to="/pro/daily-work-update" className='block p-3 rounded-xl bg-blue-50/50 border border-blue-100 hover:bg-blue-100/50 transition-colors'>
-                                <div className='flex items-center justify-between text-xs font-bold text-blue-900'>
-                                    <span className='flex items-center gap-1.5'><ClipboardList className='w-3.5 h-3.5 text-blue-600' /> Daily Work Update</span>
-                                    <span className='text-blue-700 font-semibold'>Daily Logs →</span>
+                            <Link to="/pro/daily-work-update" className='block p-3 rounded-xl bg-[#EEF2FF]/50 border border-[#C7D2FE] hover:bg-[#EEF2FF]/50 transition-colors'>
+                                <div className='flex items-center justify-between text-xs font-bold text-[var(--erp-indigo)]'>
+                                    <span className='flex items-center gap-1.5'><ClipboardList className='w-3.5 h-3.5 text-[var(--erp-indigo)]' /> Daily Work Update</span>
+                                    <span className='text-[var(--erp-indigo)] font-semibold'>Daily Logs →</span>
                                 </div>
-                                <p className='text-[11px] text-slate-500 mt-1'>
+                                <p className='text-xs text-slate-500 mt-1'>
                                     Field visits, authority meetings (DEO, RTO, Fire, Municipal), documentation, and next follow-up milestones.
                                 </p>
                             </Link>
                         </div>
                     </div>
 
-                    <div className='mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400 text-center'>
+                    <div className='mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 text-center'>
                         PRO System v2.0 · Standard Operating Procedure § 9.2
                     </div>
                 </div>
@@ -267,7 +267,7 @@ const ProDashboard = () => {
                             <h2 className='text-sm font-bold text-slate-900'>Recent Government Communications</h2>
                             <p className='text-xs text-slate-500 mt-0.5'>Inward letters, show-cause notices &amp; outward compliance responses</p>
                         </div>
-                        <Link to="/pro/correspondence" className='text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1'>
+                        <Link to="/pro/correspondence" className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] flex items-center gap-1'>
                             View All <ArrowUpRight className='w-3.5 h-3.5' />
                         </Link>
                     </div>
@@ -286,7 +286,7 @@ const ProDashboard = () => {
                             <h2 className='text-sm font-bold text-slate-900'>Statutory Permits &amp; NOC Tracker</h2>
                             <p className='text-xs text-slate-500 mt-0.5'>Fire safety, structural stability, sanitary certificates &amp; licenses</p>
                         </div>
-                        <Link to="/pro/permits" className='text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1'>
+                        <Link to="/pro/permits" className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] flex items-center gap-1'>
                             Manage Permits <ArrowUpRight className='w-3.5 h-3.5' />
                         </Link>
                     </div>

@@ -43,12 +43,12 @@ const EditHostelGatePass = () => {
 
     if (notFound) {
         return (
-            <section className='bg-white rounded-2xl shadow-md p-8 text-center'>
-                <h2 className='text-xl font-semibold text-[#0C1E5B]'>Gate pass not found</h2>
+            <section className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Gate pass not found</h2>
                 <button
                     type='button'
                     onClick={() => navigate('/front-office/hostel-gate-pass-list')}
-                    className='mt-4 text-[#515DEF] hover:underline cursor-pointer'
+                    className='mt-4 text-[var(--erp-indigo)] hover:underline cursor-pointer'
                 >
                     Back to list
                 </button>
@@ -60,8 +60,8 @@ const EditHostelGatePass = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>Edit Hostel Gate Pass</h2>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Edit Hostel Gate Pass</h2>
                 <HostelGatePassForm formData={formData} onChange={setFormData} errors={errors} />
             </div>
 
@@ -69,14 +69,14 @@ const EditHostelGatePass = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/front-office/hostel-gate-pass-list')}
-                    className='bg-white text-[#515DEF] text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white hover:border-[#515DEF] transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-white text-[var(--erp-indigo)] text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white hover:border-[var(--erp-indigo)] transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Discard Changes
                 </button>
                 <button
                     type='button'
                     onClick={handleSave}
-                    className='bg-[#515DEF] text-white text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-[var(--erp-indigo)] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Update Gate Pass
                 </button>

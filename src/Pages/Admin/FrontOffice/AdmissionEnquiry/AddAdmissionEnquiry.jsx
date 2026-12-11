@@ -61,12 +61,12 @@ const AddAdmissionEnquiry = () => {
 
     if (notFound) {
         return (
-            <section className='bg-white rounded-2xl shadow-md p-8 text-center'>
-                <h2 className='text-xl font-semibold text-[#0C1E5B]'>Enquiry not found</h2>
+            <section className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Enquiry not found</h2>
                 <button
                     type='button'
                     onClick={() => navigate(listPath)}
-                    className='mt-4 text-[#515DEF] hover:underline cursor-pointer'
+                    className='mt-4 text-[var(--erp-indigo)] hover:underline cursor-pointer'
                 >
                     Back to Admission Enquiry List
                 </button>
@@ -76,11 +76,11 @@ const AddAdmissionEnquiry = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>
                     {isEdit ? 'Edit Admission Enquiry' : 'Admission Enquiry Information'}
                 </h2>
-                <p className='text-sm text-[#667085] mt-1'>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>
                     {isEdit
                         ? 'Update enquiry details and save changes.'
                         : 'New enquiries are saved as Active and appear in the Admission Enquiry list.'}
@@ -94,14 +94,14 @@ const AddAdmissionEnquiry = () => {
                 <button
                     type='button'
                     onClick={handleDiscard}
-                    className='bg-white text-[#515DEF] text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white hover:border-[#515DEF] transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-white text-[var(--erp-indigo)] text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white hover:border-[var(--erp-indigo)] transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Discard Changes
                 </button>
                 <button
                     type='button'
                     onClick={handleSave}
-                    className='bg-[#515DEF] text-white text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-[var(--erp-indigo)] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Save Changes
                 </button>

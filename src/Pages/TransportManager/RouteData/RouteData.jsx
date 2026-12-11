@@ -4,7 +4,7 @@ import { Bus, MapPin, ChevronRight } from 'lucide-react'
 import { ROUTES } from '../RouteManagement/routeManagementData'
 
 const MapPlaceholder = () => (
-    <div className='relative h-44 bg-linear-to-br from-[#E8EBFF] via-[#F4F6FF] to-[#EDEEF5] overflow-hidden'>
+    <div className='relative h-44 bg-[var(--erp-canvas)] border-b border-[var(--erp-line)] overflow-hidden'>
         <div
             className='absolute inset-0 opacity-30'
             style={{
@@ -16,7 +16,7 @@ const MapPlaceholder = () => (
             }}
         />
         <div className='absolute inset-0 flex items-center justify-center'>
-            <div className='flex flex-col items-center gap-2 text-[#515DEF]'>
+            <div className='flex flex-col items-center gap-2 text-[var(--erp-indigo)]'>
                 <div className='p-3 rounded-full bg-white/80 shadow-sm'>
                     <MapPin size={28} />
                 </div>
@@ -28,7 +28,7 @@ const MapPlaceholder = () => (
                 <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75' />
                 <span className='relative inline-flex rounded-full h-2 w-2 bg-emerald-500' />
             </span>
-            <span className='text-[10px] font-semibold text-[#0C1E5B]'>LIVE</span>
+            <span className='text-xs font-semibold text-[var(--erp-ink)]'>LIVE</span>
         </div>
     </div>
 )
@@ -38,9 +38,9 @@ const RouteData = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4 mb-6'>
-                <h2 className='text-xl font-medium text-black'>Route Data</h2>
-                <p className='text-sm text-[#667085] mt-1'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mb-6'>
+                <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Route Data</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>
                     Select a route to view live tracking and route details on the map.
                 </p>
             </div>
@@ -51,33 +51,33 @@ const RouteData = () => {
                         key={route.id}
                         type='button'
                         onClick={() => navigate(`/transport-manager/route-data/track/${route.id}`)}
-                        className='bg-white rounded-2xl shadow-md overflow-hidden text-left hover:shadow-lg hover:ring-2 hover:ring-[#515DEF]/20 transition-all duration-200 cursor-pointer group'
+                        className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs overflow-hidden text-left hover:shadow-lg hover:ring-2 hover:ring-[var(--erp-indigo)]/20 transition-colors duration-200 cursor-pointer group'
                     >
                         <MapPlaceholder />
                         <div className='p-4'>
                             <div className='flex items-start justify-between gap-3'>
                                 <div className='min-w-0 flex-1'>
-                                    <h3 className='text-base font-semibold text-[#0C1E5B] truncate group-hover:text-[#515DEF] transition-colors'>
+                                    <h3 className='text-base font-semibold text-[var(--erp-ink)] truncate group-hover:text-[var(--erp-indigo)] transition-colors'>
                                         {route.routeName}
                                     </h3>
-                                    <p className='text-xs text-[#667085] mt-1 truncate'>
+                                    <p className='text-xs text-[var(--erp-slate)] mt-1 truncate'>
                                         {route.startLocation} → {route.endLocation}
                                     </p>
                                 </div>
-                                <ChevronRight size={18} className='text-[#667085] shrink-0 mt-0.5 group-hover:text-[#515DEF] transition-colors' />
+                                <ChevronRight size={18} className='text-[var(--erp-slate)] shrink-0 mt-0.5 group-hover:text-[var(--erp-indigo)] transition-colors' />
                             </div>
 
-                            <div className='mt-4 pt-4 border-t border-[#f2f4f7] space-y-2'>
-                                <div className='flex items-center gap-2 text-sm text-[#667085]'>
-                                    <Bus size={16} className='text-[#515DEF] shrink-0' />
+                            <div className='mt-4 pt-4 border-t border-[var(--erp-line)] space-y-2'>
+                                <div className='flex items-center gap-2 text-sm text-[var(--erp-slate)]'>
+                                    <Bus size={16} className='text-[var(--erp-indigo)] shrink-0' />
                                     <span className='truncate'>
-                                        <span className='font-medium text-[#1E1E1E]'>Bus:</span> {route.vehicleNumber}
+                                        <span className='font-medium text-[var(--erp-ink)]'>Bus:</span> {route.vehicleNumber}
                                     </span>
                                 </div>
-                                <div className='flex items-center gap-2 text-sm text-[#667085]'>
-                                    <span className='text-[#515DEF] shrink-0'>👤</span>
+                                <div className='flex items-center gap-2 text-sm text-[var(--erp-slate)]'>
+                                    <span className='text-[var(--erp-indigo)] shrink-0'></span>
                                     <span className='truncate'>
-                                        <span className='font-medium text-[#1E1E1E]'>Driver:</span> {route.driverName}
+                                        <span className='font-medium text-[var(--erp-ink)]'>Driver:</span> {route.driverName}
                                     </span>
                                 </div>
                             </div>

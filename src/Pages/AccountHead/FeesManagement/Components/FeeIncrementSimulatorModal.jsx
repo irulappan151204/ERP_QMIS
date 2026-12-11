@@ -149,7 +149,7 @@ const FeeIncrementSimulatorModal = ({ isOpen, onClose }) => {
 
                     {/* Detailed Simulation Table */}
                     <div className='rounded-xl border border-[var(--erp-line)] overflow-x-auto shadow-xs'>
-                        <table className='w-full text-xs text-left'>
+                        <table className='w-full text-xs text-left tabular-nums'>
                             <thead className='bg-[var(--erp-canvas)] text-[var(--erp-slate)] uppercase tracking-wider font-semibold border-b border-[var(--erp-line)]'>
                                 <tr>
                                     <th className='px-3 py-3'>Grade Group</th>

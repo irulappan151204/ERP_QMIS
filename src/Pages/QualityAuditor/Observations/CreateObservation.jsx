@@ -22,31 +22,31 @@ const CreateObservation = () => {
             <button
                 type='button'
                 onClick={() => navigate('/quality-auditor/observations/open')}
-                className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
             >
                 <ArrowLeft size={18} />
                 Back to Open Observations
             </button>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h1 className='text-xl font-semibold text-black mb-1'>Create Observation</h1>
-                <p className='text-sm text-[#667085] mb-6'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h1 className='text-xl font-semibold text-[var(--erp-ink)] mb-1'>Create Observation</h1>
+                <p className='text-sm text-[var(--erp-slate)] mb-6'>
                     Raise a new observation when an audit process fails or non-compliance is identified.
                 </p>
                 <EntryClosureGate moduleName='Audit' actor='Quality Auditor' />
                 <form onSubmit={handleSubmit}>
                     <ObservationForm form={form} onChange={setForm} />
-                    <div className='flex justify-end gap-3 mt-6 pt-6 border-t border-[#EDEEF5]'>
+                    <div className='flex justify-end gap-3 mt-6 pt-6 border-t border-[var(--erp-canvas)]'>
                         <button
                             type='button'
                             onClick={() => navigate('/quality-auditor/observations/open')}
-                            className='bg-white text-[#667085] text-sm px-6 py-2.5 rounded-md border border-[#D9D9D9] hover:bg-[#EDEEF5] cursor-pointer'
+                            className='bg-white text-[var(--erp-slate)] text-sm px-6 py-2.5 rounded-md border border-[var(--erp-line-strong)] hover:bg-[var(--erp-canvas)] cursor-pointer'
                         >
                             Cancel
                         </button>
                         <button
                             type='submit'
-                            className='bg-[#515DEF] text-white text-sm px-6 py-2.5 rounded-md hover:opacity-90 cursor-pointer'
+                            className='bg-[var(--erp-indigo)] text-white text-sm px-6 py-2.5 rounded-xl hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                         >
                             Create Observation
                         </button>

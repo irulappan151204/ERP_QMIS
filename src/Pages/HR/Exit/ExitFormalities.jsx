@@ -112,21 +112,21 @@ const ExitFormalities = () => {
                             return (
                                 <React.Fragment key={st.id}>
                                     <div className='flex flex-col items-center text-center flex-1 min-w-[80px]'>
-                                        <div className={`size-8 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-xs ${
+                                        <div className={`size-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors shadow-xs ${
                                             isCompleted ? 'bg-emerald-600 text-white' :
-                                            isInProgress ? 'bg-[var(--erp-indigo)] text-white ring-4 ring-indigo-100' :
-                                            'bg-slate-100 text-slate-400 border border-slate-200'
+                                            isInProgress ? 'bg-[var(--erp-indigo)] text-white ring-4 ring-[#C7D2FE]' :
+                                            'bg-slate-100 text-slate-500 border border-slate-200'
                                         }`}>
                                             {isCompleted ? <Check size={14} /> : st.id}
                                         </div>
-                                        <span className={`text-[11px] font-semibold mt-1.5 leading-tight ${
+                                        <span className={`text-xs font-semibold mt-1.5 leading-tight ${
                                             isCompleted ? 'text-slate-900 font-bold' :
                                             isInProgress ? 'text-[var(--erp-indigo)] font-bold' :
-                                            'text-slate-400'
+                                            'text-slate-500'
                                         }`}>
                                             {st.name}
                                         </span>
-                                        <span className='text-[10px] text-slate-400 mt-0.5'>{state}</span>
+                                        <span className='text-xs text-slate-500 mt-0.5'>{state}</span>
                                     </div>
                                     {idx < LIFECYCLE_STAGES.length - 1 && (
                                         <ChevronRight size={14} className={`shrink-0 ${isCompleted ? 'text-emerald-500' : 'text-slate-300'}`} />
@@ -139,10 +139,10 @@ const ExitFormalities = () => {
             </div>
 
             <TableWrap title='Exit & Relieving Formalities' action={<PrimaryButton onClick={() => employees[0] && setForm({ employeeId: employees[0].id, lastWorkingDate: '', exitType: 'Resignation', reason: '' })}>Initiate exit</PrimaryButton>}>
-                <DataTable caption='Employee exit register' rows={rows} columns={columns} rowKey='id' emptyTitle='No exit records found' emptyDescription='Initiate an exit to begin notice, handover and clearance tracking.' renderActions={(row) => <button type='button' className='min-h-9 rounded-md border border-[#515DEF] px-3 text-xs font-semibold text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer' onClick={() => setOpen(row.id)}>Clearance</button>} />
+                <DataTable caption='Employee exit register' rows={rows} columns={columns} rowKey='id' emptyTitle='No exit records found' emptyDescription='Initiate an exit to begin notice, handover and clearance tracking.' renderActions={(row) => <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer' onClick={() => setOpen(row.id)}>Clearance</button>} />
             </TableWrap>
 
-            {current && <div className='bg-white rounded-2xl shadow-md p-5 border border-[var(--erp-line)]'>
+            {current && <div className='bg-white rounded-2xl shadow-xs p-5 border border-[var(--erp-line)]'>
                 <div className='flex items-center justify-between border-b border-[var(--erp-line)] pb-3 mb-4'>
                     <h3 className='font-bold text-base text-[var(--erp-ink)]'>{employeeName(current.employeeId)} — Clearance & Settlement Timeline</h3>
                     <Badge value={current.status} />
@@ -159,7 +159,7 @@ const ExitFormalities = () => {
                         <button
                             type='button'
                             onClick={() => setInterviewCandidate(current)}
-                            className='inline-flex items-center gap-1.5 rounded-lg bg-[#515DEF] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#434dbd] cursor-pointer shadow-xs'
+                            className='inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] cursor-pointer shadow-xs'
                         >
                             <FileCheck size={14} />
                             Conduct Exit Interview Questionnaire
@@ -167,13 +167,13 @@ const ExitFormalities = () => {
                     </div>
                 )}
                 {current.exitInterviewResponse && (
-                    <div className='text-xs mb-4 p-3 bg-indigo-50/50 rounded-xl border border-indigo-100 space-y-1.5'>
+                    <div className='text-xs mb-4 p-3 bg-[#EEF2FF]/50 rounded-xl border border-[#C7D2FE] space-y-1.5'>
                         <span className='font-bold text-indigo-950 block mb-1'>Exit Interview Summary:</span>
                         {Object.entries(current.exitInterviewResponse).map(([question, answer]) => (
                             <p key={question}><span className='text-slate-500 font-medium'>{question}:</span> <strong className='text-slate-800'>{answer}</strong></p>
                         ))}
                         {!current.exitInterview && (
-                            <button type='button' className='text-[#515DEF] font-bold mt-2 cursor-pointer inline-flex items-center gap-1' onClick={() => setPendingAction({ type: 'interview', row: current })}>
+                            <button type='button' className='text-[var(--erp-indigo)] font-bold mt-2 cursor-pointer inline-flex items-center gap-1' onClick={() => setPendingAction({ type: 'interview', row: current })}>
                                 <CheckCircle2 size={13} /> Close exit interview
                             </button>
                         )}
@@ -193,7 +193,7 @@ const ExitFormalities = () => {
                                 checked={!!current[flag]}
                                 disabled={current.status === 'Completed'}
                                 onChange={() => setPendingAction({ type: 'clearance', row: current, key: flag })}
-                                className='rounded text-indigo-600 focus:ring-indigo-500'
+                                className='rounded text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)]'
                             />
                             <span>{CLEARANCE_LABELS[flag] || flag.replace(/([A-Z])/g, ' $1')}</span>
                         </label>

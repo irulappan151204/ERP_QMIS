@@ -5,18 +5,18 @@ import { getTickets, ticketCounts } from '../../../Common/demoDomain/itTickets'
 import { EnterpriseKpiCard, EnterpriseBarChart, EnterpriseDonutChart, StatusBadge } from '../../../Common/ui'
 
 const priorityBadgeColor = {
-    High: 'bg-[#FF572233] text-[#FF5722]',
+    High: 'bg-[#FF572233] text-[#DC2626]',
     Medium: 'bg-[#FF980033] text-[#FF9800]',
     Low: 'bg-[#2196F333] text-[#2196F3]',
-    Critical: 'bg-[#FF000033] text-[#FF0000]',
+    Critical: 'bg-[#FF000033] text-[#DC2626]',
 }
 
 const statusBadgeColor = {
     Open: 'bg-[#FF980033] text-[#FF9800]',
     Pending: 'bg-[#FF980033] text-[#FF9800]',
     'In Progress': 'bg-[#2196F333] text-[#2196F3]',
-    Resolved: 'bg-[#4CAF5033] text-[#4CAF50]',
-    Closed: 'bg-[#4CAF5033] text-[#4CAF50]',
+    Resolved: 'bg-[#4CAF5033] text-[#047857]',
+    Closed: 'bg-[#4CAF5033] text-[#047857]',
 }
 
 const Dashboard = () => {
@@ -42,7 +42,7 @@ const Dashboard = () => {
             {/* Header */}
             <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs'>
                 <div className='flex items-center gap-3.5'>
-                    <div className='p-3 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 shadow-2xs'>
+                    <div className='p-3 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs'>
                         <Headset size={26} />
                     </div>
                     <div>
@@ -66,13 +66,13 @@ const Dashboard = () => {
                         onClick={() => navigate('/it-support-manager/maintenance-inventory')}
                         className='inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs transition cursor-pointer'
                     >
-                        <Wrench size={14} className='text-indigo-600' />
+                        <Wrench size={14} className='text-[var(--erp-indigo)]' />
                         <span>Maintenance Spares</span>
                     </button>
                     <button
                         type='button'
                         onClick={() => navigate('/it-support-manager/support-tickets')}
-                        className='inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 shadow-xs transition cursor-pointer'
+                        className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] shadow-xs transition cursor-pointer'
                     >
                         <Ticket size={14} />
                         <span>View Ticket Desk</span>
@@ -140,7 +140,7 @@ const Dashboard = () => {
                             <h3 className='text-sm font-bold text-slate-900'>Ticket Inflow by Department</h3>
                             <p className='text-xs text-slate-500'>Support workload distribution across campus wings</p>
                         </div>
-                        <span className='text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg'>
+                        <span className='text-xs font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2.5 py-1 rounded-lg'>
                             This Academic Month
                         </span>
                     </div>
@@ -184,7 +184,7 @@ const Dashboard = () => {
                     <button
                         type='button'
                         onClick={() => navigate('/it-support-manager/support-tickets')}
-                        className='text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 cursor-pointer'
+                        className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] flex items-center gap-1 cursor-pointer'
                     >
                         <span>View All Support Tickets</span>
                         <ArrowRight size={14} />
@@ -192,7 +192,7 @@ const Dashboard = () => {
                 </div>
 
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-left text-xs'>
+                    <table className='w-full text-left text-xs tabular-nums'>
                         <thead className='bg-slate-50 text-slate-700 font-bold border-b border-slate-200'>
                             <tr>
                                 <th className='py-3 px-4'>Ticket ID</th>
@@ -208,14 +208,14 @@ const Dashboard = () => {
                                 <tr
                                     key={ticket.ticketId}
                                     onClick={() => navigate(`/it-support-manager/support-tickets/view-ticket/${ticket.ticketId}`)}
-                                    className='hover:bg-indigo-50/40 transition cursor-pointer'
+                                    className='hover:bg-[#EEF2FF]/40 transition cursor-pointer'
                                 >
-                                    <td className='py-3.5 px-4 font-mono font-bold text-indigo-700 whitespace-nowrap'>
+                                    <td className='py-3.5 px-4 font-mono font-bold text-[var(--erp-indigo)] whitespace-nowrap'>
                                         {ticket.ticketId}
                                     </td>
                                     <td className='py-3.5 px-4'>
                                         <div className='font-bold text-slate-900'>{ticket.subject}</div>
-                                        <div className='text-[11px] text-slate-400'>{ticket.location || ticket.department || 'Campus Facility'}</div>
+                                        <div className='text-xs text-slate-500'>{ticket.location || ticket.department || 'Campus Facility'}</div>
                                     </td>
                                     <td className='py-3.5 px-4 font-medium text-slate-800'>
                                         {ticket.requesterName}
@@ -224,12 +224,12 @@ const Dashboard = () => {
                                         {ticket.assignedTo || 'Unassigned Queue'}
                                     </td>
                                     <td className='py-3.5 px-4 text-center'>
-                                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${priorityBadgeColor[ticket.priority] || ''}`}>
+                                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${priorityBadgeColor[ticket.priority] || ''}`}>
                                             {ticket.priority}
                                         </span>
                                     </td>
                                     <td className='py-3.5 px-4 text-center'>
-                                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${statusBadgeColor[ticket.status] || ''}`}>
+                                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${statusBadgeColor[ticket.status] || ''}`}>
                                             {ticket.status}
                                         </span>
                                     </td>

@@ -36,7 +36,7 @@ export default function RecordDetailDrawer({
     if (!isOpen) return null
 
     return (
-        <div className="fixed inset-0 z-50 overflow-hidden bg-slate-900/50 backdrop-blur-sm transition-opacity animate-in fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 overflow-hidden bg-slate-900/50 backdrop-blur-sm transition-opacity animate-in fade-in overflow-y-auto">
             <div className="fixed inset-y-0 right-0 flex max-w-full pl-10">
                 <div className="w-screen max-w-2xl bg-white shadow-2xl flex flex-col transform transition ease-in-out duration-300">
                     {/* Drawer Header */}
@@ -44,7 +44,7 @@ export default function RecordDetailDrawer({
                         <div className="flex items-start justify-between">
                             <div className="space-y-1">
                                 <div className="flex items-center gap-2">
-                                    <span className="font-mono text-xs font-bold text-sky-700 bg-sky-100 border border-sky-300 px-2 py-0.5 rounded">
+                                    <span className="font-mono text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] border border-[#C7D2FE] px-2 py-0.5 rounded">
                                         {recordId}
                                     </span>
                                     {status && <StatusBadge status={status} />}
@@ -57,7 +57,7 @@ export default function RecordDetailDrawer({
                                     <button
                                         type="button"
                                         onClick={onPrint}
-                                        className="p-2 text-slate-600 hover:text-sky-700 hover:bg-white rounded-lg border border-slate-200 transition"
+                                        className="p-2 text-slate-600 hover:text-[var(--erp-indigo)] hover:bg-white rounded-lg border border-slate-200 transition"
                                         title="Print / Export View"
                                     >
                                         <Printer className="w-4 h-4" />
@@ -66,7 +66,7 @@ export default function RecordDetailDrawer({
                                 <button
                                     type="button"
                                     onClick={onClose}
-                                    className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200 rounded-lg transition"
+                                    className="p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-200 rounded-lg transition"
                                 >
                                     <X className="w-5 h-5" />
                                 </button>
@@ -80,7 +80,7 @@ export default function RecordDetailDrawer({
                                 onClick={() => setActiveTab('overview')}
                                 className={`pb-3 text-sm font-semibold border-b-2 flex items-center gap-1.5 transition-colors ${
                                     activeTab === 'overview'
-                                        ? 'border-sky-600 text-sky-700'
+                                        ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                         : 'border-transparent text-slate-500 hover:text-slate-700'
                                 }`}
                             >
@@ -92,7 +92,7 @@ export default function RecordDetailDrawer({
                                     onClick={() => setActiveTab('timeline')}
                                     className={`pb-3 text-sm font-semibold border-b-2 flex items-center gap-1.5 transition-colors ${
                                         activeTab === 'timeline'
-                                            ? 'border-sky-600 text-sky-700'
+                                            ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                             : 'border-transparent text-slate-500 hover:text-slate-700'
                                     }`}
                                 >
@@ -105,7 +105,7 @@ export default function RecordDetailDrawer({
                                     onClick={() => setActiveTab('activity')}
                                     className={`pb-3 text-sm font-semibold border-b-2 flex items-center gap-1.5 transition-colors ${
                                         activeTab === 'activity'
-                                            ? 'border-sky-600 text-sky-700'
+                                            ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                             : 'border-transparent text-slate-500 hover:text-slate-700'
                                     }`}
                                 >
@@ -134,7 +134,7 @@ export default function RecordDetailDrawer({
 
                         {activeTab === 'timeline' && (
                             <div className="space-y-4">
-                                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Multi-Tier Lifecycle History</h4>
+                                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Multi-Tier Lifecycle History</h4>
                                 <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
                                     {timelineSteps.map((step, idx) => {
                                         const isDone = step.status === 'Approved' || step.status === 'Completed' || step.status === 'Submitted'
@@ -149,7 +149,7 @@ export default function RecordDetailDrawer({
                                                 <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
                                                     <div className="flex items-center justify-between">
                                                         <span className="text-xs font-bold text-slate-800">{step.tier || step.title}</span>
-                                                        <span className="text-[11px] text-slate-400 font-mono">{step.timestamp || step.date}</span>
+                                                        <span className="text-xs text-slate-500 font-mono">{step.timestamp || step.date}</span>
                                                     </div>
                                                     <p className="text-xs text-slate-600 mt-1">
                                                         Actor: <strong className="text-slate-800">{step.approver || step.actor || 'System'}</strong>
@@ -169,15 +169,15 @@ export default function RecordDetailDrawer({
 
                         {activeTab === 'activity' && (
                             <div className="space-y-3">
-                                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Entity Telemetry Audit Trail</h4>
+                                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Entity Telemetry Audit Trail</h4>
                                 {activityEvents.map((evt, idx) => (
                                     <div key={idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
                                         <div className="flex items-center justify-between">
-                                            <span className="font-bold text-sky-800">{evt.action}</span>
-                                            <span className="text-slate-400 font-mono">{evt.timestamp}</span>
+                                            <span className="font-bold text-[var(--erp-indigo)]">{evt.action}</span>
+                                            <span className="text-slate-500 font-mono">{evt.timestamp}</span>
                                         </div>
                                         <p className="text-slate-700">{evt.description}</p>
-                                        <div className="text-[11px] text-slate-500 flex gap-3 pt-1">
+                                        <div className="text-xs text-slate-500 flex gap-3 pt-1">
                                             <span>User: <strong>{evt.userName}</strong></span>
                                             <span>Role: <strong>{evt.userRole}</strong></span>
                                             <span>Status: <strong className={evt.status === 'SUCCESS' ? 'text-emerald-600' : 'text-amber-600'}>{evt.status}</strong></span>

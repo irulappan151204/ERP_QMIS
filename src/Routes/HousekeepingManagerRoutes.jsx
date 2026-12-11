@@ -10,7 +10,7 @@ import ViewInventoryItem from '../Pages/HousekeepingManager/Inventory/ViewInvent
 import RequestsApprovalsList from '../Pages/HousekeepingManager/RequestsApprovals/RequestsApprovalsList'
 import AddRequest from '../Pages/HousekeepingManager/RequestsApprovals/AddRequest'
 import ViewRequest from '../Pages/HousekeepingManager/RequestsApprovals/ViewRequest'
-import UniversalReportsAnalyticsWorkspace from '../Common/ReportsAnalytics/UniversalReportsAnalyticsWorkspace'
+import { UniversalReportsAnalyticsWorkspace } from './LazySharedWorkspaces'
 import AnnouncementList from '../Pages/HousekeepingManager/Announcement/AnnouncementList'
 import ViewAnnouncement from '../Pages/HousekeepingManager/Announcement/ViewAnnouncement'
 import AddAnnouncement from '../Pages/HousekeepingManager/Announcement/AddAnnouncement'

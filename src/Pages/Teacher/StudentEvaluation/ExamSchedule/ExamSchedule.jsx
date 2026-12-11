@@ -91,7 +91,7 @@ const loadSchedules = () => {
 
 const statusBadgeClasses = {
     'Pending': 'bg-amber-50 text-amber-700 border-amber-200',
-    'In Progress': 'bg-blue-50 text-blue-700 border-blue-200',
+    'In Progress': 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
     'Completed': 'bg-emerald-50 text-emerald-700 border-emerald-200',
 }
 
@@ -152,7 +152,7 @@ const ExamSchedule = () => {
     return (
         <section className='space-y-6'>
             {/* Header with Stats */}
-            <div className='bg-white rounded-2xl shadow-md p-6 border border-slate-100'>
+            <div className='bg-white rounded-2xl shadow-xs p-6 border border-slate-100'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
                         <h2 className='text-xl font-bold text-slate-900'>Examination Schedule Management</h2>
@@ -168,7 +168,7 @@ const ExamSchedule = () => {
                         <div className='px-3 py-1.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold'>
                             Pending: <span className='font-bold'>{stats.pending}</span>
                         </div>
-                        <div className='px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold'>
+                        <div className='px-3 py-1.5 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] text-xs font-semibold'>
                             In Progress: <span className='font-bold'>{stats.inProgress}</span>
                         </div>
                         <div className='px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold'>
@@ -180,20 +180,20 @@ const ExamSchedule = () => {
                 {/* Filters */}
                 <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-5 border-t border-slate-100'>
                     <div className='relative'>
-                        <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' />
+                        <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500' />
                         <input
                             type='text'
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder='Search by exam title, ID, teacher...'
-                            className='w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500'
+                            className='w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
                     <div>
                         <select
                             value={selectedGrade}
                             onChange={(e) => setSelectedGrade(e.target.value)}
-                            className='w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-700'
+                            className='w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-700'
                         >
                             <option value='All'>All Grades</option>
                             <option value='12'>Grade 12</option>
@@ -206,7 +206,7 @@ const ExamSchedule = () => {
                         <select
                             value={selectedStatus}
                             onChange={(e) => setSelectedStatus(e.target.value)}
-                            className='w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-700'
+                            className='w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-700'
                         >
                             <option value='All'>All Statuses</option>
                             <option value='Pending'>Pending</option>
@@ -218,9 +218,9 @@ const ExamSchedule = () => {
             </div>
 
             {/* Table */}
-            <div className='bg-white rounded-2xl shadow-md p-6 border border-slate-100'>
+            <div className='bg-white rounded-2xl shadow-xs p-6 border border-slate-100'>
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-sm text-left'>
+                    <table className='w-full text-sm text-left tabular-nums'>
                         <thead className='text-xs uppercase bg-slate-50 text-slate-600 font-semibold border-b border-slate-200'>
                             <tr>
                                 <th className='px-4 py-3.5 rounded-s-lg'>Exam ID</th>
@@ -236,7 +236,7 @@ const ExamSchedule = () => {
                         <tbody className='divide-y divide-slate-100'>
                             {filtered.map((item) => (
                                 <tr key={item.id} className='hover:bg-slate-50/80 transition-colors'>
-                                    <td className='px-4 py-4 font-mono font-bold text-indigo-600 whitespace-nowrap'>
+                                    <td className='px-4 py-4 font-mono font-bold text-[var(--erp-indigo)] whitespace-nowrap'>
                                         {item.examId}
                                     </td>
                                     <td className='px-4 py-4 font-semibold text-slate-900 max-w-xs'>
@@ -252,7 +252,7 @@ const ExamSchedule = () => {
                                     </td>
                                     <td className='px-4 py-4 text-center'>
                                         <span className='inline-flex items-center gap-1 font-semibold text-slate-700'>
-                                            <BookOpen size={14} className='text-slate-400' />
+                                            <BookOpen size={14} className='text-slate-500' />
                                             {item.subjects?.length || 0}
                                         </span>
                                     </td>
@@ -274,7 +274,7 @@ const ExamSchedule = () => {
                                         <button
                                             type='button'
                                             onClick={() => setModalExam(item)}
-                                            className='inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 text-xs font-semibold transition'
+                                            className='inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] text-xs font-semibold transition'
                                         >
                                             <Eye size={13} />
                                             View Timetable
@@ -284,7 +284,7 @@ const ExamSchedule = () => {
                             ))}
                             {filtered.length === 0 && (
                                 <tr>
-                                    <td colSpan={8} className='text-center py-10 text-slate-400 text-sm'>
+                                    <td colSpan={8} className='text-center py-10 text-slate-500 text-sm'>
                                         No exam schedules found matching the filter parameters.
                                     </td>
                                 </tr>

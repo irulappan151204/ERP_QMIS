@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowUpRight, Download, FileText, Plus, X, Send, Users, AlertCircle, Sparkles, CheckCircle2 } from 'lucide-react'
+import { ArrowUpRight, Download, FileText, Plus, X, Send, Users, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { NavLink, useSearchParams } from 'react-router-dom'
 import DataTable from '../ui/DataTable'
 import DataToolbar from '../ui/DataToolbar'
@@ -139,10 +139,10 @@ export default function AnnouncementListView({ roleKey }) {
                     <div className='flex items-center gap-1.5'>
                         <span className='font-medium text-[var(--erp-ink)]'>{item.title}</span>
                         {item.priority === 'Urgent' && (
-                            <span className='px-1.5 py-0.5 text-[10px] font-bold bg-rose-100 text-rose-700 rounded-md'>Urgent</span>
+                            <span className='px-1.5 py-0.5 text-xs font-bold bg-rose-100 text-rose-700 rounded-md'>Urgent</span>
                         )}
                         {item.priority === 'Important' && (
-                            <span className='px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-700 rounded-md'>Important</span>
+                            <span className='px-1.5 py-0.5 text-xs font-bold bg-amber-100 text-amber-700 rounded-md'>Important</span>
                         )}
                     </div>
                     <span className='line-clamp-1 max-w-sm text-xs text-[var(--erp-muted)]'>{item.message}</span>
@@ -181,7 +181,7 @@ export default function AnnouncementListView({ roleKey }) {
                         {routes?.add ? (
                             <NavLink
                                 to={routes.add}
-                                className='inline-flex min-h-10 items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 text-sm font-semibold text-white shadow-xs transition'
+                                className='inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] px-4 text-sm font-semibold text-white shadow-xs transition'
                             >
                                 <Plus aria-hidden='true' size={16} /> Add Announcement
                             </NavLink>
@@ -189,7 +189,7 @@ export default function AnnouncementListView({ roleKey }) {
                             <button
                                 type='button'
                                 onClick={() => setIsCreateModalOpen(true)}
-                                className='inline-flex min-h-10 items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 text-sm font-semibold text-white shadow-xs transition'
+                                className='inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] px-4 text-sm font-semibold text-white shadow-xs transition'
                             >
                                 <Plus aria-hidden='true' size={16} /> Add Announcement
                             </button>
@@ -252,12 +252,12 @@ export default function AnnouncementListView({ roleKey }) {
 
             {/* Direct Create Announcement Dialog Modal */}
             {isCreateModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overflow-y-auto'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='w-full max-w-xl rounded-2xl bg-white p-6 shadow-xl space-y-4 my-8'>
                         <div className='flex items-center justify-between border-b border-gray-100 pb-3'>
                             <div className='flex items-center gap-2'>
-                                <div className='p-2 bg-indigo-50 text-indigo-600 rounded-lg'>
-                                    <Sparkles size={18} />
+                                <div className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg'>
+                                    <Send size={18} />
                                 </div>
                                 <div>
                                     <h3 className='text-base font-bold text-gray-900'>Create New Announcement</h3>
@@ -280,7 +280,7 @@ export default function AnnouncementListView({ roleKey }) {
                                     placeholder='e.g., Annual Science Exhibition Registration Notice'
                                     value={formData.title}
                                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                                    className='w-full rounded-xl border border-gray-200 p-2.5 text-sm focus:border-indigo-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-[var(--erp-line)] p-2.5 text-sm focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     required
                                 />
                             </div>
@@ -291,7 +291,7 @@ export default function AnnouncementListView({ roleKey }) {
                                     <select
                                         value={formData.category}
                                         onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                                        className='w-full rounded-xl border border-gray-200 p-2.5 text-sm focus:border-indigo-500 focus:outline-hidden bg-white'
+                                        className='w-full rounded-xl border border-[var(--erp-line)] p-2.5 text-sm focus:border-[var(--erp-indigo)] focus:outline-hidden bg-white'
                                     >
                                         {CATEGORY_OPTIONS.map((cat) => (
                                             <option key={cat} value={cat}>{cat}</option>
@@ -304,7 +304,7 @@ export default function AnnouncementListView({ roleKey }) {
                                     <select
                                         value={formData.priority}
                                         onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
-                                        className='w-full rounded-xl border border-gray-200 p-2.5 text-sm focus:border-indigo-500 focus:outline-hidden bg-white'
+                                        className='w-full rounded-xl border border-[var(--erp-line)] p-2.5 text-sm focus:border-[var(--erp-indigo)] focus:outline-hidden bg-white'
                                     >
                                         <option value='Normal'>Normal</option>
                                         <option value='Important'>Important</option>
@@ -316,7 +316,7 @@ export default function AnnouncementListView({ roleKey }) {
                             {/* Who can receive / Target Audience Selector */}
                             <div>
                                 <label className='font-semibold text-gray-700 mb-1.5 flex items-center gap-1.5'>
-                                    <Users size={14} className='text-indigo-600' />
+                                    <Users size={14} className='text-[var(--erp-indigo)]' />
                                     <span>Who Can Receive (Audience Category) <span className='text-rose-500'>*</span></span>
                                 </label>
                                 <div className='grid grid-cols-1 sm:grid-cols-2 gap-2'>
@@ -325,8 +325,8 @@ export default function AnnouncementListView({ roleKey }) {
                                             key={group.id}
                                             className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${
                                                 formData.audienceGroup === group.id
-                                                    ? 'border-indigo-500 bg-indigo-50/50'
-                                                    : 'border-gray-200 hover:bg-gray-50'
+                                                    ? 'border-[var(--erp-indigo)] bg-[#EEF2FF]/50'
+                                                    : 'border-[var(--erp-line)] hover:bg-gray-50'
                                             }`}
                                         >
                                             <input
@@ -339,7 +339,7 @@ export default function AnnouncementListView({ roleKey }) {
                                             />
                                             <div>
                                                 <div className='font-semibold text-gray-900 text-xs'>{group.label}</div>
-                                                <div className='text-[10px] text-gray-500 leading-tight mt-0.5'>{group.description}</div>
+                                                <div className='text-xs text-gray-500 leading-tight mt-0.5'>{group.description}</div>
                                             </div>
                                         </label>
                                     ))}
@@ -353,7 +353,7 @@ export default function AnnouncementListView({ roleKey }) {
                                     placeholder='Provide detailed instructions, time schedule, affected locations, and required action from recipients...'
                                     value={formData.message}
                                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                    className='w-full rounded-xl border border-gray-200 p-2.5 text-sm focus:border-indigo-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-[var(--erp-line)] p-2.5 text-sm focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     required
                                 />
                             </div>
@@ -373,13 +373,13 @@ export default function AnnouncementListView({ roleKey }) {
                                 <button
                                     type='button'
                                     onClick={() => setIsCreateModalOpen(false)}
-                                    className='px-4 py-2 rounded-xl border border-gray-200 text-gray-700 font-semibold hover:bg-gray-50'
+                                    className='px-4 py-2 rounded-xl border border-[var(--erp-line)] text-gray-700 font-semibold hover:bg-gray-50'
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type='submit'
-                                    className='inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-xs'
+                                    className='inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white font-semibold shadow-xs'
                                 >
                                     <Send size={14} /> Publish Announcement
                                 </button>

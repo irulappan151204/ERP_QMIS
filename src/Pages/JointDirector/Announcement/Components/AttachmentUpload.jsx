@@ -60,7 +60,7 @@ const AttachmentUpload = () => {
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            className={`relative flex flex-col items-center justify-center w-full min-h-[140px] rounded-xl border-2 border-dashed transition-all duration-200 ${fileData ? 'cursor-default' : 'cursor-pointer'} ${isDragging ? 'border-indigo-400 bg-indigo-50' : 'border-gray-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40'}`}
+            className={`relative flex flex-col items-center justify-center w-full min-h-[140px] rounded-xl border-2 border-dashed transition-colors duration-200 ${fileData ? 'cursor-default' : 'cursor-pointer'} ${isDragging ? 'border-indigo-400 bg-[#EEF2FF]' : 'border-[var(--erp-line)] bg-white hover:border-[var(--erp-indigo)] hover:bg-[#EEF2FF]/40'}`}
         >
             <input ref={inputRef} type="file" accept=".pdf,.jpg,.jpeg,.png" className="hidden" onChange={handleChange} />
             {fileData ? (
@@ -71,13 +71,13 @@ const AttachmentUpload = () => {
                     <span className="text-sm font-semibold text-gray-800 max-w-[200px] truncate">{fileData.name}</span>
                     <span className="text-xs text-gray-400 mb-2">{fileData.size}</span>
                     <div className="flex gap-2.5">
-                        <button type="button" onClick={handleView} className="px-5 py-1.5 rounded-lg text-sm font-medium text-indigo-500 border border-indigo-500 bg-white hover:bg-indigo-50 transition-colors cursor-pointer">View</button>
-                        <button type="button" onClick={handleDelete} className="px-5 py-1.5 rounded-lg text-sm font-medium text-white bg-indigo-500 border border-indigo-500 hover:bg-indigo-600 transition-colors cursor-pointer">Delete</button>
+                        <button type="button" onClick={handleView} className="px-5 py-1.5 rounded-lg text-sm font-medium text-indigo-500 border border-[var(--erp-indigo)] bg-white hover:bg-[#EEF2FF] transition-colors cursor-pointer">View</button>
+                        <button type="button" onClick={handleDelete} className="px-5 py-1.5 rounded-lg text-sm font-medium text-white bg-indigo-500 border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer">Delete</button>
                     </div>
                 </div>
             ) : (
                 <div className="flex flex-col items-center gap-2 py-8 px-4 select-none">
-                    <div className="w-12 h-12 rounded-full border border-gray-200 bg-white shadow-sm flex items-center justify-center mb-1">
+                    <div className="w-12 h-12 rounded-full border border-[var(--erp-line)] bg-white shadow-sm flex items-center justify-center mb-1">
                         <FileUp className="w-6 h-6 text-indigo-400" />
                     </div>
                     <p className="text-sm text-gray-500 text-center">

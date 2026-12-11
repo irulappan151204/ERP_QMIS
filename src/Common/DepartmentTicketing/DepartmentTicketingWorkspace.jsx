@@ -339,7 +339,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                 feedbackComments: feedbackFormData.feedback,
                 requesterName: authName || selectedTicketForFeedback.requestedByName || selectedTicketForFeedback.raisedByName || 'Requester'
             })
-            notify(`Ticket ${ticketId} closed with ${feedbackFormData.rating}★ rating!`)
+            notify(`Ticket ${ticketId} closed with ${feedbackFormData.rating} rating!`)
             setIsFeedbackModalOpen(false)
             setSelectedTicketForFeedback(null)
             setRefreshKey((k) => k + 1)
@@ -349,7 +349,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
     }
 
     return (
-        <div className='space-y-6 p-4 md:p-6 bg-slate-50/50 min-h-screen'>
+        <div className='space-y-6 p-4 md:p-6'>
             {/* Feedback Alert Toast */}
             {actionMessage && (
                 <div className='flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-semibold text-emerald-800 shadow-2xs'>
@@ -361,7 +361,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
             {/* Header: Title, Role Badge, Primary Action */}
             <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
                 <div className='flex items-center gap-3'>
-                    <div className='p-2.5 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 shadow-2xs'>
+                    <div className='p-2.5 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs'>
                         <LifeBuoy size={22} />
                     </div>
                     <div>
@@ -369,7 +369,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                             <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                                 Department Ticketing & Service Desk
                             </h1>
-                            <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                            <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                 {roleLabel} • {userDepartment}
                             </span>
                         </div>
@@ -382,7 +382,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                 <div className='flex items-center gap-2.5'>
                     <button
                         onClick={() => setIsRaiseModalOpen(true)}
-                        className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition'
+                        className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition'
                     >
                         <Plus size={14} /> Raise Department Ticket
                     </button>
@@ -401,14 +401,14 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition whitespace-nowrap ${
                                     isActive
-                                        ? 'border-blue-600 text-blue-600'
+                                        ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                         : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
                                 }`}
                             >
-                                <Icon size={14} className={isActive ? 'text-blue-600' : 'text-slate-400'} />
+                                <Icon size={14} className={isActive ? 'text-[var(--erp-indigo)]' : 'text-slate-500'} />
                                 <span>{tab.label}</span>
                                 {tab.id === 'department-queue' && kpis.open > 0 && (
-                                    <span className='rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold px-1.5 py-0.2'>
+                                    <span className='rounded-full bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-bold px-1.5 py-0.2'>
                                         {departmentQueue.filter((t) => t.status !== 'Closed').length}
                                     </span>
                                 )}
@@ -425,14 +425,14 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                 <div className='space-y-6'>
                     {/* KPI Cards */}
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5'>
-                        <div className='rounded-[1.25rem] border border-blue-100 bg-[#E8F1FD]/60 p-4 shadow-2xs'>
+                        <div className='rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/60 p-4 shadow-2xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-600'>Total Helpdesk Tickets</span>
-                                <LifeBuoy size={16} className='text-blue-600' />
+                                <LifeBuoy size={16} className='text-[var(--erp-indigo)]' />
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-slate-900'>{kpis.total}</span>
-                                <span className='text-[11px] font-medium text-blue-700'>Across All 11 Depts</span>
+                                <span className='text-xs font-medium text-[var(--erp-indigo)]'>Across All 11 Depts</span>
                             </div>
                         </div>
 
@@ -443,7 +443,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-amber-700'>{kpis.open}</span>
-                                <span className='text-[11px] font-medium text-amber-800'>Being Serviced</span>
+                                <span className='text-xs font-medium text-amber-800'>Being Serviced</span>
                             </div>
                         </div>
 
@@ -454,18 +454,18 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-rose-600'>{kpis.breached}</span>
-                                <span className='text-[11px] font-medium text-rose-700'>Escalation Triggered</span>
+                                <span className='text-xs font-medium text-rose-700'>Escalation Triggered</span>
                             </div>
                         </div>
 
-                        <div className='rounded-[1.25rem] border border-indigo-100 bg-indigo-50/50 p-4 shadow-2xs'>
+                        <div className='rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/50 p-4 shadow-2xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-600'>Awaiting Requester Sign-off</span>
-                                <UserCheck size={16} className='text-indigo-600' />
+                                <UserCheck size={16} className='text-[var(--erp-indigo)]' />
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
-                                <span className='text-2xl font-bold text-indigo-700'>{kpis.awaitingConfirm}</span>
-                                <span className='text-[11px] font-medium text-indigo-800'>Feedback Due</span>
+                                <span className='text-2xl font-bold text-[var(--erp-indigo)]'>{kpis.awaitingConfirm}</span>
+                                <span className='text-xs font-medium text-[var(--erp-indigo)]'>Feedback Due</span>
                             </div>
                         </div>
 
@@ -475,8 +475,8 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                 <Star size={16} className='text-amber-500 fill-amber-400' />
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
-                                <span className='text-2xl font-bold text-emerald-700'>{kpis.avgRating} ★</span>
-                                <span className='text-[11px] font-medium text-emerald-800'>{kpis.closed} Closed</span>
+                                <span className='text-2xl font-bold text-emerald-700'>{kpis.avgRating} </span>
+                                <span className='text-xs font-medium text-emerald-800'>{kpis.closed} Closed</span>
                             </div>
                         </div>
                     </div>
@@ -495,12 +495,12 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                             setTicketFormData((prev) => ({ ...prev, targetDepartment: dept.name, category: dept.categories[0] }))
                                             setIsRaiseModalOpen(true)
                                         }}
-                                        className='rounded-xl border border-slate-200/80 bg-white p-3 hover:border-blue-400 hover:shadow-xs cursor-pointer transition text-xs space-y-1'
+                                        className='rounded-xl border border-slate-200/80 bg-white p-3 hover:border-[var(--erp-indigo)] hover:shadow-xs cursor-pointer transition text-xs space-y-1'
                                     >
                                         <div className='font-bold text-slate-900 truncate'>{dept.name}</div>
-                                        <div className='text-slate-500 text-[11px]'>Head: {dept.headOfDepartment}</div>
-                                        <div className='flex items-center justify-between pt-1 border-t border-slate-100 text-[10px]'>
-                                            <span className='text-blue-600 font-bold'>Target: {dept.slaHours}h</span>
+                                        <div className='text-slate-500 text-xs'>Head: {dept.headOfDepartment}</div>
+                                        <div className='flex items-center justify-between pt-1 border-t border-slate-100 text-xs'>
+                                            <span className='text-[var(--erp-indigo)] font-bold'>Target: {dept.slaHours}h</span>
                                             <span className='font-semibold text-slate-600'>{openCount} active</span>
                                         </div>
                                     </div>
@@ -518,16 +518,16 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                             </div>
                             <button
                                 onClick={() => setActiveTab('department-queue')}
-                                className='text-xs font-semibold text-blue-600 hover:text-blue-700'
+                                className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'
                             >
                                 View My Department Queue →
                             </button>
                         </div>
 
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-2.5 px-3'>Ticket #</th>
                                         <th className='py-2.5 px-3'>Subject & Location</th>
                                         <th className='py-2.5 px-3'>Target Dept</th>
@@ -544,17 +544,17 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                             <td className='py-2.5 px-3 font-mono font-bold text-slate-900'>{t.ticketNumber || t.id}</td>
                                             <td className='py-2.5 px-3'>
                                                 <div className='font-semibold text-slate-900'>{t.ticketTitle || t.title}</div>
-                                                <div className='text-[11px] text-slate-400'>{t.location} • By {t.requestedByName || t.raisedByName}</div>
+                                                <div className='text-xs text-slate-500'>{t.location} • By {t.requestedByName || t.raisedByName}</div>
                                             </td>
                                             <td className='py-2.5 px-3 font-medium text-slate-800'>{t.targetDepartment}</td>
                                             <td className='py-2.5 px-3'>
-                                                <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                                                <span className={`rounded px-1.5 py-0.5 text-xs font-bold ${
                                                     t.priority === 'Critical'
                                                         ? 'bg-rose-100 text-rose-800'
                                                         : t.priority === 'High'
                                                         ? 'bg-amber-100 text-amber-800'
                                                         : t.priority === 'Medium'
-                                                        ? 'bg-blue-100 text-blue-800'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         : 'bg-slate-100 text-slate-600'
                                                 }`}>
                                                     {t.priority}
@@ -562,22 +562,22 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                             </td>
                                             <td className='py-2.5 px-3 text-slate-600 font-medium'>{t.assignedToName || t.assignedStaffName || 'Unassigned'}</td>
                                             <td className='py-2.5 px-3'>
-                                                <span className={`font-mono text-[11px] font-semibold ${
+                                                <span className={`font-mono text-xs font-semibold ${
                                                     t.isSlaBreached ? 'text-rose-600 font-bold' : 'text-slate-600'
                                                 }`}>
                                                     {t.slaHours}h target
                                                 </span>
                                             </td>
                                             <td className='py-2.5 px-3 text-center'>
-                                                <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                                <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                                                     t.status === 'Closed' || t.status === 'Confirmed & Closed'
                                                         ? 'bg-emerald-50 text-emerald-700'
                                                         : t.status === 'Resolved' || t.status === 'Resolved (Awaiting Confirmation)'
-                                                        ? 'bg-indigo-50 text-indigo-700'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         : t.status === 'In Progress' || t.status === 'In-Progress'
-                                                        ? 'bg-blue-50 text-blue-700'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         : t.status === 'Assigned'
-                                                        ? 'bg-sky-50 text-sky-700'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         : 'bg-amber-50 text-amber-700'
                                                 }`}>
                                                     {t.status}
@@ -590,7 +590,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                             setSelectedTicketForDetails(t)
                                                             setIsDetailsModalOpen(true)
                                                         }}
-                                                        className='rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50'
+                                                        className='rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50'
                                                         title='View Details & Timeline'
                                                     >
                                                         <Eye size={12} className='inline mr-0.5' /> View
@@ -601,7 +601,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                                 setSelectedTicketForAssign(t)
                                                                 setIsAssignModalOpen(true)
                                                             }}
-                                                            className='rounded-lg bg-blue-50 px-2 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100'
+                                                            className='rounded-lg bg-[#EEF2FF] px-2 py-1 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF]'
                                                         >
                                                             Assign
                                                         </button>
@@ -609,7 +609,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                     {t.status === 'Assigned' && (
                                                         <button
                                                             onClick={() => handleStartWork(t)}
-                                                            className='rounded-lg bg-amber-500 px-2 py-1 text-[11px] font-semibold text-white hover:bg-amber-600'
+                                                            className='rounded-lg bg-amber-500 px-2 py-1 text-xs font-semibold text-white hover:bg-amber-600'
                                                         >
                                                             Start
                                                         </button>
@@ -620,7 +620,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                                 setSelectedTicketForResolve(t)
                                                                 setIsResolveModalOpen(true)
                                                             }}
-                                                            className='rounded-lg bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700'
+                                                            className='rounded-lg bg-emerald-600 px-2 py-1 text-xs font-semibold text-white hover:bg-emerald-700'
                                                         >
                                                             Resolve
                                                         </button>
@@ -631,10 +631,9 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                                 setSelectedTicketForFeedback(t)
                                                                 setIsFeedbackModalOpen(true)
                                                             }}
-                                                            className='rounded-lg bg-amber-500 px-2 py-1 text-[11px] font-semibold text-white hover:bg-amber-600'
+                                                            className='rounded-lg bg-amber-500 px-2 py-1 text-xs font-semibold text-white hover:bg-amber-600'
                                                         >
-                                                            Rate & Close ★
-                                                        </button>
+                                                            Rate & Close </button>
                                                     )}
                                                 </div>
                                             </td>
@@ -661,7 +660,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                         </div>
                         <button
                             onClick={() => setIsRaiseModalOpen(true)}
-                            className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700'
+                            className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                         >
                             <Plus size={14} /> Raise Ticket
                         </button>
@@ -680,11 +679,11 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                         t.status === 'Closed' || t.status === 'Confirmed & Closed'
                                             ? 'bg-emerald-50 text-emerald-700'
                                             : t.status === 'Resolved' || t.status === 'Resolved (Awaiting Confirmation)'
-                                            ? 'bg-indigo-50 text-indigo-700'
+                                            ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                             : t.status === 'In Progress' || t.status === 'In-Progress'
-                                            ? 'bg-blue-50 text-blue-700'
+                                            ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                             : t.status === 'Assigned'
-                                            ? 'bg-sky-50 text-sky-700'
+                                            ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                             : 'bg-amber-50 text-amber-700'
                                     }`}>
                                         {t.status}
@@ -703,7 +702,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                     {(t.requesterRating > 0 || t.requesterFeedback?.rating > 0) && (
                                         <div className='flex items-center gap-1 text-amber-600 font-bold pt-1'>
                                             <span>Rating:</span>
-                                            {'★'.repeat(t.requesterRating || t.requesterFeedback?.rating || 5)}
+                                            {`${t.requesterRating || t.requesterFeedback?.rating || 5}/5`}
                                             <span className='text-slate-500 font-normal'>- "{typeof t.requesterFeedback === 'string' ? t.requesterFeedback : t.requesterFeedback?.comments || t.requesterFeedback?.feedback || ''}"</span>
                                         </div>
                                     )}
@@ -727,8 +726,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                             }}
                                             className='rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-600'
                                         >
-                                            Confirm Resolution & Rate ★
-                                        </button>
+                                            Confirm Resolution & Rate </button>
                                     )}
                                 </div>
                             </div>
@@ -763,9 +761,9 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
 
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>Ticket Number</th>
                                         <th className='py-3 px-4'>Requester & Dept</th>
                                         <th className='py-3 px-4'>Issue Description</th>
@@ -784,21 +782,21 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-semibold text-slate-900'>{t.requestedByName || t.raisedByName || 'Staff Member'}</div>
-                                                <div className='text-[11px] text-slate-400'>{t.requestingDepartment || t.raisedByDepartment || 'Academics'}</div>
+                                                <div className='text-xs text-slate-500'>{t.requestingDepartment || t.raisedByDepartment || 'Academics'}</div>
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-semibold text-slate-900'>{t.ticketTitle || t.title}</div>
-                                                <div className='text-[11px] text-slate-500 line-clamp-2'>{t.description}</div>
+                                                <div className='text-xs text-slate-500 line-clamp-2'>{t.description}</div>
                                             </td>
                                             <td className='py-3 px-4 text-slate-600'>{t.location}</td>
                                             <td className='py-3 px-4'>
-                                                <span className={`inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold ${
+                                                <span className={`inline-flex items-center rounded px-2 py-0.5 text-xs font-bold ${
                                                     t.priority === 'Critical'
                                                         ? 'bg-rose-100 text-rose-800'
                                                         : t.priority === 'High'
                                                         ? 'bg-amber-100 text-amber-800'
                                                         : t.priority === 'Medium'
-                                                        ? 'bg-blue-100 text-blue-800'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         : 'bg-slate-100 text-slate-700'
                                                 }`}>
                                                     {t.priority}
@@ -808,16 +806,16 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                 {t.assignedToName || t.assignedStaffName || 'Unassigned'}
                                             </td>
                                             <td className='py-3 px-4 text-center'>
-                                                <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                                <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
                                                     t.status === 'Closed' || t.status === 'Confirmed & Closed'
                                                         ? 'bg-emerald-100 text-emerald-800'
                                                         : t.status === 'Resolved' || t.status === 'Resolved (Awaiting Confirmation)'
-                                                        ? 'bg-indigo-100 text-indigo-800'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         : t.status === 'In Progress' || t.status === 'In-Progress'
                                                         ? 'bg-amber-100 text-amber-800'
                                                         : t.status === 'Assigned'
-                                                        ? 'bg-sky-100 text-sky-800'
-                                                        : 'bg-purple-100 text-purple-800'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
+                                                        : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                 }`}>
                                                     {t.status}
                                                 </span>
@@ -829,7 +827,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                             setSelectedTicketForDetails(t)
                                                             setIsDetailsModalOpen(true)
                                                         }}
-                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs'
+                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs'
                                                         title='View Details & Timeline'
                                                     >
                                                         <Eye size={12} className='text-slate-500' />
@@ -842,7 +840,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                                 setSelectedTicketForAssign(t)
                                                                 setIsAssignModalOpen(true)
                                                             }}
-                                                            className='inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-700 shadow-2xs'
+                                                            className='inline-flex items-center gap-1 rounded-lg bg-[var(--erp-indigo)] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] shadow-2xs'
                                                         >
                                                             <UserCheck size={12} />
                                                             <span>Assign Staff</span>
@@ -853,7 +851,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                         <>
                                                             <button
                                                                 onClick={() => handleStartWork(t)}
-                                                                className='inline-flex items-center gap-1 rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-amber-600 shadow-2xs'
+                                                                className='inline-flex items-center gap-1 rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-semibold text-white hover:bg-amber-600 shadow-2xs'
                                                             >
                                                                 <Clock size={12} />
                                                                 <span>Start Work</span>
@@ -863,7 +861,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                                     setSelectedTicketForResolve(t)
                                                                     setIsResolveModalOpen(true)
                                                                 }}
-                                                                className='inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700 shadow-2xs'
+                                                                className='inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700 shadow-2xs'
                                                             >
                                                                 <CheckCircle2 size={12} />
                                                                 <span>Resolve</span>
@@ -877,7 +875,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                                 setSelectedTicketForResolve(t)
                                                                 setIsResolveModalOpen(true)
                                                             }}
-                                                            className='inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700 shadow-2xs'
+                                                            className='inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700 shadow-2xs'
                                                         >
                                                             <CheckCircle2 size={12} />
                                                             <span>Resolve</span>
@@ -890,7 +888,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                                 setSelectedTicketForFeedback(t)
                                                                 setIsFeedbackModalOpen(true)
                                                             }}
-                                                            className='inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-indigo-700 shadow-2xs'
+                                                            className='inline-flex items-center gap-1 rounded-lg bg-[var(--erp-indigo)] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] shadow-2xs'
                                                         >
                                                             <Star size={12} />
                                                             <span>Sign-off / Close</span>
@@ -931,10 +929,10 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                         t.status === 'Closed' || t.status === 'Confirmed & Closed'
                                             ? 'bg-emerald-50 text-emerald-700'
                                             : t.status === 'Resolved' || t.status === 'Resolved (Awaiting Confirmation)'
-                                            ? 'bg-indigo-50 text-indigo-700'
+                                            ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                             : t.status === 'In Progress' || t.status === 'In-Progress'
-                                            ? 'bg-blue-50 text-blue-700'
-                                            : 'bg-sky-50 text-sky-700'
+                                            ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
+                                            : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                     }`}>
                                         {t.status}
                                     </span>
@@ -989,11 +987,11 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
             {/* MODAL: RAISE TICKET                                                       */}
             {/* ========================================================================= */}
             {isRaiseModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Raise Department Service Ticket</h3>
-                            <button onClick={() => setIsRaiseModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsRaiseModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -1005,7 +1003,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                     <select
                                         value={ticketFormData.targetDepartment}
                                         onChange={(e) => setTicketFormData({ ...ticketFormData, targetDepartment: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {DEPARTMENT_CONFIGS.map((d) => (
                                             <option key={d.code || d.name} value={d.name}>
@@ -1045,7 +1043,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                             <div>
                                 <label className='font-semibold text-slate-700 mb-1 flex items-center justify-between'>
                                     <span>Select Affected / Involved Members</span>
-                                    <span className='text-[10px] text-slate-400 font-normal'>Multi-member selection</span>
+                                    <span className='text-xs text-slate-500 font-normal'>Multi-member selection</span>
                                 </label>
 
                                 {/* Selected Member Chips */}
@@ -1054,7 +1052,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                         {ticketFormData.selectedMembers.map((member) => (
                                             <span
                                                 key={member}
-                                                className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold border border-indigo-100'
+                                                className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-semibold border border-[#C7D2FE]'
                                             >
                                                 <User size={12} />
                                                 <span>{member}</span>
@@ -1066,7 +1064,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                                             selectedMembers: ticketFormData.selectedMembers.filter((m) => m !== member)
                                                         })
                                                     }
-                                                    className='hover:text-indigo-900 transition'
+                                                    className='hover:text-[var(--erp-indigo-strong)] transition'
                                                 >
                                                     <X size={12} />
                                                 </button>
@@ -1106,7 +1104,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                         <button
                                             type='button'
                                             onClick={() => setTicketFormData({ ...ticketFormData, selectedMembers: [] })}
-                                            className='shrink-0 px-2.5 py-1 text-slate-500 hover:text-slate-800 text-[11px] font-semibold'
+                                            className='shrink-0 px-2.5 py-1 text-slate-500 hover:text-slate-800 text-xs font-semibold'
                                         >
                                             Clear
                                         </button>
@@ -1148,7 +1146,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                 >
                                     Dispatch Ticket
                                 </button>
@@ -1162,11 +1160,11 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
             {/* MODAL: ASSIGN TICKET                                                      */}
             {/* ========================================================================= */}
             {isAssignModalOpen && selectedTicketForAssign && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Assign Staff Technician</h3>
-                            <button onClick={() => setIsAssignModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsAssignModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -1175,7 +1173,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-100'>
                                 <div className='font-mono font-bold text-slate-900'>{selectedTicketForAssign.ticketNumber || selectedTicketForAssign.id}</div>
                                 <div className='text-slate-800 font-semibold'>{selectedTicketForAssign.ticketTitle || selectedTicketForAssign.title}</div>
-                                <div className='text-slate-500 text-[11px]'>{selectedTicketForAssign.location}</div>
+                                <div className='text-slate-500 text-xs'>{selectedTicketForAssign.location}</div>
                             </div>
 
                             <div>
@@ -1209,7 +1207,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                 >
                                     Confirm Assignment
                                 </button>
@@ -1223,11 +1221,11 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
             {/* MODAL: RESOLVE TICKET                                                     */}
             {/* ========================================================================= */}
             {isResolveModalOpen && selectedTicketForResolve && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Log Ticket Resolution</h3>
-                            <button onClick={() => setIsResolveModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsResolveModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -1273,11 +1271,11 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
             {/* MODAL: FEEDBACK & CLOSURE CONFIRMATION                                    */}
             {/* ========================================================================= */}
             {isFeedbackModalOpen && selectedTicketForFeedback && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Requester Closure Sign-off</h3>
-                            <button onClick={() => setIsFeedbackModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsFeedbackModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -1298,12 +1296,15 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                         <button
                                             key={star}
                                             type='button'
+                                            aria-label={`Rate ${star} out of 5`}
                                             onClick={() => setFeedbackFormData({ ...feedbackFormData, rating: star })}
-                                            className={`text-2xl transition ${
-                                                star <= feedbackFormData.rating ? 'text-amber-400' : 'text-slate-200'
+                                            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-bold transition-colors ${
+                                                star <= feedbackFormData.rating
+                                                    ? 'border-amber-400 bg-amber-50 text-amber-800'
+                                                    : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50'
                                             }`}
                                         >
-                                            ★
+                                            {star}
                                         </button>
                                     ))}
                                     <span className='font-bold text-slate-800 ml-2'>{feedbackFormData.rating} / 5 Stars</span>
@@ -1344,11 +1345,11 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
             {/* MODAL: TICKET DETAILS & TIMELINE                                          */}
             {/* ========================================================================= */}
             {isDetailsModalOpen && selectedTicketForDetails && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div className='flex items-center gap-3'>
-                                <span className='font-mono text-sm font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200'>
+                                <span className='font-mono text-sm font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2.5 py-1 rounded-lg border border-[#C7D2FE]'>
                                     {selectedTicketForDetails.ticketNumber || selectedTicketForDetails.id}
                                 </span>
                                 <h3 className='text-base font-bold text-slate-900'>Ticket Overview & Timeline</h3>
@@ -1358,7 +1359,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                     setIsDetailsModalOpen(false)
                                     setSelectedTicketForDetails(null)
                                 }}
-                                className='text-slate-400 hover:text-slate-600'
+                                className='text-slate-500 hover:text-slate-600'
                             >
                                 <X size={18} />
                             </button>
@@ -1373,7 +1374,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                         : selectedTicketForDetails.priority === 'High'
                                         ? 'bg-amber-100 text-amber-800'
                                         : selectedTicketForDetails.priority === 'Medium'
-                                        ? 'bg-blue-100 text-blue-800'
+                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                         : 'bg-slate-100 text-slate-700'
                                 }`}>
                                     Priority: {selectedTicketForDetails.priority}
@@ -1382,16 +1383,16 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                     selectedTicketForDetails.status === 'Closed' || selectedTicketForDetails.status === 'Confirmed & Closed'
                                         ? 'bg-emerald-100 text-emerald-800'
                                         : selectedTicketForDetails.status === 'Resolved' || selectedTicketForDetails.status === 'Resolved (Awaiting Confirmation)'
-                                        ? 'bg-indigo-100 text-indigo-800'
+                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                         : selectedTicketForDetails.status === 'In Progress' || selectedTicketForDetails.status === 'In-Progress'
                                         ? 'bg-amber-100 text-amber-800'
                                         : selectedTicketForDetails.status === 'Assigned'
-                                        ? 'bg-sky-100 text-sky-800'
-                                        : 'bg-purple-100 text-purple-800'
+                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
+                                        : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                 }`}>
                                     Status: {selectedTicketForDetails.status}
                                 </span>
-                                <span className='text-xs text-slate-400'>
+                                <span className='text-xs text-slate-500'>
                                     Target SLA: {selectedTicketForDetails.slaHours || 24}h ({selectedTicketForDetails.targetResolutionDateTime || 'Standard'})
                                 </span>
                             </div>
@@ -1403,27 +1404,27 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                         {/* Metadata Details Grid */}
                         <div className='grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs'>
                             <div>
-                                <span className='text-[10px] uppercase font-semibold text-slate-400 block'>Requester</span>
+                                <span className='text-xs uppercase font-semibold text-slate-500 block'>Requester</span>
                                 <span className='font-semibold text-slate-900'>{selectedTicketForDetails.requestedByName || selectedTicketForDetails.raisedByName || 'Staff Member'}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-semibold text-slate-400 block'>Department</span>
+                                <span className='text-xs uppercase font-semibold text-slate-500 block'>Department</span>
                                 <span className='text-slate-700'>{selectedTicketForDetails.requestingDepartment || selectedTicketForDetails.raisedByDepartment || 'Academics'}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-semibold text-slate-400 block'>Target Queue</span>
-                                <span className='font-semibold text-blue-700'>{selectedTicketForDetails.targetDepartment}</span>
+                                <span className='text-xs uppercase font-semibold text-slate-500 block'>Target Queue</span>
+                                <span className='font-semibold text-[var(--erp-indigo)]'>{selectedTicketForDetails.targetDepartment}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-semibold text-slate-400 block'>Location / Room</span>
+                                <span className='text-xs uppercase font-semibold text-slate-500 block'>Location / Room</span>
                                 <span className='text-slate-700'>{selectedTicketForDetails.location}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-semibold text-slate-400 block'>Assigned Technician</span>
+                                <span className='text-xs uppercase font-semibold text-slate-500 block'>Assigned Technician</span>
                                 <span className='font-semibold text-slate-900'>{selectedTicketForDetails.assignedToName || selectedTicketForDetails.assignedStaffName || 'Unassigned'}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-semibold text-slate-400 block'>Created On</span>
+                                <span className='text-xs uppercase font-semibold text-slate-500 block'>Created On</span>
                                 <span className='text-slate-700'>{selectedTicketForDetails.createdDateTime || 'Recent'}</span>
                             </div>
                         </div>
@@ -1443,7 +1444,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                 <div className='p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 leading-relaxed'>
                                     {selectedTicketForDetails.resolutionSummary || selectedTicketForDetails.resolutionRemarks}
                                     {selectedTicketForDetails.actualResolutionDateTime && (
-                                        <div className='text-[11px] text-emerald-700 mt-1 font-medium'>
+                                        <div className='text-xs text-emerald-700 mt-1 font-medium'>
                                             Resolved on: {selectedTicketForDetails.actualResolutionDateTime}
                                         </div>
                                     )}
@@ -1457,7 +1458,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                 <div className='flex items-center gap-1 font-bold'>
                                     <span>Requester Verification & Sign-off:</span>
                                     <span className='text-amber-600'>
-                                        {'★'.repeat(selectedTicketForDetails.requesterRating || selectedTicketForDetails.requesterFeedback?.rating || 5)}
+                                        {`${selectedTicketForDetails.requesterRating || selectedTicketForDetails.requesterFeedback?.rating || 5}/5`}
                                     </span>
                                 </div>
                                 <div className='italic text-slate-700'>
@@ -1477,16 +1478,16 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                         <div key={idx} className='flex items-start gap-2.5 text-xs'>
                                             <div className='mt-1 w-2 h-2 rounded-full bg-blue-500 shrink-0' />
                                             <div className='flex-1 p-2.5 rounded-xl bg-slate-50 border border-slate-100'>
-                                                <div className='flex items-center justify-between font-medium text-slate-800 text-[11px]'>
+                                                <div className='flex items-center justify-between font-medium text-slate-800 text-xs'>
                                                     <span className='font-bold text-slate-900'>{item.actorName || 'System'}</span>
-                                                    <span className='text-slate-400 font-mono'>{item.timestamp}</span>
+                                                    <span className='text-slate-500 font-mono'>{item.timestamp}</span>
                                                 </div>
-                                                <div className='text-slate-600 mt-0.5 text-[11px]'>{item.notes}</div>
+                                                <div className='text-slate-600 mt-0.5 text-xs'>{item.notes}</div>
                                             </div>
                                         </div>
                                     ))
                                 ) : (
-                                    <div className='p-3 rounded-xl bg-slate-50 text-slate-400 text-center text-xs'>
+                                    <div className='p-3 rounded-xl bg-slate-50 text-slate-500 text-center text-xs'>
                                         Initial ticket submission recorded.
                                     </div>
                                 )}
@@ -1514,7 +1515,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                             setSelectedTicketForAssign(selectedTicketForDetails)
                                             setIsAssignModalOpen(true)
                                         }}
-                                        className='rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700'
+                                        className='rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                     >
                                         Assign Staff
                                     </button>
@@ -1549,7 +1550,7 @@ export default function DepartmentTicketingWorkspace({ defaultTab = 'overview', 
                                             setSelectedTicketForFeedback(selectedTicketForDetails)
                                             setIsFeedbackModalOpen(true)
                                         }}
-                                        className='rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700'
+                                        className='rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                     >
                                         Sign-off & Close
                                     </button>

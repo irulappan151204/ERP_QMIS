@@ -55,39 +55,39 @@ const EditNarrationModal = ({ row, onClose, onSave }) => {
     }
 
     return (
-        <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4'>
+        <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 overflow-y-auto'>
             <form onSubmit={submit} className='bg-white rounded-2xl shadow-lg w-full max-w-md p-5 space-y-4'>
                 <div className='flex items-start justify-between gap-3'>
                     <div>
-                        <h3 className='text-base font-semibold text-[#1E1E1E]'>Edit narration</h3>
-                        <p className='text-xs text-[#667085] mt-1'>{row.voucherNo} · {row.referenceNo || '—'}</p>
+                        <h3 className='text-base font-semibold text-[var(--erp-ink)]'>Edit narration</h3>
+                        <p className='text-xs text-[var(--erp-slate)] mt-1'>{row.voucherNo} · {row.referenceNo || '—'}</p>
                     </div>
-                    <button type='button' onClick={onClose} className='p-1 rounded hover:bg-[#F2F4F7] cursor-pointer' aria-label='Close'>
+                    <button type='button' onClick={onClose} className='p-1 rounded hover:bg-slate-50 cursor-pointer' aria-label='Close'>
                         <X size={16} />
                     </button>
                 </div>
                 <label className='block text-sm'>
-                    <span className='text-[#808080]'>Narration</span>
+                    <span className='text-slate-600'>Narration</span>
                     <textarea
                         rows={3}
                         value={narration}
                         onChange={(event) => setNarration(event.target.value)}
-                        className='mt-1 w-full text-sm border border-[#D9D9D9] rounded-md px-3 py-2'
+                        className='mt-1 w-full text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2'
                     />
                 </label>
                 {posted && (
                     <label className='block text-sm'>
-                        <span className='text-[#808080]'>Reason (required after posting)</span>
+                        <span className='text-slate-600'>Reason (required after posting)</span>
                         <input
                             value={reason}
                             onChange={(event) => setReason(event.target.value)}
-                            className='mt-1 w-full text-sm border border-[#D9D9D9] rounded-md px-3 py-2'
+                            className='mt-1 w-full text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2'
                         />
                     </label>
                 )}
                 <div className='flex justify-end gap-2'>
-                    <button type='button' onClick={onClose} className='text-sm px-4 py-2 rounded-md border border-[#D9D9D9] cursor-pointer'>Cancel</button>
-                    <button type='submit' className='text-sm px-4 py-2 rounded-md bg-[#515DEF] text-white cursor-pointer'>Save</button>
+                    <button type='button' onClick={onClose} className='text-sm px-4 py-2 rounded-md border border-[var(--erp-line-strong)] cursor-pointer'>Cancel</button>
+                    <button type='submit' className='text-sm px-4 py-2 rounded-xl bg-[var(--erp-indigo)] text-white cursor-pointer'>Save</button>
                 </div>
             </form>
         </div>
@@ -133,20 +133,20 @@ const DayBookTab = ({ entries, summary, onEditNarration }) => {
                             type='date'
                             value={dateFrom}
                             onChange={(event) => setDateFrom(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                             aria-label='From date'
                         />
                         <input
                             type='date'
                             value={dateTo}
                             onChange={(event) => setDateTo(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                             aria-label='To date'
                         />
                         <select
                             value={channel}
                             onChange={(event) => setChannel(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[130px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[130px]'
                         >
                             {DAY_BOOK_CHANNELS.map((item) => (
                                 <option key={item} value={item}>{item}</option>
@@ -155,7 +155,7 @@ const DayBookTab = ({ entries, summary, onEditNarration }) => {
                         <select
                             value={paymentMethod}
                             onChange={(event) => setPaymentMethod(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                         >
                             {DAY_BOOK_PAYMENT_METHODS.map((method) => (
                                 <option key={method} value={method}>{method}</option>
@@ -164,7 +164,7 @@ const DayBookTab = ({ entries, summary, onEditNarration }) => {
                         <select
                             value={transactionType}
                             onChange={(event) => setTransactionType(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[130px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[130px]'
                         >
                             {DAY_BOOK_TRANSACTION_TYPES.map((type) => (
                                 <option key={type} value={type}>{type}</option>
@@ -173,7 +173,7 @@ const DayBookTab = ({ entries, summary, onEditNarration }) => {
                         <select
                             value={department}
                             onChange={(event) => setDepartment(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[150px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[150px]'
                         >
                             {DAY_BOOK_DEPARTMENTS.map((item) => (
                                 <option key={item} value={item}>{item}</option>
@@ -182,20 +182,20 @@ const DayBookTab = ({ entries, summary, onEditNarration }) => {
                         <select
                             value={statusFilter}
                             onChange={(event) => setStatusFilter(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[150px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[150px]'
                         >
                             {DAY_BOOK_STATUS_FILTERS.map((item) => (
                                 <option key={item} value={item}>{item}</option>
                             ))}
                         </select>
                         <div className='relative min-w-[160px]'>
-                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-[#808080]' />
+                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-600' />
                             <input
                                 type='text'
                                 value={voucherSearch}
                                 onChange={(event) => setVoucherSearch(event.target.value)}
                                 placeholder='Voucher number...'
-                                className='w-full text-sm border border-[#D9D9D9] rounded-md pl-9 pr-3 py-2'
+                                className='w-full text-sm border border-[var(--erp-line-strong)] rounded-md pl-9 pr-3 py-2'
                             />
                         </div>
                     </div>
@@ -208,8 +208,8 @@ const DayBookTab = ({ entries, summary, onEditNarration }) => {
                     />
                 )}
             >
-                <table className='w-full text-sm text-left mt-4 min-w-[1200px]'>
-                    <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                <table className='w-full text-sm text-left mt-4 min-w-[1200px] tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                         <tr>
                             <th className={`${thClass} rounded-s-lg`}>Date</th>
                             <th className={thClass}>Voucher No.</th>
@@ -228,26 +228,26 @@ const DayBookTab = ({ entries, summary, onEditNarration }) => {
                     <tbody>
                         {filteredEntries.length === 0 ? (
                             <tr>
-                                <td colSpan={12} className='px-2 py-8 text-center text-[#667085]'>
+                                <td colSpan={12} className='px-2 py-8 text-center text-[var(--erp-slate)]'>
                                     No day-book entries match the selected filters.
                                 </td>
                             </tr>
                         ) : (
                             filteredEntries.map((row) => (
-                                <tr key={row.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                                <tr key={row.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
                                     <td className={`${tdClass} rounded-s-lg whitespace-nowrap`}>{row.date}</td>
-                                    <td className={`${tdClass} font-mono text-xs text-[#515DEF]`}>{row.voucherNo}</td>
+                                    <td className={`${tdClass} font-mono text-xs text-[var(--erp-indigo)]`}>{row.voucherNo}</td>
                                     <td className={tdClass}>
                                         <span className={`px-2 py-1 rounded-lg text-xs font-semibold ${dayBookTransactionTypeBadgeColor[row.transactionType]}`}>
                                             {row.voucherType || row.transactionType}
                                         </span>
                                     </td>
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E]`}>{row.category || row.ledgerHead}</td>
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)]`}>{row.category || row.ledgerHead}</td>
                                     <td className={tdClass}>{row.narration || row.description}</td>
                                     <td className={tdClass}>{row.cash || (row.paymentMethod === 'Cash' ? row.debit : '—')}</td>
                                     <td className={tdClass}>{row.bank || (row.paymentMethod !== 'Cash' ? row.debit : '—')}</td>
-                                    <td className={`${tdClass} text-[#4CAF50] font-medium`}>{row.debit}</td>
-                                    <td className={`${tdClass} text-[#FF5722] font-medium`}>{row.credit}</td>
+                                    <td className={`${tdClass} text-[#047857] font-medium`}>{row.debit}</td>
+                                    <td className={`${tdClass} text-[#DC2626] font-medium`}>{row.credit}</td>
                                     <td className={`${tdClass} font-mono text-xs`}>{row.referenceNo || '—'}</td>
                                     <td className={tdClass}>
                                         <span className={`px-2 py-1 rounded-lg text-xs font-semibold ${dayBookStatusBadgeColor[row.status] || ''}`}>
@@ -259,12 +259,12 @@ const DayBookTab = ({ entries, summary, onEditNarration }) => {
                                             <button
                                                 type='button'
                                                 onClick={() => setEditingRow(row)}
-                                                className='text-xs font-medium text-[#515DEF] cursor-pointer'
+                                                className='text-xs font-medium text-[var(--erp-indigo)] cursor-pointer'
                                             >
                                                 Edit narration
                                             </button>
                                         ) : (
-                                            <span className='text-xs text-[#98A2B3]'>—</span>
+                                            <span className='text-xs text-[var(--erp-slate)]'>—</span>
                                         )}
                                     </td>
                                 </tr>

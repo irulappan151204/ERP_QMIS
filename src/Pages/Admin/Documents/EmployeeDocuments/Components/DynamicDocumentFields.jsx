@@ -28,10 +28,10 @@ const DynamicDocumentFields = ({ slots, onChange }) => {
             {slots.map((slot, index) => (
                 <div
                     key={slot.key}
-                    className='grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 border border-[#E4E7EC] rounded-xl'
+                    className='grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 border border-[var(--erp-line)] rounded-xl'
                 >
                     <div className='lg:col-span-4 flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>
                             Document Label {index + 1}
                         </label>
                         <input
@@ -39,15 +39,15 @@ const DynamicDocumentFields = ({ slots, onChange }) => {
                             value={slot.label}
                             onChange={(e) => updateSlot(slot.key, { label: e.target.value })}
                             placeholder='e.g. Aadhaar Card, Offer Letter…'
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         />
                     </div>
                     <div className='lg:col-span-3 flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Status</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Status</label>
                         <select
                             value={slot.status}
                             onChange={(e) => updateSlot(slot.key, { status: e.target.value })}
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         >
                             {DOCUMENT_STATUS_OPTIONS.map((status) => (
                                 <option key={status} value={status}>
@@ -57,7 +57,7 @@ const DynamicDocumentFields = ({ slots, onChange }) => {
                         </select>
                     </div>
                     <div className='lg:col-span-4 flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Upload File</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Upload File</label>
                         <DocumentFileUpload
                             fileName={slot.fileName}
                             onChange={(fileName) => updateSlot(slot.key, { fileName })}
@@ -80,7 +80,7 @@ const DynamicDocumentFields = ({ slots, onChange }) => {
             <button
                 type='button'
                 onClick={addSlot}
-                className='inline-flex items-center gap-2 text-sm font-medium text-[#515DEF] hover:underline cursor-pointer'
+                className='inline-flex items-center gap-2 text-sm font-medium text-[var(--erp-indigo)] hover:underline cursor-pointer'
             >
                 <Plus size={16} />
                 Add another document

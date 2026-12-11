@@ -46,21 +46,21 @@ const CheckoutMockModal = ({ isOpen, onClose, amount, student, onSuccess, onFail
                         type='button'
                         disabled={busy}
                         onClick={() => pay(PAYMENT_MODES.CARD_ONLINE)}
-                        className='w-full flex items-center gap-3 border border-[#EDEEF5] rounded-xl px-4 py-3 text-left cursor-pointer hover:border-[#515DEF] disabled:opacity-60'
+                        className='w-full flex items-center gap-3 border border-[var(--erp-canvas)] rounded-xl px-4 py-3 text-left cursor-pointer hover:border-[var(--erp-indigo)] disabled:opacity-60'
                     >
-                        <CreditCard className='text-[#515DEF]' size={20} />
+                        <CreditCard className='text-[var(--erp-indigo)]' size={20} />
                         <span>Card</span>
                     </button>
                     <button
                         type='button'
                         disabled={busy}
                         onClick={() => pay(PAYMENT_MODES.UPI)}
-                        className='w-full flex items-center gap-3 border border-[#EDEEF5] rounded-xl px-4 py-3 text-left cursor-pointer hover:border-[#515DEF] disabled:opacity-60'
+                        className='w-full flex items-center gap-3 border border-[var(--erp-canvas)] rounded-xl px-4 py-3 text-left cursor-pointer hover:border-[var(--erp-indigo)] disabled:opacity-60'
                     >
-                        <Smartphone className='text-[#515DEF]' size={20} />
+                        <Smartphone className='text-[var(--erp-indigo)]' size={20} />
                         <span>UPI</span>
                     </button>
-                    {busy && <p className='text-xs text-[#808080] text-center'>Contacting mock gateway...</p>}
+                    {busy && <p className='text-xs text-slate-600 text-center'>Contacting mock gateway...</p>}
                 </div>
         </Dialog>
     )

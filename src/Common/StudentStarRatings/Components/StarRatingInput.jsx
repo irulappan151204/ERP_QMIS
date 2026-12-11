@@ -24,13 +24,13 @@ const StarRatingInput = ({ value = 0, onChange, maxStars = MAX_STARS }) => {
                     >
                         <Star
                             size={24}
-                            className={isFilled ? 'fill-[#FFC107] text-[#FFC107]' : 'fill-none text-[#D9D9D9]'}
+                            className={isFilled ? 'fill-[#FFC107] text-[#FFC107]' : 'fill-none text-[var(--erp-line-strong)]'}
                         />
                     </button>
                 )
             })}
             {value > 0 && (
-                <span className='text-sm text-[#667085] ml-2'>{value} / {maxStars}</span>
+                <span className='text-sm text-[var(--erp-slate)] ml-2'>{value} / {maxStars}</span>
             )}
         </div>
     )

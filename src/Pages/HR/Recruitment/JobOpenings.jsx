@@ -49,7 +49,7 @@ const JobOpenings = () => {
                 </div>
             </PageIntro>
             <TableWrap title='Job Openings' action={<><PrimaryButton onClick={() => setForm(empty)}>Add Opening</PrimaryButton><PrimaryButton onClick={() => setExportOpen(true)}>Export</PrimaryButton></>}>
-                <DataTable caption='HR job openings' rows={filtered} columns={columns} rowKey='id' emptyTitle='No job openings found' emptyDescription='Change department, status or search to review other openings.' renderActions={(row) => <button type='button' className='min-h-9 rounded-md border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)]' onClick={() => setForm(row)}>Edit</button>} />
+                <DataTable caption='HR job openings' rows={filtered} columns={columns} rowKey='id' emptyTitle='No job openings found' emptyDescription='Change department, status or search to review other openings.' renderActions={(row) => <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)]' onClick={() => setForm(row)}>Edit</button>} />
             </TableWrap>
             {form && <Modal title='Job Opening' onClose={() => setForm(null)} wide>
                 <form onSubmit={save} className='grid md:grid-cols-2 gap-3'>
@@ -60,7 +60,7 @@ const JobOpenings = () => {
                     <textarea className={`${inputClass} md:col-span-2`} placeholder='Roles and responsibilities' value={form.rolesText || ''} onChange={(e) => setForm({ ...form, rolesText: e.target.value })} />
                     <label className='text-sm md:col-span-2'>Roles file (PDF or JPG metadata only)
                         <input type='file' accept='application/pdf,image/jpeg,image/jpg,image/png,.png' onChange={(event) => { const file = event.target.files?.[0]; if (!file) return; setForm({ ...form, rolesFileName: file.name, rolesFileType: file.type }) }} />
-                        {form.rolesFileName && <span className='block text-xs text-[#667085] mt-1'>{form.rolesFileName} · {form.rolesFileType}</span>}
+                        {form.rolesFileName && <span className='block text-xs text-[var(--erp-slate)] mt-1'>{form.rolesFileName} · {form.rolesFileType}</span>}
                     </label>
                     <label className='text-sm flex items-center gap-2'><input type='checkbox' checked={!!form.internalPosting} onChange={(e) => setForm({ ...form, internalPosting: e.target.checked })} /> Internal job posting</label>
                     <PrimaryButton type='submit'>Save</PrimaryButton>

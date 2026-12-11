@@ -1,18 +1,12 @@
 import React from 'react'
 
-/**
- * EnterpriseBreakdownCard - Categorical distribution card with dash progress indicators.
- * Matches the reference layout's "Traffic by Website" / "Department Breakdown" widget.
- */
 const EnterpriseBreakdownCard = ({
-    title = 'Traffic by Website',
+    title = 'Department Breakdown',
     items = [
-        { label: 'Google', level: 3, value: '62%' },
-        { label: 'YouTube', level: 2, value: '45%' },
-        { label: 'Instagram', level: 2, value: '38%' },
-        { label: 'Pinterest', level: 1, value: '24%' },
-        { label: 'Facebook', level: 1, value: '18%' },
-        { label: 'Twitter', level: 1, value: '12%' },
+        { label: 'Academics', level: 3, value: '62%' },
+        { label: 'Administration', level: 2, value: '45%' },
+        { label: 'Transport', level: 2, value: '38%' },
+        { label: 'Maintenance', level: 1, value: '24%' },
     ],
     className = '',
 }) => {
@@ -22,42 +16,32 @@ const EnterpriseBreakdownCard = ({
                 {title}
             </h3>
 
-            <div className='space-y-4'>
-                {items.map((item) => (
-                    <div key={item.label} className='flex items-center justify-between gap-3 text-xs'>
-                        <span className='font-medium text-slate-700 truncate max-w-[130px]'>
-                            {item.label}
-                        </span>
+            {!items.length ? (
+                <p className='py-6 text-center text-xs text-[var(--erp-slate)]'>No breakdown data available.</p>
+            ) : (
+                <div className='space-y-4'>
+                    {items.map((item) => (
+                        <div key={item.label} className='flex items-center justify-between gap-3 text-xs'>
+                            <span className='font-medium text-slate-700 truncate max-w-[140px]'>
+                                {item.label}
+                            </span>
 
-                        <div className='flex items-center gap-1 shrink-0'>
-                            {/* 3 Dash Indicators matching the reference image */}
-                            <span
-                                className={`h-1 w-4 rounded-full ${
-                                    item.level >= 1 ? 'bg-slate-900' : 'bg-slate-200'
-                                }`}
-                            />
-                            <span
-                                className={`h-1 w-4 rounded-full ${
-                                    item.level >= 2 ? 'bg-slate-900' : 'bg-slate-200'
-                                }`}
-                            />
-                            <span
-                                className={`h-1 w-4 rounded-full ${
-                                    item.level >= 3 ? 'bg-slate-900' : 'bg-slate-200'
-                                }`}
-                            />
-                            {item.value && (
-                                <span className='ml-2 text-[11px] font-semibold text-slate-500 w-8 text-right'>
-                                    {item.value}
-                                </span>
-                            )}
+                            <div className='flex items-center gap-1 shrink-0'>
+                                <span className={`h-1 w-4 rounded-full ${item.level >= 1 ? 'bg-slate-900' : 'bg-slate-200'}`} />
+                                <span className={`h-1 w-4 rounded-full ${item.level >= 2 ? 'bg-slate-900' : 'bg-slate-200'}`} />
+                                <span className={`h-1 w-4 rounded-full ${item.level >= 3 ? 'bg-slate-900' : 'bg-slate-200'}`} />
+                                {item.value && (
+                                    <span className='ml-2 text-xs font-semibold text-slate-600 tabular-nums w-10 text-right'>
+                                        {item.value}
+                                    </span>
+                                )}
+                            </div>
                         </div>
-                    </div>
-                ))}
-            </div>
+                    ))}
+                </div>
+            )}
         </div>
     )
 }
 
 export default EnterpriseBreakdownCard
-

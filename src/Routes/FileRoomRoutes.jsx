@@ -1,29 +1,33 @@
-import React from 'react'
+import React, { lazy } from 'react'
 import { Navigate, Route, Routes as ReactRoutes } from 'react-router-dom'
 import FileRoomDashboard from '../Pages/FileRoom/FileRoomDashboard'
-import FileRoomRepository from '../Pages/FileRoom/FileRoomRepository'
-import FileRoomStorageMapping from '../Pages/FileRoom/FileRoomStorageMapping'
-import FileRoomCheckoutRegister from '../Pages/FileRoom/FileRoomCheckoutRegister'
-import FileRoomAccessApprovals from '../Pages/FileRoom/FileRoomAccessApprovals'
-import FileRoomMovementLogs from '../Pages/FileRoom/FileRoomMovementLogs'
-import FileRoomRetentionAudit from '../Pages/FileRoom/FileRoomRetentionAudit'
-import UniversalReportsAnalyticsWorkspace from '../Common/ReportsAnalytics/UniversalReportsAnalyticsWorkspace'
-import EscalationListPage from '../Common/EscalationManagement/EscalationListPage'
-import AddEscalationPage from '../Common/EscalationManagement/AddEscalationPage'
-import ViewEscalationPage from '../Common/EscalationManagement/ViewEscalationPage'
 import { EnterpriseOperationsRoutes } from './EnterpriseOperationsRoutes'
-import AttendanceAndLeaveWorkspace from '../Common/AttendanceAndLeave/AttendanceAndLeaveWorkspace'
+import {
+    UniversalReportsAnalyticsWorkspace,
+    EscalationListPage,
+    AddEscalationPage,
+    ViewEscalationPage,
+    AttendanceAndLeaveWorkspace,
+} from './LazySharedWorkspaces'
+import { withRouteSuspense } from './withRouteSuspense'
+
+const FileRoomRepository = lazy(() => import('../Pages/FileRoom/FileRoomRepository'))
+const FileRoomStorageMapping = lazy(() => import('../Pages/FileRoom/FileRoomStorageMapping'))
+const FileRoomCheckoutRegister = lazy(() => import('../Pages/FileRoom/FileRoomCheckoutRegister'))
+const FileRoomAccessApprovals = lazy(() => import('../Pages/FileRoom/FileRoomAccessApprovals'))
+const FileRoomMovementLogs = lazy(() => import('../Pages/FileRoom/FileRoomMovementLogs'))
+const FileRoomRetentionAudit = lazy(() => import('../Pages/FileRoom/FileRoomRetentionAudit'))
 
 const FileRoomRoutes = () => {
     return (
         <ReactRoutes>
             <Route path="/file-room/dashboard" element={<FileRoomDashboard />} />
-            <Route path="/file-room/documents" element={<FileRoomRepository />} />
-            <Route path="/file-room/storage-mapping" element={<FileRoomStorageMapping />} />
-            <Route path="/file-room/checkout-register" element={<FileRoomCheckoutRegister />} />
-            <Route path="/file-room/access-approvals" element={<FileRoomAccessApprovals />} />
-            <Route path="/file-room/movement-logs" element={<FileRoomMovementLogs />} />
-            <Route path="/file-room/retention-audit" element={<FileRoomRetentionAudit />} />
+            <Route path="/file-room/documents" element={withRouteSuspense(<FileRoomRepository />)} />
+            <Route path="/file-room/storage-mapping" element={withRouteSuspense(<FileRoomStorageMapping />)} />
+            <Route path="/file-room/checkout-register" element={withRouteSuspense(<FileRoomCheckoutRegister />)} />
+            <Route path="/file-room/access-approvals" element={withRouteSuspense(<FileRoomAccessApprovals />)} />
+            <Route path="/file-room/movement-logs" element={withRouteSuspense(<FileRoomMovementLogs />)} />
+            <Route path="/file-room/retention-audit" element={withRouteSuspense(<FileRoomRetentionAudit />)} />
             <Route path="/file-room/reports" element={<UniversalReportsAnalyticsWorkspace roleOverride="file-room" />} />
             <Route path="/file-room/reports-activity" element={<UniversalReportsAnalyticsWorkspace roleOverride="file-room" />} />
             <Route path="/file-room/activity-reports" element={<UniversalReportsAnalyticsWorkspace roleOverride="file-room" />} />

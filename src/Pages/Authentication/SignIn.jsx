@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { startTransition, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {
     User,
@@ -19,7 +19,6 @@ import {
     CalendarDays,
     ClipboardCheck,
     Layers,
-    Sparkles,
     Check,
     Copy,
 } from 'lucide-react'
@@ -30,7 +29,10 @@ import {
     ENTERPRISE_USER_DIRECTORY,
     AUTHENTICATION_CATEGORIES,
     ENTERPRISE_DIRECTORY_CATEGORIES,
+    findUserByIdentifier,
 } from './enterpriseUserDirectory'
+import { preloadPortalLayout } from '../../Layout/portalLayoutPreload'
+import PortalTransitionLoader from '../../Common/ui/PortalTransitionLoader'
 
 const SignIn = () => {
     const navigate = useNavigate()
@@ -43,6 +45,7 @@ const SignIn = () => {
     const [showPassword, setShowPassword] = useState(false)
     const [rememberMe, setRememberMe] = useState(true)
     const [isLoading, setIsLoading] = useState(false)
+    const [transitionTarget, setTransitionTarget] = useState(null)
     const [errorMessage, setErrorMessage] = useState('')
     const [successResolution, setSuccessResolution] = useState(null)
     const [quickFillNotice, setQuickFillNotice] = useState('')
@@ -57,53 +60,76 @@ const SignIn = () => {
     const [selectedCategoryTab, setSelectedCategoryTab] = useState('All')
     const [demoSearchQuery, setDemoSearchQuery] = useState('')
 
-    const handleSubmit = async (e) => {
-        if (e) e.preventDefault()
+    const completeSignIn = async (identifierVal, passwordVal, persistSession) => {
         setErrorMessage('')
         setSuccessResolution(null)
         setQuickFillNotice('')
 
-        if (!identifier.trim()) {
+        if (!String(identifierVal || '').trim()) {
             setErrorMessage('Please enter your organizational Email Address or Employee ID.')
             return
         }
 
-        if (!password) {
+        if (!passwordVal) {
             setErrorMessage('Please enter your password.')
             return
         }
 
         setIsLoading(true)
 
-        setTimeout(() => {
-            const result = login(identifier, password, rememberMe)
+        const candidate = findUserByIdentifier(identifierVal)
+        const canAnimateHandoff =
+            candidate &&
+            (!candidate.status || candidate.status === 'Active') &&
+            String(passwordVal).trim().length >= 4
 
-            if (!result.success) {
-                setIsLoading(false)
-                setErrorMessage(result.message)
-                return
-            }
-
-            setSuccessResolution({
-                name: result.user.name,
-                roleLabel: result.user.roleLabel,
-                department: result.user.department,
+        if (canAnimateHandoff) {
+            setTransitionTarget({
+                name: candidate.name,
+                roleLabel: candidate.roleLabel || candidate.role,
             })
+            await Promise.all([
+                Promise.race([
+                    preloadPortalLayout(candidate.role),
+                    new Promise((resolve) => setTimeout(resolve, 1500)),
+                ]),
+                new Promise((resolve) => setTimeout(resolve, 480)),
+            ])
+        }
 
-            setTimeout(() => {
-                const from = location.state?.from
-                const requestedPath = from?.pathname ? `${from.pathname}${from.search || ''}` : ''
-                const defaultHomePath = ROLE_HOME_PATHS[result.role] ?? '/dashboard'
+        const result = login(identifierVal, passwordVal, persistSession)
 
-                const targetPath = getSafeReturnPath({
-                    requestedPath,
-                    role: result.role,
-                    homePath: defaultHomePath,
-                })
+        if (!result.success) {
+            setTransitionTarget(null)
+            setIsLoading(false)
+            setErrorMessage(result.message)
+            return
+        }
 
-                navigate(targetPath, { replace: true })
-            }, 400)
-        }, 400)
+        setSuccessResolution({
+            name: result.user.name,
+            roleLabel: result.user.roleLabel,
+            department: result.user.department,
+        })
+
+        const from = location.state?.from
+        const requestedPath = from?.pathname ? `${from.pathname}${from.search || ''}` : ''
+        const defaultHomePath = ROLE_HOME_PATHS[result.role] ?? '/dashboard'
+
+        const targetPath = getSafeReturnPath({
+            requestedPath,
+            role: result.role,
+            homePath: defaultHomePath,
+        })
+
+        startTransition(() => {
+            navigate(targetPath, { replace: true })
+        })
+    }
+
+    const handleSubmit = (e) => {
+        if (e) e.preventDefault()
+        void completeSignIn(identifier, password, rememberMe)
     }
 
     const handleQuickFill = (user) => {
@@ -112,35 +138,14 @@ const SignIn = () => {
         setErrorMessage('')
         setQuickFillNotice(`Selected ${user.roleLabel} (${user.email}). Ready to sign in.`)
         setIsDemoDirectoryOpen(false)
+        void preloadPortalLayout(user.role)
     }
 
     const handleDirectSignIn = (user) => {
         setIdentifier(user.email)
         setPassword('School@123')
-        setErrorMessage('')
-        setQuickFillNotice('')
-        setIsLoading(true)
         setIsDemoDirectoryOpen(false)
-
-        setTimeout(() => {
-            const result = login(user.email, 'School@123', true)
-            if (!result.success) {
-                setIsLoading(false)
-                setErrorMessage(result.message)
-                return
-            }
-
-            setSuccessResolution({
-                name: result.user.name,
-                roleLabel: result.user.roleLabel,
-                department: result.user.department,
-            })
-
-            setTimeout(() => {
-                const defaultHomePath = ROLE_HOME_PATHS[result.role] ?? '/dashboard'
-                navigate(defaultHomePath, { replace: true })
-            }, 400)
-        }, 350)
+        void completeSignIn(user.email, 'School@123', true)
     }
 
 
@@ -176,16 +181,27 @@ const SignIn = () => {
         return activeCategory?.roles?.includes(user.role) ?? true
     })
 
+    if (transitionTarget) {
+        return (
+            <PortalTransitionLoader
+                kind='loading'
+                userName={transitionTarget.name}
+                roleLabel={transitionTarget.roleLabel}
+                title={`Preparing ${transitionTarget.roleLabel} workspace...`}
+            />
+        )
+    }
+
     return (
-        <div className="min-h-screen w-full bg-[#F0F5FD] bg-gradient-to-br from-[#EBF3FE] via-[#F4F8FE] to-[#E5EFFD] text-slate-800 font-sans flex items-center justify-center p-4 sm:p-6 lg:p-10 relative overflow-x-hidden">
+        <div className="min-h-screen w-full bg-[var(--erp-canvas)] text-[var(--erp-ink)] font-sans flex items-center justify-center p-4 sm:p-6 lg:p-10 relative overflow-x-hidden">
             {/* Ambient Background Glows */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/50 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-sky-100/50 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#EEF2FF]/60 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#EEF2FF]/80 rounded-full blur-3xl pointer-events-none" />
 
             <div className="max-w-[1440px] w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
                 {/* Left Column: Floating Login Card */}
                 <div className="lg:col-span-5 xl:col-span-5 flex justify-center">
-                    <div className="bg-white rounded-3xl shadow-xl shadow-blue-900/5 border border-slate-100 p-8 sm:p-10 max-w-[460px] w-full">
+                    <div className="bg-white rounded-3xl shadow-xl shadow-slate-900/5 border border-[var(--erp-line)] p-8 sm:p-10 max-w-[460px] w-full">
                         {/* Title & Subtitle */}
                         <div className="mb-6">
                             <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-slate-900">
@@ -227,16 +243,16 @@ const SignIn = () => {
                         {quickFillNotice && (
                             <div
                                 role="status"
-                                className="mb-5 flex items-center justify-between gap-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs font-medium animate-in fade-in duration-200"
+                                className="mb-5 flex items-center justify-between gap-3 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-[var(--erp-indigo)] text-xs font-medium animate-in fade-in duration-200"
                             >
                                 <div className="flex items-center gap-2 min-w-0">
-                                    <Check size={16} className="text-blue-600 shrink-0" />
+                                    <Check size={16} className="text-[var(--erp-indigo)] shrink-0" />
                                     <span className="truncate">{quickFillNotice}</span>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setQuickFillNotice('')}
-                                    className="text-blue-400 hover:text-blue-600 cursor-pointer shrink-0"
+                                    className="text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] cursor-pointer shrink-0"
                                     aria-label="Dismiss notice"
                                 >
                                     <X size={14} />
@@ -250,12 +266,12 @@ const SignIn = () => {
                             <div>
                                 <label
                                     htmlFor="login-identifier"
-                                    className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5"
+                                    className="block text-xs font-semibold text-slate-700 mb-1.5"
                                 >
-                                    EMAIL / USERNAME / EMPLOYEE ID <span className="text-red-500">*</span>
+                                    Email, username, or employee ID <span className="text-red-500">*</span>
                                 </label>
-                                <div className="relative rounded-xl border border-slate-200 bg-white focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 transition-all shadow-2xs">
-                                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <div className="relative rounded-xl border border-slate-200 bg-white focus-within:border-[var(--erp-indigo)] focus-within:ring-2 focus-within:ring-[#C7D2FE] transition-colors shadow-2xs">
+                                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                                         <User size={18} />
                                     </div>
                                     <input
@@ -270,7 +286,7 @@ const SignIn = () => {
                                             if (errorMessage) setErrorMessage('')
                                         }}
                                         placeholder="e.g. name@school.com or EMP-001"
-                                        className="block w-full pl-10 pr-4 py-3 text-xs sm:text-sm rounded-xl bg-transparent placeholder:text-slate-400 text-slate-900 outline-none disabled:bg-slate-50"
+                                        className="block w-full pl-10 pr-4 py-3 text-xs sm:text-sm rounded-xl bg-transparent placeholder:text-slate-500 text-slate-900 outline-none disabled:bg-slate-50"
                                     />
                                 </div>
                             </div>
@@ -280,9 +296,9 @@ const SignIn = () => {
                                 <div className="flex items-center justify-between mb-1.5">
                                     <label
                                         htmlFor="login-password"
-                                        className="block text-[11px] font-bold uppercase tracking-wider text-slate-700"
+                                        className="block text-xs font-semibold text-slate-700"
                                     >
-                                        PASSWORD <span className="text-red-500">*</span>
+                                        Password <span className="text-red-500">*</span>
                                     </label>
                                     <button
                                         type="button"
@@ -290,13 +306,13 @@ const SignIn = () => {
                                             setForgotStatus('')
                                             setIsForgotModalOpen(true)
                                         }}
-                                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+                                        className="text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo-strong)] hover:underline cursor-pointer"
                                     >
                                         Forgot password?
                                     </button>
                                 </div>
-                                <div className="relative rounded-xl border border-slate-200 bg-white focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 transition-all shadow-2xs">
-                                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <div className="relative rounded-xl border border-slate-200 bg-white focus-within:border-[var(--erp-indigo)] focus-within:ring-2 focus-within:ring-[#C7D2FE] transition-colors shadow-2xs">
+                                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                                         <Lock size={18} />
                                     </div>
                                     <input
@@ -310,14 +326,14 @@ const SignIn = () => {
                                             if (errorMessage) setErrorMessage('')
                                         }}
                                         placeholder="Enter your password"
-                                        className="block w-full pl-10 pr-11 py-3 text-xs sm:text-sm rounded-xl bg-transparent placeholder:text-slate-400 text-slate-900 outline-none disabled:bg-slate-50"
+                                        className="block w-full pl-10 pr-11 py-3 text-xs sm:text-sm rounded-xl bg-transparent placeholder:text-slate-500 text-slate-900 outline-none disabled:bg-slate-50"
                                     />
                                     <button
                                         type="button"
                                         tabIndex={-1}
                                         onClick={() => setShowPassword(!showPassword)}
                                         aria-label={showPassword ? 'Hide password' : 'Show password'}
-                                        className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+                                        className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-600 transition-colors cursor-pointer"
                                     >
                                         {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                     </button>
@@ -331,18 +347,18 @@ const SignIn = () => {
                                         type="checkbox"
                                         checked={rememberMe}
                                         onChange={(e) => setRememberMe(e.target.checked)}
-                                        className="size-4 rounded-sm border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                                        className="size-4 rounded-sm border-slate-300 text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)] cursor-pointer"
                                     />
                                     <span>Remember this device for 30 days</span>
                                 </label>
                             </div>
 
-                            {/* Sign In Solid Navy Button */}
+                            {/* Sign In Primary Indigo Button */}
                             <div className="pt-2">
                                 <button
                                     type="submit"
                                     disabled={isLoading}
-                                    className="w-full relative flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#0A192F] hover:bg-[#152744] active:bg-[#071120] text-white font-bold text-xs sm:text-sm shadow-md transition-all duration-200 hover:shadow-lg cursor-pointer disabled:opacity-75 disabled:cursor-wait"
+                                    className="w-full relative flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white font-bold text-xs sm:text-sm shadow-md transition-colors duration-200 hover:shadow-lg cursor-pointer disabled:opacity-75 disabled:cursor-wait"
                                 >
                                     {isLoading ? (
                                         <>
@@ -380,17 +396,17 @@ const SignIn = () => {
 
 
 
-                        {/* Demo Credentials Directory Callout (Matching Reference Mockup) */}
-                        <div className="mt-6 p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-between gap-3 shadow-2xs">
+                        {/* Demo Credentials Directory Callout */}
+                        <div className="mt-6 p-3.5 rounded-2xl bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-between gap-3 shadow-2xs">
                             <div className="flex items-center gap-2.5 min-w-0">
-                                <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
+                                <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[var(--erp-indigo)] shrink-0 border border-[#C7D2FE]">
                                     <Wrench size={16} />
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-xs font-bold text-slate-900 truncate">
+                                    <p className="text-xs font-bold text-[var(--erp-ink)] truncate">
                                         Demo Credentials Directory (All 29 Institutional Roles)
                                     </p>
-                                    <p className="text-[10px] text-slate-600 line-clamp-1">
+                                    <p className="text-xs text-[var(--erp-slate)] line-clamp-1">
                                         Browse all role-based demo credentials with valid logins and sample data.
                                     </p>
                                 </div>
@@ -398,9 +414,9 @@ const SignIn = () => {
                             <button
                                 type="button"
                                 onClick={() => setIsDemoDirectoryOpen(true)}
-                                className="px-3 py-1.5 rounded-lg bg-white border border-blue-300 hover:bg-blue-50 text-blue-700 text-xs font-bold shadow-xs whitespace-nowrap cursor-pointer transition-colors shrink-0"
+                                className="px-3 py-1.5 rounded-lg bg-white border border-[#C7D2FE] hover:bg-[#E0E7FF] text-[var(--erp-indigo)] text-xs font-bold shadow-xs whitespace-nowrap cursor-pointer transition-colors shrink-0"
                             >
-                                Explore All 29 Roles →
+                                Explore All 29 Roles
                             </button>
                         </div>
                     </div>
@@ -410,7 +426,7 @@ const SignIn = () => {
                 <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center">
                     {/* Header */}
                     <div className="mb-6">
-                        <h2 className="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-black tracking-tight text-[#0D1E42] leading-tight mb-3">
+                        <h2 className="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-black tracking-tight text-[var(--erp-ink)] leading-tight mb-3">
                             A Unified Platform for School Operations
                         </h2>
                         <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
@@ -421,23 +437,23 @@ const SignIn = () => {
                     {/* 5 Pill Badges */}
                     <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6 sm:mb-8">
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-xs text-xs sm:text-sm font-semibold text-slate-800">
-                            <GraduationCap size={16} className="text-blue-600" />
+                            <GraduationCap size={16} className="text-[var(--erp-indigo)]" />
                             Academics
                         </span>
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-xs text-xs sm:text-sm font-semibold text-slate-800">
-                            <Users size={16} className="text-blue-600" />
+                            <Users size={16} className="text-[var(--erp-indigo)]" />
                             Students
                         </span>
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-xs text-xs sm:text-sm font-semibold text-slate-800">
-                            <CalendarDays size={16} className="text-blue-600" />
+                            <CalendarDays size={16} className="text-[var(--erp-indigo)]" />
                             Timetable
                         </span>
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-xs text-xs sm:text-sm font-semibold text-slate-800">
-                            <ClipboardCheck size={16} className="text-blue-600" />
+                            <ClipboardCheck size={16} className="text-[var(--erp-indigo)]" />
                             Attendance
                         </span>
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-xs text-xs sm:text-sm font-semibold text-slate-800">
-                            <Layers size={16} className="text-blue-600" />
+                            <Layers size={16} className="text-[var(--erp-indigo)]" />
                             Examinations
                         </span>
                     </div>
@@ -455,13 +471,13 @@ const SignIn = () => {
 
             {/* Demo Credentials Directory Interactive Modal */}
             {isDemoDirectoryOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto">
                     <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
                         {/* Modal Header */}
                         <div className="p-6 border-b border-slate-100 flex items-center justify-between gap-4 bg-slate-50/60">
                             <div className="flex items-center gap-3">
-                                <div className="size-10 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
-                                    <Sparkles size={20} />
+                                <div className="size-10 rounded-2xl bg-[#EEF2FF] flex items-center justify-center text-[var(--erp-indigo)] shrink-0">
+                                    <Users size={20} />
                                 </div>
                                 <div>
                                     <h3 className="text-lg font-bold text-slate-900">
@@ -486,19 +502,19 @@ const SignIn = () => {
                         <div className="p-5 border-b border-slate-100 space-y-3 bg-white">
                             {/* Search bar */}
                             <div className="relative">
-                                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                                 <input
                                     type="text"
                                     value={demoSearchQuery}
                                     onChange={(e) => setDemoSearchQuery(e.target.value)}
                                     placeholder="Search by role, name, department, or employee ID..."
-                                    className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/50 placeholder:text-slate-400 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                                    className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/50 placeholder:text-slate-500 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)] transition-colors"
                                 />
                                 {demoSearchQuery && (
                                     <button
                                         type="button"
                                         onClick={() => setDemoSearchQuery('')}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600 p-0.5"
                                         aria-label="Clear search"
                                     >
                                         <X size={14} />
@@ -516,7 +532,7 @@ const SignIn = () => {
                                     }}
                                     className={`px-3 py-1.5 text-xs rounded-lg font-semibold transition-colors cursor-pointer ${
                                         selectedCategoryTab === 'All' || selectedCategoryTab === 'all'
-                                            ? 'bg-blue-600 text-white shadow-xs'
+                                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                             : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                                     }`}
                                 >
@@ -534,7 +550,7 @@ const SignIn = () => {
                                             }}
                                             className={`px-3 py-1.5 text-xs rounded-lg font-semibold transition-colors cursor-pointer ${
                                                 isSelected
-                                                    ? 'bg-blue-600 text-white shadow-xs'
+                                                    ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                                             }`}
                                         >
@@ -548,7 +564,7 @@ const SignIn = () => {
                         {/* Scrollable Role Cards Grid */}
                         <div className="p-6 overflow-y-auto max-h-[55vh] bg-[#F8FAFC]">
                             {filteredUsers.length === 0 ? (
-                                <div className="text-center py-12 text-slate-400 text-xs">
+                                <div className="text-center py-12 text-slate-500 text-xs">
                                     No roles found matching "{demoSearchQuery}".
                                 </div>
                             ) : (
@@ -556,24 +572,24 @@ const SignIn = () => {
                                     {filteredUsers.map((user) => (
                                         <div
                                             key={user.employeeId}
-                                            className="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between gap-3 group"
+                                            className="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-[var(--erp-indigo)] hover:shadow-md transition-colors flex flex-col justify-between gap-3 group"
                                         >
                                             <div>
                                                 <div className="flex items-center justify-between gap-2 mb-1.5">
                                                     <span className="text-xs font-bold text-slate-900 line-clamp-1">
                                                         {user.roleLabel}
                                                     </span>
-                                                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 shrink-0">
+                                                    <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-[#EEF2FF] text-[var(--erp-indigo)] shrink-0">
                                                         {user.employeeId}
                                                     </span>
                                                 </div>
                                                 <p className="text-xs font-medium text-slate-700">
                                                     {user.name}
                                                 </p>
-                                                <p className="text-[11px] text-slate-400 truncate">
+                                                <p className="text-xs text-slate-500 truncate">
                                                     {user.department}
                                                 </p>
-                                                <div className="mt-2 text-[11px] font-mono text-slate-500 truncate bg-slate-50 px-2 py-1 rounded-md border border-slate-100">
+                                                <div className="mt-2 text-xs font-mono text-slate-500 truncate bg-slate-50 px-2 py-1 rounded-md border border-slate-100">
                                                     {user.email}
                                                 </div>
                                             </div>
@@ -589,7 +605,7 @@ const SignIn = () => {
                                                 <button
                                                     type="button"
                                                     onClick={() => handleDirectSignIn(user)}
-                                                    className="flex-1 py-1.5 px-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                                                    className="flex-1 py-1.5 px-2.5 rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                                                 >
                                                     <LogIn size={13} />
                                                     <span>1-Click</span>
@@ -618,17 +634,17 @@ const SignIn = () => {
 
             {/* Forgot Password Modal */}
             {isForgotModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto">
                     <div className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 animate-in zoom-in-95 duration-150">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                             <div className="flex items-center gap-2 text-slate-900 font-semibold text-base">
-                                <KeyRound size={18} className="text-blue-600" />
+                                <KeyRound size={18} className="text-[var(--erp-indigo)]" />
                                 <span>Password Reset Assistance</span>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setIsForgotModalOpen(false)}
-                                className="text-slate-400 hover:text-slate-600 rounded-lg p-1 transition-colors cursor-pointer"
+                                className="text-slate-500 hover:text-slate-600 rounded-lg p-1 transition-colors cursor-pointer"
                             >
                                 <X size={18} />
                             </button>
@@ -640,7 +656,7 @@ const SignIn = () => {
                             </p>
 
                             {forgotStatus && (
-                                <div className="p-3 rounded-xl bg-blue-50 border border-blue-100 text-blue-800 text-xs font-medium leading-relaxed">
+                                <div className="p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-[var(--erp-indigo)] text-xs font-medium leading-relaxed">
                                     {forgotStatus}
                                 </div>
                             )}
@@ -654,12 +670,12 @@ const SignIn = () => {
                                     value={forgotInput}
                                     onChange={(e) => setForgotInput(e.target.value)}
                                     placeholder="e.g. name@school.com or EMP-1042"
-                                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600"
+                                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]"
                                 />
                             </div>
 
-                            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-500 flex items-start gap-2">
-                                <HelpCircle size={14} className="text-slate-400 shrink-0 mt-0.5" />
+                            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-500 flex items-start gap-2">
+                                <HelpCircle size={14} className="text-slate-500 shrink-0 mt-0.5" />
                                 <span>
                                     Lost access to your official email? Contact the Central IT Helpdesk at{' '}
                                     <strong className="text-slate-700">itsupport@school.com</strong> or visit the IT office in Block A.
@@ -676,7 +692,7 @@ const SignIn = () => {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors cursor-pointer shadow-xs"
+                                    className="px-4 py-2 text-xs font-semibold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl transition-colors cursor-pointer shadow-xs"
                                 >
                                     Send Reset Instructions
                                 </button>

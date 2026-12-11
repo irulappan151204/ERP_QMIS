@@ -6,8 +6,8 @@ import { getRouteById } from '../RouteManagement/routeManagementData'
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-xs font-medium uppercase tracking-wide text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] font-medium'>{value || '—'}</span>
+        <span className='text-xs font-medium uppercase tracking-wide text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] font-medium'>{value || '—'}</span>
     </div>
 )
 
@@ -30,7 +30,7 @@ const TrackBus = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/transport-manager/route-data')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to Route Data
@@ -38,22 +38,22 @@ const TrackBus = () => {
             </div>
 
             {!route ? (
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Route not found or could not be loaded.
                 </div>
             ) : (
                 <>
-                    <div className='bg-white rounded-2xl shadow-md p-4'>
-                        <h1 className='text-2xl font-semibold text-black'>{route.routeName}</h1>
-                        <p className='text-sm text-[#667085] mt-2'>
-                            <span className='font-medium text-[#1E1E1E]'>Route ID: {route.id}</span>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{route.routeName}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-2'>
+                            <span className='font-medium text-[var(--erp-ink)]'>Route ID: {route.id}</span>
                             {' · '}
                             <span>{route.distance} · {route.estimatedTime}</span>
                         </p>
                     </div>
 
-                    <div className='bg-white rounded-2xl shadow-md p-4'>
-                        <h2 className='text-lg font-semibold text-black mb-4'>Route Details</h2>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                        <h2 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Route Details</h2>
                         <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4'>
                             <Field label='Vehicle Number' value={route.vehicleNumber} />
                             <Field label='Vehicle ID' value={route.vehicleId} />
@@ -68,7 +68,7 @@ const TrackBus = () => {
                         </div>
                     </div>
 
-                    <div className='bg-white rounded-2xl shadow-md overflow-hidden'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs overflow-hidden'>
                         <BusTrackingMap
                             routeName={route.routeName}
                             vehicleNumber={route.vehicleNumber}

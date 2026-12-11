@@ -33,12 +33,12 @@ const CashBookTab = ({ entries, summary }) => {
                             type='date'
                             value={dateFilter}
                             onChange={(event) => setDateFilter(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                         />
                         <select
                             value={cashAccount}
                             onChange={(event) => setCashAccount(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[170px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[170px]'
                         >
                             {CASH_BOOK_ACCOUNTS.map((account) => (
                                 <option key={account} value={account}>{account}</option>
@@ -47,7 +47,7 @@ const CashBookTab = ({ entries, summary }) => {
                         <select
                             value={transactionType}
                             onChange={(event) => setTransactionType(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                         >
                             {CASH_BOOK_TRANSACTION_TYPES.map((type) => (
                                 <option key={type} value={type}>{type}</option>
@@ -63,8 +63,8 @@ const CashBookTab = ({ entries, summary }) => {
                     />
                 )}
             >
-                <table className='w-full text-sm text-left mt-4 min-w-[900px]'>
-                    <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                <table className='w-full text-sm text-left mt-4 min-w-[900px] tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                         <tr>
                             <th className={`${thClass} rounded-s-lg`}>Date</th>
                             <th className={thClass}>Voucher</th>
@@ -77,18 +77,18 @@ const CashBookTab = ({ entries, summary }) => {
                     <tbody>
                         {filteredEntries.length === 0 ? (
                             <tr>
-                                <td colSpan={6} className='px-2 py-8 text-center text-[#667085]'>
+                                <td colSpan={6} className='px-2 py-8 text-center text-[var(--erp-slate)]'>
                                     No cash transactions match the selected filters.
                                 </td>
                             </tr>
                         ) : (
                             filteredEntries.map((row) => (
-                                <tr key={row.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                                <tr key={row.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
                                     <td className={`${tdClass} rounded-s-lg whitespace-nowrap`}>{row.date}</td>
-                                    <td className={`${tdClass} font-mono text-xs text-[#515DEF]`}>{row.voucher}</td>
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E]`}>{row.description}</td>
-                                    <td className={`${tdClass} text-[#4CAF50] font-medium`}>{row.receipt}</td>
-                                    <td className={`${tdClass} text-[#FF5722] font-medium`}>{row.payment}</td>
+                                    <td className={`${tdClass} font-mono text-xs text-[var(--erp-indigo)]`}>{row.voucher}</td>
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)]`}>{row.description}</td>
+                                    <td className={`${tdClass} text-[#047857] font-medium`}>{row.receipt}</td>
+                                    <td className={`${tdClass} text-[#DC2626] font-medium`}>{row.payment}</td>
                                     <td className={`${tdClass} rounded-e-lg font-semibold`}>{row.balance}</td>
                                 </tr>
                             ))

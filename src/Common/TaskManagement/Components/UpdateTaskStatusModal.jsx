@@ -36,19 +36,19 @@ const UpdateTaskStatusModal = ({ open, task, onClose, onSave, showRemark = false
         >
                 <div className='space-y-4'>
                     <div>
-                        <p className='text-sm text-[#808080]'>Task</p>
-                        <p className='text-base font-medium text-[#1E1E1E]'>{task.title}</p>
-                        <p className='text-xs text-[#667085] mt-1'>{task.taskId}</p>
+                        <p className='text-sm text-slate-600'>Task</p>
+                        <p className='text-base font-medium text-[var(--erp-ink)]'>{task.title}</p>
+                        <p className='text-xs text-[var(--erp-slate)] mt-1'>{task.taskId}</p>
                     </div>
                     <div>
-                        <p className='text-sm text-[#808080] mb-1'>Current Status</p>
+                        <p className='text-sm text-slate-600 mb-1'>Current Status</p>
                         <StatusBadge status={task.status} />
                     </div>
                     <FormField id='new-status' label='New status' required>
                         <select
                             value={status}
                             onChange={(e) => setStatus(e.target.value)}
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         >
                             <option value={task.status}>{task.status} (current)</option>
                             {selectableStatuses.map((item) => (
@@ -58,7 +58,7 @@ const UpdateTaskStatusModal = ({ open, task, onClose, onSave, showRemark = false
                     </FormField>
                     {showRemark && (
                         <FormField id='task-remark' label='Remarks' hint='Record useful handoff or completion context.'>
-                            <textarea value={remark} onChange={(e) => setRemark(e.target.value)} rows={3} className='text-sm border border-[#D9D9D9] rounded-md px-2 py-2 w-full' />
+                            <textarea value={remark} onChange={(e) => setRemark(e.target.value)} rows={3} className='text-sm border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full' />
                         </FormField>
                     )}
                 </div>

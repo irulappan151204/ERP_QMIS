@@ -303,7 +303,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
     }
 
     return (
-        <div className='space-y-6 p-4 md:p-6 bg-slate-50/50 min-h-screen'>
+        <div className='space-y-6 p-4 md:p-6'>
             {/* Feedback Alert Toast */}
             {actionMessage && (
                 <div className='flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-semibold text-emerald-800 shadow-2xs'>
@@ -315,7 +315,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
             {/* Header: Title, Role Badge, Primary Actions */}
             <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
                 <div className='flex items-center gap-3'>
-                    <div className='p-2.5 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 shadow-2xs'>
+                    <div className='p-2.5 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs'>
                         <Shield size={22} />
                     </div>
                     <div>
@@ -323,7 +323,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                             <h1 className='text-xl md:text-2xl font-bold tracking-tight text-slate-900'>
                                 Gate Pass &amp; Campus Security
                             </h1>
-                            <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                            <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                 {roleLabel}
                             </span>
                         </div>
@@ -347,7 +347,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                         onClick={() => setIsVisitorModalOpen(true)}
                         className='inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 transition cursor-pointer'
                     >
-                        <UserCheck size={14} className='text-blue-600' /> Check-in Visitor
+                        <UserCheck size={14} className='text-[var(--erp-indigo)]' /> Check-in Visitor
                     </button>
                 </div>
             </div>
@@ -391,19 +391,19 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition whitespace-nowrap cursor-pointer ${
                                     isActive
-                                        ? 'border-blue-600 text-blue-600'
+                                        ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                         : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
                                 }`}
                             >
-                                <Icon size={14} className={isActive ? 'text-blue-600' : 'text-slate-400'} />
+                                <Icon size={14} className={isActive ? 'text-[var(--erp-indigo)]' : 'text-slate-500'} />
                                 <span>{tab.label}</span>
                                 {tab.id === 'student-passes' && canViewExecutiveQueue && pendingStudentApprovals.length > 0 && (
-                                    <span className='rounded-full bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.2 animate-pulse'>
+                                    <span className='rounded-full bg-amber-500 text-white text-xs font-bold px-1.5 py-0.2 animate-pulse'>
                                         {pendingStudentApprovals.length} pending
                                     </span>
                                 )}
                                 {tab.id === 'visitors' && kpis.visitorsInside > 0 && (
-                                    <span className='rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold px-1.5 py-0.2'>
+                                    <span className='rounded-full bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-bold px-1.5 py-0.2'>
                                         {kpis.visitorsInside} on site
                                     </span>
                                 )}
@@ -422,20 +422,20 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
                         <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex items-center justify-between'>
                             <div>
-                                <span className='text-[11px] font-semibold text-slate-500 uppercase tracking-wider'>Visitors Inside</span>
+                                <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Visitors Inside</span>
                                 <h3 className='text-2xl font-bold text-slate-900 mt-1'>{kpis.visitorsInside}</h3>
-                                <p className='text-[10px] text-blue-600 font-medium mt-0.5'>Active guest badges</p>
+                                <p className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5'>Active guest badges</p>
                             </div>
-                            <div className='rounded-xl bg-blue-50 p-3 text-blue-600'>
+                            <div className='rounded-xl bg-[#EEF2FF] p-3 text-[var(--erp-indigo)]'>
                                 <Users size={22} />
                             </div>
                         </div>
 
                         <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex items-center justify-between'>
                             <div>
-                                <span className='text-[11px] font-semibold text-slate-500 uppercase tracking-wider'>Passes Awaiting Exit</span>
+                                <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Passes Awaiting Exit</span>
                                 <h3 className='text-2xl font-bold text-slate-900 mt-1'>{kpis.awaitingExit}</h3>
-                                <p className='text-[10px] text-emerald-600 font-medium mt-0.5'>Sanctioned &amp; ready</p>
+                                <p className='text-xs text-emerald-600 font-medium mt-0.5'>Sanctioned &amp; ready</p>
                             </div>
                             <div className='rounded-xl bg-emerald-50 p-3 text-emerald-600'>
                                 <ArrowRightLeft size={22} />
@@ -444,11 +444,11 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
 
                         <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex items-center justify-between'>
                             <div>
-                                <span className='text-[11px] font-semibold text-slate-500 uppercase tracking-wider'>Students Outside</span>
+                                <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Students Outside</span>
                                 <h3 className='text-2xl font-bold text-slate-900 mt-1'>{kpis.studentsOutside}</h3>
-                                <p className='text-[10px] text-indigo-600 font-medium mt-0.5'>Exit logged at perimeter</p>
+                                <p className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5'>Exit logged at perimeter</p>
                             </div>
-                            <div className='rounded-xl bg-indigo-50 p-3 text-indigo-600'>
+                            <div className='rounded-xl bg-[#EEF2FF] p-3 text-[var(--erp-indigo)]'>
                                 <Clock size={22} />
                             </div>
                         </div>
@@ -457,14 +457,14 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                             kpis.returnableOverdue > 0 ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200/80 bg-white'
                         }`}>
                             <div>
-                                <span className={`text-[11px] font-semibold uppercase tracking-wider ${
+                                <span className={`text-xs font-semibold uppercase tracking-wider ${
                                     kpis.returnableOverdue > 0 ? 'text-rose-700' : 'text-slate-500'
                                 }`}>Overdue Returns</span>
                                 <h3 className={`text-2xl font-bold mt-1 ${
                                     kpis.returnableOverdue > 0 ? 'text-rose-700' : 'text-slate-900'
                                 }`}>{kpis.returnableOverdue}</h3>
-                                <p className={`text-[10px] font-medium mt-0.5 ${
-                                    kpis.returnableOverdue > 0 ? 'text-rose-600' : 'text-slate-400'
+                                <p className={`text-xs font-medium mt-0.5 ${
+                                    kpis.returnableOverdue > 0 ? 'text-rose-600' : 'text-slate-500'
                                 }`}>Past scheduled return</p>
                             </div>
                             <div className={`rounded-xl p-3 ${
@@ -486,27 +486,27 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                 <button
                                     type='button'
                                     onClick={() => setActiveTab('student-passes')}
-                                    className='text-xs font-semibold text-blue-600 hover:text-blue-700 cursor-pointer'
+                                    className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] cursor-pointer'
                                 >
                                     View All Passes →
                                 </button>
                             </div>
                             <div className='space-y-3'>
                                 {studentPasses.filter((p) => p.status === 'Approved' || p.status === 'Ready for Exit').length === 0 ? (
-                                    <p className='text-xs text-slate-400 py-4 text-center'>No student gate passes awaiting gate departure.</p>
+                                    <p className='text-xs text-slate-500 py-4 text-center'>No student gate passes awaiting gate departure.</p>
                                 ) : (
                                     studentPasses.filter((p) => p.status === 'Approved' || p.status === 'Ready for Exit').slice(0, 4).map((pass) => (
                                         <div key={pass.id} className='flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/60 p-3 text-xs'>
                                             <div>
-                                                <div className='font-bold text-slate-900'>{pass.studentName} <span className='font-mono font-normal text-slate-400'>({pass.studentId})</span></div>
-                                                <div className='text-[11px] text-slate-600'>Class: {pass.classSection} • Escort: {pass.accompanyingPerson}</div>
-                                                <div className='text-[10px] text-slate-400'>Reason: {pass.reason}</div>
+                                                <div className='font-bold text-slate-900'>{pass.studentName} <span className='font-mono font-normal text-slate-500'>({pass.studentId})</span></div>
+                                                <div className='text-xs text-slate-600'>Class: {pass.classSection} • Escort: {pass.accompanyingPerson}</div>
+                                                <div className='text-xs text-slate-500'>Reason: {pass.reason}</div>
                                             </div>
                                             <div className='text-right'>
-                                                <span className='font-mono font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[10px]'>
+                                                <span className='font-mono font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-xs'>
                                                     {pass.gatePassId || pass.id}
                                                 </span>
-                                                <div className='text-[10px] text-slate-500 mt-1'>
+                                                <div className='text-xs text-slate-500 mt-1'>
                                                     Out: {formatOutTimeForDisplay(pass.expectedDepartureTime || pass.outTime)}
                                                 </div>
                                             </div>
@@ -520,35 +520,35 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                         <div className='rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4'>
                             <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                                 <h3 className='text-sm font-bold text-slate-900 flex items-center gap-2'>
-                                    <Users size={16} className='text-blue-600' /> Guests Inside Campus
+                                    <Users size={16} className='text-[var(--erp-indigo)]' /> Guests Inside Campus
                                 </h3>
                                 <button
                                     type='button'
                                     onClick={() => setActiveTab('visitors')}
-                                    className='text-xs font-semibold text-blue-600 hover:text-blue-700 cursor-pointer'
+                                    className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] cursor-pointer'
                                 >
                                     Open Register →
                                 </button>
                             </div>
                             <div className='space-y-3'>
                                 {visitors.filter((v) => v.status === 'Checked In' || v.status === 'On Campus').length === 0 ? (
-                                    <p className='text-xs text-slate-400 py-4 text-center'>No outside visitors currently inside.</p>
+                                    <p className='text-xs text-slate-500 py-4 text-center'>No outside visitors currently inside.</p>
                                 ) : (
                                     visitors.filter((v) => v.status === 'Checked In' || v.status === 'On Campus').slice(0, 4).map((v) => (
                                         <div key={v.id} className='flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/60 p-3 text-xs'>
                                             <div>
                                                 <div className='font-bold text-slate-900'>{v.visitorName}</div>
-                                                <div className='text-[11px] text-slate-600'>Meeting: {v.personToMeet} ({v.department})</div>
-                                                <div className='text-[10px] text-slate-400'>Checked in: {v.entryTime}</div>
+                                                <div className='text-xs text-slate-600'>Meeting: {v.personToMeet} ({v.department})</div>
+                                                <div className='text-xs text-slate-500'>Checked in: {v.entryTime}</div>
                                             </div>
                                             <div className='text-right'>
-                                                <span className='font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded text-[10px]'>
+                                                <span className='font-mono font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] border border-[#C7D2FE] px-2 py-0.5 rounded text-xs'>
                                                     {v.badgeNumber}
                                                 </span>
                                                 <button
                                                     type='button'
                                                     onClick={() => handleVisitorCheckout(v.id)}
-                                                    className='block text-[10px] text-rose-600 font-semibold hover:underline mt-1 cursor-pointer'
+                                                    className='block text-xs text-rose-600 font-semibold hover:underline mt-1 cursor-pointer'
                                                 >
                                                     Check Out →
                                                 </button>
@@ -595,20 +595,20 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                         <div key={req.id} className='rounded-xl border border-amber-200 bg-white p-4 text-xs shadow-xs space-y-3'>
                                             <div className='flex items-start justify-between'>
                                                 <div>
-                                                    <span className='font-mono font-bold text-amber-900 text-[11px] block'>{req.id}</span>
+                                                    <span className='font-mono font-bold text-amber-900 text-xs block'>{req.id}</span>
                                                     <span className='text-sm font-bold text-slate-900'>{req.studentName}</span>
-                                                    <span className='text-[11px] text-slate-500 font-mono block'>ID: {req.studentId} • {req.classSection}</span>
+                                                    <span className='text-xs text-slate-500 font-mono block'>ID: {req.studentId} • {req.classSection}</span>
                                                 </div>
-                                                <span className='rounded bg-amber-100 text-amber-800 font-bold px-2 py-0.5 text-[10px]'>
+                                                <span className='rounded bg-amber-100 text-amber-800 font-bold px-2 py-0.5 text-xs'>
                                                     Pending
                                                 </span>
                                             </div>
 
-                                            <div className='bg-slate-50 p-2.5 rounded-lg border border-slate-100 space-y-1 text-[11px] text-slate-700'>
-                                                <div><span className='text-slate-400'>Reason:</span> <span className='font-medium'>{req.reason}</span></div>
-                                                <div><span className='text-slate-400'>Escort:</span> <span>{req.accompanyingPerson || 'Parent / Guardian'}</span></div>
-                                                <div><span className='text-slate-400'>Scheduled Out:</span> <span className='font-mono font-semibold'>{formatOutTimeForDisplay(req.expectedDepartureTime || req.outTime)}</span> | Return: <span className='font-mono font-semibold'>{formatOutTimeForDisplay(req.expectedReturnTime)}</span></div>
-                                                <div><span className='text-slate-400'>Requested By:</span> <span>{req.requesterName}</span></div>
+                                            <div className='bg-slate-50 p-2.5 rounded-lg border border-slate-100 space-y-1 text-xs text-slate-700'>
+                                                <div><span className='text-slate-500'>Reason:</span> <span className='font-medium'>{req.reason}</span></div>
+                                                <div><span className='text-slate-500'>Escort:</span> <span>{req.accompanyingPerson || 'Parent / Guardian'}</span></div>
+                                                <div><span className='text-slate-500'>Scheduled Out:</span> <span className='font-mono font-semibold'>{formatOutTimeForDisplay(req.expectedDepartureTime || req.outTime)}</span> | Return: <span className='font-mono font-semibold'>{formatOutTimeForDisplay(req.expectedReturnTime)}</span></div>
+                                                <div><span className='text-slate-500'>Requested By:</span> <span>{req.requesterName}</span></div>
                                             </div>
 
                                             <div className='flex items-center justify-end gap-2 pt-2 border-t border-slate-100'>
@@ -649,7 +649,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                 <h3 className='text-xs font-bold uppercase tracking-wider text-slate-700'>
                                     Official Student Gate Pass Movement Ledger
                                 </h3>
-                                <p className='text-[11px] text-slate-500'>
+                                <p className='text-xs text-slate-500'>
                                     Real-time synchronized registry across PRM, Principal, Director, Gatekeeper and Gatekeeper Manager.
                                 </p>
                             </div>
@@ -657,9 +657,9 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                         </div>
 
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>Gate Pass ID</th>
                                         <th className='py-3 px-4'>Student Information</th>
                                         <th className='py-3 px-4'>Class &amp; Dept</th>
@@ -679,15 +679,15 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                             <tr key={p.id} className='hover:bg-slate-50/70 transition-colors'>
                                                 <td className='py-3 px-4'>
                                                     <span className='font-mono font-bold text-slate-900'>{p.gatePassId || p.id}</span>
-                                                    <span className='text-[10px] text-slate-400 block'>{p.date}</span>
+                                                    <span className='text-xs text-slate-500 block'>{p.date}</span>
                                                 </td>
                                                 <td className='py-3 px-4'>
                                                     <div className='font-semibold text-slate-900'>{p.studentName}</div>
-                                                    <div className='font-mono text-[10px] text-blue-600'>{p.studentId}</div>
+                                                    <div className='font-mono text-xs text-[var(--erp-indigo)]'>{p.studentId}</div>
                                                 </td>
                                                 <td className='py-3 px-4'>
                                                     <div className='font-medium'>{p.classSection}</div>
-                                                    <div className='text-[10px] text-slate-400 truncate max-w-[120px]' title={p.accompanyingPerson}>
+                                                    <div className='text-xs text-slate-500 truncate max-w-[120px]' title={p.accompanyingPerson}>
                                                         Escort: {p.accompanyingPerson || 'Parent'}
                                                     </div>
                                                 </td>
@@ -696,21 +696,21 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                                     {p.approvedBy ? (
                                                         <div>
                                                             <div className='font-semibold text-emerald-800'>{p.approvedBy.name}</div>
-                                                            <div className='text-[10px] text-emerald-600'>{p.approvedBy.roleLabel}</div>
+                                                            <div className='text-xs text-emerald-600'>{p.approvedBy.roleLabel}</div>
                                                         </div>
                                                     ) : (
-                                                        <span className='text-[11px] text-amber-600 italic'>Awaiting Sanction</span>
+                                                        <span className='text-xs text-amber-600 italic'>Awaiting Sanction</span>
                                                     )}
                                                 </td>
-                                                <td className='py-3 px-4 font-mono text-[11px]'>
+                                                <td className='py-3 px-4 font-mono text-xs'>
                                                     <div>Dep: {formatOutTimeForDisplay(p.expectedDepartureTime || p.outTime)}</div>
                                                     <div>Ret: {formatOutTimeForDisplay(p.expectedReturnTime)}</div>
                                                 </td>
                                                 <td className='py-3 px-4 text-center'>
-                                                    <span className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                                                    <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold ${
                                                         p.isOverdue ? 'bg-rose-50 text-rose-700 border-rose-300' :
                                                         p.status === 'Approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                                                        p.status === 'Exit Recorded' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+                                                        p.status === 'Exit Recorded' ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' :
                                                         p.status === 'Returned' ? 'bg-slate-100 text-slate-700 border-slate-300' :
                                                         'bg-amber-50 text-amber-700 border-amber-200'
                                                     }`}>
@@ -722,7 +722,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                                         <button
                                                             type='button'
                                                             onClick={() => setSelectedStudentPassForView(p)}
-                                                            className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer'
+                                                            className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer'
                                                         >
                                                             <Eye size={12} /> View
                                                         </button>
@@ -730,7 +730,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                                             <button
                                                                 type='button'
                                                                 onClick={() => handleGatekeeperExit(p.id)}
-                                                                className='rounded-lg bg-blue-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-blue-700 cursor-pointer'
+                                                                className='rounded-lg bg-[var(--erp-indigo)] px-2 py-1 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                                                             >
                                                                 Record Exit
                                                             </button>
@@ -739,7 +739,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                                             <button
                                                                 type='button'
                                                                 onClick={() => handleGatekeeperReturn(p.id)}
-                                                                className='rounded-lg bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700 cursor-pointer'
+                                                                className='rounded-lg bg-emerald-600 px-2 py-1 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer'
                                                             >
                                                                 Record Return
                                                             </button>
@@ -776,9 +776,9 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                             </div>
                         </div>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50 text-[11px] font-semibold uppercase text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50 text-xs font-semibold uppercase text-slate-500'>
                                         <th className='py-3 px-4'>Pass ID</th>
                                         <th className='py-3 px-4'>Type</th>
                                         <th className='py-3 px-4'>Requester &amp; Dept</th>
@@ -794,12 +794,12 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                             <td className='py-3 px-4 font-semibold'>{p.materialType}</td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-semibold'>{p.requesterName}</div>
-                                                <div className='text-[10px] text-slate-400'>{p.department}</div>
+                                                <div className='text-xs text-slate-500'>{p.department}</div>
                                             </td>
                                             <td className='py-3 px-4 max-w-xs truncate' title={p.purpose}>{p.destination}</td>
                                             <td className='py-3 px-4'>{p.items?.length || 0} item(s)</td>
                                             <td className='py-3 px-4 text-center'>
-                                                <span className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                                                <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold ${
                                                     p.status === 'Overdue' ? 'bg-rose-50 text-rose-700 border-rose-300' : 'bg-slate-100 text-slate-700'
                                                 }`}>
                                                     {p.status}
@@ -820,7 +820,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
             {activeTab === 'live-gate' && (
                 <div className='rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4'>
                     <h3 className='text-sm font-bold text-slate-900 flex items-center gap-2'>
-                        <ShieldCheck size={18} className='text-blue-600' /> Live Perimeter Verification Terminal
+                        <ShieldCheck size={18} className='text-[var(--erp-indigo)]' /> Live Perimeter Verification Terminal
                     </h3>
                     <p className='text-xs text-slate-500'>
                         Gatekeeper terminal for scanning QR codes and confirming actual campus departure and re-entry.
@@ -832,7 +832,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                             <button
                                 type='button'
                                 onClick={() => setActiveTab('student-passes')}
-                                className='rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer'
+                                className='rounded-lg bg-[var(--erp-indigo)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                             >
                                 Open Student Passes Queue →
                             </button>
@@ -843,7 +843,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                             <button
                                 type='button'
                                 onClick={() => setActiveTab('visitors')}
-                                className='rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer'
+                                className='rounded-lg bg-[var(--erp-indigo)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                             >
                                 Open Visitor Register →
                             </button>
@@ -858,7 +858,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
             {activeTab === 'returnable-tracker' && (
                 <div className='rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4'>
                     <h3 className='text-sm font-bold text-slate-900 flex items-center gap-2'>
-                        <Clock size={18} className='text-indigo-600' /> Returnable Item Custodial Tracker
+                        <Clock size={18} className='text-[var(--erp-indigo)]' /> Returnable Item Custodial Tracker
                     </h3>
                     <p className='text-xs text-slate-500'>
                         Tracks equipment, lab assets, and returnable items taken off-campus with overdue return alerts.
@@ -871,9 +871,9 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                 <div>
                                     <div className='font-bold text-slate-900'>{p.id} — {p.purpose}</div>
                                     <div className='text-slate-600'>{p.department} • Responsible: {p.responsiblePerson}</div>
-                                    <div className='text-[10px] text-slate-500'>Exp Return: <span className='font-bold'>{p.expectedReturnDate}</span></div>
+                                    <div className='text-xs text-slate-500'>Exp Return: <span className='font-bold'>{p.expectedReturnDate}</span></div>
                                 </div>
-                                <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                                     p.status === 'Overdue' ? 'bg-rose-100 text-rose-800' : 'bg-slate-200 text-slate-800'
                                 }`}>
                                     {p.status}
@@ -896,9 +896,9 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                         <span className='text-xs text-slate-500'>Total Events: {auditLogs.length}</span>
                     </div>
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-left text-xs'>
+                        <table className='w-full text-left text-xs tabular-nums'>
                             <thead>
-                                <tr className='border-b border-slate-100 bg-slate-50 text-[11px] font-semibold uppercase text-slate-500'>
+                                <tr className='border-b border-slate-100 bg-slate-50 text-xs font-semibold uppercase text-slate-500'>
                                     <th className='py-3 px-4'>Timestamp</th>
                                     <th className='py-3 px-4'>Action</th>
                                     <th className='py-3 px-4'>Entity ID</th>
@@ -909,9 +909,9 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                             <tbody className='divide-y divide-slate-100 text-slate-700'>
                                 {auditLogs.map((log) => (
                                     <tr key={log.id} className='hover:bg-slate-50/70'>
-                                        <td className='py-3 px-4 font-mono text-[11px] text-slate-500'>{log.timestamp}</td>
+                                        <td className='py-3 px-4 font-mono text-xs text-slate-500'>{log.timestamp}</td>
                                         <td className='py-3 px-4 font-mono font-bold'>{log.action}</td>
-                                        <td className='py-3 px-4 font-mono text-blue-700'>{log.entityId}</td>
+                                        <td className='py-3 px-4 font-mono text-[var(--erp-indigo)]'>{log.entityId}</td>
                                         <td className='py-3 px-4 font-medium'>{log.actorName} ({log.actorRole})</td>
                                         <td className='py-3 px-4 max-w-sm truncate' title={log.remarks}>{log.remarks}</td>
                                     </tr>
@@ -926,17 +926,17 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
             {/* MODAL 1: MINIMAL VISITOR CHECK-IN FORM (Section 3 requirement)           */}
             {/* ========================================================================= */}
             {isVisitorModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div>
                                 <h3 className='text-base font-bold text-slate-900'>Front Office Visitor Check-in</h3>
-                                <p className='text-[11px] text-slate-500'>Issue official campus security pass &amp; badge</p>
+                                <p className='text-xs text-slate-500'>Issue official campus security pass &amp; badge</p>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setIsVisitorModalOpen(false)}
-                                className='text-slate-400 hover:text-slate-600 cursor-pointer'
+                                className='text-slate-500 hover:text-slate-600 cursor-pointer'
                             >
                                 <X size={18} />
                             </button>
@@ -952,7 +952,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                     value={visitorFormData.visitorName}
                                     onChange={(e) => setVisitorFormData({ ...visitorFormData, visitorName: e.target.value })}
                                     placeholder='e.g. Rajesh Kumar'
-                                    className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-[var(--erp-indigo)] focus:outline-none'
                                     required
                                 />
                             </div>
@@ -967,7 +967,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                         value={visitorFormData.phone}
                                         onChange={(e) => setVisitorFormData({ ...visitorFormData, phone: e.target.value })}
                                         placeholder='+91 98401 XXXXX'
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-blue-500 focus:outline-none'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-[var(--erp-indigo)] focus:outline-none'
                                         required
                                     />
                                 </div>
@@ -980,7 +980,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                         value={visitorFormData.visitorOrganization}
                                         onChange={(e) => setVisitorFormData({ ...visitorFormData, visitorOrganization: e.target.value })}
                                         placeholder='Optional'
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-blue-500 focus:outline-none'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-[var(--erp-indigo)] focus:outline-none'
                                     />
                                 </div>
                             </div>
@@ -994,7 +994,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                     <select
                                         value={visitorFormData.personToMeet}
                                         onChange={handlePersonToMeetChange}
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-blue-500 focus:outline-none bg-white font-medium'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-[var(--erp-indigo)] focus:outline-none bg-white font-medium'
                                         required
                                     >
                                         {staffDirectory.map((emp) => (
@@ -1027,7 +1027,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                     value={visitorFormData.purpose}
                                     onChange={(e) => setVisitorFormData({ ...visitorFormData, purpose: e.target.value })}
                                     placeholder='e.g. Admission inquiry, vendor demo, textbook consultation...'
-                                    className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-[var(--erp-indigo)] focus:outline-none'
                                     required
                                 />
                             </div>
@@ -1038,7 +1038,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                     <select
                                         value={visitorFormData.idProofType}
                                         onChange={(e) => setVisitorFormData({ ...visitorFormData, idProofType: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-blue-500 focus:outline-none bg-white'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-[var(--erp-indigo)] focus:outline-none bg-white'
                                     >
                                         {ID_PROOF_TYPES.map((t) => (
                                             <option key={t} value={t}>{t}</option>
@@ -1052,13 +1052,13 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                         value={visitorFormData.idProofNumber}
                                         onChange={(e) => setVisitorFormData({ ...visitorFormData, idProofNumber: e.target.value })}
                                         placeholder='Optional'
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-blue-500 focus:outline-none'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 focus:border-[var(--erp-indigo)] focus:outline-none'
                                     />
                                 </div>
                             </div>
 
                             <div className='flex items-center justify-between pt-3 border-t border-slate-100'>
-                                <span className='text-[11px] text-slate-400'>
+                                <span className='text-xs text-slate-500'>
                                     Auto-generates Visitor ID, Badge &amp; QR
                                 </span>
                                 <div className='flex gap-2'>
@@ -1071,7 +1071,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                     </button>
                                     <button
                                         type='submit'
-                                        className='rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 shadow-xs cursor-pointer'
+                                        className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] shadow-xs cursor-pointer'
                                     >
                                         Complete Check-in
                                     </button>
@@ -1086,7 +1086,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
             {/* MODAL 2: PRINTABLE VISITOR BADGE MODAL (Section 3 requirement)            */}
             {/* ========================================================================= */}
             {selectedBadgeVisitor && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-sm rounded-2xl bg-white shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150'>
                         <div className='flex items-center justify-between bg-blue-900 px-4 py-3 text-white'>
                             <span className='text-xs font-bold uppercase tracking-wider'>Official Campus Visitor Pass</span>
@@ -1102,8 +1102,8 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                         <div className='p-5 space-y-4 text-center bg-white'>
                             <div className='border-b border-slate-100 pb-3'>
                                 <h3 className='text-base font-extrabold text-slate-900'>{CAMPUS_NAME}</h3>
-                                <p className='text-[10px] uppercase font-bold text-blue-700 tracking-wider mt-0.5'>Official Visitor Pass</p>
-                                <div className='inline-block mt-2 rounded bg-blue-50 border border-blue-200 px-3 py-1 font-mono text-sm font-bold text-blue-900'>
+                                <p className='text-xs uppercase font-bold text-[var(--erp-indigo)] tracking-wider mt-0.5'>Official Visitor Pass</p>
+                                <div className='inline-block mt-2 rounded bg-[#EEF2FF] border border-[#C7D2FE] px-3 py-1 font-mono text-sm font-bold text-[var(--erp-indigo)]'>
                                     {selectedBadgeVisitor.badgeNumber}
                                 </div>
                             </div>
@@ -1132,17 +1132,17 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                     <rect x='75' y='65' width='15' height='15' fill='#1E3A8A' />
                                     <rect x='45' y='75' width='10' height='10' fill='#1E3A8A' />
                                 </svg>
-                                <span className='font-mono text-[9px] text-slate-400 mt-1'>
+                                <span className='font-mono text-[9px] text-slate-500 mt-1'>
                                     VISITOR ID: {selectedBadgeVisitor.id}
                                 </span>
                             </div>
 
                             <div className='space-y-1.5 text-xs text-left bg-slate-50 p-3 rounded-xl border border-slate-100'>
-                                <div><span className='text-slate-400'>Visitor:</span> <span className='font-bold text-slate-900'>{selectedBadgeVisitor.visitorName}</span></div>
-                                <div><span className='text-slate-400'>Person to Meet:</span> <span className='font-bold text-slate-900'>{selectedBadgeVisitor.personToMeet}</span></div>
-                                <div><span className='text-slate-400'>Department:</span> <span className='font-semibold text-slate-800'>{selectedBadgeVisitor.department}</span></div>
-                                <div><span className='text-slate-400'>Check-in Time:</span> <span className='font-mono font-bold text-slate-900'>{selectedBadgeVisitor.entryDate} {selectedBadgeVisitor.entryTime}</span></div>
-                                <div><span className='text-slate-400'>Purpose:</span> <span className='text-slate-700'>{selectedBadgeVisitor.purpose}</span></div>
+                                <div><span className='text-slate-500'>Visitor:</span> <span className='font-bold text-slate-900'>{selectedBadgeVisitor.visitorName}</span></div>
+                                <div><span className='text-slate-500'>Person to Meet:</span> <span className='font-bold text-slate-900'>{selectedBadgeVisitor.personToMeet}</span></div>
+                                <div><span className='text-slate-500'>Department:</span> <span className='font-semibold text-slate-800'>{selectedBadgeVisitor.department}</span></div>
+                                <div><span className='text-slate-500'>Check-in Time:</span> <span className='font-mono font-bold text-slate-900'>{selectedBadgeVisitor.entryDate} {selectedBadgeVisitor.entryTime}</span></div>
+                                <div><span className='text-slate-500'>Purpose:</span> <span className='text-slate-700'>{selectedBadgeVisitor.purpose}</span></div>
                             </div>
                         </div>
 
@@ -1157,7 +1157,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                             <button
                                 type='button'
                                 onClick={() => window.print()}
-                                className='inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer'
+                                className='inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-indigo)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                             >
                                 <Printer size={13} /> Print Badge
                             </button>
@@ -1170,14 +1170,15 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
             {/* MODAL 3: STUDENT GATE PASS PREVIEW                                        */}
             {/* ========================================================================= */}
             {selectedStudentPassForView && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs'>
-                    <div className='w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden'>
-                        <div className='flex items-center justify-between bg-slate-900 px-5 py-3.5 text-white'>
-                            <span className='text-xs font-bold uppercase tracking-wider'>Student Gate Pass</span>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto'>
+                    <div className='w-full max-w-md rounded-2xl border border-[var(--erp-line)] bg-white shadow-2xl overflow-hidden'>
+                        <div className='flex items-center justify-between bg-[#EEF2FF] border-b border-[#C7D2FE] px-5 py-3.5 text-[var(--erp-ink)]'>
+                            <span className='text-xs font-bold uppercase tracking-wider text-[var(--erp-indigo)]'>Student Gate Pass</span>
                             <button
                                 type='button'
+                                aria-label='Close gate pass preview'
                                 onClick={() => setSelectedStudentPassForView(null)}
-                                className='rounded-lg p-1 text-slate-300 hover:text-white cursor-pointer'
+                                className='rounded-lg p-1 text-slate-500 hover:bg-white hover:text-[var(--erp-ink)] cursor-pointer'
                             >
                                 <X size={16} />
                             </button>
@@ -1192,10 +1193,10 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                                     {selectedStudentPassForView.gatePassId || selectedStudentPassForView.id}
                                 </span>
                             </div>
-                            <div><span className='text-slate-400'>Reason:</span> <span className='font-semibold text-slate-800'>{selectedStudentPassForView.reason}</span></div>
-                            <div><span className='text-slate-400'>Accompanying Escort:</span> <span className='font-semibold text-slate-800'>{selectedStudentPassForView.accompanyingPerson || 'Parent'}</span></div>
-                            <div><span className='text-slate-400'>Scheduled Movement:</span> <span className='font-mono font-bold'>{formatOutTimeForDisplay(selectedStudentPassForView.expectedDepartureTime || selectedStudentPassForView.outTime)} → {formatOutTimeForDisplay(selectedStudentPassForView.expectedReturnTime)}</span></div>
-                            <div><span className='text-slate-400'>Approval:</span> <span className='text-emerald-700 font-medium'>{selectedStudentPassForView.approvedBy ? `${selectedStudentPassForView.approvedBy.name} (${selectedStudentPassForView.approvedBy.roleLabel})` : 'Pending Sanction'}</span></div>
+                            <div><span className='text-slate-500'>Reason:</span> <span className='font-semibold text-slate-800'>{selectedStudentPassForView.reason}</span></div>
+                            <div><span className='text-slate-500'>Accompanying Escort:</span> <span className='font-semibold text-slate-800'>{selectedStudentPassForView.accompanyingPerson || 'Parent'}</span></div>
+                            <div><span className='text-slate-500'>Scheduled Movement:</span> <span className='font-mono font-bold'>{formatOutTimeForDisplay(selectedStudentPassForView.expectedDepartureTime || selectedStudentPassForView.outTime)} → {formatOutTimeForDisplay(selectedStudentPassForView.expectedReturnTime)}</span></div>
+                            <div><span className='text-slate-500'>Approval:</span> <span className='text-emerald-700 font-medium'>{selectedStudentPassForView.approvedBy ? `${selectedStudentPassForView.approvedBy.name} (${selectedStudentPassForView.approvedBy.roleLabel})` : 'Pending Sanction'}</span></div>
                         </div>
                         <div className='flex items-center justify-end gap-2 bg-slate-50 px-4 py-3 border-t border-slate-100'>
                             <button
@@ -1208,7 +1209,7 @@ export default function GatePassSecurityWorkspace({ defaultTab = 'overview', rol
                             <button
                                 type='button'
                                 onClick={() => window.print()}
-                                className='inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer'
+                                className='inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-indigo)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                             >
                                 <Printer size={13} /> Print Pass
                             </button>

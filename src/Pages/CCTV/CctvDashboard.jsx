@@ -65,11 +65,11 @@ const footageRequestColumns = [
     )},
     { key: 'isSensitive', label: 'MD Review', required: true, render: (row) => (
         row.isSensitive ? (
-            <span className='px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 flex items-center gap-1 w-fit'>
+            <span className='px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-800 flex items-center gap-1 w-fit'>
                 <Lock className='w-3 h-3' /> Sensitive
             </span>
         ) : (
-            <span className='text-xs text-slate-400'>Standard</span>
+            <span className='text-xs text-slate-500'>Standard</span>
         )
     )},
 ]
@@ -141,50 +141,50 @@ const CctvDashboard = () => {
 
             {/* Quick Action Navigation Grid */}
             <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3'>
-                <Link to="/cctv/cameras" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-teal-400 hover:shadow-xs transition-all flex flex-col items-center text-center'>
-                    <Camera className='w-5 h-5 text-teal-600 mb-1.5' />
+                <Link to="/cctv/cameras" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors flex flex-col items-center text-center'>
+                    <Camera className='w-5 h-5 text-[var(--erp-indigo)] mb-1.5' />
                     <span className='text-xs font-bold text-slate-800'>Camera Inventory</span>
-                    <span className='text-[10px] text-slate-400 mt-0.5'>Asset locations</span>
+                    <span className='text-xs text-slate-500 mt-0.5'>Asset locations</span>
                 </Link>
 
-                <Link to="/cctv/operational-status" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-teal-400 hover:shadow-xs transition-all flex flex-col items-center text-center'>
+                <Link to="/cctv/operational-status" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors flex flex-col items-center text-center'>
                     <ShieldCheck className='w-5 h-5 text-emerald-600 mb-1.5' />
                     <span className='text-xs font-bold text-slate-800'>Daily Shift Status</span>
-                    <span className='text-[10px] text-slate-400 mt-0.5'>Health logs</span>
+                    <span className='text-xs text-slate-500 mt-0.5'>Health logs</span>
                 </Link>
 
-                <Link to="/cctv/footage-requests" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-teal-400 hover:shadow-xs transition-all flex flex-col items-center text-center'>
-                    <Video className='w-5 h-5 text-indigo-600 mb-1.5' />
+                <Link to="/cctv/footage-requests" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors flex flex-col items-center text-center'>
+                    <Video className='w-5 h-5 text-[var(--erp-indigo)] mb-1.5' />
                     <span className='text-xs font-bold text-slate-800'>Requisition Queue</span>
-                    <span className='text-[10px] text-slate-400 mt-0.5'>Multi-tier approval</span>
+                    <span className='text-xs text-slate-500 mt-0.5'>Multi-tier approval</span>
                 </Link>
 
-                <Link to="/cctv/incident-vault" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-teal-400 hover:shadow-xs transition-all flex flex-col items-center text-center'>
-                    <Archive className='w-5 h-5 text-purple-600 mb-1.5' />
+                <Link to="/cctv/incident-vault" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors flex flex-col items-center text-center'>
+                    <Archive className='w-5 h-5 text-[var(--erp-indigo)] mb-1.5' />
                     <span className='text-xs font-bold text-slate-800'>Incident Vault</span>
-                    <span className='text-[10px] text-slate-400 mt-0.5'>Preserved evidence</span>
+                    <span className='text-xs text-slate-500 mt-0.5'>Preserved evidence</span>
                 </Link>
 
-                <Link to="/cctv/delivery-logs" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-teal-400 hover:shadow-xs transition-all flex flex-col items-center text-center'>
+                <Link to="/cctv/delivery-logs" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors flex flex-col items-center text-center'>
                     <History className='w-5 h-5 text-slate-600 mb-1.5' />
                     <span className='text-xs font-bold text-slate-800'>Delivery &amp; Downloads</span>
-                    <span className='text-[10px] text-slate-400 mt-0.5'>Watermarked clips</span>
+                    <span className='text-xs text-slate-500 mt-0.5'>Watermarked clips</span>
                 </Link>
 
-                <Link to="/cctv/retention-logs" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-teal-400 hover:shadow-xs transition-all flex flex-col items-center text-center'>
+                <Link to="/cctv/retention-logs" className='p-3 bg-white rounded-xl border border-slate-200 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors flex flex-col items-center text-center'>
                     <CalendarOff className='w-5 h-5 text-rose-600 mb-1.5' />
                     <span className='text-xs font-bold text-slate-800'>Retention Audit</span>
-                    <span className='text-[10px] text-slate-400 mt-0.5'>Purge schedules</span>
+                    <span className='text-xs text-slate-500 mt-0.5'>Purge schedules</span>
                 </Link>
             </div>
 
             {/* KPI Cards */}
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
-                <Link to="/cctv/cameras" className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-center justify-between hover:border-teal-300 transition-colors'>
+                <Link to="/cctv/cameras" className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-center justify-between hover:border-[var(--erp-indigo)] transition-colors'>
                     <div>
                         <div className='text-xs font-medium text-slate-500 uppercase tracking-wider'>Monitored Cameras</div>
                         <div className='text-2xl font-black text-slate-900 mt-1'>{stats.totalCameras}</div>
-                        <div className='text-[11px] text-slate-400 mt-0.5'>Across 8 Campus Zones</div>
+                        <div className='text-xs text-slate-500 mt-0.5'>Across 8 Campus Zones</div>
                     </div>
                     <span className='p-3 rounded-2xl bg-slate-100 text-slate-700'>
                         <Camera className='w-5 h-5' />
@@ -195,7 +195,7 @@ const CctvDashboard = () => {
                     <div>
                         <div className='text-xs font-medium text-slate-500 uppercase tracking-wider'>Active Cameras Online</div>
                         <div className='text-2xl font-black text-emerald-600 mt-1'>{stats.onlineCameras}</div>
-                        <div className='text-[11px] text-emerald-600 font-semibold mt-0.5'>Normal Hardware Status</div>
+                        <div className='text-xs text-emerald-600 font-semibold mt-0.5'>Normal Hardware Status</div>
                     </div>
                     <span className='p-3 rounded-2xl bg-emerald-50 text-emerald-600'>
                         <CheckCircle2 className='w-5 h-5' />
@@ -206,7 +206,7 @@ const CctvDashboard = () => {
                     <div>
                         <div className='text-xs font-medium text-slate-500 uppercase tracking-wider'>Offline / Degraded</div>
                         <div className='text-2xl font-black text-rose-600 mt-1'>{stats.offlineCameras}</div>
-                        <div className='text-[11px] text-rose-500 font-semibold mt-0.5'>
+                        <div className='text-xs text-rose-500 font-semibold mt-0.5'>
                             {stats.offlineCameras > 0 ? 'Maintenance Ticket Raised' : 'Zero Signal Faults'}
                         </div>
                     </div>
@@ -219,7 +219,7 @@ const CctvDashboard = () => {
                     <div>
                         <div className='text-xs font-medium text-slate-500 uppercase tracking-wider'>Pending Requisitions</div>
                         <div className='text-2xl font-black text-amber-600 mt-1'>{stats.pendingRequests}</div>
-                        <div className='text-[11px] text-amber-600 font-semibold mt-0.5'>Multi-Tier Approval Queue</div>
+                        <div className='text-xs text-amber-600 font-semibold mt-0.5'>Multi-Tier Approval Queue</div>
                     </div>
                     <span className='p-3 rounded-2xl bg-amber-50 text-amber-600'>
                         <Clock className='w-5 h-5' />
@@ -255,7 +255,7 @@ const CctvDashboard = () => {
                         <h2 className='text-sm font-bold text-slate-900'>Camera Asset Health &amp; Daily Operational Status</h2>
                         <p className='text-xs text-slate-500 mt-0.5'>Live network and channel diagnostics across campus security zones</p>
                     </div>
-                    <Link to="/cctv/cameras" className='text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1'>
+                    <Link to="/cctv/cameras" className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] flex items-center gap-1'>
                         Manage Cameras <ArrowUpRight className='w-3.5 h-3.5' />
                     </Link>
                 </div>

@@ -13,10 +13,10 @@ import {
 } from './classTimetableData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const CreateClassTimetable = () => {
     const navigate = useNavigate()
@@ -60,10 +60,10 @@ const CreateClassTimetable = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4 space-y-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 space-y-8'>
                 <div>
-                    <h2 className='text-xl font-semibold text-black'>Create Class Timetable</h2>
-                    <p className='text-sm text-[#667085] mt-1'>
+                    <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Create Class Timetable</h2>
+                    <p className='text-sm text-[var(--erp-slate)] mt-1'>
                         Enter timetable details once, then add multiple period timelines using Add More.
                     </p>
                 </div>
@@ -79,14 +79,14 @@ const CreateClassTimetable = () => {
                 )}
 
                 <div>
-                    <h3 className='text-lg font-semibold text-black mb-4'>Timetable Information</h3>
+                    <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Timetable Information</h3>
                     <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6'>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='timetable-id' className='text-base font-medium text-[#1E1E1E]'>Timetable ID:</label>
+                            <label htmlFor='timetable-id' className='text-sm font-medium text-[var(--erp-ink)]'>Timetable ID:</label>
                             <input type='text' id='timetable-id' value={form.timetableId} readOnly className={inputClass} />
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='class' className='text-base font-medium text-[#1E1E1E]'>Class:</label>
+                            <label htmlFor='class' className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
                             <select id='class' value={form.className} onChange={(e) => updateField('className', e.target.value)} className={selectClass}>
                                 <option value=''>Select class</option>
                                 {GRADES.map((grade) => (
@@ -95,7 +95,7 @@ const CreateClassTimetable = () => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='section' className='text-base font-medium text-[#1E1E1E]'>Section:</label>
+                            <label htmlFor='section' className='text-sm font-medium text-[var(--erp-ink)]'>Section:</label>
                             <select id='section' value={form.section} onChange={(e) => updateField('section', e.target.value)} className={selectClass}>
                                 <option value=''>Select section</option>
                                 {SECTIONS.map((section) => (
@@ -104,7 +104,7 @@ const CreateClassTimetable = () => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='academic-year' className='text-base font-medium text-[#1E1E1E]'>Academic Year:</label>
+                            <label htmlFor='academic-year' className='text-sm font-medium text-[var(--erp-ink)]'>Academic Year:</label>
                             <input
                                 type='text'
                                 id='academic-year'
@@ -115,7 +115,7 @@ const CreateClassTimetable = () => {
                             />
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='term' className='text-base font-medium text-[#1E1E1E]'>Term:</label>
+                            <label htmlFor='term' className='text-sm font-medium text-[var(--erp-ink)]'>Term:</label>
                             <select id='term' value={form.term} onChange={(e) => updateField('term', e.target.value)} className={selectClass}>
                                 <option value=''>Select term</option>
                                 {TERMS.map((term) => (
@@ -136,14 +136,14 @@ const CreateClassTimetable = () => {
                 <button
                     type='button'
                     onClick={() => navigate(ROUTE_BASE)}
-                    className='bg-white text-[#515DEF] text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-white text-[var(--erp-indigo)] text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Discard Changes
                 </button>
                 <button
                     type='button'
                     onClick={handleSubmit}
-                    className='bg-[#515DEF] text-white text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-[var(--erp-indigo)] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Submit for Approval
                 </button>

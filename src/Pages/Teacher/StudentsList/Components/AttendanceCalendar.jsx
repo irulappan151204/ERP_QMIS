@@ -39,7 +39,7 @@ function toKey(year, month, day) {
 const BADGE_STYLES = {
     P: 'bg-[#e6f6e7] text-[#619D73]',
     A: 'bg-red-100 text-red-400',
-    H: 'bg-slate-200 text-slate-400',
+    H: 'bg-slate-200 text-slate-500',
 }
 
 const BADGE_LABELS = { P: 'Present', A: 'Absent', H: 'Holiday' }
@@ -172,12 +172,12 @@ export default function AttendanceCalendar({
     }
 
     return (
-        <div className='bg-white rounded-2xl shadow-md p-7 w-full select-none'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-7 w-full select-none'>
             <div className='flex items-center justify-center gap-5 mb-7'>
                 <button
                     type='button'
                     onClick={prevMonth}
-                    className='w-9 h-9 flex items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 active:scale-90 transition-all cursor-pointer'
+                    className='w-9 h-9 flex items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 active:scale-90 transition-[colors,transform] cursor-pointer'
                     aria-label='Previous month'
                 >
                     <ChevronLeft size={20} />
@@ -188,7 +188,7 @@ export default function AttendanceCalendar({
                 <button
                     type='button'
                     onClick={nextMonth}
-                    className='w-9 h-9 flex items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 active:scale-90 transition-all cursor-pointer'
+                    className='w-9 h-9 flex items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 active:scale-90 transition-[colors,transform] cursor-pointer'
                     aria-label='Next month'
                 >
                     <ChevronRight size={20} />
@@ -197,7 +197,7 @@ export default function AttendanceCalendar({
 
             <div className='grid grid-cols-7 mb-1'>
                 {DAYS.map((d) => (
-                    <div key={d} className='text-center text-[13px] font-semibold text-slate-400 pb-2.5 tracking-wide'>
+                    <div key={d} className='text-center text-[13px] font-semibold text-slate-500 pb-2.5 tracking-wide'>
                         {d}
                     </div>
                 ))}

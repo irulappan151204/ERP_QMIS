@@ -4,7 +4,7 @@ import { addIncident } from '../../../Common/demoDomain/securityIncidents'
 import { IntegrationNotice } from '../../../Common/ui'
 import { getIncidentSlaHours } from '../../../Common/operations/incidentState'
 
-const inputClass = 'text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+const inputClass = 'text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 const today = () => {
     const now = new Date()
     const offset = now.getTimezoneOffset() * 60 * 1000
@@ -35,8 +35,8 @@ const AddIncidents = () => {
 
     return (
         <form onSubmit={save}>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>CSO / Gate Keeper — Add Incident</h2>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>CSO / Gate Keeper — Add Incident</h2>
                 <p className='mt-1 text-sm text-[var(--erp-slate)]'>Record the event immediately. Critical and high-priority incidents enter the shortest manager response windows.</p>
                 <IntegrationNotice state='demo' className='mt-4' title='Notification delivery not connected' description='Submitting creates a shared browser-stored incident. Production must notify the assigned manager and safety escalation chain through the backend.' />
                 <div className='grid grid-cols-1 md:grid-cols-3 gap-6 mt-6'>

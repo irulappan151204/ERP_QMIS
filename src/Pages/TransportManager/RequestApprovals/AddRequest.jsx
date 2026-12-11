@@ -137,7 +137,7 @@ const AddRequest = () => {
                         }}
                         className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                             requestType === 'maintenance'
-                                ? 'bg-white text-indigo-700 shadow-2xs'
+                                ? 'bg-white text-[var(--erp-indigo)] shadow-2xs'
                                 : 'text-slate-600 hover:text-slate-900'
                         }`}
                     >
@@ -151,7 +151,7 @@ const AddRequest = () => {
                         }}
                         className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                             requestType === 'fuel'
-                                ? 'bg-white text-indigo-700 shadow-2xs'
+                                ? 'bg-white text-[var(--erp-indigo)] shadow-2xs'
                                 : 'text-slate-600 hover:text-slate-900'
                         }`}
                     >
@@ -165,7 +165,7 @@ const AddRequest = () => {
                 <form onSubmit={handleMaintenanceSubmit} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-5">
                     <div className="border-b border-slate-100 pb-3">
                         <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                            <Wrench className="text-indigo-600" size={18} /> Vehicle Maintenance & Repair Request
+                            <Wrench className="text-[var(--erp-indigo)]" size={18} /> Vehicle Maintenance & Repair Request
                         </h2>
                         <p className="text-xs text-slate-500 mt-0.5">
                             Work orders are reviewed by Joint Director Operations and Finance before vendor authorization.
@@ -180,7 +180,7 @@ const AddRequest = () => {
                             <select
                                 value={maintenanceForm.vehicleNumber}
                                 onChange={(e) => setMaintenanceForm({ ...maintenanceForm, vehicleNumber: e.target.value })}
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             >
                                 {FLEET_VEHICLES.map((v) => (
                                     <option key={v.vehicleNumber} value={v.vehicleNumber}>
@@ -197,7 +197,7 @@ const AddRequest = () => {
                             <select
                                 value={maintenanceForm.driverName}
                                 onChange={(e) => setMaintenanceForm({ ...maintenanceForm, driverName: e.target.value })}
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             >
                                 {DRIVERS.map((d) => (
                                     <option key={d.name} value={d.name}>{d.name} ({d.id})</option>
@@ -212,7 +212,7 @@ const AddRequest = () => {
                             <select
                                 value={maintenanceForm.issueType}
                                 onChange={(e) => setMaintenanceForm({ ...maintenanceForm, issueType: e.target.value })}
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             >
                                 {ISSUE_TYPES.map((type) => (
                                     <option key={type} value={type}>{type}</option>
@@ -227,7 +227,7 @@ const AddRequest = () => {
                             <select
                                 value={maintenanceForm.priority}
                                 onChange={(e) => setMaintenanceForm({ ...maintenanceForm, priority: e.target.value })}
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             >
                                 {PRIORITIES.map((p) => (
                                     <option key={p} value={p}>{p}</option>
@@ -244,7 +244,7 @@ const AddRequest = () => {
                                 value={maintenanceForm.workshop}
                                 onChange={(e) => setMaintenanceForm({ ...maintenanceForm, workshop: e.target.value })}
                                 placeholder="e.g. Apex Auto Cool Services, Depot Workshop"
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             />
                         </div>
 
@@ -258,7 +258,7 @@ const AddRequest = () => {
                                 value={maintenanceForm.estimatedCost}
                                 onChange={(e) => setMaintenanceForm({ ...maintenanceForm, estimatedCost: e.target.value })}
                                 placeholder="e.g. 12500"
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             />
                         </div>
 
@@ -275,11 +275,11 @@ const AddRequest = () => {
                                 }}
                                 placeholder="Provide specific operational defect symptoms, parts requiring replacement, or inspection recommendations..."
                                 className={`w-full text-xs text-slate-800 border rounded-xl p-3 focus:outline-none transition ${
-                                    errors.description ? 'border-rose-400 focus:ring-1 focus:ring-rose-200' : 'border-slate-200 focus:border-indigo-500'
+                                    errors.description ? 'border-rose-400 focus:ring-1 focus:ring-rose-200' : 'border-slate-200 focus:border-[var(--erp-indigo)]'
                                 }`}
                             />
                             {errors.description && (
-                                <p className="text-[11px] text-rose-600 mt-1">{errors.description}</p>
+                                <p className="text-xs text-rose-600 mt-1">{errors.description}</p>
                             )}
                         </div>
                     </div>
@@ -294,7 +294,7 @@ const AddRequest = () => {
                         </button>
                         <button
                             type="submit"
-                            className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer flex items-center gap-1.5"
+                            className="px-5 py-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-semibold shadow-xs transition cursor-pointer flex items-center gap-1.5"
                         >
                             <Check size={15} /> Submit Maintenance Request
                         </button>
@@ -307,7 +307,7 @@ const AddRequest = () => {
                 <form onSubmit={handleFuelSubmit} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-5">
                     <div className="border-b border-slate-100 pb-3">
                         <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                            <Fuel className="text-indigo-600" size={18} /> Fleet Fuel Indent & Dispensation Request
+                            <Fuel className="text-[var(--erp-indigo)]" size={18} /> Fleet Fuel Indent & Dispensation Request
                         </h2>
                         <p className="text-xs text-slate-500 mt-0.5">
                             Fuel requisitions are cross-verified against route kilometrage and tank volume limits.
@@ -322,7 +322,7 @@ const AddRequest = () => {
                             <select
                                 value={fuelForm.vehicleNumber}
                                 onChange={(e) => setFuelForm({ ...fuelForm, vehicleNumber: e.target.value })}
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             >
                                 {FLEET_VEHICLES.map((v) => (
                                     <option key={v.vehicleNumber} value={v.vehicleNumber}>
@@ -339,7 +339,7 @@ const AddRequest = () => {
                             <select
                                 value={fuelForm.driverName}
                                 onChange={(e) => handleDriverSelectForFuel(e.target.value)}
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             >
                                 {DRIVERS.map((d) => (
                                     <option key={d.name} value={d.name}>{d.name} ({d.id})</option>
@@ -354,7 +354,7 @@ const AddRequest = () => {
                             <select
                                 value={fuelForm.routeName}
                                 onChange={(e) => setFuelForm({ ...fuelForm, routeName: e.target.value })}
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             >
                                 {ROUTES.map((r) => (
                                     <option key={r.routeName} value={r.routeName}>{r.routeName}</option>
@@ -375,11 +375,11 @@ const AddRequest = () => {
                                 }}
                                 placeholder="e.g. 48,350 km"
                                 className={`w-full text-xs text-slate-800 border rounded-xl px-3 py-2.5 focus:outline-none transition ${
-                                    errors.currentOdometerReading ? 'border-rose-400' : 'border-slate-200 focus:border-indigo-500'
+                                    errors.currentOdometerReading ? 'border-rose-400' : 'border-slate-200 focus:border-[var(--erp-indigo)]'
                                 }`}
                             />
                             {errors.currentOdometerReading && (
-                                <p className="text-[11px] text-rose-600 mt-1">{errors.currentOdometerReading}</p>
+                                <p className="text-xs text-rose-600 mt-1">{errors.currentOdometerReading}</p>
                             )}
                         </div>
 
@@ -396,11 +396,11 @@ const AddRequest = () => {
                                 }}
                                 placeholder="e.g. 120 L"
                                 className={`w-full text-xs text-slate-800 border rounded-xl px-3 py-2.5 focus:outline-none transition ${
-                                    errors.requestedQuantity ? 'border-rose-400' : 'border-slate-200 focus:border-indigo-500'
+                                    errors.requestedQuantity ? 'border-rose-400' : 'border-slate-200 focus:border-[var(--erp-indigo)]'
                                 }`}
                             />
                             {errors.requestedQuantity && (
-                                <p className="text-[11px] text-rose-600 mt-1">{errors.requestedQuantity}</p>
+                                <p className="text-xs text-rose-600 mt-1">{errors.requestedQuantity}</p>
                             )}
                         </div>
 
@@ -413,7 +413,7 @@ const AddRequest = () => {
                                 value={fuelForm.fuelStation}
                                 onChange={(e) => setFuelForm({ ...fuelForm, fuelStation: e.target.value })}
                                 placeholder="e.g. Indian Oil Depot - Bypass Road"
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             />
                         </div>
 
@@ -427,7 +427,7 @@ const AddRequest = () => {
                                 value={fuelForm.estimatedCost}
                                 onChange={(e) => setFuelForm({ ...fuelForm, estimatedCost: e.target.value })}
                                 placeholder="e.g. 11400"
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]"
                             />
                         </div>
 
@@ -440,7 +440,7 @@ const AddRequest = () => {
                                 value={fuelForm.justification}
                                 onChange={(e) => setFuelForm({ ...fuelForm, justification: e.target.value })}
                                 placeholder="Add notes on extra trips, sports meet transit, or deviation from normal route quota..."
-                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl p-3 focus:outline-none focus:border-indigo-500"
+                                className="w-full text-xs text-slate-800 border border-slate-200 rounded-xl p-3 focus:outline-none focus:border-[var(--erp-indigo)]"
                             />
                         </div>
                     </div>
@@ -455,7 +455,7 @@ const AddRequest = () => {
                         </button>
                         <button
                             type="submit"
-                            className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer flex items-center gap-1.5"
+                            className="px-5 py-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-semibold shadow-xs transition cursor-pointer flex items-center gap-1.5"
                         >
                             <Check size={15} /> Submit Fuel Indent
                         </button>

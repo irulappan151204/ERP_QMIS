@@ -196,7 +196,7 @@ const FileRoomRetentionAudit = () => {
             required: true,
             render: (row) => (
                 <div className='flex items-center gap-1.5 font-mono text-xs font-bold text-slate-900'>
-                    <Archive className='w-3.5 h-3.5 text-teal-600' />
+                    <Archive className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                     {row.fileRefNo}
                 </div>
             ),
@@ -208,7 +208,7 @@ const FileRoomRetentionAudit = () => {
             render: (row) => (
                 <div className='max-w-md'>
                     <div className='font-bold text-slate-900 text-xs'>{row.fileName}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>{row.category} · Dept: {row.ownerDepartment}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>{row.category} · Dept: {row.ownerDepartment}</div>
                 </div>
             ),
         },
@@ -222,7 +222,7 @@ const FileRoomRetentionAudit = () => {
                     <span
                         className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
                             isPermanent
-                                ? 'bg-purple-100 text-purple-800 border border-purple-200 font-bold'
+                                ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] font-bold'
                                 : 'bg-slate-100 text-slate-700'
                         }`}
                     >
@@ -250,7 +250,7 @@ const FileRoomRetentionAudit = () => {
                         <span className={`font-semibold ${isPermanent ? 'text-emerald-700' : 'text-amber-700'}`}>
                             {isPermanent ? 'Retained Permanently' : 'Eligible for Disposal Review'}
                         </span>
-                        <div className='text-[10px] text-slate-400 mt-0.5'>Audit Cycle: 2026-2027</div>
+                        <div className='text-xs text-slate-500 mt-0.5'>Audit Cycle: 2026-2027</div>
                     </div>
                 )
             },
@@ -262,14 +262,14 @@ const FileRoomRetentionAudit = () => {
             render: (row) => {
                 const isDisposed = row.currentLocationStatus === 'Disposed / Destroyed' || row.currentLocationStatus === 'Digitally Archived'
                 if (isDisposed) {
-                    return <span className='text-[11px] text-slate-400 font-medium'>Disposal Completed</span>
+                    return <span className='text-xs text-slate-500 font-medium'>Disposal Completed</span>
                 }
                 return (
                     <div className='flex items-center gap-1.5'>
                         <button
                             type='button'
                             onClick={() => handleAuditClearance(row.fileRefNo)}
-                            className='text-xs px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 hover:bg-teal-100 font-semibold transition-colors'
+                            className='text-xs px-2.5 py-1 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] font-semibold transition-colors'
                         >
                             Certify
                         </button>
@@ -294,11 +294,11 @@ const FileRoomRetentionAudit = () => {
             required: true,
             render: (row) => (
                 <div>
-                    <span className='font-mono text-xs font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-200'>
+                    <span className='font-mono text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded border border-[#C7D2FE]'>
                         {row.certificateNumber}
                     </span>
-                    <div className='text-[11px] text-slate-500 mt-1 font-mono flex items-center gap-1'>
-                        <Calendar className='w-3 h-3 text-slate-400' />
+                    <div className='text-xs text-slate-500 mt-1 font-mono flex items-center gap-1'>
+                        <Calendar className='w-3 h-3 text-slate-500' />
                         {row.disposalDate}
                     </div>
                 </div>
@@ -311,7 +311,7 @@ const FileRoomRetentionAudit = () => {
             render: (row) => (
                 <div className='max-w-md'>
                     <div className='font-bold text-slate-900 text-xs'>{row.fileName}</div>
-                    <div className='text-[11px] font-mono text-slate-500 mt-0.5'>{row.fileRefNo} · {row.category}</div>
+                    <div className='text-xs font-mono text-slate-500 mt-0.5'>{row.fileRefNo} · {row.category}</div>
                 </div>
             ),
         },
@@ -324,7 +324,7 @@ const FileRoomRetentionAudit = () => {
                     <span className='px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-800'>
                         {row.disposalMethod}
                     </span>
-                    <div className='text-[10px] text-slate-500 mt-0.5 font-mono'>{row.boardResolutionNo}</div>
+                    <div className='text-xs text-slate-500 mt-0.5 font-mono'>{row.boardResolutionNo}</div>
                 </div>
             ),
         },
@@ -335,7 +335,7 @@ const FileRoomRetentionAudit = () => {
             render: (row) => (
                 <div className='text-xs space-y-0.5'>
                     <div className='font-semibold text-slate-800'>{row.authorizedBy}</div>
-                    <div className='text-[10px] text-slate-400'>Witness: {row.witnesses}</div>
+                    <div className='text-xs text-slate-500'>Witness: {row.witnesses}</div>
                 </div>
             ),
         },
@@ -347,7 +347,7 @@ const FileRoomRetentionAudit = () => {
                 <button
                     type='button'
                     onClick={() => setViewCertificate(row)}
-                    className='text-xs px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold transition-colors flex items-center gap-1 shadow-xs'
+                    className='text-xs px-2.5 py-1.5 rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white font-semibold transition-colors flex items-center gap-1 shadow-xs'
                 >
                     <FileText className='w-3 h-3' /> View Certificate
                 </button>
@@ -361,7 +361,7 @@ const FileRoomRetentionAudit = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <ShieldAlert className='w-4 h-4' />
                             Statutory Retention Rules &amp; Archival Disposal
                         </div>
@@ -385,8 +385,8 @@ const FileRoomRetentionAudit = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600 shrink-0' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)] shrink-0' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -421,13 +421,13 @@ const FileRoomRetentionAudit = () => {
                     </div>
 
                     <div className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search file ref, title, cert no...'
-                            className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
                 </div>
@@ -442,7 +442,7 @@ const FileRoomRetentionAudit = () => {
                                 onClick={() => setRuleFilter(rule)}
                                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
                                     ruleFilter === rule
-                                        ? 'bg-teal-700 text-white'
+                                        ? 'bg-[var(--erp-indigo)] text-white'
                                         : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
                                 }`}
                             >
@@ -481,17 +481,17 @@ const FileRoomRetentionAudit = () => {
 
             {/* Schedule / Execute Disposal Modal */}
             {disposalModalFile && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
                                 <h3 className='text-base font-bold text-slate-900'>Schedule Archival Disposal &amp; Destruction</h3>
-                                <span className='text-[11px] font-mono text-teal-700'>{disposalModalFile.fileRefNo}</span>
+                                <span className='text-xs font-mono text-[var(--erp-indigo)]'>{disposalModalFile.fileRefNo}</span>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setDisposalModalFile(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -499,20 +499,20 @@ const FileRoomRetentionAudit = () => {
 
                         <form onSubmit={handleDisposalSubmit} className='mt-4 space-y-4 text-xs'>
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100'>
-                                <span className='text-[10px] text-slate-400 uppercase font-semibold block'>Target Dossier</span>
+                                <span className='text-xs text-slate-500 uppercase font-semibold block'>Target Dossier</span>
                                 <div className='font-bold text-slate-900 text-xs mt-0.5'>{disposalModalFile.fileName}</div>
-                                <div className='text-[11px] text-slate-500 mt-1'>
+                                <div className='text-xs text-slate-500 mt-1'>
                                     Category: <strong>{disposalModalFile.category}</strong> · Policy: <strong>{disposalModalFile.retentionRule}</strong>
                                 </div>
                             </div>
 
                             {disposalModalFile.retentionRule === 'Permanent Archival' && (
                                 <div className='p-3 bg-rose-50 rounded-xl border border-rose-200 text-rose-800 space-y-2'>
-                                    <div className='flex items-center gap-1.5 font-bold text-[11px] text-rose-900'>
+                                    <div className='flex items-center gap-1.5 font-bold text-xs text-rose-900'>
                                         <Lock className='w-3.5 h-3.5 text-rose-600' />
                                         Permanent Archival Dossier
                                     </div>
-                                    <p className='text-[11px] leading-relaxed'>
+                                    <p className='text-xs leading-relaxed'>
                                         This file has statutory retention rule &quot;Permanent Archival&quot;. Destruction requires Executive Board concurrence and dual Director sign-off.
                                     </p>
                                     <label className='flex items-center gap-2 pt-1 border-t border-rose-200 cursor-pointer'>
@@ -527,7 +527,7 @@ const FileRoomRetentionAudit = () => {
                                             }
                                             className='rounded text-rose-600 focus:ring-rose-500'
                                         />
-                                        <span className='text-[11px] font-bold text-rose-900'>
+                                        <span className='text-xs font-bold text-rose-900'>
                                             Board of Management Executive Dual Authorization Affixed
                                         </span>
                                     </label>
@@ -540,7 +540,7 @@ const FileRoomRetentionAudit = () => {
                                     <select
                                         value={disposalForm.disposalMethod}
                                         onChange={(e) => setDisposalForm({ ...disposalForm, disposalMethod: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 bg-white'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] bg-white'
                                     >
                                         {DISPOSAL_METHODS.map((m) => (
                                             <option key={m} value={m}>{m}</option>
@@ -554,7 +554,7 @@ const FileRoomRetentionAudit = () => {
                                         required
                                         value={disposalForm.disposalDate}
                                         onChange={(e) => setDisposalForm({ ...disposalForm, disposalDate: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 font-mono'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] font-mono'
                                     />
                                 </div>
                             </div>
@@ -567,7 +567,7 @@ const FileRoomRetentionAudit = () => {
                                         required
                                         value={disposalForm.boardResolutionNo}
                                         onChange={(e) => setDisposalForm({ ...disposalForm, boardResolutionNo: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 font-mono'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] font-mono'
                                     />
                                 </div>
                                 <div>
@@ -577,7 +577,7 @@ const FileRoomRetentionAudit = () => {
                                         required
                                         value={disposalForm.authorizedBy}
                                         onChange={(e) => setDisposalForm({ ...disposalForm, authorizedBy: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                     />
                                 </div>
                             </div>
@@ -588,7 +588,7 @@ const FileRoomRetentionAudit = () => {
                                     type='text'
                                     value={disposalForm.witnesses}
                                     onChange={(e) => setDisposalForm({ ...disposalForm, witnesses: e.target.value })}
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -598,7 +598,7 @@ const FileRoomRetentionAudit = () => {
                                     rows={2}
                                     value={disposalForm.remarks}
                                     onChange={(e) => setDisposalForm({ ...disposalForm, remarks: e.target.value })}
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -625,17 +625,17 @@ const FileRoomRetentionAudit = () => {
 
             {/* Official Disposal Certificate Viewer Modal */}
             {viewCertificate && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-2xl w-full p-8 shadow-2xl border border-slate-300 max-h-[92vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-200'>
                             <div className='flex items-center gap-2'>
-                                <ShieldCheck className='w-5 h-5 text-teal-700' />
-                                <span className='text-xs font-bold text-teal-800 uppercase tracking-widest'>Official Archival Certificate</span>
+                                <ShieldCheck className='w-5 h-5 text-[var(--erp-indigo)]' />
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] uppercase tracking-widest'>Official Archival Certificate</span>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setViewCertificate(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -644,13 +644,13 @@ const FileRoomRetentionAudit = () => {
                         {/* Certificate Body (Printable) */}
                         <div className='mt-6 p-6 rounded-2xl border-2 border-slate-300 bg-slate-50/50 space-y-6'>
                             <div className='text-center space-y-1'>
-                                <div className='text-[10px] uppercase font-mono font-bold tracking-widest text-slate-500'>
+                                <div className='text-xs uppercase font-mono font-bold tracking-widest text-slate-500'>
                                     Institutional Records Management &amp; Archives Directorate
                                 </div>
                                 <h2 className='text-lg font-black text-slate-900 tracking-wide uppercase'>
                                     Certificate of Archival Disposal &amp; Document Destruction
                                 </h2>
-                                <div className='font-mono text-xs font-bold text-teal-800 mt-1'>
+                                <div className='font-mono text-xs font-bold text-[var(--erp-indigo)] mt-1'>
                                     Certificate Reference: {viewCertificate.certificateNumber}
                                 </div>
                             </div>
@@ -661,39 +661,39 @@ const FileRoomRetentionAudit = () => {
 
                             <div className='grid grid-cols-2 gap-4 p-4 rounded-xl bg-white border border-slate-200 text-xs'>
                                 <div>
-                                    <span className='text-[10px] text-slate-400 uppercase font-semibold block'>Document Reference / Barcode</span>
+                                    <span className='text-xs text-slate-500 uppercase font-semibold block'>Document Reference / Barcode</span>
                                     <span className='font-mono font-bold text-slate-900 text-xs'>{viewCertificate.fileRefNo}</span>
                                 </div>
                                 <div>
-                                    <span className='text-[10px] text-slate-400 uppercase font-semibold block'>Execution Date</span>
+                                    <span className='text-xs text-slate-500 uppercase font-semibold block'>Execution Date</span>
                                     <span className='font-mono font-bold text-slate-900 text-xs'>{viewCertificate.disposalDate}</span>
                                 </div>
                                 <div className='col-span-2'>
-                                    <span className='text-[10px] text-slate-400 uppercase font-semibold block'>Physical Document Title</span>
+                                    <span className='text-xs text-slate-500 uppercase font-semibold block'>Physical Document Title</span>
                                     <span className='font-bold text-slate-900 text-xs'>{viewCertificate.fileName}</span>
                                 </div>
                                 <div>
-                                    <span className='text-[10px] text-slate-400 uppercase font-semibold block'>Disposal Method Executed</span>
-                                    <span className='font-bold text-teal-800'>{viewCertificate.disposalMethod}</span>
+                                    <span className='text-xs text-slate-500 uppercase font-semibold block'>Disposal Method Executed</span>
+                                    <span className='font-bold text-[var(--erp-indigo)]'>{viewCertificate.disposalMethod}</span>
                                 </div>
                                 <div>
-                                    <span className='text-[10px] text-slate-400 uppercase font-semibold block'>Board Resolution Reference</span>
+                                    <span className='text-xs text-slate-500 uppercase font-semibold block'>Board Resolution Reference</span>
                                     <span className='font-mono font-bold text-slate-800'>{viewCertificate.boardResolutionNo}</span>
                                 </div>
                             </div>
 
                             <div className='grid grid-cols-2 gap-6 pt-4 border-t border-slate-200 text-xs'>
                                 <div>
-                                    <span className='text-[10px] text-slate-400 uppercase font-semibold block'>Witnesses of Destruction</span>
-                                    <span className='font-medium text-slate-800 text-[11px] block mt-1'>{viewCertificate.witnesses}</span>
-                                    <div className='mt-3 pt-2 border-t border-dashed border-slate-300 text-[10px] text-slate-400'>
+                                    <span className='text-xs text-slate-500 uppercase font-semibold block'>Witnesses of Destruction</span>
+                                    <span className='font-medium text-slate-800 text-xs block mt-1'>{viewCertificate.witnesses}</span>
+                                    <div className='mt-3 pt-2 border-t border-dashed border-slate-300 text-xs text-slate-500'>
                                         Custodian Signature &amp; Stamp
                                     </div>
                                 </div>
                                 <div className='text-right'>
-                                    <span className='text-[10px] text-slate-400 uppercase font-semibold block'>Authorized Signatory</span>
-                                    <span className='font-bold text-slate-900 text-[11px] block mt-1'>{viewCertificate.authorizedBy}</span>
-                                    <div className='mt-3 pt-2 border-t border-dashed border-slate-300 text-[10px] text-slate-400'>
+                                    <span className='text-xs text-slate-500 uppercase font-semibold block'>Authorized Signatory</span>
+                                    <span className='font-bold text-slate-900 text-xs block mt-1'>{viewCertificate.authorizedBy}</span>
+                                    <div className='mt-3 pt-2 border-t border-dashed border-slate-300 text-xs text-slate-500'>
                                         Executive Director Seal
                                     </div>
                                 </div>
@@ -711,7 +711,7 @@ const FileRoomRetentionAudit = () => {
                             <button
                                 type='button'
                                 onClick={printCertificate}
-                                className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white shadow-xs flex items-center gap-1.5'
+                                className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white shadow-xs flex items-center gap-1.5'
                             >
                                 <Printer className='w-3.5 h-3.5' />
                                 Print Certificate

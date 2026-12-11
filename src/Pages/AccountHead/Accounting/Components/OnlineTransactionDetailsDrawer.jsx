@@ -3,13 +3,13 @@ import { X } from 'lucide-react'
 import { onlineBookStatusBadgeColor } from '../accountingData'
 
 const SectionLabel = ({ children }) => (
-    <p className='text-[10px] font-semibold text-[#808080] uppercase tracking-wide mb-2'>{children}</p>
+    <p className='text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2'>{children}</p>
 )
 
 const DetailRow = ({ label, value }) => (
-    <div className='flex justify-between gap-4 py-2 border-b border-[#F2F4F7] last:border-b-0 text-sm'>
-        <span className='text-[#667085] shrink-0'>{label}</span>
-        <span className='text-[#1E1E1E] font-medium text-right'>{value}</span>
+    <div className='flex justify-between gap-4 py-2 border-b border-[var(--erp-line)] last:border-b-0 text-sm'>
+        <span className='text-[var(--erp-slate)] shrink-0'>{label}</span>
+        <span className='text-[var(--erp-ink)] font-medium text-right'>{value}</span>
     </div>
 )
 
@@ -54,7 +54,7 @@ const OnlineTransactionDetailsDrawer = ({ isOpen, onClose, transaction }) => {
     const { detail } = transaction
 
     return (
-        <div className='fixed inset-0 z-[100] flex justify-end'>
+        <div role='dialog' aria-modal='true' aria-label='Online transaction details' className='fixed inset-0 z-[100] flex justify-end'>
             <div
                 className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ease-out ${
                     visible ? 'opacity-100' : 'opacity-0'
@@ -68,15 +68,15 @@ const OnlineTransactionDetailsDrawer = ({ isOpen, onClose, transaction }) => {
                     visible ? 'translate-x-0' : 'translate-x-full'
                 }`}
             >
-                <div className='flex items-center justify-between px-5 py-4 border-b border-[#F2F4F7] shrink-0'>
+                <div className='flex items-center justify-between px-5 py-4 border-b border-[var(--erp-line)] shrink-0'>
                     <div>
-                        <h2 className='text-lg font-semibold text-[#1E1E1E]'>Transaction Details</h2>
-                        <p className='text-xs text-[#667085] mt-0.5 font-mono'>{transaction.transactionId}</p>
+                        <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>Transaction Details</h2>
+                        <p className='text-xs text-[var(--erp-slate)] mt-0.5 font-mono'>{transaction.transactionId}</p>
                     </div>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='text-[#667085] hover:text-[#FF5722] transition-colors cursor-pointer'
+                        className='text-[var(--erp-slate)] hover:text-[#DC2626] transition-colors cursor-pointer'
                         aria-label='Close transaction details'
                     >
                         <X size={20} />
@@ -86,8 +86,8 @@ const OnlineTransactionDetailsDrawer = ({ isOpen, onClose, transaction }) => {
                 <div className='flex-1 overflow-y-auto px-5 py-5 space-y-6'>
                     <div className='flex items-center justify-between gap-3'>
                         <div>
-                            <p className='text-base font-semibold text-[#1E1E1E]'>{transaction.party}</p>
-                            <p className='text-sm text-[#667085] mt-0.5'>{transaction.dateTime}</p>
+                            <p className='text-base font-semibold text-[var(--erp-ink)]'>{transaction.party}</p>
+                            <p className='text-sm text-[var(--erp-slate)] mt-0.5'>{transaction.dateTime}</p>
                         </div>
                         <span className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${onlineBookStatusBadgeColor[transaction.status]}`}>
                             {transaction.status}
@@ -96,19 +96,19 @@ const OnlineTransactionDetailsDrawer = ({ isOpen, onClose, transaction }) => {
 
                     <div>
                         <SectionLabel>Gateway Response</SectionLabel>
-                        <p className='text-sm text-[#1E1E1E] bg-[#F9F9F9] border border-[#F2F4F7] rounded-lg px-3 py-2.5 font-mono text-xs'>
+                        <p className='text-sm text-[var(--erp-ink)] bg-[#F9F9F9] border border-[var(--erp-line)] rounded-lg px-3 py-2.5 font-mono text-xs'>
                             {detail.gatewayResponse}
                         </p>
                     </div>
 
                     <div>
                         <SectionLabel>Reference Number</SectionLabel>
-                        <p className='text-sm font-semibold text-[#515DEF] font-mono'>{detail.referenceNumber}</p>
+                        <p className='text-sm font-semibold text-[var(--erp-indigo)] font-mono'>{detail.referenceNumber}</p>
                     </div>
 
                     <div>
                         <SectionLabel>Payment Details</SectionLabel>
-                        <div className='bg-[#F9F9F9] border border-[#F2F4F7] rounded-lg px-3 py-1'>
+                        <div className='bg-[#F9F9F9] border border-[var(--erp-line)] rounded-lg px-3 py-1'>
                             <DetailRow label='Order ID' value={detail.paymentDetails.orderId} />
                             <DetailRow label='Fee Head / Purpose' value={detail.paymentDetails.feeHead} />
                             <DetailRow label='Paid By' value={detail.paymentDetails.paidBy} />
@@ -123,7 +123,7 @@ const OnlineTransactionDetailsDrawer = ({ isOpen, onClose, transaction }) => {
                     <div>
                         <SectionLabel>Refund History</SectionLabel>
                         {detail.refundHistory.length === 0 ? (
-                            <p className='text-sm text-[#667085] bg-[#F9F9F9] border border-[#F2F4F7] rounded-lg px-3 py-3'>
+                            <p className='text-sm text-[var(--erp-slate)] bg-[#F9F9F9] border border-[var(--erp-line)] rounded-lg px-3 py-3'>
                                 No refunds recorded for this transaction.
                             </p>
                         ) : (
@@ -131,13 +131,13 @@ const OnlineTransactionDetailsDrawer = ({ isOpen, onClose, transaction }) => {
                                 {detail.refundHistory.map((refund) => (
                                     <div
                                         key={`${refund.date}-${refund.amount}`}
-                                        className='bg-[#F9F9F9] border border-[#F2F4F7] rounded-lg px-3 py-3 text-sm'
+                                        className='bg-[#F9F9F9] border border-[var(--erp-line)] rounded-lg px-3 py-3 text-sm'
                                     >
                                         <div className='flex justify-between gap-2'>
-                                            <span className='font-medium text-[#1E1E1E]'>{refund.amount}</span>
-                                            <span className='text-[#4CAF50] font-semibold text-xs'>{refund.status}</span>
+                                            <span className='font-medium text-[var(--erp-ink)]'>{refund.amount}</span>
+                                            <span className='text-[#047857] font-semibold text-xs'>{refund.status}</span>
                                         </div>
-                                        <p className='text-[#667085] mt-1'>{refund.date} · {refund.reason}</p>
+                                        <p className='text-[var(--erp-slate)] mt-1'>{refund.date} · {refund.reason}</p>
                                     </div>
                                 ))}
                             </div>
@@ -146,15 +146,15 @@ const OnlineTransactionDetailsDrawer = ({ isOpen, onClose, transaction }) => {
 
                     <div>
                         <SectionLabel>Remarks</SectionLabel>
-                        <p className='text-sm text-[#667085]'>{detail.remarks}</p>
+                        <p className='text-sm text-[var(--erp-slate)]'>{detail.remarks}</p>
                     </div>
                 </div>
 
-                <div className='px-5 py-4 border-t border-[#F2F4F7] shrink-0'>
+                <div className='px-5 py-4 border-t border-[var(--erp-line)] shrink-0'>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='w-full text-sm font-medium text-[#515DEF] border border-[#515DEF] px-4 py-2 rounded-md hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                        className='w-full text-sm font-medium text-[var(--erp-indigo)] border border-[var(--erp-indigo)] px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                     >
                         Close
                     </button>

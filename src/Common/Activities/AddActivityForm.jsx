@@ -66,8 +66,8 @@ export default function AddActivityForm({ roleKey, activityType, mode = 'add' })
 
     if (isEdit && id && (!existing || existing.type !== activityType)) {
         return (
-            <section className='bg-white rounded-2xl shadow-md p-6'>
-                <p className='text-[#667085]'>Activity not found.</p>
+            <section className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6'>
+                <p className='text-[var(--erp-slate)]'>Activity not found.</p>
                 <Button
                     variant='secondary'
                     onClick={() => navigate(routes.list)}
@@ -137,12 +137,12 @@ export default function AddActivityForm({ roleKey, activityType, mode = 'add' })
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>
                     {isEdit ? `Edit ${config.formTitle}` : config.formTitle}
                 </h2>
                 {roleKey === 'admin' && (
-                    <p className='text-sm text-[#667085] mt-2'>
+                    <p className='text-sm text-[var(--erp-slate)] mt-2'>
                         Submissions from Admin require Super Admin approval before they are published.
                     </p>
                 )}
@@ -153,29 +153,29 @@ export default function AddActivityForm({ roleKey, activityType, mode = 'add' })
 
                 <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Event Name:</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Event Name:</label>
                         <input
                             type='text'
                             value={form.eventName}
                             onChange={(e) => updateField('eventName', e.target.value)}
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Event Type:</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Event Type:</label>
                         <input
                             type='text'
                             value={form.eventType}
                             onChange={(e) => updateField('eventType', e.target.value)}
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Class:</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
                         <select
                             value={form.className}
                             onChange={(e) => updateField('className', e.target.value)}
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         >
                             <option value=''>Select class</option>
                             <option value='All Students'>All Students</option>
@@ -192,64 +192,64 @@ export default function AddActivityForm({ roleKey, activityType, mode = 'add' })
                         )}
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Event Date:</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Event Date:</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={form.eventDate}
                                 onChange={(date) => updateField('eventDate', date)}
                                 dateFormat='dd/MM/yyyy'
                                 isClearable
-                                className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Start Time:</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Start Time:</label>
                         <input
                             type='time'
                             value={form.startTime}
                             onChange={(e) => updateField('startTime', e.target.value)}
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>End Time:</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>End Time:</label>
                         <input
                             type='time'
                             value={form.endTime}
                             onChange={(e) => updateField('endTime', e.target.value)}
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Venue:</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Venue:</label>
                         <input
                             type='text'
                             value={form.venue}
                             onChange={(e) => updateField('venue', e.target.value)}
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>{config.personLabel}:</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>{config.personLabel}:</label>
                         <input
                             type='text'
                             value={form[config.personField]}
                             onChange={(e) => updateField(config.personField, e.target.value)}
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Description:</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Description:</label>
                         <input
                             type='text'
                             value={form.description}
                             onChange={(e) => updateField('description', e.target.value)}
-                            className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         />
                     </div>
                 </div>

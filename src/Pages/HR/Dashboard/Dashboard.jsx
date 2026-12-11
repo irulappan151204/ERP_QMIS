@@ -17,7 +17,7 @@ const Card = ({ title, action, children }) => (
     </section>
 )
 
-const Empty = ({ text }) => <p className='text-xs text-slate-400 py-8 text-center'>{text}</p>
+const Empty = ({ text }) => <p className='text-xs text-slate-500 py-8 text-center'>{text}</p>
 
 const Dashboard = () => {
     const tick = useHrTick()
@@ -68,7 +68,7 @@ const Dashboard = () => {
                 <div>
                     <div className='flex items-center gap-2'>
                         <h1 className='text-2xl font-bold tracking-tight text-slate-900'>HR & People Operations</h1>
-                        <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                        <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                             Human Resources
                         </span>
                     </div>
@@ -96,7 +96,7 @@ const Dashboard = () => {
                     change='+3.1%'
                     isPositive={true}
                     context='Faculty, administrative & support staff'
-                    to='/hr/employees'
+                    to='/hr/employee-management/employees'
                 />
                 <EnterpriseKpiCard
                     title='Biometric Attendance Rate'
@@ -112,7 +112,7 @@ const Dashboard = () => {
                     change='-2'
                     isPositive={true}
                     context='4 urgent approvals required today'
-                    to='/hr/leaves'
+                    to='/hr/leave-management'
                 />
                 <EnterpriseKpiCard
                     title='Compensation Claims'
@@ -120,7 +120,7 @@ const Dashboard = () => {
                     change='₹24.8k'
                     isPositive={false}
                     context='Submitted & awaiting HR endorsement'
-                    to='/hr/compensation'
+                    to='/hr/payroll/claim-compensation'
                 />
             </div>
 
@@ -171,25 +171,25 @@ const Dashboard = () => {
                 <Card title='Recruitment Pipeline Funnel'>
                     {data.funnel.some((item) => item.count) ? data.funnel.map((item) => (
                         <button key={item.stage} type='button' onClick={() => navigate(item.to)} className='w-full text-left mb-3 cursor-pointer group'>
-                            <div className='flex justify-between text-xs mb-1'><span className='font-medium text-slate-700 group-hover:text-blue-600'>{item.stage}</span><span className='font-bold text-slate-900'>{item.count}</span></div>
-                            <div className='h-2 rounded-full bg-slate-100 overflow-hidden'><div className='h-2 rounded-full bg-blue-600 transition-all' style={{ width: `${Math.max(8, (item.count / funnelMax) * 100)}%` }} /></div>
+                            <div className='flex justify-between text-xs mb-1'><span className='font-medium text-slate-700 group-hover:text-[var(--erp-indigo)]'>{item.stage}</span><span className='font-bold text-slate-900'>{item.count}</span></div>
+                            <div className='h-2 rounded-full bg-slate-100 overflow-hidden'><div className='h-2 rounded-full bg-[var(--erp-indigo)] transition-[width]' style={{ width: `${Math.max(8, (item.count / funnelMax) * 100)}%` }} /></div>
                         </button>
                     )) : <Empty text='No candidates found for the selected filters.' />}
                 </Card>
                 <Card title='HR Action Center'>
                     {data.actions.some((item) => item.count) ? data.actions.filter((item) => item.count).map((item) => (
                         <div key={item.label} className='flex items-center gap-3 py-2.5 border-b border-slate-100 last:border-0 text-xs'>
-                            <ClipboardList size={16} className='text-blue-600 shrink-0' />
+                            <ClipboardList size={16} className='text-[var(--erp-indigo)] shrink-0' />
                             <p className='flex-1 font-medium text-slate-800'>{item.count} {item.label}</p>
                             <Badge value={item.priority} />
-                            <button type='button' className='text-xs font-semibold text-blue-600 hover:underline cursor-pointer' onClick={() => navigate(item.to)}>Action</button>
+                            <button type='button' className='text-xs font-semibold text-[var(--erp-indigo)] hover:underline cursor-pointer' onClick={() => navigate(item.to)}>Action</button>
                         </div>
                     )) : <Empty text='No pending HR actions for the selected filters.' />}
                 </Card>
             </div>
 
             <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-                <Card title='Department Workforce Breakdown' action={data.departmentRows.length > 6 ? <button type='button' className='text-xs font-semibold text-blue-600 hover:underline' onClick={() => setShowDepartments((value) => !value)}>{showDepartments ? 'Show less' : 'View all'}</button> : null}>
+                <Card title='Department Workforce Breakdown' action={data.departmentRows.length > 6 ? <button type='button' className='text-xs font-semibold text-[var(--erp-indigo)] hover:underline' onClick={() => setShowDepartments((value) => !value)}>{showDepartments ? 'Show less' : 'View all'}</button> : null}>
                     {departmentRows.length ? (
                         <DataTable caption='Department workforce' rows={departmentRows} columns={departmentColumns} rowKey='department' renderActions={(row) => <button type='button' className='rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50' onClick={() => navigate(row.to)}>View</button>} />
                     ) : <Empty text='No department workforce found for the selected filters.' />}
@@ -197,10 +197,10 @@ const Dashboard = () => {
                 <Card title='Upcoming HR & Institutional Events'>
                     {data.events.length ? data.events.map((item) => (
                         <button key={`${item.date}-${item.title}-${item.detail}`} type='button' onClick={() => navigate(item.to)} className='w-full text-left flex items-start gap-3 py-2.5 border-b border-slate-100 last:border-0 text-xs hover:bg-slate-50 rounded-lg px-2 transition-colors'>
-                            <span className='rounded bg-blue-50 px-2 py-1 font-bold text-blue-700 shrink-0'>{item.date}</span>
+                            <span className='rounded bg-[#EEF2FF] px-2 py-1 font-bold text-[var(--erp-indigo)] shrink-0'>{item.date}</span>
                             <div className='min-w-0 flex-1'>
                                 <p className='font-semibold text-slate-800'>{item.title}</p>
-                                <p className='text-slate-400 mt-0.5 truncate'>{item.detail}</p>
+                                <p className='text-slate-500 mt-0.5 truncate'>{item.detail}</p>
                             </div>
                         </button>
                     )) : <Empty text='No upcoming events recorded.' />}

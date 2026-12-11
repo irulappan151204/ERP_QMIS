@@ -115,14 +115,14 @@ export default function GateKeeperManagerDashboard() {
                 <button
                     type='button'
                     onClick={() => setActiveTab('visitors')}
-                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-blue-300 transition-all flex items-center justify-between text-left cursor-pointer group'
+                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex items-center justify-between text-left cursor-pointer group'
                 >
                     <div>
-                        <p className='text-[11px] font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-600 transition-colors'>Visitors Inside Campus</p>
+                        <p className='text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-[var(--erp-indigo)] transition-colors'>Visitors Inside Campus</p>
                         <h3 className='text-2xl font-bold text-slate-900 mt-1'>{kpis.visitorsCurrentlyInside}</h3>
-                        <p className='text-[10px] text-blue-600 font-medium mt-0.5'>Active guest badges →</p>
+                        <p className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5'>Active guest badges →</p>
                     </div>
-                    <div className='rounded-xl bg-blue-50 p-3 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors'>
+                    <div className='rounded-xl bg-[#EEF2FF] p-3 text-[var(--erp-indigo)] group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors'>
                         <Users size={22} />
                     </div>
                 </button>
@@ -130,12 +130,12 @@ export default function GateKeeperManagerDashboard() {
                 <button
                     type='button'
                     onClick={() => setActiveTab('all-passes')}
-                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all flex items-center justify-between text-left cursor-pointer group'
+                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-emerald-300 transition-colors flex items-center justify-between text-left cursor-pointer group'
                 >
                     <div>
-                        <p className='text-[11px] font-semibold uppercase tracking-wider text-slate-500 group-hover:text-emerald-600 transition-colors'>Student Passes Awaiting Exit</p>
+                        <p className='text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-emerald-600 transition-colors'>Student Passes Awaiting Exit</p>
                         <h3 className='text-2xl font-bold text-slate-900 mt-1'>{kpis.studentPassesAwaitingExit}</h3>
-                        <p className='text-[10px] text-emerald-600 font-medium mt-0.5'>Approved by Principal/Director →</p>
+                        <p className='text-xs text-emerald-600 font-medium mt-0.5'>Approved by Principal/Director →</p>
                     </div>
                     <div className='rounded-xl bg-emerald-50 p-3 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors'>
                         <ArrowRightLeft size={22} />
@@ -145,14 +145,14 @@ export default function GateKeeperManagerDashboard() {
                 <button
                     type='button'
                     onClick={() => setActiveTab('active-movements')}
-                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-indigo-300 transition-all flex items-center justify-between text-left cursor-pointer group'
+                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex items-center justify-between text-left cursor-pointer group'
                 >
                     <div>
-                        <p className='text-[11px] font-semibold uppercase tracking-wider text-slate-500 group-hover:text-indigo-600 transition-colors'>Students Currently Outside</p>
+                        <p className='text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-[var(--erp-indigo)] transition-colors'>Students Currently Outside</p>
                         <h3 className='text-2xl font-bold text-slate-900 mt-1'>{kpis.studentsCurrentlyOutside}</h3>
-                        <p className='text-[10px] text-indigo-600 font-medium mt-0.5'>Departures logged at gate →</p>
+                        <p className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5'>Departures logged at gate →</p>
                     </div>
-                    <div className='rounded-xl bg-indigo-50 p-3 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors'>
+                    <div className='rounded-xl bg-[#EEF2FF] p-3 text-[var(--erp-indigo)] group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors'>
                         <Clock size={22} />
                     </div>
                 </button>
@@ -163,19 +163,19 @@ export default function GateKeeperManagerDashboard() {
                         setActiveTab('active-movements')
                         setSearch('Overdue')
                     }}
-                    className={`rounded-2xl border p-4 shadow-xs hover:shadow-md transition-all flex items-center justify-between text-left cursor-pointer group ${
+                    className={`rounded-2xl border p-4 shadow-xs hover:shadow-md transition-colors flex items-center justify-between text-left cursor-pointer group ${
                         kpis.overdueReturns > 0 ? 'border-rose-200 bg-rose-50/40 hover:border-rose-400' : 'border-slate-200/80 bg-white hover:border-rose-300'
                     }`}
                 >
                     <div>
-                        <p className={`text-[11px] font-semibold uppercase tracking-wider ${
+                        <p className={`text-xs font-semibold uppercase tracking-wider ${
                             kpis.overdueReturns > 0 ? 'text-rose-700' : 'text-slate-500'
                         }`}>Overdue Returns</p>
                         <h3 className={`text-2xl font-bold mt-1 ${
                             kpis.overdueReturns > 0 ? 'text-rose-700' : 'text-slate-900'
                         }`}>{kpis.overdueReturns}</h3>
-                        <p className={`text-[10px] font-medium mt-0.5 ${
-                            kpis.overdueReturns > 0 ? 'text-rose-600' : 'text-slate-400'
+                        <p className={`text-xs font-medium mt-0.5 ${
+                            kpis.overdueReturns > 0 ? 'text-rose-600' : 'text-slate-500'
                         }`}>Students &amp; Material past expected time →</p>
                     </div>
                     <div className={`rounded-xl p-3 ${
@@ -193,7 +193,7 @@ export default function GateKeeperManagerDashboard() {
                     onClick={() => setActiveTab('active-movements')}
                     className={`rounded-xl px-4 py-2 transition cursor-pointer ${
                         activeTab === 'active-movements'
-                            ? 'bg-blue-600 text-white shadow-xs'
+                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                             : 'text-slate-600 hover:bg-slate-100'
                     }`}
                 >
@@ -204,7 +204,7 @@ export default function GateKeeperManagerDashboard() {
                     onClick={() => setActiveTab('all-passes')}
                     className={`rounded-xl px-4 py-2 transition cursor-pointer ${
                         activeTab === 'all-passes'
-                            ? 'bg-blue-600 text-white shadow-xs'
+                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                             : 'text-slate-600 hover:bg-slate-100'
                     }`}
                 >
@@ -215,7 +215,7 @@ export default function GateKeeperManagerDashboard() {
                     onClick={() => setActiveTab('visitors')}
                     className={`rounded-xl px-4 py-2 transition cursor-pointer ${
                         activeTab === 'visitors'
-                            ? 'bg-blue-600 text-white shadow-xs'
+                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                             : 'text-slate-600 hover:bg-slate-100'
                     }`}
                 >
@@ -226,7 +226,7 @@ export default function GateKeeperManagerDashboard() {
                     onClick={() => setActiveTab('audit-logs')}
                     className={`rounded-xl px-4 py-2 transition cursor-pointer ${
                         activeTab === 'audit-logs'
-                            ? 'bg-blue-600 text-white shadow-xs'
+                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                             : 'text-slate-600 hover:bg-slate-100'
                     }`}
                 >
@@ -241,32 +241,32 @@ export default function GateKeeperManagerDashboard() {
                     <div className='rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-sm font-bold text-slate-900 flex items-center gap-2'>
-                                <Users size={16} className='text-blue-600' /> Guests Currently Inside Campus ({activeVisitors.length})
+                                <Users size={16} className='text-[var(--erp-indigo)]' /> Guests Currently Inside Campus ({activeVisitors.length})
                             </h3>
-                            <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-blue-700 border border-blue-200'>
+                            <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-bold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                 Active Badges
                             </span>
                         </div>
                         <div className='space-y-3'>
                             {activeVisitors.length === 0 ? (
-                                <p className='text-xs text-slate-400 py-4 text-center'>No outside visitors currently on campus.</p>
+                                <p className='text-xs text-slate-500 py-4 text-center'>No outside visitors currently on campus.</p>
                             ) : (
                                 activeVisitors.map((v) => (
                                     <div key={v.id} className='flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/60 p-3 text-xs'>
                                         <div>
                                             <div className='font-bold text-slate-900'>{v.visitorName}</div>
-                                            <div className='text-[11px] text-slate-500'>
+                                            <div className='text-xs text-slate-500'>
                                                 Meeting: <span className='font-semibold text-slate-700'>{v.personToMeet}</span> ({v.department})
                                             </div>
-                                            <div className='text-[10px] text-slate-400'>
+                                            <div className='text-xs text-slate-500'>
                                                 Checked in at {v.entryTime} by {v.recordedBy}
                                             </div>
                                         </div>
                                         <div className='text-right'>
-                                            <span className='font-mono font-bold text-blue-700 bg-blue-100/60 px-2 py-0.5 rounded'>
+                                            <span className='font-mono font-bold text-[var(--erp-indigo)] bg-[#EEF2FF]/60 px-2 py-0.5 rounded'>
                                                 {v.badgeNumber}
                                             </span>
-                                            <div className='text-[10px] text-slate-500 mt-1'>{v.gateNumber}</div>
+                                            <div className='text-xs text-slate-500 mt-1'>{v.gateNumber}</div>
                                         </div>
                                     </div>
                                 ))
@@ -278,34 +278,34 @@ export default function GateKeeperManagerDashboard() {
                     <div className='rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-sm font-bold text-slate-900 flex items-center gap-2'>
-                                <Clock size={16} className='text-indigo-600' /> Students Currently Outside ({studentsOutside.length})
+                                <Clock size={16} className='text-[var(--erp-indigo)]' /> Students Currently Outside ({studentsOutside.length})
                             </h3>
-                            <span className='rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold text-indigo-700 border border-indigo-200'>
+                            <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-bold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                 Exit Cleared
                             </span>
                         </div>
                         <div className='space-y-3'>
                             {studentsOutside.length === 0 ? (
-                                <p className='text-xs text-slate-400 py-4 text-center'>No students currently outside campus.</p>
+                                <p className='text-xs text-slate-500 py-4 text-center'>No students currently outside campus.</p>
                             ) : (
                                 studentsOutside.map((p) => (
                                     <div key={p.id} className={`flex items-center justify-between rounded-xl border p-3 text-xs ${
                                         p.isOverdue ? 'border-rose-200 bg-rose-50/40' : 'border-slate-100 bg-slate-50/60'
                                     }`}>
                                         <div>
-                                            <div className='font-bold text-slate-900'>{p.studentName} <span className='text-slate-400 font-normal font-mono'>({p.studentId})</span></div>
-                                            <div className='text-[11px] text-slate-600'>Class: {p.classSection} • Escort: {p.accompanyingPerson}</div>
-                                            <div className='text-[10px] text-slate-500'>
+                                            <div className='font-bold text-slate-900'>{p.studentName} <span className='text-slate-500 font-normal font-mono'>({p.studentId})</span></div>
+                                            <div className='text-xs text-slate-600'>Class: {p.classSection} • Escort: {p.accompanyingPerson}</div>
+                                            <div className='text-xs text-slate-500'>
                                                 Exit Time: {p.actualDepartureTime} | Exp Return: <span className='font-semibold'>{p.expectedReturnTime}</span>
                                             </div>
                                         </div>
                                         <div className='text-right'>
-                                            <span className={`inline-block font-mono font-bold px-2 py-0.5 rounded text-[10px] ${
+                                            <span className={`inline-block font-mono font-bold px-2 py-0.5 rounded text-xs ${
                                                 p.isOverdue ? 'bg-rose-100 text-rose-800' : 'bg-slate-200 text-slate-800'
                                             }`}>
                                                 {p.gatePassId || p.id}
                                             </span>
-                                            <div className='text-[10px] text-slate-400 mt-1'>
+                                            <div className='text-xs text-slate-500 mt-1'>
                                                 Appr: {p.approvedBy?.name ? p.approvedBy.name.split(' ').slice(0, 2).join(' ') : 'Exec'}
                                             </div>
                                         </div>
@@ -327,9 +327,9 @@ export default function GateKeeperManagerDashboard() {
                         <span className='text-xs text-slate-500'>Total Passes: {studentPasses.length}</span>
                     </div>
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-left text-xs'>
+                        <table className='w-full text-left text-xs tabular-nums'>
                             <thead>
-                                <tr className='border-b border-slate-100 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                <tr className='border-b border-slate-100 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                     <th className='py-3 px-4'>Pass ID</th>
                                     <th className='py-3 px-4'>Student Name &amp; ID</th>
                                     <th className='py-3 px-4'>Class</th>
@@ -346,7 +346,7 @@ export default function GateKeeperManagerDashboard() {
                                         <td className='py-3 px-4 font-mono font-bold text-slate-900'>{p.gatePassId || p.id}</td>
                                         <td className='py-3 px-4'>
                                             <div className='font-semibold text-slate-900'>{p.studentName}</div>
-                                            <div className='font-mono text-[10px] text-blue-600'>{p.studentId}</div>
+                                            <div className='font-mono text-xs text-[var(--erp-indigo)]'>{p.studentId}</div>
                                         </td>
                                         <td className='py-3 px-4'>{p.classSection}</td>
                                         <td className='py-3 px-4 max-w-xs truncate' title={p.reason}>{p.reason}</td>
@@ -354,25 +354,25 @@ export default function GateKeeperManagerDashboard() {
                                             {p.approvedBy ? (
                                                 <div>
                                                     <span className='font-semibold text-emerald-800'>{p.approvedBy.name}</span>
-                                                    <span className='text-[10px] text-emerald-600 block'>{p.approvedBy.roleLabel}</span>
+                                                    <span className='text-xs text-emerald-600 block'>{p.approvedBy.roleLabel}</span>
                                                 </div>
                                             ) : (
-                                                <span className='text-amber-600 italic text-[11px]'>Pending Sanction</span>
+                                                <span className='text-amber-600 italic text-xs'>Pending Sanction</span>
                                             )}
                                         </td>
-                                        <td className='py-3 px-4 font-mono text-[11px]'>
+                                        <td className='py-3 px-4 font-mono text-xs'>
                                             <div>Dep: {p.expectedDepartureTime || p.outTime}</div>
                                             <div>Ret: {p.expectedReturnTime}</div>
                                         </td>
-                                        <td className='py-3 px-4 text-[11px]'>
+                                        <td className='py-3 px-4 text-xs'>
                                             <div>Exit: <span className='font-mono'>{p.actualDepartureTime || '—'}</span></div>
                                             <div>Return: <span className='font-mono'>{p.actualReturnTime || '—'}</span></div>
                                         </td>
                                         <td className='py-3 px-4 text-center'>
-                                            <span className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                                            <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold ${
                                                 p.isOverdue ? 'bg-rose-50 text-rose-700 border-rose-300' :
                                                 p.status === 'Approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                                                p.status === 'Exit Recorded' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+                                                p.status === 'Exit Recorded' ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' :
                                                 p.status === 'Returned' ? 'bg-slate-100 text-slate-700 border-slate-300' :
                                                 'bg-amber-50 text-amber-700 border-amber-200'
                                             }`}>
@@ -397,9 +397,9 @@ export default function GateKeeperManagerDashboard() {
                         <span className='text-xs text-slate-500'>Total Visitors: {visitors.length}</span>
                     </div>
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-left text-xs'>
+                        <table className='w-full text-left text-xs tabular-nums'>
                             <thead>
-                                <tr className='border-b border-slate-100 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                <tr className='border-b border-slate-100 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                     <th className='py-3 px-4'>Badge / ID</th>
                                     <th className='py-3 px-4'>Visitor Name &amp; Contact</th>
                                     <th className='py-3 px-4'>Person to Meet</th>
@@ -416,7 +416,7 @@ export default function GateKeeperManagerDashboard() {
                                         <td className='py-3 px-4 font-mono font-bold text-slate-900'>{v.badgeNumber}</td>
                                         <td className='py-3 px-4'>
                                             <div className='font-semibold text-slate-900'>{v.visitorName}</div>
-                                            <div className='text-[10px] text-slate-400'>{v.phone} • {v.visitorOrganization}</div>
+                                            <div className='text-xs text-slate-500'>{v.phone} • {v.visitorOrganization}</div>
                                         </td>
                                         <td className='py-3 px-4 font-medium'>{v.personToMeet}</td>
                                         <td className='py-3 px-4 text-slate-600'>{v.department}</td>
@@ -424,9 +424,9 @@ export default function GateKeeperManagerDashboard() {
                                         <td className='py-3 px-4 font-mono'>{v.entryDate} {v.entryTime}</td>
                                         <td className='py-3 px-4 font-mono'>{v.exitTime || '—'}</td>
                                         <td className='py-3 px-4 text-center'>
-                                            <span className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                                            <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold ${
                                                 v.status === 'Checked In' || v.status === 'On Campus'
-                                                    ? 'bg-blue-50 text-blue-700 border-blue-200'
+                                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
                                                     : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                             }`}>
                                                 {v.status}
@@ -450,9 +450,9 @@ export default function GateKeeperManagerDashboard() {
                         <span className='text-xs text-slate-500'>Audit Records: {auditLogs.length}</span>
                     </div>
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-left text-xs'>
+                        <table className='w-full text-left text-xs tabular-nums'>
                             <thead>
-                                <tr className='border-b border-slate-100 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                <tr className='border-b border-slate-100 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                     <th className='py-3 px-4'>Timestamp</th>
                                     <th className='py-3 px-4'>Action</th>
                                     <th className='py-3 px-4'>Entity ID</th>
@@ -464,12 +464,12 @@ export default function GateKeeperManagerDashboard() {
                             <tbody className='divide-y divide-slate-100 text-slate-700'>
                                 {auditLogs.map((log) => (
                                     <tr key={log.id} className='hover:bg-slate-50/70'>
-                                        <td className='py-3 px-4 font-mono text-[11px] text-slate-500'>{log.timestamp}</td>
+                                        <td className='py-3 px-4 font-mono text-xs text-slate-500'>{log.timestamp}</td>
                                         <td className='py-3 px-4 font-mono font-bold text-slate-900'>{log.action}</td>
-                                        <td className='py-3 px-4 font-mono text-blue-700'>{log.entityId}</td>
+                                        <td className='py-3 px-4 font-mono text-[var(--erp-indigo)]'>{log.entityId}</td>
                                         <td className='py-3 px-4 font-medium text-slate-800'>{log.actorName} ({log.actorRole})</td>
                                         <td className='py-3 px-4'>
-                                            <span className='text-slate-400'>{log.previousState}</span> → <span className='font-semibold text-slate-900'>{log.newState}</span>
+                                            <span className='text-slate-500'>{log.previousState}</span> → <span className='font-semibold text-slate-900'>{log.newState}</span>
                                         </td>
                                         <td className='py-3 px-4 text-slate-600 max-w-sm truncate' title={log.remarks}>{log.remarks}</td>
                                     </tr>

@@ -169,10 +169,10 @@ const ProCorrespondence = () => {
                     <span className='font-mono text-xs font-bold text-slate-900'>{row.referenceNumber}</span>
                     <div className='flex items-center gap-1.5 mt-1'>
                         <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold ${
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold ${
                                 row.direction === 'Inward'
-                                    ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                                    : 'bg-purple-50 text-purple-700 border border-purple-200'
+                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
+                                    : 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                             }`}
                         >
                             {row.direction === 'Inward' ? (
@@ -182,7 +182,7 @@ const ProCorrespondence = () => {
                             )}
                             {row.direction}
                         </span>
-                        <span className='text-[11px] text-slate-400 font-mono'>{row.receivedOrDispatchedDate}</span>
+                        <span className='text-xs text-slate-500 font-mono'>{row.receivedOrDispatchedDate}</span>
                     </div>
                 </div>
             ),
@@ -194,10 +194,10 @@ const ProCorrespondence = () => {
             render: (row) => (
                 <div className='max-w-md'>
                     <div className='font-semibold text-slate-900 text-xs line-clamp-1'>{row.subject}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5 flex flex-wrap items-center gap-2'>
+                    <div className='text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-2'>
                         <span className='font-medium text-slate-700'>{row.governmentDepartment}</span>
                         {row.authorityOfficer && (
-                            <span className='text-slate-400'>· Attn: {row.authorityOfficer}</span>
+                            <span className='text-slate-500'>· Attn: {row.authorityOfficer}</span>
                         )}
                     </div>
                 </div>
@@ -209,8 +209,8 @@ const ProCorrespondence = () => {
             required: true,
             render: (row) => (
                 <div className='flex items-center gap-1.5'>
-                    <Archive className='w-3.5 h-3.5 text-teal-600' />
-                    <span className='font-mono text-xs text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-100'>
+                    <Archive className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
+                    <span className='font-mono text-xs text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded border border-[#C7D2FE]'>
                         {row.fileRoomRefId || 'Not Linked'}
                     </span>
                 </div>
@@ -222,12 +222,12 @@ const ProCorrespondence = () => {
             required: true,
             render: (row) => {
                 if (!row.statutoryDeadline) {
-                    return <span className='text-xs text-slate-400 font-mono'>N/A</span>
+                    return <span className='text-xs text-slate-500 font-mono'>N/A</span>
                 }
                 const isOverdue = new Date(row.statutoryDeadline) < new Date()
                 return (
                     <div className='flex items-center gap-1.5 font-mono text-xs'>
-                        <Calendar className={`w-3.5 h-3.5 ${isOverdue ? 'text-rose-500' : 'text-slate-400'}`} />
+                        <Calendar className={`w-3.5 h-3.5 ${isOverdue ? 'text-rose-500' : 'text-slate-500'}`} />
                         <span className={isOverdue ? 'text-rose-700 font-bold' : 'text-slate-800'}>
                             {row.statutoryDeadline}
                         </span>
@@ -283,7 +283,7 @@ const ProCorrespondence = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Building2 className='w-4 h-4' />
                             Official Government Licensing
                         </div>
@@ -306,7 +306,7 @@ const ProCorrespondence = () => {
                         <button
                             type='button'
                             onClick={() => setShowRegisterModal(true)}
-                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Register Correspondence
@@ -315,8 +315,8 @@ const ProCorrespondence = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -346,13 +346,13 @@ const ProCorrespondence = () => {
 
                     {/* Search Input */}
                     <div className='relative w-full md:w-72'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search reference, subject, or officer...'
-                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500 focus:border-teal-500'
+                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] focus:border-[var(--erp-indigo)]'
                         />
                     </div>
                 </div>
@@ -363,7 +363,7 @@ const ProCorrespondence = () => {
                         <select
                             value={deptFilter}
                             onChange={(e) => setDeptFilter(e.target.value)}
-                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             {DEPARTMENTS.map((d) => (
                                 <option key={d} value={d}>
@@ -378,7 +378,7 @@ const ProCorrespondence = () => {
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             {COMPLIANCE_STATUSES.map((s) => (
                                 <option key={s} value={s}>
@@ -408,14 +408,14 @@ const ProCorrespondence = () => {
 
             {/* Register New Correspondence Modal */}
             {showRegisterModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-4 border-b border-slate-100'>
                             <h3 className='text-base font-bold text-slate-900'>Register New Government Correspondence</h3>
                             <button
                                 type='button'
                                 onClick={() => setShowRegisterModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -428,7 +428,7 @@ const ProCorrespondence = () => {
                                     <select
                                         value={form.direction}
                                         onChange={(e) => setForm({ ...form, direction: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Inward'>Inward (From Authority)</option>
                                         <option value='Outward'>Outward (Dispatched by School)</option>
@@ -442,7 +442,7 @@ const ProCorrespondence = () => {
                                         value={form.referenceNumber}
                                         onChange={(e) => setForm({ ...form, referenceNumber: e.target.value })}
                                         placeholder='e.g. CBSE/RO/CHN/2026/AFF-882'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -455,7 +455,7 @@ const ProCorrespondence = () => {
                                     value={form.subject}
                                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
                                     placeholder='Official subject line of the letter or order'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -468,7 +468,7 @@ const ProCorrespondence = () => {
                                         value={form.governmentDepartment}
                                         onChange={(e) => setForm({ ...form, governmentDepartment: e.target.value })}
                                         placeholder='e.g. Directorate of School Education'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -478,7 +478,7 @@ const ProCorrespondence = () => {
                                         value={form.authorityOfficer}
                                         onChange={(e) => setForm({ ...form, authorityOfficer: e.target.value })}
                                         placeholder='e.g. Chief Educational Officer (CEO)'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -491,7 +491,7 @@ const ProCorrespondence = () => {
                                         required
                                         value={form.receivedOrDispatchedDate}
                                         onChange={(e) => setForm({ ...form, receivedOrDispatchedDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -500,7 +500,7 @@ const ProCorrespondence = () => {
                                         type='date'
                                         value={form.statutoryDeadline}
                                         onChange={(e) => setForm({ ...form, statutoryDeadline: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -511,7 +511,7 @@ const ProCorrespondence = () => {
                                     <select
                                         value={form.complianceStatus}
                                         onChange={(e) => setForm({ ...form, complianceStatus: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Notice Received'>Notice Received</option>
                                         <option value='Under Department Review'>Under Department Review</option>
@@ -527,7 +527,7 @@ const ProCorrespondence = () => {
                                         value={form.fileRoomRefId}
                                         onChange={(e) => setForm({ ...form, fileRoomRefId: e.target.value })}
                                         placeholder='e.g. FILE-2026-006'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                                 <div>
@@ -537,7 +537,7 @@ const ProCorrespondence = () => {
                                         value={form.financeChallanRef}
                                         onChange={(e) => setForm({ ...form, financeChallanRef: e.target.value })}
                                         placeholder='e.g. CHAL-2026-041'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -549,7 +549,7 @@ const ProCorrespondence = () => {
                                     value={form.nextActionNotes}
                                     onChange={(e) => setForm({ ...form, nextActionNotes: e.target.value })}
                                     placeholder='Specify action required, assigned officer, or compliance notes...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -563,7 +563,7 @@ const ProCorrespondence = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Save Record
                                 </button>
@@ -575,11 +575,11 @@ const ProCorrespondence = () => {
 
             {/* Correspondence Detail Drawer / Modal */}
             {selectedItem && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className='text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded uppercase tracking-wider'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded uppercase tracking-wider'>
                                     {selectedItem.direction} Correspondence
                                 </span>
                                 <h3 className='text-sm font-bold text-slate-900 mt-1 font-mono'>
@@ -589,7 +589,7 @@ const ProCorrespondence = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedItem(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -597,39 +597,39 @@ const ProCorrespondence = () => {
 
                         <div className='mt-4 space-y-3 text-xs'>
                             <div>
-                                <span className='text-slate-400 block text-[11px] font-medium'>Subject</span>
+                                <span className='text-slate-500 block text-xs font-medium'>Subject</span>
                                 <span className='text-slate-900 font-bold text-sm'>{selectedItem.subject}</span>
                             </div>
 
                             <div className='grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100'>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Authority Department</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Authority Department</span>
                                     <span className='font-semibold text-slate-800'>{selectedItem.governmentDepartment}</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Officer</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Officer</span>
                                     <span className='font-medium text-slate-800'>{selectedItem.authorityOfficer || 'Not Specified'}</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Date</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Date</span>
                                     <span className='font-mono font-medium text-slate-800'>{selectedItem.receivedOrDispatchedDate}</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Statutory Deadline</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Statutory Deadline</span>
                                     <span className='font-mono font-bold text-rose-700'>{selectedItem.statutoryDeadline || 'None'}</span>
                                 </div>
                             </div>
 
                             <div className='grid grid-cols-2 gap-3'>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>File Room Custody</span>
-                                    <div className='flex items-center gap-1 font-mono text-teal-700 font-semibold mt-0.5'>
+                                    <span className='text-slate-500 block text-xs font-medium'>File Room Custody</span>
+                                    <div className='flex items-center gap-1 font-mono text-[var(--erp-indigo)] font-semibold mt-0.5'>
                                         <Archive className='w-3.5 h-3.5' />
                                         {selectedItem.fileRoomRefId || 'Unlinked'}
                                     </div>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Treasury Challan</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Treasury Challan</span>
                                     <span className='font-mono text-slate-800 font-semibold block mt-0.5'>
                                         {selectedItem.financeChallanRef || 'N/A'}
                                     </span>
@@ -637,7 +637,7 @@ const ProCorrespondence = () => {
                             </div>
 
                             <div>
-                                <span className='text-slate-400 block text-[11px] font-medium'>Status</span>
+                                <span className='text-slate-500 block text-xs font-medium'>Status</span>
                                 <div className='mt-1'>
                                     <StatusBadge status={selectedItem.complianceStatus} />
                                 </div>
@@ -645,7 +645,7 @@ const ProCorrespondence = () => {
 
                             {selectedItem.nextActionNotes && (
                                 <div className='p-3 bg-amber-50 rounded-xl border border-amber-100'>
-                                    <span className='text-amber-800 block text-[11px] font-bold'>Action Notes:</span>
+                                    <span className='text-amber-800 block text-xs font-bold'>Action Notes:</span>
                                     <p className='text-amber-900 text-xs mt-0.5'>{selectedItem.nextActionNotes}</p>
                                 </div>
                             )}

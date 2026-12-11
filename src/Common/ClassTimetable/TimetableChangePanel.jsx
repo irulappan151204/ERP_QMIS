@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { DAYS, SUBJECTS, TEACHERS, addTimetableChangeRequest, getTimetableChangeRequests } from '../../Pages/Principal/ClassTimetable/classTimetableData'
 
-const inputClass = 'text-sm border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+const inputClass = 'text-sm border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
 
 export default function TimetableChangePanel({ requestedBy, requestedByRole }) {
     const [rows, setRows] = useState(() => getTimetableChangeRequests().filter((item) => item.requestedByRole === requestedByRole))
@@ -30,10 +30,10 @@ export default function TimetableChangePanel({ requestedBy, requestedByRole }) {
     }
 
     return (
-        <section className='bg-white rounded-2xl shadow-md p-4 space-y-4'>
+        <section className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 space-y-4'>
             <div>
                 <h2 className='text-lg font-semibold'>Request a timetable change</h2>
-                <p className='text-sm text-[#667085] mt-1'>The Principal reviews this request. Director approval is not used.</p>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>The Principal reviews this request. Director approval is not used.</p>
             </div>
             <form onSubmit={submit} className='grid grid-cols-1 md:grid-cols-3 gap-3'>
                 <input className={inputClass} value={form.className} onChange={(event) => setForm({ ...form, className: event.target.value })} placeholder='Class' />
@@ -44,10 +44,10 @@ export default function TimetableChangePanel({ requestedBy, requestedByRole }) {
                 <select className={inputClass} value={form.requestedSubject} onChange={(event) => setForm({ ...form, requestedSubject: event.target.value })}>{SUBJECTS.map((item) => <option key={item}>{item}</option>)}</select>
                 <select className={inputClass} value={form.requestedTeacher} onChange={(event) => setForm({ ...form, requestedTeacher: event.target.value })}>{TEACHERS.map((item) => <option key={item}>{item}</option>)}</select>
                 <input className={`${inputClass} md:col-span-2`} value={form.reason} onChange={(event) => setForm({ ...form, reason: event.target.value })} placeholder='Reason for the change' />
-                <button type='submit' className='bg-[#515DEF] text-white text-sm rounded-md cursor-pointer'>Send to Principal</button>
+                <button type='submit' className='bg-[var(--erp-indigo)] text-white text-sm rounded-xl cursor-pointer'>Send to Principal</button>
             </form>
             {rows.length > 0 && (
-                <ul className='text-sm text-[#667085] space-y-1'>
+                <ul className='text-sm text-[var(--erp-slate)] space-y-1'>
                     {rows.map((row) => (
                         <li key={row.id}>{row.className} {row.section} · {row.day} · {row.currentSubject} → {row.requestedSubject} · {row.status}</li>
                     ))}

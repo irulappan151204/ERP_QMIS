@@ -7,12 +7,12 @@ function DayView({ currentDate, events, onSlotClick, onEventClick, onEventUpdate
     const days = useMemo(() => [currentDate], [currentDate]);
 
     const header = (
-        <div className="flex border-b border-slate-200 bg-white">
+        <div className="flex border-b border-[var(--erp-line)] bg-[var(--erp-paper)]">
             <div className="w-14 flex-none" />
-            <div className="flex-1 min-w-0 py-3 text-center">
-                <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">{format(currentDate, "EEEE")}</p>
+            <div className={`flex-1 min-w-0 py-3 text-center border-l border-[var(--erp-line)]/70 ${isToday(currentDate) ? 'bg-[var(--erp-indigo-soft)]/40' : ''}`}>
+                <p className={`text-[11px] font-semibold uppercase tracking-wider ${isToday(currentDate) ? 'text-[var(--erp-indigo)]' : 'text-[var(--erp-slate)]'}`}>{format(currentDate, "EEEE")}</p>
                 <span
-                    className={`inline-flex items-center justify-center w-10 h-10 text-xl font-semibold rounded-full mx-auto mt-0.5 ${isToday(currentDate) ? "bg-indigo-600 text-white" : "text-slate-700"
+                    className={`inline-flex items-center justify-center w-10 h-10 text-xl font-bold rounded-full mx-auto mt-1 ${isToday(currentDate) ? "bg-[var(--erp-indigo)] text-white" : "text-[var(--erp-ink)]"
                         }`}
                 >
                     {currentDate.getDate()}

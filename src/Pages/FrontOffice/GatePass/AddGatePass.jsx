@@ -62,7 +62,7 @@ const AddGatePass = () => {
                     type='button'
                     onClick={handleSave}
                     disabled={submitting}
-                    className='inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition cursor-pointer disabled:opacity-50'
+                    className='inline-flex items-center gap-2 rounded-xl bg-[var(--erp-indigo)] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer disabled:opacity-50'
                 >
                     <Send size={14} /> {submitting ? 'Submitting...' : 'Submit for Approval'}
                 </button>
@@ -86,7 +86,7 @@ const AddGatePass = () => {
                         type='button'
                         onClick={handleSave}
                         disabled={submitting}
-                        className='inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition cursor-pointer'
+                        className='inline-flex items-center gap-2 rounded-xl bg-[var(--erp-indigo)] px-5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                     >
                         <Send size={14} /> Submit Request
                     </button>

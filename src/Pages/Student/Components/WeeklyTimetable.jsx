@@ -70,11 +70,11 @@ const DEFAULT_SCHEDULE = {
 
 // Soft pastel subject color map — extend or override via props
 const DEFAULT_SUBJECT_COLORS = {
-    Mathematics: "bg-blue-50 text-blue-700",
+    Mathematics: "bg-[#EEF2FF] text-[var(--erp-indigo)]",
     English: "bg-rose-50 text-rose-700",
     Social: "bg-amber-50 text-amber-700",
     Tamil: "bg-emerald-50 text-emerald-700",
-    Science: "bg-purple-50 text-purple-700",
+    Science: "bg-[#EEF2FF] text-[var(--erp-indigo)]",
 };
 
 export default function WeeklyTimetable({
@@ -104,13 +104,13 @@ export default function WeeklyTimetable({
         subjectColors[subject] ?? "bg-gray-50 text-gray-700";
 
     return (
-        <div className="w-full bg-white rounded-2xl border border-gray-200 overflow-hidden font-sans">
+        <div className="w-full bg-white rounded-2xl border border-[var(--erp-line)] overflow-hidden font-sans">
             {showWeekNavigation && (
-                <div className="flex items-center justify-center gap-5 px-4 py-4 border-b border-gray-200">
+                <div className="flex items-center justify-center gap-5 px-4 py-4 border-b border-[var(--erp-line)]">
                     <button
                         type="button"
                         onClick={() => setCurrentWeekDate((date) => subWeeks(date, 1))}
-                        className="w-9 h-9 flex items-center justify-center rounded-full text-gray-700 hover:bg-gray-100 active:scale-90 transition-all cursor-pointer"
+                        className="w-9 h-9 flex items-center justify-center rounded-full text-gray-700 hover:bg-gray-100 active:scale-90 transition-[colors,transform] cursor-pointer"
                         aria-label="Previous week"
                     >
                         <ChevronLeft size={20} />
@@ -121,7 +121,7 @@ export default function WeeklyTimetable({
                     <button
                         type="button"
                         onClick={() => setCurrentWeekDate((date) => addWeeks(date, 1))}
-                        className="w-9 h-9 flex items-center justify-center rounded-full text-gray-700 hover:bg-gray-100 active:scale-90 transition-all cursor-pointer"
+                        className="w-9 h-9 flex items-center justify-center rounded-full text-gray-700 hover:bg-gray-100 active:scale-90 transition-[colors,transform] cursor-pointer"
                         aria-label="Next week"
                     >
                         <ChevronRight size={20} />
@@ -129,22 +129,22 @@ export default function WeeklyTimetable({
                 </div>
             )}
             <div className="overflow-x-auto">
-                <table className="w-full min-w-[700px] border-collapse">
+                <table className="w-full min-w-[700px] border-collapse tabular-nums">
                     <thead>
                         <tr>
                             {/* Empty top-left corner */}
-                            <th className="w-[140px] border-r border-b border-gray-200" />
+                            <th className="w-[140px] border-r border-b border-[var(--erp-line)]" />
                             {days.map((day, index) => {
                                 const date = dayDates[index];
                                 const today = isToday(date);
                                 return (
                                     <th
                                         key={day}
-                                        className="border-r border-b border-gray-200 py-4 px-3 text-center last:border-r-0"
+                                        className="border-r border-b border-[var(--erp-line)] py-4 px-3 text-center last:border-r-0"
                                     >
                                         <div className="flex flex-col items-center gap-1">
                                             <span
-                                                className={`text-sm font-semibold tracking-wide ${today ? "text-indigo-600" : "text-gray-700"
+                                                className={`text-sm font-semibold tracking-wide ${today ? "text-[var(--erp-indigo)]" : "text-gray-700"
                                                     }`}
                                             >
                                                 {day}
@@ -168,7 +168,7 @@ export default function WeeklyTimetable({
                         {timeSlots.map((slot, rowIdx) => (
                             <tr key={slot.label} className="group">
                                 {/* Time Column */}
-                                <td className="border-r border-b border-gray-200 px-4 py-6 text-center align-middle last:border-b-0">
+                                <td className="border-r border-b border-[var(--erp-line)] px-4 py-6 text-center align-middle last:border-b-0">
                                     <span className="text-xs font-semibold text-indigo-500 leading-relaxed whitespace-pre-line">
                                         {slot.time}
                                     </span>
@@ -186,7 +186,7 @@ export default function WeeklyTimetable({
                                     return (
                                         <td
                                             key={day}
-                                            className="border-r border-b border-gray-200 p-2 text-center align-middle last:border-r-0"
+                                            className="border-r border-b border-[var(--erp-line)] p-2 text-center align-middle last:border-r-0"
                                             onMouseEnter={() => setHoveredCell(cellKey)}
                                             onMouseLeave={() => setHoveredCell(null)}
                                         >
@@ -195,7 +195,7 @@ export default function WeeklyTimetable({
                                                     subject={subject}
                                                     date={cellDate}
                                                     teacher={teacher}
-                                                    className={`transition-all duration-200 ${getSubjectStyle(subject)} ${isHovered ? "shadow-sm scale-[1.03]" : ""}`}
+                                                    className={`transition-[colors,transform] duration-200 ${getSubjectStyle(subject)} ${isHovered ? "shadow-sm scale-[1.03]" : ""}`}
                                                 />
                                             ) : (
                                                 <span className="text-gray-300 text-xs">—</span>

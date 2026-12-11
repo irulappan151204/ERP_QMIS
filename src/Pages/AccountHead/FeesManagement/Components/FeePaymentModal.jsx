@@ -111,7 +111,7 @@ const FeePaymentModal = ({
                             id='whatsapp-receipt'
                             checked={Boolean(details.sendWhatsAppReceipt)}
                             onChange={(e) => setDetails({ ...details, sendWhatsAppReceipt: e.target.checked })}
-                            className='h-4 w-4 rounded border-gray-300 text-green-600 focus:ring-green-500 cursor-pointer'
+                            className='h-4 w-4 rounded border-[var(--erp-line)] text-green-600 focus:ring-green-500 cursor-pointer'
                         />
                         <label htmlFor='whatsapp-receipt' className='text-sm font-medium text-green-900 cursor-pointer flex-1'>
                             Dispatch digital fee receipt via WhatsApp to parent ({details.whatsappMobile})

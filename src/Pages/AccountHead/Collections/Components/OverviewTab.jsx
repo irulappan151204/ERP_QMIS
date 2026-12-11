@@ -55,7 +55,7 @@ const OverviewTab = ({ onNavigate }) => {
                 <Panel
                     title='Where money is coming from'
                     action={(
-                        <button type='button' onClick={() => onNavigate('money-in')} className='text-sm font-medium text-[#515DEF] hover:opacity-80 cursor-pointer'>
+                        <button type='button' onClick={() => onNavigate('money-in')} className='text-sm font-medium text-[var(--erp-indigo)] hover:opacity-80 cursor-pointer'>
                             View sources
                         </button>
                     )}
@@ -66,7 +66,7 @@ const OverviewTab = ({ onNavigate }) => {
                 <Panel
                     title='Where money is going'
                     action={(
-                        <button type='button' onClick={() => onNavigate('money-out')} className='text-sm font-medium text-[#515DEF] hover:opacity-80 cursor-pointer'>
+                        <button type='button' onClick={() => onNavigate('money-out')} className='text-sm font-medium text-[var(--erp-indigo)] hover:opacity-80 cursor-pointer'>
                             View expenses
                         </button>
                     )}
@@ -78,7 +78,7 @@ const OverviewTab = ({ onNavigate }) => {
             <Panel
                 title='Inflow vs outflow — last 6 months'
                 action={(
-                    <button type='button' onClick={() => onNavigate('cash-flow-trends')} className='text-sm font-medium text-[#515DEF] hover:opacity-80 cursor-pointer'>
+                    <button type='button' onClick={() => onNavigate('cash-flow-trends')} className='text-sm font-medium text-[var(--erp-indigo)] hover:opacity-80 cursor-pointer'>
                         Full report
                     </button>
                 )}

@@ -132,14 +132,14 @@ const UserNotifications = () => {
                 aria-expanded={open}
                 className={`relative inline-flex size-8 items-center justify-center rounded-lg transition-colors cursor-pointer ${
                     open
-                        ? 'bg-blue-50 text-blue-600'
+                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                         : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
                 }`}
                 title='Notifications'
             >
                 <Bell size={18} />
                 {unreadCount > 0 && (
-                    <span className='absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-bold text-white shadow-xs'>
+                    <span className='absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--erp-indigo)] px-1 text-xs font-bold text-white shadow-xs'>
                         {unreadCount > 9 ? '9+' : unreadCount}
                     </span>
                 )}
@@ -151,12 +151,12 @@ const UserNotifications = () => {
                     {/* Header */}
                     <div className='flex items-center justify-between border-b border-slate-100 p-4 bg-slate-50/80'>
                         <div className='flex items-center gap-2.5'>
-                            <div className='flex size-8 items-center justify-center rounded-xl bg-blue-100 text-blue-700'>
+                            <div className='flex size-8 items-center justify-center rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)]'>
                                 <Bell size={16} />
                             </div>
                             <div>
                                 <h3 className='font-bold text-slate-900 text-sm'>Notifications</h3>
-                                <p className='text-[11px] text-slate-500'>
+                                <p className='text-xs text-slate-500'>
                                     {unreadCount} unread update{unreadCount === 1 ? '' : 's'}
                                 </p>
                             </div>
@@ -166,7 +166,7 @@ const UserNotifications = () => {
                             <button
                                 type='button'
                                 onClick={markAllAsRead}
-                                className='inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-blue-600 hover:bg-blue-50 transition-colors shadow-2xs cursor-pointer'
+                                className='inline-flex items-center gap-1.5 rounded-xl border border-[#C7D2FE] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition-colors shadow-2xs cursor-pointer'
                             >
                                 <CheckCheck size={14} /> Mark All as Read
                             </button>
@@ -193,7 +193,7 @@ const UserNotifications = () => {
                                     onClick={() => setActiveFilter('unread')}
                                     className={`px-3 py-1 rounded-lg font-semibold text-xs transition-colors cursor-pointer ${
                                         activeFilter === 'unread'
-                                            ? 'bg-white text-blue-700 shadow-2xs'
+                                            ? 'bg-white text-[var(--erp-indigo)] shadow-2xs'
                                             : 'text-slate-500 hover:text-slate-800'
                                     }`}
                                 >
@@ -202,13 +202,13 @@ const UserNotifications = () => {
                             </div>
 
                             <div className='relative flex-1 max-w-[180px]'>
-                                <Search size={13} className='absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400' />
+                                <Search size={13} className='absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500' />
                                 <input
                                     type='text'
                                     placeholder='Search...'
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className='w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-7 pr-2 py-1 text-[11px] text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-7 pr-2 py-1 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                         </div>
@@ -217,12 +217,12 @@ const UserNotifications = () => {
                     {/* Notifications Scroll List */}
                     <div className='overflow-y-auto divide-y divide-slate-100 max-h-[420px]'>
                         {filteredNotifications.length === 0 ? (
-                            <div className='p-8 text-center text-slate-400 space-y-2'>
-                                <div className='mx-auto flex size-10 items-center justify-center rounded-full bg-slate-100 text-slate-400'>
+                            <div className='p-8 text-center text-slate-500 space-y-2'>
+                                <div className='mx-auto flex size-10 items-center justify-center rounded-full bg-slate-100 text-slate-500'>
                                     <Bell size={18} />
                                 </div>
                                 <p className='text-xs font-semibold text-slate-600'>No notifications found</p>
-                                <p className='text-[11px] text-slate-400'>
+                                <p className='text-xs text-slate-500'>
                                     {activeFilter === 'unread'
                                         ? "You're all caught up! No unread notifications."
                                         : 'No notifications match your search query.'}
@@ -238,7 +238,7 @@ const UserNotifications = () => {
                                         key={item.id}
                                         className={`p-3.5 transition-colors relative group ${
                                             !item.isRead
-                                                ? 'bg-blue-50/30 hover:bg-blue-50/60'
+                                                ? 'bg-[#EEF2FF]/30 hover:bg-[#EEF2FF]/60'
                                                 : 'bg-white hover:bg-slate-50/70'
                                         }`}
                                     >
@@ -247,7 +247,7 @@ const UserNotifications = () => {
                                             <div
                                                 className={`size-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
                                                     !item.isRead
-                                                        ? 'bg-blue-100 text-blue-700 ring-2 ring-blue-200/50'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] ring-2 ring-[#C7D2FE]/50'
                                                         : 'bg-slate-100 text-slate-500'
                                                 }`}
                                             >
@@ -258,16 +258,16 @@ const UserNotifications = () => {
                                             <div className='flex-1 min-w-0 space-y-1'>
                                                 <div className='flex items-center justify-between gap-2'>
                                                     <div className='flex items-center gap-1.5 flex-wrap'>
-                                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeStyle}`}>
+                                                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${badgeStyle}`}>
                                                             {item.type}
                                                         </span>
                                                         {item.meta && (
-                                                            <span className='text-[10px] text-slate-400 font-medium'>
+                                                            <span className='text-xs text-slate-500 font-medium'>
                                                                 · {item.meta}
                                                             </span>
                                                         )}
                                                     </div>
-                                                    <span className='text-[10px] text-slate-400 font-medium whitespace-nowrap'>
+                                                    <span className='text-xs text-slate-500 font-medium whitespace-nowrap'>
                                                         {item.notificationDate || item.relatedDate}
                                                     </span>
                                                 </div>
@@ -276,18 +276,18 @@ const UserNotifications = () => {
                                                     {item.title}
                                                 </h4>
 
-                                                <p className='text-[11px] text-slate-600 leading-relaxed'>
+                                                <p className='text-xs text-slate-600 leading-relaxed'>
                                                     {item.message}
                                                 </p>
 
-                                                <div className='flex items-center justify-between pt-1 text-[10px] text-slate-400'>
+                                                <div className='flex items-center justify-between pt-1 text-xs text-slate-500'>
                                                     <span>By: {item.postedBy || 'Administration'}</span>
 
                                                     {!item.isRead && (
                                                         <button
                                                             type='button'
                                                             onClick={() => markAsRead(item.id)}
-                                                            className='inline-flex items-center gap-1 font-bold text-blue-600 hover:text-blue-800 transition-colors cursor-pointer bg-blue-100/60 hover:bg-blue-100 px-2 py-0.5 rounded-lg'
+                                                            className='inline-flex items-center gap-1 font-bold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] transition-colors cursor-pointer bg-[#EEF2FF]/60 hover:bg-[#EEF2FF] px-2 py-0.5 rounded-lg'
                                                         >
                                                             <Check size={12} /> Mark as Read
                                                         </button>
@@ -302,7 +302,7 @@ const UserNotifications = () => {
                     </div>
 
                     {/* Footer */}
-                    <div className='p-2.5 border-t border-slate-100 bg-slate-50/50 text-center text-[11px] text-slate-500'>
+                    <div className='p-2.5 border-t border-slate-100 bg-slate-50/50 text-center text-xs text-slate-500'>
                         Institution Broadcasts & Operational Alerts
                     </div>
                 </div>

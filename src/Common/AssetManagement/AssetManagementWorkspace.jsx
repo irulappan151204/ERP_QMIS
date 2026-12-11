@@ -275,15 +275,15 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
     return (
         <div className="space-y-6 pb-12">
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-100 p-6 rounded-2xl shadow-xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[var(--erp-paper)] border border-[var(--erp-line)] p-6 rounded-2xl shadow-2xs">
                 <div>
-                    <div className="flex items-center gap-2">
-                        <span className="p-2 bg-sky-600 text-white rounded-xl shadow-xs">
+                    <div className="flex items-center gap-3">
+                        <span className="p-2.5 bg-[var(--erp-indigo-soft)] text-[var(--erp-indigo)] border border-[#C7D2FE] rounded-xl">
                             <Package className="w-6 h-6" />
                         </span>
                         <div>
-                            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Capital & Fixed Asset Management</h1>
-                            <p className="text-xs text-slate-600 mt-0.5">
+                            <h1 className="text-2xl font-bold text-[var(--erp-ink)] tracking-tight">Capital & Fixed Asset Management</h1>
+                            <p className="text-xs text-[var(--erp-slate)] mt-0.5">
                                 Institutional Asset Register, QR Code Identifiers, Custodian & Room Tracking, Depreciation & Decommissioning
                             </p>
                         </div>
@@ -294,7 +294,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                     <button
                         type="button"
                         onClick={() => setShowRegisterModal(true)}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold rounded-xl shadow-xs transition"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-sm font-semibold rounded-xl transition cursor-pointer"
                     >
                         <Plus className="w-4 h-4" /> Register New Asset
                     </button>
@@ -380,7 +380,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                             onClick={() => setActiveTab(tab.id)}
                             className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-xl transition-colors whitespace-nowrap ${
                                 isCurrent
-                                    ? 'bg-white border-t-2 border-l border-r border-sky-600 text-sky-800 shadow-xs'
+                                    ? 'bg-white border-t-2 border-l border-r border-[var(--erp-indigo)] text-[var(--erp-indigo)] shadow-xs'
                                     : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
                             }`}
                         >
@@ -393,13 +393,13 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
             {/* Filter Bar */}
             <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200">
                 <div className="relative w-full md:w-80">
-                    <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                    <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
                     <input
                         type="text"
                         placeholder="Search asset tag, name, serial, room, custodian..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]"
                     />
                 </div>
                 <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
@@ -428,7 +428,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                             ))}
                         </select>
                     </label>
-                    <span className="text-xs text-slate-400">|</span>
+                    <span className="text-xs text-slate-500">|</span>
                     <span className="text-xs font-semibold text-slate-500">
                         <strong>{filteredAssets.length}</strong> records
                     </span>
@@ -439,7 +439,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
             {activeTab === 'register' && (
                 <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs border-collapse">
+                        <table className="w-full text-left text-xs border-collapse tabular-nums">
                             <thead>
                                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
                                     <th className="py-3.5 px-4">Asset Tag</th>
@@ -458,19 +458,19 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                                     const depValue = calculateDepreciatedValue(asset)
                                     return (
                                         <tr key={asset.assetId} className="hover:bg-slate-50/80 transition">
-                                            <td className="py-3.5 px-4 font-mono font-bold text-sky-800">{asset.assetId}</td>
+                                            <td className="py-3.5 px-4 font-mono font-bold text-[var(--erp-indigo)]">{asset.assetId}</td>
                                             <td className="py-3.5 px-4">
                                                 <p className="font-semibold text-slate-900">{asset.assetName}</p>
-                                                <p className="text-[11px] text-slate-400 font-mono">SN: {asset.serialNumber}</p>
+                                                <p className="text-xs text-slate-500 font-mono">SN: {asset.serialNumber}</p>
                                             </td>
                                             <td className="py-3.5 px-4 text-slate-600">{asset.category}</td>
                                             <td className="py-3.5 px-4 text-slate-700 font-medium">
                                                 <p>{asset.room}</p>
-                                                <p className="text-[11px] text-slate-400">{asset.building}</p>
+                                                <p className="text-xs text-slate-500">{asset.building}</p>
                                             </td>
                                             <td className="py-3.5 px-4">
                                                 <p className="font-semibold text-slate-800">{asset.custodian}</p>
-                                                <p className="text-[11px] text-slate-500">{asset.department}</p>
+                                                <p className="text-xs text-slate-500">{asset.department}</p>
                                             </td>
                                             <td className="py-3.5 px-4 font-semibold text-slate-800">
                                                 ₹{Number(asset.purchaseCost).toLocaleString('en-IN')}
@@ -479,7 +479,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                                                 ₹{depValue.toLocaleString('en-IN')}
                                             </td>
                                             <td className="py-3.5 px-4">
-                                                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold ${
+                                                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold ${
                                                     asset.status === 'Operational'
                                                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                         : asset.status === 'Under Maintenance'
@@ -495,7 +495,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                                                 <button
                                                     type="button"
                                                     onClick={() => { setSelectedAsset(asset); setShowPassportModal(true) }}
-                                                    className="px-2.5 py-1 text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-md transition"
+                                                    className="px-2.5 py-1 text-xs font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] hover:bg-[#EEF2FF] rounded-md transition"
                                                 >
                                                     Passport
                                                 </button>
@@ -542,23 +542,23 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                     {filteredAssets.map((asset) => (
                         <div key={asset.assetId} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col items-center text-center space-y-3">
                             {/* SVG QR Code Simulation */}
-                            <div className="p-3 bg-slate-50 border-2 border-dashed border-sky-200 rounded-xl">
+                            <div className="p-3 bg-slate-50 border-2 border-dashed border-[#C7D2FE] rounded-xl">
                                 <QrCode className="w-24 h-24 text-slate-800" />
                             </div>
                             <div>
-                                <span className="font-mono text-xs font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                                <span className="font-mono text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded border border-[#C7D2FE]">
                                     {asset.assetId}
                                 </span>
                                 <h4 className="text-xs font-bold text-slate-900 mt-2 line-clamp-1">{asset.assetName}</h4>
-                                <p className="text-[11px] text-slate-500 mt-0.5">{asset.room}</p>
-                                <p className="text-[11px] text-slate-400 font-mono mt-0.5">SN: {asset.serialNumber}</p>
+                                <p className="text-xs text-slate-500 mt-0.5">{asset.room}</p>
+                                <p className="text-xs text-slate-500 font-mono mt-0.5">SN: {asset.serialNumber}</p>
                             </div>
                             <div className="pt-2 border-t border-slate-100 w-full flex items-center justify-between">
-                                <span className="text-[11px] font-semibold text-slate-600">{asset.custodian}</span>
+                                <span className="text-xs font-semibold text-slate-600">{asset.custodian}</span>
                                 <button
                                     type="button"
                                     onClick={() => { setSelectedAsset(asset); setShowPassportModal(true) }}
-                                    className="text-xs font-bold text-sky-600 hover:text-sky-800 flex items-center gap-1"
+                                    className="text-xs font-bold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] flex items-center gap-1"
                                 >
                                     Label Details
                                 </button>
@@ -577,7 +577,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                             <div key={asset.assetId} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2">
-                                        <span className="font-mono text-xs font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded">{asset.assetId}</span>
+                                        <span className="font-mono text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded">{asset.assetId}</span>
                                         <span className="text-xs font-bold text-slate-900">{asset.assetName}</span>
                                     </div>
                                     <span className="text-xs text-slate-500 font-mono">Current Custodian: <strong>{asset.custodian}</strong></span>
@@ -587,12 +587,12 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                                         <div key={idx} className="bg-white p-3 rounded-lg border border-slate-200 text-xs flex flex-col md:flex-row md:items-center justify-between gap-2">
                                             <div>
                                                 <span className="font-bold text-slate-700">{tr.fromCustodian}</span>
-                                                <span className="text-slate-400 mx-2">➔</span>
+                                                <span className="text-slate-500 mx-2">to</span>
                                                 <span className="font-bold text-emerald-800">{tr.toCustodian}</span>
-                                                <p className="text-[11px] text-slate-500 mt-0.5">Location: {tr.fromLocation} ➔ {tr.toLocation}</p>
-                                                {tr.remarks && <p className="text-[11px] text-slate-600 italic mt-0.5">"{tr.remarks}"</p>}
+                                                <p className="text-xs text-slate-500 mt-0.5">Location: {tr.fromLocation} to {tr.toLocation}</p>
+                                                {tr.remarks && <p className="text-xs text-slate-600 italic mt-0.5">"{tr.remarks}"</p>}
                                             </div>
-                                            <div className="text-right text-[11px] text-slate-400">
+                                            <div className="text-right text-xs text-slate-500">
                                                 <p className="font-mono">{tr.date}</p>
                                                 <p>Auth by: {tr.authorizedBy}</p>
                                             </div>
@@ -614,10 +614,10 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                             <div key={asset.assetId} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2">
-                                        <span className="font-mono text-xs font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded">{asset.assetId}</span>
+                                        <span className="font-mono text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded">{asset.assetId}</span>
                                         <span className="text-xs font-bold text-slate-900">{asset.assetName}</span>
                                     </div>
-                                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded ${
+                                    <span className={`text-xs font-bold px-2.5 py-0.5 rounded ${
                                         asset.status === 'Operational' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
                                     }`}>
                                         {asset.status}
@@ -631,10 +631,10 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                                                     <span className="font-mono font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded">{log.workOrderRef}</span>
                                                     <span className="font-bold text-slate-800">{log.issueReported}</span>
                                                 </div>
-                                                <p className="text-[11px] text-slate-500 mt-1">Technician: <strong>{log.technician}</strong></p>
-                                                {log.resolutionNotes && <p className="text-[11px] text-emerald-700 mt-0.5">Resolved: {log.resolutionNotes}</p>}
+                                                <p className="text-xs text-slate-500 mt-1">Technician: <strong>{log.technician}</strong></p>
+                                                {log.resolutionNotes && <p className="text-xs text-emerald-700 mt-0.5">Resolved: {log.resolutionNotes}</p>}
                                             </div>
-                                            <div className="text-right text-[11px] text-slate-400">
+                                            <div className="text-right text-xs text-slate-500">
                                                 <p className="font-mono">Logged: {log.date}</p>
                                                 {log.cost > 0 && <p className="font-bold text-slate-700">Cost: ₹{log.cost}</p>}
                                             </div>
@@ -649,7 +649,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
 
             {/* MODAL 1: Register New Capital Asset */}
             {showRegisterModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
                         <h3 className="text-lg font-bold text-slate-900">Register New Capital Asset</h3>
                         <form onSubmit={handleRegister} className="space-y-4">
@@ -775,7 +775,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-lg shadow-xs"
+                                    className="px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-xs"
                                 >
                                     Register Asset
                                 </button>
@@ -787,7 +787,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
 
             {/* MODAL 2: Transfer Custody Modal */}
             {showTransferModal && selectedAsset && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-slate-900">Transfer Custody: {selectedAsset.assetId}</h3>
                         <p className="text-xs text-slate-500">
@@ -845,7 +845,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-lg shadow-xs"
+                                    className="px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-xs"
                                 >
                                     Confirm Custody Transfer
                                 </button>
@@ -857,7 +857,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
 
             {/* MODAL 3: Dispatch Asset to Maintenance */}
             {showDispatchModal && selectedAsset && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-amber-900">Dispatch to Maintenance: {selectedAsset.assetId}</h3>
                         <form onSubmit={handleDispatch} className="space-y-4">
@@ -913,7 +913,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
 
             {/* MODAL 4: Resolve Asset Maintenance */}
             {showResolveModal && selectedAsset && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-emerald-900">Restore Asset to Operational: {selectedAsset.assetId}</h3>
                         <form onSubmit={handleResolve} className="space-y-4">
@@ -959,7 +959,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
 
             {/* MODAL 5: Asset Digital Passport */}
             {showPassportModal && selectedAsset && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-xl w-full p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
                         <div className="border-b-2 border-sky-800 pb-4 flex justify-between items-start">
                             <div>
@@ -967,7 +967,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                                 <p className="text-xs text-slate-500">Asset Verification & Lifecycle Management</p>
                             </div>
                             <div className="text-right">
-                                <span className="bg-sky-700 text-white text-xs font-mono font-bold px-3 py-1 rounded">
+                                <span className="bg-[var(--erp-indigo)] text-white text-xs font-mono font-bold px-3 py-1 rounded">
                                     {selectedAsset.assetId}
                                 </span>
                                 <p className="text-xs text-slate-500 mt-1 font-mono">SN: {selectedAsset.serialNumber}</p>
@@ -990,16 +990,16 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                         {/* Financial & Valuation Breakdown */}
                         <div className="grid grid-cols-3 gap-3 text-center text-xs">
                             <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                <p className="text-slate-500 text-[10px] uppercase font-bold">Original Cost</p>
+                                <p className="text-slate-500 text-xs uppercase font-bold">Original Cost</p>
                                 <p className="text-sm font-bold text-slate-900 mt-1">₹{Number(selectedAsset.purchaseCost).toLocaleString('en-IN')}</p>
                             </div>
                             <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-200">
-                                <p className="text-emerald-700 text-[10px] uppercase font-bold">Depreciated Book Value</p>
+                                <p className="text-emerald-700 text-xs uppercase font-bold">Depreciated Book Value</p>
                                 <p className="text-sm font-bold text-emerald-800 mt-1">₹{calculateDepreciatedValue(selectedAsset).toLocaleString('en-IN')}</p>
                             </div>
-                            <div className="bg-sky-50 p-3 rounded-xl border border-sky-200">
-                                <p className="text-sky-700 text-[10px] uppercase font-bold">Warranty Status</p>
-                                <p className="text-xs font-bold text-sky-800 mt-1">{selectedAsset.warrantyExpiry || 'No OEM'}</p>
+                            <div className="bg-[#EEF2FF] p-3 rounded-xl border border-[#C7D2FE]">
+                                <p className="text-[var(--erp-indigo)] text-xs uppercase font-bold">Warranty Status</p>
+                                <p className="text-xs font-bold text-[var(--erp-indigo)] mt-1">{selectedAsset.warrantyExpiry || 'No OEM'}</p>
                             </div>
                         </div>
 
@@ -1014,7 +1014,7 @@ export default function AssetManagementWorkspace({ roleOverride = null }) {
                             <button
                                 type="button"
                                 onClick={() => { window.print(); setShowPassportModal(false) }}
-                                className="px-4 py-2 text-xs font-bold text-white bg-sky-700 hover:bg-sky-800 rounded-lg shadow-xs flex items-center gap-1.5"
+                                className="px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-xs flex items-center gap-1.5"
                             >
                                 <Printer className="w-3.5 h-3.5" /> Print QR Label
                             </button>

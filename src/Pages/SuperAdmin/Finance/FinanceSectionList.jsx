@@ -13,9 +13,9 @@ const FinanceSectionList = ({ sectionKey }) => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h1 className='text-2xl font-semibold text-black'>{meta.label}</h1>
-                <p className='text-sm text-[#667085] mt-2'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{meta.label}</h1>
+                <p className='text-sm text-[var(--erp-slate)] mt-2'>
                     Read-only financial oversight aggregated from Account Head finance modules.
                 </p>
             </div>
@@ -23,9 +23,9 @@ const FinanceSectionList = ({ sectionKey }) => {
             {summary.length > 0 && (
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
                     {summary.map((item) => (
-                        <div key={item.label} className='bg-white rounded-2xl shadow-md p-4'>
-                            <p className='text-sm font-medium text-[#808080]'>{item.label}</p>
-                            <p className='text-2xl font-semibold text-[#515DEF] mt-2'>{item.value}</p>
+                        <div key={item.label} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                            <p className='text-sm font-medium text-slate-600'>{item.label}</p>
+                            <p className='text-2xl font-semibold text-[var(--erp-indigo)] mt-2'>{item.value}</p>
                         </div>
                     ))}
                 </div>

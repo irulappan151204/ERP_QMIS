@@ -22,29 +22,29 @@ const CashFlowTrendsTab = () => (
             </Panel>
 
             <Panel title='Seasonal collection pattern'>
-                <p className='text-sm text-[#667085] leading-relaxed'>
+                <p className='text-sm text-[var(--erp-slate)] leading-relaxed'>
                     Collections peak in
                     {' '}
-                    <span className='font-semibold text-[#1E1E1E]'>April–May</span>
+                    <span className='font-semibold text-[var(--erp-ink)]'>April–May</span>
                     {' '}
                     (Term 1 due dates) and
                     {' '}
-                    <span className='font-semibold text-[#1E1E1E]'>November</span>
+                    <span className='font-semibold text-[var(--erp-ink)]'>November</span>
                     {' '}
                     (Term 2). Expect a dip in collection rate during
                     {' '}
-                    <span className='font-semibold text-[#1E1E1E]'>June–July</span>
+                    <span className='font-semibold text-[var(--erp-ink)]'>June–July</span>
                     {' '}
                     as new-admission processing overlaps with due reminders.
                 </p>
-                <div className='mt-6 pt-4 border-t border-[#F2F4F7] space-y-3'>
+                <div className='mt-6 pt-4 border-t border-[var(--erp-line)] space-y-3'>
                     <div className='flex items-center justify-between text-sm'>
-                        <span className='text-[#667085]'>Peak month (collections)</span>
-                        <span className='font-semibold text-[#1E1E1E]'>April · ₹48.2L</span>
+                        <span className='text-[var(--erp-slate)]'>Peak month (collections)</span>
+                        <span className='font-semibold text-[var(--erp-ink)]'>April · ₹48.2L</span>
                     </div>
                     <div className='flex items-center justify-between text-sm'>
-                        <span className='text-[#667085]'>Lowest month (collections)</span>
-                        <span className='font-semibold text-[#1E1E1E]'>July · ₹19.6L</span>
+                        <span className='text-[var(--erp-slate)]'>Lowest month (collections)</span>
+                        <span className='font-semibold text-[var(--erp-ink)]'>July · ₹19.6L</span>
                     </div>
                 </div>
             </Panel>

@@ -111,7 +111,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                     <button
                         onClick={handleTriggerSync}
                         disabled={isSyncing}
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white rounded-lg text-sm font-semibold shadow-sm transition-colors"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] disabled:opacity-60 text-white rounded-lg text-sm font-semibold shadow-sm transition-colors"
                     >
                         <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
                         {isSyncing ? 'Synchronizing Devices...' : 'Sync Devices Now'}
@@ -137,7 +137,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                 {devices.map((d) => (
                     <div key={d.deviceId} className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
                         <div className="flex items-center justify-between">
-                            <span className="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                            <span className="text-xs font-mono font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded">
                                 {d.deviceId}
                             </span>
                             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -178,7 +178,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                         onClick={() => setActiveSubTab('devices')}
                         className={`py-3 text-sm font-semibold border-b-2 transition-colors ${
                             activeSubTab === 'devices'
-                                ? 'border-blue-600 text-blue-600'
+                                ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                 : 'border-transparent text-slate-500 hover:text-slate-700'
                         }`}
                     >
@@ -188,7 +188,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                         onClick={() => setActiveSubTab('mappings')}
                         className={`py-3 text-sm font-semibold border-b-2 transition-colors ${
                             activeSubTab === 'mappings'
-                                ? 'border-blue-600 text-blue-600'
+                                ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                 : 'border-transparent text-slate-500 hover:text-slate-700'
                         }`}
                     >
@@ -198,7 +198,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                         onClick={() => setActiveSubTab('raw-punches')}
                         className={`py-3 text-sm font-semibold border-b-2 transition-colors ${
                             activeSubTab === 'raw-punches'
-                                ? 'border-blue-600 text-blue-600'
+                                ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                 : 'border-transparent text-slate-500 hover:text-slate-700'
                         }`}
                     >
@@ -225,7 +225,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                 <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
                     <h3 className="text-base font-bold text-slate-800">Connected Device Configurations</h3>
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm text-slate-600">
+                        <table className="w-full text-left text-sm text-slate-600 tabular-nums">
                             <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 font-bold">
                                 <tr>
                                     <th className="px-4 py-3">Device ID</th>
@@ -249,7 +249,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                                         <td className="px-4 py-3 text-xs">
                                             <div className="flex flex-wrap gap-1">
                                                 {d.supportedModes?.map((m) => (
-                                                    <span key={m} className="px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded text-[10px]">
+                                                    <span key={m} className="px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">
                                                         {m}
                                                     </span>
                                                 ))}
@@ -268,19 +268,19 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                 <div className="space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="relative w-full sm:w-80">
-                            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 placeholder="Search by Device User ID or Name..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]"
                             />
                         </div>
                     </div>
 
                     <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto shadow-sm">
-                        <table className="w-full text-left text-sm text-slate-600">
+                        <table className="w-full text-left text-sm text-slate-600 tabular-nums">
                             <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 font-bold">
                                 <tr>
                                     <th className="px-4 py-3">Device User ID</th>
@@ -296,7 +296,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                             <tbody className="divide-y divide-slate-100">
                                 {filteredMappings.map((m) => (
                                     <tr key={m.mappingId} className="hover:bg-slate-50/70">
-                                        <td className="px-4 py-3 font-mono font-bold text-blue-600">{m.deviceUserId}</td>
+                                        <td className="px-4 py-3 font-mono font-bold text-[var(--erp-indigo)]">{m.deviceUserId}</td>
                                         <td className="px-4 py-3 font-mono text-xs text-slate-700">{m.employeeId}</td>
                                         <td className="px-4 py-3 font-semibold text-slate-900">{m.employeeName}</td>
                                         <td className="px-4 py-3 text-xs">{m.department}</td>
@@ -311,7 +311,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                                                 {m.status}
                                             </span>
                                         </td>
-                                        <td className="px-4 py-3 text-right text-xs text-slate-400">{m.enrolledDate}</td>
+                                        <td className="px-4 py-3 text-right text-xs text-slate-500">{m.enrolledDate}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -325,13 +325,13 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                 <div className="space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="relative w-full sm:w-80">
-                            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 placeholder="Filter raw punch logs..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]"
                             />
                         </div>
                         <span className="text-xs text-slate-500">
@@ -340,7 +340,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                     </div>
 
                     <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto shadow-sm">
-                        <table className="w-full text-left text-sm text-slate-600">
+                        <table className="w-full text-left text-sm text-slate-600 tabular-nums">
                             <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 font-bold">
                                 <tr>
                                     <th className="px-4 py-3">Punch ID</th>
@@ -357,10 +357,10 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                                 {filteredRawPunches.map((p) => (
                                     <tr key={p.punchId} className="hover:bg-slate-50/70 font-mono text-xs">
                                         <td className="px-4 py-3 font-semibold text-slate-800">{p.punchId}</td>
-                                        <td className="px-4 py-3 text-blue-600 font-bold">{p.deviceId}</td>
+                                        <td className="px-4 py-3 text-[var(--erp-indigo)] font-bold">{p.deviceId}</td>
                                         <td className="px-4 py-3 text-slate-900 font-bold">{p.deviceUserId}</td>
                                         <td className="px-4 py-3 text-slate-700">{p.punchTime}</td>
-                                        <td className="px-4 py-3 text-slate-400">{p.timestamp}</td>
+                                        <td className="px-4 py-3 text-slate-500">{p.timestamp}</td>
                                         <td className="px-4 py-3 text-slate-600 font-sans">{p.verificationMode}</td>
                                         <td className="px-4 py-3 font-sans">
                                             <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700">
@@ -404,7 +404,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                     </div>
 
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm text-slate-600">
+                        <table className="w-full text-left text-sm text-slate-600 tabular-nums">
                             <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 font-bold">
                                 <tr>
                                     <th className="px-4 py-3">Punch ID</th>
@@ -442,7 +442,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                         <div className="p-4 bg-slate-50 border border-slate-300 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-4">
                             <div>
                                 <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                                    Linking Device User ID: <span className="text-blue-600 font-mono">{selectedUnmappedUserId}</span>
+                                    Linking Device User ID: <span className="text-[var(--erp-indigo)] font-mono">{selectedUnmappedUserId}</span>
                                 </span>
                                 <div className="mt-1">
                                     <select
@@ -467,7 +467,7 @@ export default function EsslDeviceConfigSection({ currentUserRole = 'admin' }) {
                                 </button>
                                 <button
                                     onClick={handleResolveUnmapped}
-                                    className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"
+                                    className="px-4 py-1.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded text-xs font-semibold"
                                 >
                                     Confirm Link
                                 </button>

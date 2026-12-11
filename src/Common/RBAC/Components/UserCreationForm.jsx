@@ -14,20 +14,20 @@ import {
 } from '../createdUsersData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 w-full focus:outline-none focus:border-[#515DEF]'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-xl px-3 py-3 w-full focus:outline-none focus:border-[var(--erp-indigo)]'
 
 const BLOOD_GROUP_OPTIONS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
 
 const FormSection = ({ title, children }) => (
     <div className='mt-8 first:mt-0'>
-        <h3 className='text-lg font-semibold text-black mb-4 pb-2 border-b border-[#EDEEF5]'>{title}</h3>
+        <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4 pb-2 border-b border-[var(--erp-canvas)]'>{title}</h3>
         {children}
     </div>
 )
 
 const Field = ({ label, htmlFor, children }) => (
     <div className='flex flex-col gap-y-2'>
-        <label htmlFor={htmlFor} className='text-base font-medium text-[#1E1E1E]'>
+        <label htmlFor={htmlFor} className='text-sm font-medium text-[var(--erp-ink)]'>
             {label}
         </label>
         {children}
@@ -49,7 +49,7 @@ const UserCreationForm = ({ form, onChange, fixedRole, fixedRoleLabel }) => {
                                 type='text'
                                 value={roleLabel}
                                 readOnly
-                                className={`${inputClass} bg-[#FAFBFF] text-[#515DEF] font-semibold cursor-not-allowed`}
+                                className={`${inputClass} bg-[var(--erp-canvas)] text-[var(--erp-indigo)] font-semibold cursor-not-allowed`}
                             />
                         ) : (
                             <select
@@ -234,11 +234,11 @@ const UserCreationForm = ({ form, onChange, fixedRole, fixedRoleLabel }) => {
                                 onChange={(date) => updateField('dateOfBirth', date)}
                                 dateFormat='dd/MM/yyyy'
                                 isClearable
-                                className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none focus:border-[#515DEF]'
+                                className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-xl px-3 py-3 pr-10 focus:outline-none focus:border-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </Field>
@@ -353,11 +353,11 @@ const UserCreationForm = ({ form, onChange, fixedRole, fixedRoleLabel }) => {
                                 onChange={(date) => updateField('joiningDate', date)}
                                 dateFormat='dd/MM/yyyy'
                                 isClearable
-                                className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none focus:border-[#515DEF]'
+                                className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-xl px-3 py-3 pr-10 focus:outline-none focus:border-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </Field>
@@ -389,26 +389,26 @@ const UserCreationForm = ({ form, onChange, fixedRole, fixedRoleLabel }) => {
             </FormSection>
 
             <FormSection title='Documents'>
-                <p className='text-sm text-[#667085] mb-4'>
+                <p className='text-sm text-[var(--erp-slate)] mb-4'>
                     Upload PDF, JPG, or PNG (max 5 MB) for each document.
                 </p>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>ID Proof</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>ID Proof</label>
                         <DocumentFileUpload
                             fileName={form.idProofFile}
                             onChange={(value) => updateField('idProofFile', value)}
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Qualification Certificate</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Qualification Certificate</label>
                         <DocumentFileUpload
                             fileName={form.qualificationCertificateFile}
                             onChange={(value) => updateField('qualificationCertificateFile', value)}
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Experience Certificate</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Experience Certificate</label>
                         <DocumentFileUpload
                             fileName={form.experienceCertificateFile}
                             onChange={(value) => updateField('experienceCertificateFile', value)}

@@ -64,13 +64,13 @@ const DepartmentEmployeeSelector = ({
             {/* Header: Search and Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div className="relative flex-1 max-w-md">
-                    <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                     <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search department, staff name, or designation..."
-                        className="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-white placeholder:text-slate-400 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                        className="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-white placeholder:text-slate-500 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]"
                     />
                 </div>
 
@@ -79,7 +79,7 @@ const DepartmentEmployeeSelector = ({
                         <button
                             type="button"
                             onClick={handleSelectAll}
-                            className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 font-semibold hover:bg-blue-100 transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] font-semibold hover:bg-[#EEF2FF] transition-colors cursor-pointer"
                         >
                             Select All ({authorizedDepartments.length})
                         </button>
@@ -108,16 +108,16 @@ const DepartmentEmployeeSelector = ({
                     return (
                         <div
                             key={dept.id}
-                            className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                            className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
                                 isSelected
-                                    ? 'border-blue-400 bg-white shadow-xs ring-2 ring-blue-500/10'
+                                    ? 'border-blue-400 bg-white shadow-xs ring-2 ring-[#C7D2FE]/10'
                                     : 'border-slate-200 bg-white hover:border-slate-300'
                             }`}
                         >
                             {/* Department Header */}
                             <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
                                 <div className="flex items-center gap-3">
-                                    <div className="size-10 rounded-xl bg-blue-50 border border-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
+                                    <div className="size-10 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-[var(--erp-indigo)] flex items-center justify-center font-bold text-xs shrink-0">
                                         {dept.code}
                                     </div>
                                     <div>
@@ -125,7 +125,7 @@ const DepartmentEmployeeSelector = ({
                                             <h3 className="text-sm font-bold text-slate-900 tracking-tight">
                                                 {dept.name}
                                             </h3>
-                                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[10px] font-semibold text-slate-600">
+                                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-xs font-semibold text-slate-600">
                                                 Non-Academic
                                             </span>
                                         </div>
@@ -137,9 +137,9 @@ const DepartmentEmployeeSelector = ({
 
                                 <div className="flex items-center justify-between sm:justify-end gap-3 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100">
                                     <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">
-                                        <Users size={13} className="text-blue-600" />
+                                        <Users size={13} className="text-[var(--erp-indigo)]" />
                                         <span className="font-semibold">{dept.employees.length}</span>
-                                        <span className="text-slate-400">Department Staff</span>
+                                        <span className="text-slate-500">Department Staff</span>
                                     </div>
 
                                     <button
@@ -163,7 +163,7 @@ const DepartmentEmployeeSelector = ({
                                             return (
                                                 <div
                                                     key={emp.id}
-                                                    className={`p-3.5 rounded-xl border transition-all ${
+                                                    className={`p-3.5 rounded-xl border transition-colors ${
                                                         isNominated
                                                             ? 'border-emerald-500 bg-emerald-50/40 ring-2 ring-emerald-500/20'
                                                             : 'border-slate-200 bg-slate-50/50 hover:bg-white hover:border-slate-300'
@@ -180,25 +180,25 @@ const DepartmentEmployeeSelector = ({
                                                             <h4 className="text-xs font-bold text-slate-900 truncate">
                                                                 {emp.name}
                                                             </h4>
-                                                            <p className="text-[11px] text-blue-700 font-medium truncate">
+                                                            <p className="text-xs text-[var(--erp-indigo)] font-medium truncate">
                                                                 {emp.designation}
                                                             </p>
-                                                            <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+                                                            <p className="text-xs text-slate-500 font-mono mt-0.5">
                                                                 {emp.id}
                                                             </p>
 
-                                                            <div className="mt-2 grid grid-cols-2 gap-1 text-[10px] text-slate-600 bg-white p-1.5 rounded-lg border border-slate-100">
+                                                            <div className="mt-2 grid grid-cols-2 gap-1 text-xs text-slate-600 bg-white p-1.5 rounded-lg border border-slate-100">
                                                                 <div>
-                                                                    <span className="text-slate-400 block">Attendance</span>
+                                                                    <span className="text-slate-500 block">Attendance</span>
                                                                     <strong className="text-emerald-700">{emp.attendance}%</strong>
                                                                 </div>
                                                                 <div>
-                                                                    <span className="text-slate-400 block">SOM Wins</span>
+                                                                    <span className="text-slate-500 block">SOM Wins</span>
                                                                     <strong className="text-amber-700 font-bold">{emp.somWins}x</strong>
                                                                 </div>
                                                             </div>
 
-                                                            <p className="text-[10px] text-slate-500 mt-2 line-clamp-2 leading-relaxed">
+                                                            <p className="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
                                                                 {emp.citation}
                                                             </p>
 
@@ -210,7 +210,7 @@ const DepartmentEmployeeSelector = ({
                                                                         className={`w-full py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                                                                             isNominated
                                                                                 ? 'bg-emerald-600 text-white'
-                                                                                : 'bg-blue-600 hover:bg-blue-700 text-white'
+                                                                                : 'bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white'
                                                                         }`}
                                                                     >
                                                                         {isNominated ? (

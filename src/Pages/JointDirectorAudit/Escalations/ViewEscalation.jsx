@@ -11,16 +11,16 @@ import {
 } from './escalationData'
 
 const Section = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h2 className='text-xl font-semibold text-black mb-6'>{title}</h2>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-6'>{title}</h2>
         {children}
     </div>
 )
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] whitespace-pre-wrap wrap-break-word'>{value}</span>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] whitespace-pre-wrap wrap-break-word'>{value}</span>
     </div>
 )
 
@@ -65,7 +65,7 @@ const ViewEscalation = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/joint-director-audit/escalations')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
@@ -76,7 +76,7 @@ const ViewEscalation = () => {
                         <button
                             type='button'
                             onClick={handleEscalate}
-                            className='bg-[#515DEF] text-white text-sm px-5 py-2 rounded-lg hover:opacity-90 transition-all cursor-pointer'
+                            className='bg-[var(--erp-indigo)] text-white text-sm px-5 py-2 rounded-lg hover:opacity-90 transition-colors cursor-pointer'
                         >
                             Escalate to Admin
                         </button>
@@ -85,7 +85,7 @@ const ViewEscalation = () => {
                         <button
                             type='button'
                             onClick={handleResolve}
-                            className='bg-[#4CAF50] text-white text-sm px-5 py-2 rounded-lg hover:opacity-90 transition-all cursor-pointer'
+                            className='bg-[#047857] text-white text-sm px-5 py-2 rounded-lg hover:opacity-90 transition-colors cursor-pointer'
                         >
                             Mark Resolved
                         </button>
@@ -93,14 +93,14 @@ const ViewEscalation = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
                     <div>
-                        <p className='text-xs font-medium text-[#515DEF] uppercase tracking-wide mb-1'>
+                        <p className='text-xs font-medium text-[var(--erp-indigo)] uppercase tracking-wide mb-1'>
                             Received from lower hierarchy
                         </p>
-                        <h1 className='text-2xl font-semibold text-black'>{escalation.id}</h1>
-                        <p className='text-sm text-[#667085] mt-1'>{sourceTypeLabel[escalation.sourceType]}</p>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{escalation.id}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>{sourceTypeLabel[escalation.sourceType]}</p>
                     </div>
                     <div className='flex flex-wrap gap-2 self-start'>
                         <span className={`px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap ${statusBadgeColor[escalation.status]}`}>
@@ -114,16 +114,16 @@ const ViewEscalation = () => {
             </div>
 
             {(canEscalateToAdmin || escalation.status === 'Open' || escalation.status === 'In Review') && (
-                <div className='bg-white rounded-2xl shadow-md p-4 space-y-3'>
-                    <h2 className='text-lg font-semibold text-black'>Action & Remarks</h2>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 space-y-3'>
+                    <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>Action & Remarks</h2>
                     <div className='flex flex-col gap-2'>
-                        <label className='text-sm font-medium text-[#808080]'>Add resolution remarks or note for Admin escalation:</label>
+                        <label className='text-sm font-medium text-slate-600'>Add resolution remarks or note for Admin escalation:</label>
                         <textarea
                             value={actionNote}
                             onChange={(e) => setActionNote(e.target.value)}
                             placeholder='Enter remarks or reason for action...'
                             rows={3}
-                            className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-lg p-3 focus:outline-none focus:border-[#515DEF]'
+                            className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-lg p-3 focus:outline-none focus:border-[var(--erp-indigo)]'
                         />
                     </div>
                     <div className='flex flex-wrap gap-2 pt-1'>
@@ -131,7 +131,7 @@ const ViewEscalation = () => {
                             <button
                                 type='button'
                                 onClick={handleEscalate}
-                                className='bg-[#515DEF] text-white text-sm px-5 py-2 rounded-lg hover:opacity-90 transition-all cursor-pointer'
+                                className='bg-[var(--erp-indigo)] text-white text-sm px-5 py-2 rounded-lg hover:opacity-90 transition-colors cursor-pointer'
                             >
                                 Escalate to Admin
                             </button>
@@ -140,7 +140,7 @@ const ViewEscalation = () => {
                             <button
                                 type='button'
                                 onClick={handleResolve}
-                                className='bg-[#4CAF50] text-white text-sm px-5 py-2 rounded-lg hover:opacity-90 transition-all cursor-pointer'
+                                className='bg-[#047857] text-white text-sm px-5 py-2 rounded-lg hover:opacity-90 transition-colors cursor-pointer'
                             >
                                 Mark Resolved
                             </button>

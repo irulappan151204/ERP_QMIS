@@ -13,11 +13,11 @@ const StarRatingDisplay = ({ rating, maxStars = MAX_STARS, size = 16 }) => {
                     <Star
                         key={index}
                         size={size}
-                        className={isFilled ? 'fill-[#FFC107] text-[#FFC107]' : 'fill-none text-[#D9D9D9]'}
+                        className={isFilled ? 'fill-[#FFC107] text-[#FFC107]' : 'fill-none text-[var(--erp-line-strong)]'}
                     />
                 )
             })}
-            <span className='text-xs text-[#808080] ml-1'>({clampedRating}/{maxStars})</span>
+            <span className='text-xs text-slate-600 ml-1'>({clampedRating}/{maxStars})</span>
         </div>
     )
 }

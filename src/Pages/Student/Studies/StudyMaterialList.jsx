@@ -76,12 +76,12 @@ const StudyMaterialList = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
                     <button
                         type='button'
                         onClick={handleClearFilters}
-                        className='bg-[#515DEF] text-white uppercase text-xs font-semibold px-4 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-xs font-semibold px-4 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'
                     >
                         Clear Filters
                     </button>
@@ -97,7 +97,7 @@ const StudyMaterialList = () => {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Subject, chapter, or teacher...'
-                            className='text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                            className='text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
                     <div className='flex flex-col gap-y-1.5'>
@@ -105,7 +105,7 @@ const StudyMaterialList = () => {
                         <select
                             value={subjectFilter}
                             onChange={(e) => setSubjectFilter(e.target.value)}
-                            className='text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                            className='text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             <option value=''>All Subjects</option>
                             <option value='Mathematics'>Mathematics</option>
@@ -121,7 +121,7 @@ const StudyMaterialList = () => {
                                 onChange={(date) => setFromDate(date)}
                                 isClearable
                                 placeholderText='Start Date'
-                                className='w-full text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                className='w-full text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={15}
@@ -137,7 +137,7 @@ const StudyMaterialList = () => {
                                 onChange={(date) => setToDate(date)}
                                 isClearable
                                 placeholderText='End Date'
-                                className='w-full text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                className='w-full text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={15}
@@ -148,7 +148,7 @@ const StudyMaterialList = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
                     <div>
                         <h2 className='text-xl font-bold text-gray-900'>Study Material List</h2>
@@ -157,16 +157,16 @@ const StudyMaterialList = () => {
                 </div>
 
                 <div className='relative overflow-x-auto rounded-lg border border-gray-100'>
-                    <table className='w-full text-sm text-left rtl:text-right'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr className='rounded-lg'>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase rounded-s-lg'>Subject</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Chapter / Topic</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>File Material</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Teacher</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Date</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Description</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase rounded-e-lg text-center'>Actions</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase rounded-s-lg'>Subject</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Chapter / Topic</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>File Material</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Teacher</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Date</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Description</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase rounded-e-lg text-center'>Actions</th>
                             </tr>
                         </thead>
 
@@ -174,7 +174,7 @@ const StudyMaterialList = () => {
                             {filteredMaterials.map((item) => (
                                 <tr
                                     key={item.id}
-                                    className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7] rounded-lg transition-colors'
+                                    className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50 rounded-lg transition-colors'
                                 >
                                     <td className='px-3 py-4 font-semibold text-gray-900 rounded-s-lg'>{item.subject}</td>
                                     <td className='px-3 py-4 font-medium text-gray-900'>{item.chapter}</td>
@@ -189,7 +189,7 @@ const StudyMaterialList = () => {
                                                 alt='file-icon'
                                                 className='w-6 h-6'
                                             />
-                                            <span className='text-sm font-normal text-[#515DEF]'>{item.fileName}</span>
+                                            <span className='text-sm font-normal text-[var(--erp-indigo)]'>{item.fileName}</span>
                                         </button>
                                     </td>
                                     <td className='px-3 py-4'>{item.teacher}</td>
@@ -198,18 +198,18 @@ const StudyMaterialList = () => {
                                         {item.description}
                                     </td>
                                     <td className='px-3 py-4 rounded-e-lg text-center'>
-                                        <Dropdown buttonContent={<EllipsisIcon size={16} className='text-black' />}>
+                                        <Dropdown buttonContent={<EllipsisIcon size={16} className='text-[var(--erp-ink)]' />}>
                                             <button
                                                 type='button'
                                                 onClick={() => setSelectedMaterial(item)}
-                                                className='w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer text-sm'
+                                                className='w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer text-sm'
                                             >
                                                 View
                                             </button>
                                             <button
                                                 type='button'
                                                 onClick={() => handleDownload(item.fileName)}
-                                                className='w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer text-sm'
+                                                className='w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer text-sm'
                                             >
                                                 Download
                                             </button>
@@ -224,14 +224,14 @@ const StudyMaterialList = () => {
 
             {/* View Material Modal */}
             {selectedMaterial && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-xl'>
                         <div className='flex items-center justify-between pb-3 border-b mb-4'>
                             <h3 className='text-lg font-bold text-gray-900 flex items-center gap-2'>
                                 {selectedMaterial.fileType === 'video' ? (
-                                    <Video className='w-5 h-5 text-purple-600' />
+                                    <Video className='w-5 h-5 text-[var(--erp-indigo)]' />
                                 ) : (
-                                    <BookOpen className='w-5 h-5 text-[#515DEF]' />
+                                    <BookOpen className='w-5 h-5 text-[var(--erp-indigo)]' />
                                 )}
                                 {selectedMaterial.chapter}
                             </h3>
@@ -264,8 +264,8 @@ const StudyMaterialList = () => {
                                     {selectedMaterial.description}
                                 </p>
                             </div>
-                            <div className='flex items-center justify-between p-3 bg-indigo-50 border border-indigo-100 rounded-xl'>
-                                <span className='font-medium text-indigo-900 text-xs flex items-center gap-2'>
+                            <div className='flex items-center justify-between p-3 bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl'>
+                                <span className='font-medium text-[var(--erp-indigo)] text-xs flex items-center gap-2'>
                                     <img
                                         src={selectedMaterial.fileType === 'video' ? mp4_icon : pdf_icon}
                                         alt='file'
@@ -276,7 +276,7 @@ const StudyMaterialList = () => {
                                 <button
                                     type='button'
                                     onClick={() => handleDownload(selectedMaterial.fileName)}
-                                    className='px-3 py-1.5 bg-[#515DEF] text-white rounded-lg text-xs font-semibold hover:bg-opacity-90 flex items-center gap-1'
+                                    className='px-3 py-1.5 bg-[var(--erp-indigo)] text-white rounded-lg text-xs font-semibold hover:bg-opacity-90 flex items-center gap-1'
                                 >
                                     <Download size={13} />
                                     Download

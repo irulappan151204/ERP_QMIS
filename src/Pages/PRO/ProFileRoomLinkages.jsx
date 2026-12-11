@@ -54,8 +54,8 @@ const ProFileRoomLinkages = () => {
             label: 'Physical File Ref',
             required: true,
             render: (row) => (
-                <div className='flex items-center gap-1.5 font-mono text-xs font-bold text-teal-800'>
-                    <Archive className='w-3.5 h-3.5 text-teal-600' />
+                <div className='flex items-center gap-1.5 font-mono text-xs font-bold text-[var(--erp-indigo)]'>
+                    <Archive className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                     {row.fileRefNo}
                 </div>
             ),
@@ -67,7 +67,7 @@ const ProFileRoomLinkages = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.fileName}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>{row.category}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>{row.category}</div>
                 </div>
             ),
         },
@@ -89,7 +89,7 @@ const ProFileRoomLinkages = () => {
             label: 'Security Tier',
             required: true,
             render: (row) => (
-                <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                     row.confidentiality?.includes('MD')
                         ? 'bg-rose-100 text-rose-800 font-bold'
                         : 'bg-slate-100 text-slate-700'
@@ -112,7 +112,7 @@ const ProFileRoomLinkages = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Archive className='w-4 h-4' />
                             Physical Custody Linkage
                         </div>
@@ -141,13 +141,13 @@ const ProFileRoomLinkages = () => {
                         Archived Statutory Files ({filtered.length})
                     </h2>
                     <div className='relative w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search file ref or title...'
-                            className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
                 </div>

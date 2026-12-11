@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { AlertTriangle, CheckCircle2, ClipboardCheck, ClipboardList, Clock, MapPin, Users, Sparkles } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, ClipboardCheck, ClipboardList, Clock, MapPin, Users } from 'lucide-react'
 import { DataTable, IntegrationNotice, StatusBadge, EnterpriseKpiCard, EnterpriseBarChart, EnterpriseDonutChart } from '../../../Common/ui'
 import { SUMMARY_CARDS, RECENT_TASKS, LOW_STOCK_ITEMS, PENDING_REQUESTS, RECENT_ANNOUNCEMENTS } from './dashboardData'
 
@@ -39,7 +39,7 @@ const announcementColumns = [
 ]
 
 const QueuePanel = ({ title, description, action, children }) => (
-    <article className='overflow-hidden rounded-2xl bg-white shadow-md'>
+    <article className='overflow-hidden rounded-2xl bg-white border border-[var(--erp-line)] shadow-2xs'>
         <div className='flex flex-col gap-3 border-b border-[var(--erp-line)] p-4 sm:flex-row sm:items-start sm:justify-between'>
             <div><h3 className='font-semibold text-[var(--erp-ink)]'>{title}</h3><p className='mt-0.5 text-xs text-[var(--erp-muted)]'>{description}</p></div>
             {action}
@@ -64,10 +64,10 @@ const Dashboard = () => {
         <section className='space-y-6 font-inter pb-8'>
             <IntegrationNotice state='demo' title='Housekeeping operations briefing' description='Zone schedules, daily sanitation checklists and inventory requests are recorded in browser memory.' />
             {/* Header Banner */}
-            <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs'>
+            <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-[var(--erp-line)] shadow-2xs'>
                 <div className='flex items-center gap-3.5'>
-                    <div className='p-3 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 shadow-2xs'>
-                        <Sparkles size={26} />
+                    <div className='p-3 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
+                        <ClipboardCheck size={26} />
                     </div>
                     <div>
                         <div className='flex items-center gap-2'>
@@ -87,7 +87,7 @@ const Dashboard = () => {
                 <div className='flex items-center gap-2'>
                     <NavLink
                         to='/housekeeping-manager/task-management/my-tasks'
-                        className='inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 shadow-xs transition'
+                        className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] shadow-xs transition'
                     >
                         <ClipboardList size={14} />
                         <span>Daily Tasks Roster</span>
@@ -143,7 +143,7 @@ const Dashboard = () => {
                             <h3 className='text-sm font-bold text-slate-900'>Duty Allotment by Work Shift</h3>
                             <p className='text-xs text-slate-500'>Deployed sanitation staff strength</p>
                         </div>
-                        <span className='text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg'>
+                        <span className='text-xs font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2.5 py-1 rounded-lg'>
                             Active Shift
                         </span>
                     </div>
@@ -158,17 +158,17 @@ const Dashboard = () => {
 
             {/* Operational Tables */}
             <div className='grid grid-cols-1 gap-5 xl:grid-cols-2'>
-                <QueuePanel title='Recent task queue' description='Reference assignments; live status updates remain in My tasks.' action={<NavLink to='/housekeeping-manager/task-management/my-tasks' className='text-sm font-semibold text-indigo-600 hover:text-indigo-700'>Open my tasks →</NavLink>}><DataTable caption='Recent task queue' rows={RECENT_TASKS} columns={taskColumns} rowKey='taskId' /></QueuePanel>
-                <QueuePanel title='Low-stock supply watchlist' description='Supplies below their sample reorder threshold.' action={<NavLink to='/housekeeping-manager/requests-approvals/add-request' className='text-sm font-semibold text-indigo-600 hover:text-indigo-700'>Create request →</NavLink>}><DataTable caption='Low-stock supply watchlist' rows={LOW_STOCK_ITEMS} columns={stockColumns} rowKey='item' /></QueuePanel>
-                <QueuePanel title='Pending request queue' description='Requests awaiting a governed decision.' action={<NavLink to='/housekeeping-manager/requests-approvals' className='text-sm font-semibold text-indigo-600 hover:text-indigo-700'>Open requests →</NavLink>}><DataTable caption='Pending request queue' rows={PENDING_REQUESTS} columns={requestColumns} rowKey='requestId' /></QueuePanel>
-                <QueuePanel title='Recent housekeeping announcements' description='Reference communications for the operating team.' action={<NavLink to='/housekeeping-manager/broadcast' className='text-sm font-semibold text-indigo-600 hover:text-indigo-700'>Open announcements →</NavLink>}><DataTable caption='Recent housekeeping announcements' rows={RECENT_ANNOUNCEMENTS} columns={announcementColumns} rowKey='title' /></QueuePanel>
+                <QueuePanel title='Recent task queue' description='Reference assignments; live status updates remain in My tasks.' action={<NavLink to='/housekeeping-manager/task-management/my-tasks' className='text-sm font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'>Open my tasks →</NavLink>}><DataTable caption='Recent task queue' rows={RECENT_TASKS} columns={taskColumns} rowKey='taskId' /></QueuePanel>
+                <QueuePanel title='Low-stock supply watchlist' description='Supplies below their sample reorder threshold.' action={<NavLink to='/housekeeping-manager/requests-approvals/add-request' className='text-sm font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'>Create request →</NavLink>}><DataTable caption='Low-stock supply watchlist' rows={LOW_STOCK_ITEMS} columns={stockColumns} rowKey='item' /></QueuePanel>
+                <QueuePanel title='Pending request queue' description='Requests awaiting a governed decision.' action={<NavLink to='/housekeeping-manager/requests-approvals' className='text-sm font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'>Open requests →</NavLink>}><DataTable caption='Pending request queue' rows={PENDING_REQUESTS} columns={requestColumns} rowKey='requestId' /></QueuePanel>
+                <QueuePanel title='Recent housekeeping announcements' description='Reference communications for the operating team.' action={<NavLink to='/housekeeping-manager/broadcast' className='text-sm font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'>Open announcements →</NavLink>}><DataTable caption='Recent housekeeping announcements' rows={RECENT_ANNOUNCEMENTS} columns={announcementColumns} rowKey='title' /></QueuePanel>
             </div>
 
             <nav aria-label='Housekeeping quick actions' className='flex flex-wrap gap-2.5 rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
-                <NavLink to='/housekeeping-manager/task-management/my-tasks' className='inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 hover:border-indigo-200 transition'>Update my tasks</NavLink>
-                <NavLink to='/housekeeping-manager/inventory' className='inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 hover:border-indigo-200 transition'>Review supplies</NavLink>
-                <NavLink to='/housekeeping-manager/duty-allotment' className='inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 hover:border-indigo-200 transition'>Open duty allotment</NavLink>
-                <NavLink to='/housekeeping-manager/reports' className='inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 hover:border-indigo-200 transition'>Open reports</NavLink>
+                <NavLink to='/housekeeping-manager/task-management/my-tasks' className='inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] hover:border-[#C7D2FE] transition'>Update my tasks</NavLink>
+                <NavLink to='/housekeeping-manager/inventory' className='inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] hover:border-[#C7D2FE] transition'>Review supplies</NavLink>
+                <NavLink to='/housekeeping-manager/duty-allotment' className='inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] hover:border-[#C7D2FE] transition'>Open duty allotment</NavLink>
+                <NavLink to='/housekeeping-manager/reports' className='inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] hover:border-[#C7D2FE] transition'>Open reports</NavLink>
             </nav>
         </section>
     )

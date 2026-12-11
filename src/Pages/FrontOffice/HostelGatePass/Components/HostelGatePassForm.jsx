@@ -17,10 +17,10 @@ import {
 } from '../hostelGatePassData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const readOnlyClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-[#F9FAFB] cursor-not-allowed'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-[var(--erp-canvas)] cursor-not-allowed'
 
 const selectStyles = {
     control: (base, state) => ({
@@ -102,7 +102,7 @@ const HostelGatePassForm = ({ formData, onChange, errors = {} }) => {
     return (
         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 lg:mt-8 mt-2'>
             <div className='flex flex-col gap-y-2 md:col-span-2 lg:col-span-1'>
-                <label htmlFor='studentId' className='text-base font-medium text-[#1E1E1E]'>
+                <label htmlFor='studentId' className='text-sm font-medium text-[var(--erp-ink)]'>
                     Student ID:
                 </label>
                 <Select
@@ -117,41 +117,41 @@ const HostelGatePassForm = ({ formData, onChange, errors = {} }) => {
                     styles={selectStyles}
                     classNamePrefix='hostel-gate-pass-select'
                 />
-                {errors.studentId && <p className='text-xs text-[#FF0000]'>{errors.studentId}</p>}
+                {errors.studentId && <p className='text-xs text-[#DC2626]'>{errors.studentId}</p>}
                 {studentOptions.length === 0 && (
-                    <p className='text-xs text-[#667085]'>
+                    <p className='text-xs text-[var(--erp-slate)]'>
                         Enroll students from the Admission List before creating a gate pass.
                     </p>
                 )}
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='studentName' className='text-base font-medium text-[#1E1E1E]'>Student Name:</label>
+                <label htmlFor='studentName' className='text-sm font-medium text-[var(--erp-ink)]'>Student Name:</label>
                 <input id='studentName' type='text' value={formData.studentName} readOnly className={readOnlyClass} />
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='classSection' className='text-base font-medium text-[#1E1E1E]'>Class & Section:</label>
+                <label htmlFor='classSection' className='text-sm font-medium text-[var(--erp-ink)]'>Class & Section:</label>
                 <input id='classSection' type='text' value={formData.classSection} readOnly className={readOnlyClass} />
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='gender' className='text-base font-medium text-[#1E1E1E]'>Gender:</label>
+                <label htmlFor='gender' className='text-sm font-medium text-[var(--erp-ink)]'>Gender:</label>
                 <input id='gender' type='text' value={formData.gender} readOnly className={readOnlyClass} />
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='mobileNumber' className='text-base font-medium text-[#1E1E1E]'>Mobile Number:</label>
+                <label htmlFor='mobileNumber' className='text-sm font-medium text-[var(--erp-ink)]'>Mobile Number:</label>
                 <input id='mobileNumber' type='text' value={formData.mobileNumber} readOnly className={readOnlyClass} />
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='city' className='text-base font-medium text-[#1E1E1E]'>City:</label>
+                <label htmlFor='city' className='text-sm font-medium text-[var(--erp-ink)]'>City:</label>
                 <input id='city' type='text' value={formData.city} readOnly className={readOnlyClass} />
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='hostel' className='text-base font-medium text-[#1E1E1E]'>Hostel:</label>
+                <label htmlFor='hostel' className='text-sm font-medium text-[var(--erp-ink)]'>Hostel:</label>
                 <select
                     id='hostel'
                     value={formData.hostel}
@@ -163,11 +163,11 @@ const HostelGatePassForm = ({ formData, onChange, errors = {} }) => {
                         <option key={hostel} value={hostel}>{hostel}</option>
                     ))}
                 </select>
-                {errors.hostel && <p className='text-xs text-[#FF0000]'>{errors.hostel}</p>}
+                {errors.hostel && <p className='text-xs text-[#DC2626]'>{errors.hostel}</p>}
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='leaveType' className='text-base font-medium text-[#1E1E1E]'>Leave Type:</label>
+                <label htmlFor='leaveType' className='text-sm font-medium text-[var(--erp-ink)]'>Leave Type:</label>
                 <select
                     id='leaveType'
                     value={formData.leaveType}
@@ -179,11 +179,11 @@ const HostelGatePassForm = ({ formData, onChange, errors = {} }) => {
                         <option key={type} value={type}>{type}</option>
                     ))}
                 </select>
-                {errors.leaveType && <p className='text-xs text-[#FF0000]'>{errors.leaveType}</p>}
+                {errors.leaveType && <p className='text-xs text-[#DC2626]'>{errors.leaveType}</p>}
             </div>
 
             <div className='flex flex-col gap-y-2 lg:col-span-3'>
-                <label htmlFor='reason' className='text-base font-medium text-[#1E1E1E]'>Reason:</label>
+                <label htmlFor='reason' className='text-sm font-medium text-[var(--erp-ink)]'>Reason:</label>
                 <textarea
                     id='reason'
                     value={formData.reason}
@@ -192,11 +192,11 @@ const HostelGatePassForm = ({ formData, onChange, errors = {} }) => {
                     className={inputClass}
                     rows={2}
                 />
-                {errors.reason && <p className='text-xs text-[#FF0000]'>{errors.reason}</p>}
+                {errors.reason && <p className='text-xs text-[#DC2626]'>{errors.reason}</p>}
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='outDate' className='text-base font-medium text-[#1E1E1E]'>Out Date:</label>
+                <label htmlFor='outDate' className='text-sm font-medium text-[var(--erp-ink)]'>Out Date:</label>
                 <div className='relative w-full'>
                     <DatePicker
                         id='outDate'
@@ -206,15 +206,15 @@ const HostelGatePassForm = ({ formData, onChange, errors = {} }) => {
                         showMonthYearDropdown
                         scrollableMonthYearDropdown
                         dateFormat='dd/MM/yyyy'
-                        className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 pr-10 focus:outline-none'
+                        className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 pr-10 focus:outline-none'
                     />
-                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                 </div>
-                {errors.outDate && <p className='text-xs text-[#FF0000]'>{errors.outDate}</p>}
+                {errors.outDate && <p className='text-xs text-[#DC2626]'>{errors.outDate}</p>}
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='outTime' className='text-base font-medium text-[#1E1E1E]'>Out Time:</label>
+                <label htmlFor='outTime' className='text-sm font-medium text-[var(--erp-ink)]'>Out Time:</label>
                 <input
                     type='time'
                     id='outTime'
@@ -222,11 +222,11 @@ const HostelGatePassForm = ({ formData, onChange, errors = {} }) => {
                     onChange={(e) => updateField('outTime', e.target.value)}
                     className={inputClass}
                 />
-                {errors.outTime && <p className='text-xs text-[#FF0000]'>{errors.outTime}</p>}
+                {errors.outTime && <p className='text-xs text-[#DC2626]'>{errors.outTime}</p>}
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='returnDate' className='text-base font-medium text-[#1E1E1E]'>Return Date:</label>
+                <label htmlFor='returnDate' className='text-sm font-medium text-[var(--erp-ink)]'>Return Date:</label>
                 <div className='relative w-full'>
                     <DatePicker
                         id='returnDate'
@@ -236,15 +236,15 @@ const HostelGatePassForm = ({ formData, onChange, errors = {} }) => {
                         showMonthYearDropdown
                         scrollableMonthYearDropdown
                         dateFormat='dd/MM/yyyy'
-                        className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 pr-10 focus:outline-none'
+                        className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 pr-10 focus:outline-none'
                     />
-                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                 </div>
-                {errors.returnDate && <p className='text-xs text-[#FF0000]'>{errors.returnDate}</p>}
+                {errors.returnDate && <p className='text-xs text-[#DC2626]'>{errors.returnDate}</p>}
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='returnTime' className='text-base font-medium text-[#1E1E1E]'>Return Time:</label>
+                <label htmlFor='returnTime' className='text-sm font-medium text-[var(--erp-ink)]'>Return Time:</label>
                 <input
                     type='time'
                     id='returnTime'
@@ -252,11 +252,11 @@ const HostelGatePassForm = ({ formData, onChange, errors = {} }) => {
                     onChange={(e) => updateField('returnTime', e.target.value)}
                     className={inputClass}
                 />
-                {errors.returnTime && <p className='text-xs text-[#FF0000]'>{errors.returnTime}</p>}
+                {errors.returnTime && <p className='text-xs text-[#DC2626]'>{errors.returnTime}</p>}
             </div>
 
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='status' className='text-base font-medium text-[#1E1E1E]'>Status:</label>
+                <label htmlFor='status' className='text-sm font-medium text-[var(--erp-ink)]'>Status:</label>
                 <select
                     id='status'
                     value={formData.status}
@@ -267,7 +267,7 @@ const HostelGatePassForm = ({ formData, onChange, errors = {} }) => {
                         <option key={item} value={item}>{item}</option>
                     ))}
                 </select>
-                {errors.status && <p className='text-xs text-[#FF0000]'>{errors.status}</p>}
+                {errors.status && <p className='text-xs text-[#DC2626]'>{errors.status}</p>}
             </div>
         </div>
     )

@@ -18,7 +18,6 @@ import {
     AlertCircle,
     ArrowRight,
     Users,
-    Sparkles,
     Calendar
 } from 'lucide-react'
 import { NavLink, useNavigate } from 'react-router-dom'
@@ -47,7 +46,7 @@ const AcademicDashboard = ({ role = 'coordinator' }) => {
                         <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                             Academic Overview
                         </h1>
-                        <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                        <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                             {roleLabel}
                         </span>
                     </div>
@@ -170,10 +169,10 @@ const AcademicDashboard = ({ role = 'coordinator' }) => {
                 <div className='rounded-[1.25rem] border border-slate-200/80 bg-white p-5 shadow-xs'>
                     <div className='flex items-center justify-between border-b border-slate-100 pb-3 mb-3'>
                         <div className='flex items-center gap-2'>
-                            <ClipboardCheck size={16} className='text-blue-600' />
+                            <ClipboardCheck size={16} className='text-[var(--erp-indigo)]' />
                             <h3 className='text-sm font-semibold text-slate-900'>Pending Mark Evaluations</h3>
                         </div>
-                        <NavLink to='/teacher/examinations/enter-marks' className='text-xs font-semibold text-blue-600 hover:underline'>
+                        <NavLink to='/teacher/examinations/enter-marks' className='text-xs font-semibold text-[var(--erp-indigo)] hover:underline'>
                             Open Tracker
                         </NavLink>
                     </div>
@@ -187,9 +186,9 @@ const AcademicDashboard = ({ role = 'coordinator' }) => {
                             <div key={q.title} className='flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs'>
                                 <div>
                                     <p className='font-semibold text-slate-800'>{q.title}</p>
-                                    <p className='text-slate-400 mt-0.5'>{q.author} · {q.count}</p>
+                                    <p className='text-slate-500 mt-0.5'>{q.author} · {q.count}</p>
                                 </div>
-                                <span className='rounded bg-blue-50 px-2 py-0.5 font-semibold text-blue-700'>
+                                <span className='rounded bg-[#EEF2FF] px-2 py-0.5 font-semibold text-[var(--erp-indigo)]'>
                                     {q.deadline}
                                 </span>
                             </div>
@@ -203,7 +202,7 @@ const AcademicDashboard = ({ role = 'coordinator' }) => {
                             <Trophy size={16} className='text-amber-500' />
                             <h3 className='text-sm font-semibold text-slate-900'>Academic Star Ratings & Recognition</h3>
                         </div>
-                        <span className='rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700 border border-amber-200'>
+                        <span className='rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 border border-amber-200'>
                             September 2025
                         </span>
                     </div>
@@ -212,57 +211,57 @@ const AcademicDashboard = ({ role = 'coordinator' }) => {
                         {/* SOY Frontrunner Spotlight */}
                         <div className='rounded-xl border border-amber-100 bg-amber-50/50 p-3'>
                             <div className='flex items-center justify-between'>
-                                <span className='text-[10px] font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1'>
-                                    <Sparkles size={11} /> Annual Frontrunner (SOY)
+                                <span className='text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1'>
+                                    <Award size={11} /> Annual Frontrunner (SOY)
                                 </span>
-                                <span className='rounded bg-white/80 px-1.5 py-0.5 font-bold text-amber-800 text-[11px]'>
+                                <span className='rounded bg-white/80 px-1.5 py-0.5 font-bold text-amber-800 text-xs'>
                                     Score: 98.6
                                 </span>
                             </div>
                             <div className='mt-1.5 flex items-center gap-2'>
-                                <div className='w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0'>
+                                <div className='w-7 h-7 rounded-full bg-[var(--erp-indigo)] text-white font-bold text-xs flex items-center justify-center shrink-0'>
                                     AS
                                 </div>
                                 <div className='min-w-0 flex-1'>
                                     <p className='font-bold text-slate-900 truncate'>Aarav Sharma · Grade 10-A</p>
-                                    <p className='text-[11px] text-slate-500'>3 SOM Wins · 99.2% Attendance · GPA 3.96</p>
+                                    <p className='text-xs text-slate-500'>3 SOM Wins · 99.2% Attendance · GPA 3.96</p>
                                 </div>
                             </div>
                         </div>
 
                         {/* Recent Class Winners List */}
                         <div className='rounded-xl border border-slate-100 bg-slate-50/60 p-3 space-y-2'>
-                            <p className='font-semibold text-slate-800 text-[11px] uppercase tracking-wider text-slate-400'>
+                            <p className='font-semibold text-slate-800 text-xs uppercase tracking-wider text-slate-500'>
                                 Class Star of the Month Winners
                             </p>
                             <div className='grid grid-cols-2 gap-2 text-xs'>
                                 <div className='rounded-lg bg-white p-2 border border-slate-100 shadow-2xs'>
                                     <div className='flex items-center justify-between'>
                                         <span className='font-bold text-slate-800'>Gr 10-A</span>
-                                        <span className='text-[10px] text-emerald-600 font-semibold'>GPA 3.96</span>
+                                        <span className='text-xs text-emerald-600 font-semibold'>GPA 3.96</span>
                                     </div>
-                                    <p className='text-slate-600 font-medium truncate text-[11px] mt-0.5'>Aarav Sharma</p>
+                                    <p className='text-slate-600 font-medium truncate text-xs mt-0.5'>Aarav Sharma</p>
                                 </div>
                                 <div className='rounded-lg bg-white p-2 border border-slate-100 shadow-2xs'>
                                     <div className='flex items-center justify-between'>
                                         <span className='font-bold text-slate-800'>Gr 10-B</span>
-                                        <span className='text-[10px] text-emerald-600 font-semibold'>GPA 3.91</span>
+                                        <span className='text-xs text-emerald-600 font-semibold'>GPA 3.91</span>
                                     </div>
-                                    <p className='text-slate-600 font-medium truncate text-[11px] mt-0.5'>Meera Iyer</p>
+                                    <p className='text-slate-600 font-medium truncate text-xs mt-0.5'>Meera Iyer</p>
                                 </div>
                                 <div className='rounded-lg bg-white p-2 border border-slate-100 shadow-2xs'>
                                     <div className='flex items-center justify-between'>
                                         <span className='font-bold text-slate-800'>Gr 9-A</span>
-                                        <span className='text-[10px] text-emerald-600 font-semibold'>GPA 3.88</span>
+                                        <span className='text-xs text-emerald-600 font-semibold'>GPA 3.88</span>
                                     </div>
-                                    <p className='text-slate-600 font-medium truncate text-[11px] mt-0.5'>Rohan Verma</p>
+                                    <p className='text-slate-600 font-medium truncate text-xs mt-0.5'>Rohan Verma</p>
                                 </div>
                                 <div className='rounded-lg bg-white p-2 border border-slate-100 shadow-2xs'>
                                     <div className='flex items-center justify-between'>
                                         <span className='font-bold text-slate-800'>Gr 11-A</span>
-                                        <span className='text-[10px] text-emerald-600 font-semibold'>GPA 3.94</span>
+                                        <span className='text-xs text-emerald-600 font-semibold'>GPA 3.94</span>
                                     </div>
-                                    <p className='text-slate-600 font-medium truncate text-[11px] mt-0.5'>Ananya Sen</p>
+                                    <p className='text-slate-600 font-medium truncate text-xs mt-0.5'>Ananya Sen</p>
                                 </div>
                             </div>
                         </div>

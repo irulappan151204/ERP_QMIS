@@ -10,13 +10,13 @@ import {
 } from '../auditPlanningData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const SectionTitle = ({ children }) => (
-    <h3 className='text-base font-semibold text-[#0C1E5B] border-b border-[#EEF0F6] pb-2 mb-4 mt-2 first:mt-0'>
+    <h3 className='text-base font-semibold text-[var(--erp-ink)] border-b border-[var(--erp-line)] pb-2 mb-4 mt-2 first:mt-0'>
         {children}
     </h3>
 )
@@ -37,7 +37,7 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                 <SectionTitle>Audit Information</SectionTitle>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <div className='flex flex-col gap-y-2 lg:col-span-3'>
-                        <label htmlFor='audit-title' className='text-base font-medium text-[#1E1E1E]'>Audit Title</label>
+                        <label htmlFor='audit-title' className='text-sm font-medium text-[var(--erp-ink)]'>Audit Title</label>
                         <input
                             type='text'
                             id='audit-title'
@@ -47,7 +47,7 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='audit-type' className='text-base font-medium text-[#1E1E1E]'>Audit Type</label>
+                        <label htmlFor='audit-type' className='text-sm font-medium text-[var(--erp-ink)]'>Audit Type</label>
                         <select id='audit-type' className={selectClass} defaultValue={initialData.auditType ?? ''}>
                             <option value='' disabled>Select audit type</option>
                             {AUDIT_TYPES.map((type) => (
@@ -56,7 +56,7 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='department' className='text-base font-medium text-[#1E1E1E]'>Department</label>
+                        <label htmlFor='department' className='text-sm font-medium text-[var(--erp-ink)]'>Department</label>
                         <select id='department' className={selectClass} defaultValue={initialData.department ?? ''}>
                             <option value='' disabled>Select department</option>
                             {DEPARTMENTS.map((dept) => (
@@ -71,7 +71,7 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                 <SectionTitle>Assignment</SectionTitle>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='assigned-auditor' className='text-base font-medium text-[#1E1E1E]'>Assigned Auditor</label>
+                        <label htmlFor='assigned-auditor' className='text-sm font-medium text-[var(--erp-ink)]'>Assigned Auditor</label>
                         <select id='assigned-auditor' className={selectClass} defaultValue={initialData.assignedAuditor ?? ''}>
                             <option value='' disabled>Select auditor</option>
                             {AUDITORS.map((auditor) => (
@@ -80,7 +80,7 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2 lg:col-span-2'>
-                        <label htmlFor='audit-team' className='text-base font-medium text-[#1E1E1E]'>Audit Team</label>
+                        <label htmlFor='audit-team' className='text-sm font-medium text-[var(--erp-ink)]'>Audit Team</label>
                         <input
                             type='text'
                             id='audit-team'
@@ -96,7 +96,7 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                 <SectionTitle>Schedule</SectionTitle>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='planned-date' className='text-base font-medium text-[#1E1E1E]'>Planned Date</label>
+                        <label htmlFor='planned-date' className='text-sm font-medium text-[var(--erp-ink)]'>Planned Date</label>
                         <div className='relative'>
                             <DatePicker
                                 id='planned-date'
@@ -104,13 +104,13 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                                 onChange={(date) => setPlannedDate(date)}
                                 dateFormat='dd/MM/yyyy'
                                 isClearable
-                                className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='expected-completion' className='text-base font-medium text-[#1E1E1E]'>Expected Completion Date</label>
+                        <label htmlFor='expected-completion' className='text-sm font-medium text-[var(--erp-ink)]'>Expected Completion Date</label>
                         <div className='relative'>
                             <DatePicker
                                 id='expected-completion'
@@ -118,9 +118,9 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                                 onChange={(date) => setExpectedCompletionDate(date)}
                                 dateFormat='dd/MM/yyyy'
                                 isClearable
-                                className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                 </div>
@@ -130,7 +130,7 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                 <SectionTitle>Scope</SectionTitle>
                 <div className='grid grid-cols-1 gap-6'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='audit-scope' className='text-base font-medium text-[#1E1E1E]'>Audit Scope</label>
+                        <label htmlFor='audit-scope' className='text-sm font-medium text-[var(--erp-ink)]'>Audit Scope</label>
                         <textarea
                             id='audit-scope'
                             rows={3}
@@ -140,7 +140,7 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='objectives' className='text-base font-medium text-[#1E1E1E]'>Objectives</label>
+                        <label htmlFor='objectives' className='text-sm font-medium text-[var(--erp-ink)]'>Objectives</label>
                         <textarea
                             id='objectives'
                             rows={3}
@@ -150,7 +150,7 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='checklist-reference' className='text-base font-medium text-[#1E1E1E]'>Checklist Reference</label>
+                        <label htmlFor='checklist-reference' className='text-sm font-medium text-[var(--erp-ink)]'>Checklist Reference</label>
                         <input
                             type='text'
                             id='checklist-reference'
@@ -166,7 +166,7 @@ const AuditPlanForm = ({ initialData = {}, submitLabel = 'Save Changes' }) => {
                 <SectionTitle>Priority</SectionTitle>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='priority' className='text-base font-medium text-[#1E1E1E]'>Priority</label>
+                        <label htmlFor='priority' className='text-sm font-medium text-[var(--erp-ink)]'>Priority</label>
                         <select id='priority' className={selectClass} defaultValue={initialData.priority ?? ''}>
                             <option value='' disabled>Select priority</option>
                             {PRIORITY_OPTIONS.map((priority) => (

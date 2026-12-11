@@ -114,7 +114,7 @@ export default function MyAttendanceSection({
                 <div>
                     <button
                         onClick={() => setIsRegularizeModalOpen(true)}
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold shadow-sm transition-colors"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg text-sm font-semibold shadow-sm transition-colors"
                     >
                         <FileText className="w-4 h-4" />
                         Request Regularization
@@ -128,7 +128,7 @@ export default function MyAttendanceSection({
                 <div className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-5">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center">
                                 <Clock className="w-5 h-5" />
                             </div>
                             <div>
@@ -163,7 +163,7 @@ export default function MyAttendanceSection({
 
                         <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
                             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Duration</span>
-                            <div className="text-2xl font-bold text-blue-600 mt-1">{todayRecord.workingHours || '0h 0m'}</div>
+                            <div className="text-2xl font-bold text-[var(--erp-indigo)] mt-1">{todayRecord.workingHours || '0h 0m'}</div>
                             <div className="text-xs text-slate-500 mt-1">Standard: 7.25 hrs</div>
                         </div>
                     </div>
@@ -171,7 +171,7 @@ export default function MyAttendanceSection({
                     {/* Biometric Device & Verification Pill */}
                     <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2">
                         <div className="flex items-center gap-2">
-                            <Cpu className="w-4 h-4 text-blue-600" />
+                            <Cpu className="w-4 h-4 text-[var(--erp-indigo)]" />
                             <span>Synchronized via <strong className="text-slate-800">eSSL SilkBio 100-H ({todayRecord.deviceId})</strong></span>
                         </div>
                         <div className="flex items-center gap-2">
@@ -184,7 +184,7 @@ export default function MyAttendanceSection({
                 {/* Right: Department Shift & Policy Details (1 col) */}
                 <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
                     <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                        <Fingerprint className="w-4 h-4 text-blue-600" />
+                        <Fingerprint className="w-4 h-4 text-[var(--erp-indigo)]" />
                         My Shift & Policy Rules
                     </h3>
                     <div className="space-y-3 text-xs text-slate-600">
@@ -198,7 +198,7 @@ export default function MyAttendanceSection({
                         </div>
                         <div className="flex justify-between py-1.5 border-b border-slate-100">
                             <span className="text-slate-500">Shift Timings:</span>
-                            <span className="font-semibold text-blue-600">{shiftInfo.startTime} – {shiftInfo.endTime}</span>
+                            <span className="font-semibold text-[var(--erp-indigo)]">{shiftInfo.startTime} – {shiftInfo.endTime}</span>
                         </div>
                         <div className="flex justify-between py-1.5 border-b border-slate-100">
                             <span className="text-slate-500">Late Grace Period:</span>
@@ -230,9 +230,9 @@ export default function MyAttendanceSection({
                     <span className="text-xs text-slate-500 font-medium">0 Unexcused</span>
                 </div>
                 <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">Total Hours</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]">Total Hours</span>
                     <div className="text-2xl font-bold text-slate-900 mt-2">154.5 hrs</div>
-                    <span className="text-xs text-blue-600 font-medium">October 2026</span>
+                    <span className="text-xs text-[var(--erp-indigo)] font-medium">October 2026</span>
                 </div>
             </div>
 
@@ -243,7 +243,7 @@ export default function MyAttendanceSection({
                     <span className="text-xs text-slate-500">Displaying logged records for {currentEmployee.name}</span>
                 </div>
                 <div className="overflow-x-auto">
-                    <table className="w-full text-left text-sm text-slate-600">
+                    <table className="w-full text-left text-sm text-slate-600 tabular-nums">
                         <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 font-bold">
                             <tr>
                                 <th className="px-4 py-3">Date</th>
@@ -268,7 +268,7 @@ export default function MyAttendanceSection({
                                         {r.lateDurationMinutes > 0 ? (
                                             <span className="text-amber-600 font-medium">+{r.lateFormatted} late</span>
                                         ) : (
-                                            <span className="text-slate-400">On Time</span>
+                                            <span className="text-slate-500">On Time</span>
                                         )}
                                     </td>
                                     <td className="px-4 py-3 text-center">
@@ -280,7 +280,7 @@ export default function MyAttendanceSection({
                                                     ? 'bg-amber-50 text-amber-700 border border-amber-200'
                                                     : r.status === 'Absent'
                                                     ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                                                    : 'bg-blue-50 text-blue-700 border border-blue-200'
+                                                    : 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                             }`}
                                         >
                                             {r.status}
@@ -288,15 +288,15 @@ export default function MyAttendanceSection({
                                     </td>
                                     <td className="px-4 py-3 text-right">
                                         {r.source === 'MANUAL_OVERRIDE' ? (
-                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-semibold border border-indigo-200">
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-semibold border border-[#C7D2FE]">
                                                 Manual Override
                                             </span>
                                         ) : r.source === 'REGULARIZED' ? (
-                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-50 text-purple-700 text-xs font-semibold border border-purple-200">
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-semibold border border-[#C7D2FE]">
                                                 Regularized
                                             </span>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-teal-50 text-teal-700 text-xs font-medium border border-teal-200">
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-medium border border-[#C7D2FE]">
                                                 <Fingerprint className="w-3 h-3" />
                                                 eSSL Device
                                             </span>
@@ -311,13 +311,13 @@ export default function MyAttendanceSection({
 
             {/* Attendance Regularization Modal */}
             {isRegularizeModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200 animate-in fade-in zoom-in-95">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                             <h3 className="text-lg font-bold text-slate-800">Request Attendance Regularization</h3>
                             <button
                                 onClick={() => setIsRegularizeModalOpen(false)}
-                                className="text-slate-400 hover:text-slate-600 font-bold"
+                                className="text-slate-500 hover:text-slate-600 font-bold"
                             >
                                 &times;
                             </button>
@@ -403,7 +403,7 @@ export default function MyAttendanceSection({
                                     </button>
                                     <button
                                         type="submit"
-                                        className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold transition-colors"
+                                        className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg text-sm font-semibold transition-colors"
                                     >
                                         <Send className="w-4 h-4" />
                                         Submit Request

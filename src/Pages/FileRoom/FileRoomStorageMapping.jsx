@@ -100,7 +100,7 @@ const FileRoomStorageMapping = () => {
             required: true,
             render: (row) => (
                 <div className='flex items-center gap-1.5 font-mono text-xs font-bold text-slate-900'>
-                    <Archive className='w-3.5 h-3.5 text-teal-600' />
+                    <Archive className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                     {row.fileRefNo}
                 </div>
             ),
@@ -112,7 +112,7 @@ const FileRoomStorageMapping = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.fileName}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>{row.category}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>{row.category}</div>
                 </div>
             ),
         },
@@ -124,7 +124,7 @@ const FileRoomStorageMapping = () => {
                 <div className='font-mono text-xs text-slate-700 bg-slate-50 px-2 py-1 rounded border border-slate-100 flex items-center gap-1.5 w-fit'>
                     <span>{row.storageLocation?.shelfLevel || 'Shelf 01'}</span>
                     <span className='text-slate-300'>&rarr;</span>
-                    <span className='font-bold text-teal-800'>{row.storageLocation?.boxFolder || 'Box 01'}</span>
+                    <span className='font-bold text-[var(--erp-indigo)]'>{row.storageLocation?.boxFolder || 'Box 01'}</span>
                 </div>
             ),
         },
@@ -134,7 +134,7 @@ const FileRoomStorageMapping = () => {
             required: true,
             render: (row) => (
                 <span
-                    className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                    className={`px-2 py-0.5 rounded text-xs font-semibold ${
                         row.confidentiality?.includes('MD')
                             ? 'bg-rose-100 text-rose-800 font-bold'
                             : 'bg-slate-100 text-slate-700'
@@ -158,7 +158,7 @@ const FileRoomStorageMapping = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <MapPin className='w-4 h-4' />
                             Physical Storage Topology &amp; Coordinates
                         </div>
@@ -191,35 +191,35 @@ const FileRoomStorageMapping = () => {
                                 setSelectedRack(rack.id)
                                 setSelectedShelf('ALL')
                             }}
-                            className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+                            className={`p-4 rounded-2xl border cursor-pointer transition-colors ${
                                 isSelected
-                                    ? 'bg-teal-50/50 border-teal-500 shadow-sm ring-2 ring-teal-500/20'
+                                    ? 'bg-[#EEF2FF]/50 border-[var(--erp-indigo)] shadow-sm ring-2 ring-teal-500/20'
                                     : 'bg-white border-slate-200 hover:border-slate-300 shadow-xs'
                             }`}
                         >
                             <div className='flex items-center justify-between'>
-                                <span className='font-mono font-bold text-xs text-teal-800 bg-teal-100/60 px-2 py-0.5 rounded'>
+                                <span className='font-mono font-bold text-xs text-[var(--erp-indigo)] bg-[#EEF2FF]/60 px-2 py-0.5 rounded'>
                                     {rack.id}
                                 </span>
-                                <span className='text-[11px] text-slate-400 font-medium'>{rack.room}</span>
+                                <span className='text-xs text-slate-500 font-medium'>{rack.room}</span>
                             </div>
 
                             <div className='mt-2'>
                                 <h3 className='text-xs font-bold text-slate-900 line-clamp-1'>{rack.name}</h3>
-                                <p className='text-[11px] text-slate-500 mt-0.5'>{rack.building}</p>
+                                <p className='text-xs text-slate-500 mt-0.5'>{rack.building}</p>
                             </div>
 
                             {/* Occupancy bar */}
                             <div className='mt-3'>
                                 <div className='flex items-center justify-between text-xs mb-1'>
-                                    <span className='text-slate-500 text-[11px]'>Occupancy:</span>
+                                    <span className='text-slate-500 text-xs'>Occupancy:</span>
                                     <span className='font-mono font-bold text-slate-800'>
                                         {rack.count} / {rack.capacity} files ({rack.percentage}%)
                                     </span>
                                 </div>
                                 <div className='w-full h-2 bg-slate-100 rounded-full overflow-hidden'>
                                     <div
-                                        className={`h-full rounded-full transition-all ${
+                                        className={`h-full rounded-full transition-colors ${
                                             rack.percentage > 85
                                                 ? 'bg-rose-500'
                                                 : rack.percentage > 60
@@ -242,7 +242,7 @@ const FileRoomStorageMapping = () => {
                         <h2 className='text-sm font-bold text-slate-900'>
                             Files Stored in {selectedRack} ({displayedFiles.length})
                         </h2>
-                        <span className='text-xs text-slate-400'>| Filter by Shelf:</span>
+                        <span className='text-xs text-slate-500'>| Filter by Shelf:</span>
                         <div className='flex items-center gap-1 overflow-x-auto'>
                             {availableShelves.map((sh) => (
                                 <button
@@ -251,7 +251,7 @@ const FileRoomStorageMapping = () => {
                                     onClick={() => setSelectedShelf(sh)}
                                     className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
                                         selectedShelf === sh
-                                            ? 'bg-teal-700 text-white font-semibold'
+                                            ? 'bg-[var(--erp-indigo)] text-white font-semibold'
                                             : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                                     }`}
                                 >
@@ -262,13 +262,13 @@ const FileRoomStorageMapping = () => {
                     </div>
 
                     <div className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search in this rack...'
-                            className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
                 </div>

@@ -21,6 +21,16 @@ class ErrorBoundary extends React.Component {
         console.error('Enterprise Error Boundary caught an exception:', error, errorInfo)
     }
 
+    componentDidUpdate(prevProps) {
+        if (this.state.hasError && (prevProps.resetKey !== this.props.resetKey || prevProps.children !== this.props.children)) {
+            this.setState({ hasError: false, error: null, errorInfo: null })
+        }
+    }
+
+    handleRetry = () => {
+        this.setState({ hasError: false, error: null, errorInfo: null })
+    }
+
     handleReload = () => {
         window.location.reload()
     }
@@ -73,10 +83,17 @@ class ErrorBoundary extends React.Component {
                         <div className='flex flex-col sm:flex-row items-center justify-center gap-3 pt-2'>
                             <button
                                 type='button'
-                                onClick={this.handleReload}
-                                className='w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer'
+                                onClick={this.handleRetry}
+                                className='w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer'
                             >
                                 <RefreshCw size={15} />
+                                Retry View
+                            </button>
+                            <button
+                                type='button'
+                                onClick={this.handleReload}
+                                className='w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--erp-line)] bg-white hover:bg-slate-50 text-[var(--erp-ink)] text-xs font-semibold transition-colors cursor-pointer'
+                            >
                                 Reload Application
                             </button>
                             <button
@@ -89,7 +106,7 @@ class ErrorBoundary extends React.Component {
                             </button>
                         </div>
 
-                        <div className='pt-4 border-t border-slate-100 text-[11px] text-slate-400'>
+                        <div className='pt-4 border-t border-slate-100 text-xs text-slate-500'>
                             <button
                                 type='button'
                                 onClick={this.handleResetStorage}

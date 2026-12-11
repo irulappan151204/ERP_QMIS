@@ -1,15 +1,29 @@
-import React, { useState } from 'react'
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
-import { Calendar, ChevronLeft, ChevronRight, EllipsisIcon, Eye, Download, X, FileText } from "lucide-react";
-import { toast } from 'react-toastify';
-import pdf_icon from "../../../assets/images/pdf-icon.png"
-import Dropdown from '../../../Common/CommonComponents/Dropdown';
-import SubmitAssignModal from './Components/SubmitAssignModal';
+import React, { useMemo, useState } from 'react'
+import { Download, Eye, FileText, Upload } from 'lucide-react'
+import { toast } from 'react-toastify'
+import pdf_icon from '../../../assets/images/pdf-icon.png'
+import {
+    Button,
+    DataTable,
+    DataToolbar,
+    Dialog,
+    PageHeader,
+    Pagination,
+    StatusBadge,
+    Surface,
+} from '../../../Common/ui'
+import SubmitAssignModal from './Components/SubmitAssignModal'
+import {
+    getHomeFunItems,
+} from '../../Teacher/StudentDeliverables/HomeFun/homeFunData'
+import {
+    getStudentSubmissionStatus,
+} from '../StudentDeliverables/studentHomeFunSubmissions'
+import { useActiveStudent } from '../../../context/ActiveStudentContext'
 
-const ASSIGNMENTS = [
+const FALLBACK_ASSIGNMENTS = [
     {
-        id: 1,
+        id: 'HF-1001',
         title: 'Algebra Homework',
         subject: 'Mathematics',
         teacher: 'Mr. Ravi',
@@ -20,7 +34,7 @@ const ASSIGNMENTS = [
         status: 'Submitted',
     },
     {
-        id: 2,
+        id: 'HF-1002',
         title: 'Geometry Proofs Assignment',
         subject: 'Mathematics',
         teacher: 'Mr. Ravi',
@@ -28,10 +42,10 @@ const ASSIGNMENTS = [
         dueDate: '10-08-2025',
         description: 'Complete triangle congruence proofs from chapter 4.',
         fileName: 'Maths_Questions.pdf',
-        status: 'Late Submission',
+        status: 'Late',
     },
     {
-        id: 3,
+        id: 'HF-1003',
         title: 'Chemical Reactions & Equations',
         subject: 'Science',
         teacher: 'Mrs. Divya',
@@ -43,296 +57,324 @@ const ASSIGNMENTS = [
     },
 ]
 
+const parseFlexibleDate = (value) => {
+    if (!value) return null
+    const str = String(value).trim()
+    const dmy = /^(\d{2})-(\d{2})-(\d{4})$/.exec(str)
+    if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]))
+    const ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str)
+    if (ymd) return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]))
+    const parsed = new Date(str)
+    return Number.isNaN(parsed.getTime()) ? null : parsed
+}
+
 const AssignmentList = () => {
+    const { activeStudentId } = useActiveStudent()
+    const [searchQuery, setSearchQuery] = useState('')
+    const [statusFilter, setStatusFilter] = useState('')
+    const [fromDate, setFromDate] = useState('')
+    const [toDate, setToDate] = useState('')
+    const [page, setPage] = useState(1)
+    const [pageSize, setPageSize] = useState(10)
+    const [selectedAssignment, setSelectedAssignment] = useState(null)
+    const [submitTarget, setSubmitTarget] = useState(null)
+    const [submitAssignModal, setSubmitAssignModal] = useState(false)
+    const [refreshKey, setRefreshKey] = useState(0)
 
-    const [fromDate, setFromDate] = useState(new Date());
-    const [toDate, setToDate] = useState(new Date());
-    const [assignments] = useState(ASSIGNMENTS);
-    const [selectedAssignment, setSelectedAssignment] = useState(null);
-    const [searchQuery, setSearchQuery] = useState('');
-    const [statusFilter, setStatusFilter] = useState('');
+    const assignments = useMemo(() => {
+        void refreshKey
+        const liveItems = getHomeFunItems()
+        if (Array.isArray(liveItems) && liveItems.length > 0) {
+            return liveItems.map((item) => ({
+                id: item.id,
+                assignmentId: item.assignmentId,
+                title: item.assignmentTitle,
+                assignmentTitle: item.assignmentTitle,
+                subject: item.subject || 'General',
+                teacher: item.teacherName || 'Subject Teacher',
+                assignedDate: item.assignedDate || '—',
+                dueDate: item.dueDate || '—',
+                description: item.assignmentDescription || 'No description provided.',
+                fileName: item.attachment && item.attachment !== '—' ? item.attachment : 'Assignment_Brief.pdf',
+                status: getStudentSubmissionStatus(item, activeStudentId),
+            }))
+        }
+        return FALLBACK_ASSIGNMENTS
+    }, [activeStudentId, refreshKey])
 
-    const bagdeColor = {
-        "Submitted": "bg-[#4CAF5033] text-[#4CAF50]",
-        "Pending": "bg-[#FF980033] text-[#FF9800]",
-        "Late Submission": "bg-[#FF000033] text-[#FF0000]",
-    }
+    const filteredAssignments = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase()
+        const from = fromDate ? new Date(`${fromDate}T00:00:00`) : null
+        const to = toDate ? new Date(`${toDate}T23:59:59`) : null
 
-    const [submitAssignModal, setSubmitAssignModal] = useState(false);
+        return assignments.filter((item) => {
+            if (q) {
+                const hit =
+                    String(item.title || '').toLowerCase().includes(q) ||
+                    String(item.subject || '').toLowerCase().includes(q) ||
+                    String(item.teacher || '').toLowerCase().includes(q)
+                if (!hit) return false
+            }
+            if (statusFilter && item.status !== statusFilter) return false
+            if (from || to) {
+                const due = parseFlexibleDate(item.dueDate)
+                if (!due) return false
+                if (from && due < from) return false
+                if (to && due > to) return false
+            }
+            return true
+        })
+    }, [assignments, searchQuery, statusFilter, fromDate, toDate])
+
+    const total = filteredAssignments.length
+    const pageCount = Math.max(1, Math.ceil(total / pageSize))
+    const safePage = Math.min(page, pageCount)
+    const pagedRows = useMemo(() => {
+        const start = (safePage - 1) * pageSize
+        return filteredAssignments.slice(start, start + pageSize)
+    }, [filteredAssignments, safePage, pageSize])
+
+    const fromCount = total === 0 ? 0 : (safePage - 1) * pageSize + 1
+    const toCount = Math.min(safePage * pageSize, total)
 
     const handleDownload = (fileName) => {
         toast.success(`Downloading ${fileName}...`)
     }
 
-    const filteredAssignments = assignments.filter((item) => {
-        if (searchQuery.trim()) {
-            const q = searchQuery.toLowerCase()
-            const match = item.title.toLowerCase().includes(q) || item.subject.toLowerCase().includes(q) || item.teacher.toLowerCase().includes(q)
-            if (!match) return false
-        }
-        if (statusFilter && item.status !== statusFilter) return false
-        return true
-    })
+    const handleResetFilters = () => {
+        setSearchQuery('')
+        setStatusFilter('')
+        setFromDate('')
+        setToDate('')
+        setPage(1)
+    }
+
+    const columns = [
+        {
+            key: 'title',
+            label: 'Assignment',
+            render: (row) => (
+                <div className='min-w-0'>
+                    <p className='font-semibold text-[var(--erp-ink)]'>{row.title}</p>
+                    <p className='mt-0.5 line-clamp-1 text-xs text-[var(--erp-muted)]'>{row.description}</p>
+                </div>
+            ),
+        },
+        { key: 'subject', label: 'Subject' },
+        { key: 'teacher', label: 'Teacher' },
+        { key: 'dueDate', label: 'Due Date' },
+        {
+            key: 'fileName',
+            label: 'Brief',
+            render: (row) => (
+                <button
+                    type='button'
+                    onClick={() => handleDownload(row.fileName)}
+                    className='inline-flex items-center gap-1.5 text-xs font-medium text-[var(--erp-indigo)] hover:underline cursor-pointer'
+                >
+                    <img src={pdf_icon} alt='' className='size-4 shrink-0' />
+                    <span className='max-w-[140px] truncate'>{row.fileName}</span>
+                </button>
+            ),
+        },
+        {
+            key: 'status',
+            label: 'Status',
+            render: (row) => <StatusBadge status={row.status} />,
+        },
+    ]
 
     return (
-        <>
-            <section>
-                <div className='bg-white rounded-2xl shadow-md p-4'>
-                    <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
-                        <button className='bg-[#515DEF] text-white uppercase text-sm px-6 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'>Clear Filters</button>
-                        <select name="" id="" className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full md:max-w-xs sm:max-w-full'>
-                            <option value="">From Beginning</option>
-                        </select>
-                    </div>
-                    <div className='grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:mt-8 mt-2'>
-                        <div className='flex flex-col gap-y-2'>
-                            <label htmlFor="search" className='text-base font-medium text-[#808080]'>Search</label>
-                            <input type="text" className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full' />
-                        </div>
-                        <div className='flex flex-col gap-y-2'>
-                            <label htmlFor="class" className='text-base font-medium text-[#808080]'>Status</label>
-                            <select name="" id="" className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'>
-                                <option value="">All</option>
-                            </select>
-                        </div>
-                        <div className='flex flex-col gap-y-2'>
-                            <label className='text-base font-medium text-[#808080]'>From</label>
+        <section className='space-y-4'>
+            <PageHeader
+                title='Assignments'
+                description='Review due dates, download assignment briefs, and submit completed work.'
+                context={`${assignments.length} total assignments`}
+            />
 
-                            <div className='relative w-full'>
-                                <DatePicker
-                                    selected={fromDate}
-                                    onChange={(date) => setFromDate(date)}
-                                    isClearable={true}
-                                    showMonthYearDropdown={true}
-                                    scrollableMonthYearDropdown={true}
-                                    className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+            <Surface padding='none' className='overflow-hidden'>
+                <DataToolbar
+                    query={searchQuery}
+                    onQueryChange={(val) => {
+                        setSearchQuery(val)
+                        setPage(1)
+                    }}
+                    searchLabel='Search assignments'
+                    searchPlaceholder='Search title, subject, or teacher...'
+                    resultCount={total}
+                    onReset={handleResetFilters}
+                    filters={(
+                        <div className='flex flex-wrap items-end gap-2'>
+                            <label className='flex flex-col gap-1 text-xs font-semibold text-[var(--erp-slate)]'>
+                                <span>Status</span>
+                                <select
+                                    value={statusFilter}
+                                    onChange={(e) => {
+                                        setStatusFilter(e.target.value)
+                                        setPage(1)
+                                    }}
+                                    className='min-h-10 rounded-lg border border-[var(--erp-line-strong)] bg-white px-3 text-sm font-normal text-[var(--erp-ink)]'
+                                >
+                                    <option value=''>All statuses</option>
+                                    <option value='Pending'>Pending</option>
+                                    <option value='Submitted'>Submitted</option>
+                                    <option value='Late'>Late</option>
+                                </select>
+                            </label>
+                            <label className='flex flex-col gap-1 text-xs font-semibold text-[var(--erp-slate)]'>
+                                <span>Due from</span>
+                                <input
+                                    type='date'
+                                    value={fromDate}
+                                    onChange={(e) => {
+                                        setFromDate(e.target.value)
+                                        setPage(1)
+                                    }}
+                                    className='min-h-10 rounded-lg border border-[var(--erp-line-strong)] bg-white px-3 text-sm font-normal text-[var(--erp-ink)]'
                                 />
-
-                                <Calendar
-                                    size={16}
-                                    className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                            </label>
+                            <label className='flex flex-col gap-1 text-xs font-semibold text-[var(--erp-slate)]'>
+                                <span>Due to</span>
+                                <input
+                                    type='date'
+                                    value={toDate}
+                                    onChange={(e) => {
+                                        setToDate(e.target.value)
+                                        setPage(1)
+                                    }}
+                                    className='min-h-10 rounded-lg border border-[var(--erp-line-strong)] bg-white px-3 text-sm font-normal text-[var(--erp-ink)]'
                                 />
-                            </div>
+                            </label>
                         </div>
+                    )}
+                />
 
-                        <div className='flex flex-col gap-y-2'>
-                            <label className='text-base font-medium text-[#808080]'>To</label>
-
-                            <div className='relative'>
-                                <DatePicker
-                                    selected={toDate}
-                                    onChange={(date) => setToDate(date)}
-                                    isClearable={true}
-                                    showMonthYearDropdown={true}
-                                    scrollableMonthYearDropdown={true}
-                                    className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
-                                />
-
-                                <Calendar
-                                    size={16}
-                                    className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
-                    <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
-                        <h2 className='text-xl font-medium text-black'>Assignment List</h2>
-                    </div>
-                    <div className='flex gap-x-2 items-center my-2'>
-                        <select name="" id="" className='px-2 py-1.5 bg-white text-[#515DEF] border border-[#515DEF] rounded-md'>
-                            <option value="10">10</option>
-                            <option value="20">20</option>
-                            <option value="30">30</option>
-                            <option value="40">40</option>
-                            <option value="50">50</option>
-                        </select>
-                        <span className='text-sm font-normal text-[#515DEF]'>Entries Per Page</span>
-                    </div>
-                    <div className="relative overflow-x-auto">
-                        <table className="w-full text-sm text-left rtl:text-right">
-                            <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
-                                <tr className='rounded-lg'>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg">Assignment Title</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Subject</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Teacher Name</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Assigned Date</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Due Date</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Description</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">File Name</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Status</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg">Actions</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                {filteredAssignments.map((assignment) => (
-                                    <tr key={assignment.id} className="border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7] rounded-lg">
-                                        <td className="px-2 py-4 font-medium text-gray-900 rounded-s-lg">{assignment.title}</td>
-                                        <td className="px-2 py-4">{assignment.subject}</td>
-                                        <td className="px-2 py-4">{assignment.teacher}</td>
-                                        <td className="px-2 py-4">{assignment.assignedDate}</td>
-                                        <td className="px-2 py-4">{assignment.dueDate}</td>
-                                        <td className="px-2 py-4 max-w-xs truncate" title={assignment.description}>{assignment.description}</td>
-                                        <td className="px-2 py-4">
-                                            <button
-                                                type='button'
-                                                onClick={() => handleDownload(assignment.fileName)}
-                                                className='flex items-center gap-x-2 text-left hover:underline cursor-pointer'
-                                            >
-                                                <img src={pdf_icon} alt="pdf-icon" className='w-6 h-6' />
-                                                <span className='text-sm font-normal text-[#515DEF]'>{assignment.fileName}</span>
-                                            </button>
-                                        </td>
-                                        <td className="px-2 py-4">
-                                            <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${bagdeColor[assignment.status]}`}>
-                                                {assignment.status}
-                                            </span>
-                                        </td>
-                                        <td className='px-2 py-4 rounded-e-lg'>
-                                            <Dropdown
-                                                buttonContent={<EllipsisIcon size={16} className='text-black' />}
-                                            >
-                                                <button
-                                                    type='button'
-                                                    onClick={() => setSelectedAssignment(assignment)}
-                                                    className="w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer"
-                                                >
-                                                    View
-                                                </button>
-                                                <button
-                                                    type='button'
-                                                    onClick={() => setSubmitAssignModal(true)}
-                                                    className="w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer"
-                                                >
-                                                    Submit
-                                                </button>
-                                                <button
-                                                    type='button'
-                                                    onClick={() => handleDownload(assignment.fileName)}
-                                                    className="w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer"
-                                                >
-                                                    Download
-                                                </button>
-                                            </Dropdown>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                {/* Pagination */}
-                <div className='flex justify-between items-center px-4 mt-4'>
-                    <p className='text-sm font-medium text-[#515DEF]'>Showing 1 to 10 of 20 entries</p>
-
-                    <div className="flex justify-center gap-x-2 flex-wrap">
-                        <button className="size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer">
-                            <ChevronLeft size={16} />
-                        </button>
-
-                        <button className="size-8 flex justify-center items-center p-2 bg-[#EDEDF5] text-[#515DEF] hover:bg-[#515DEF] hover:text-white border border-[#E2E8F0] rounded-full cursor-pointer">
-                            1
-                        </button>
-
-                        <button className="size-8 flex justify-center items-center p-2 bg-[#EDEDF5] text-[#515DEF] hover:bg-[#515DEF] hover:text-white border border-[#E2E8F0] rounded-full cursor-pointer">
-                            2
-                        </button>
-
-                        <button className="size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer">
-                            <ChevronRight size={16} />
-                        </button>
-                    </div>
-                </div>
-
-            </section>
-
-            <SubmitAssignModal submitAssignModal={submitAssignModal} setSubmitAssignModal={setSubmitAssignModal} />
-
-            {/* View Assignment Modal */}
-            {selectedAssignment && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
-                    <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl'>
-                        <div className='flex items-center justify-between pb-3 border-b mb-4'>
-                            <h3 className='text-lg font-bold text-gray-900 flex items-center gap-2'>
-                                <FileText className='w-5 h-5 text-[#515DEF]' />
-                                {selectedAssignment.title}
-                            </h3>
-                            <button
-                                type='button'
-                                onClick={() => setSelectedAssignment(null)}
-                                className='text-gray-400 hover:text-gray-600'
+                <DataTable
+                    caption='Student assignments'
+                    rows={pagedRows}
+                    columns={columns}
+                    rowKey='id'
+                    emptyTitle='No matching assignments'
+                    emptyDescription='Try clearing the search or status filters.'
+                    renderActions={(row) => (
+                        <>
+                            <Button
+                                variant='secondary'
+                                size='sm'
+                                onClick={() => setSelectedAssignment(row)}
                             >
-                                <X size={20} />
-                            </button>
-                        </div>
-                        <div className='space-y-3 text-sm'>
-                            <div className='grid grid-cols-2 gap-3 p-3 bg-gray-50 rounded-xl'>
-                                <div>
-                                    <span className='text-xs text-gray-500 block'>Subject</span>
-                                    <span className='font-semibold text-gray-900'>{selectedAssignment.subject}</span>
-                                </div>
-                                <div>
-                                    <span className='text-xs text-gray-500 block'>Assigned Teacher</span>
-                                    <span className='font-semibold text-gray-900'>{selectedAssignment.teacher}</span>
-                                </div>
-                                <div>
-                                    <span className='text-xs text-gray-500 block'>Assigned Date</span>
-                                    <span className='font-medium text-gray-700'>{selectedAssignment.assignedDate}</span>
-                                </div>
-                                <div>
-                                    <span className='text-xs text-gray-500 block'>Due Date</span>
-                                    <span className='font-semibold text-red-600'>{selectedAssignment.dueDate}</span>
+                                <Eye size={14} /> View
+                            </Button>
+                            <Button
+                                variant='primary'
+                                size='sm'
+                                onClick={() => {
+                                    setSubmitTarget(row)
+                                    setSubmitAssignModal(true)
+                                }}
+                            >
+                                <Upload size={14} /> Submit
+                            </Button>
+                        </>
+                    )}
+                />
+
+                <Pagination
+                    page={safePage}
+                    pageCount={pageCount}
+                    pageSize={pageSize}
+                    total={total}
+                    from={fromCount}
+                    to={toCount}
+                    onPageChange={setPage}
+                    onPageSizeChange={(size) => {
+                        setPageSize(size)
+                        setPage(1)
+                    }}
+                />
+            </Surface>
+
+            <SubmitAssignModal
+                submitAssignModal={submitAssignModal}
+                setSubmitAssignModal={setSubmitAssignModal}
+                assignment={submitTarget}
+                onSubmitted={() => setRefreshKey((k) => k + 1)}
+            />
+
+            <Dialog
+                open={Boolean(selectedAssignment)}
+                onClose={() => setSelectedAssignment(null)}
+                title={selectedAssignment?.title || 'Assignment details'}
+                description={selectedAssignment ? `${selectedAssignment.subject} · ${selectedAssignment.teacher}` : ''}
+                size='md'
+                footer={(
+                    <>
+                        <Button variant='secondary' onClick={() => setSelectedAssignment(null)}>
+                            Close
+                        </Button>
+                        <Button
+                            variant='primary'
+                            onClick={() => {
+                                const target = selectedAssignment
+                                setSelectedAssignment(null)
+                                setSubmitTarget(target)
+                                setSubmitAssignModal(true)
+                            }}
+                        >
+                            Submit Assignment
+                        </Button>
+                    </>
+                )}
+            >
+                {selectedAssignment && (
+                    <div className='space-y-4 text-sm'>
+                        <div className='grid grid-cols-2 gap-3 rounded-xl border border-[var(--erp-line)] bg-[var(--erp-canvas)] p-3.5'>
+                            <div>
+                                <span className='block text-xs text-[var(--erp-muted)]'>Assigned date</span>
+                                <span className='font-semibold text-[var(--erp-ink)]'>{selectedAssignment.assignedDate}</span>
+                            </div>
+                            <div>
+                                <span className='block text-xs text-[var(--erp-muted)]'>Due date</span>
+                                <span className='font-semibold text-[var(--erp-red)]'>{selectedAssignment.dueDate}</span>
+                            </div>
+                            <div>
+                                <span className='block text-xs text-[var(--erp-muted)]'>Status</span>
+                                <div className='mt-1'>
+                                    <StatusBadge status={selectedAssignment.status} />
                                 </div>
                             </div>
                             <div>
-                                <span className='text-xs text-gray-500 font-semibold block mb-1'>Description & Instructions</span>
-                                <p className='text-gray-700 p-3 bg-gray-50 rounded-xl leading-relaxed'>
-                                    {selectedAssignment.description}
-                                </p>
-                            </div>
-                            <div className='flex items-center justify-between p-3 bg-indigo-50 border border-indigo-100 rounded-xl'>
-                                <span className='font-medium text-indigo-900 text-xs flex items-center gap-2'>
-                                    <img src={pdf_icon} alt="pdf" className='w-5 h-5' />
-                                    {selectedAssignment.fileName}
-                                </span>
-                                <button
-                                    type='button'
-                                    onClick={() => handleDownload(selectedAssignment.fileName)}
-                                    className='px-3 py-1.5 bg-[#515DEF] text-white rounded-lg text-xs font-semibold hover:bg-opacity-90 flex items-center gap-1'
-                                >
-                                    <Download size={13} />
-                                    Download File
-                                </button>
+                                <span className='block text-xs text-[var(--erp-muted)]'>Teacher</span>
+                                <span className='font-semibold text-[var(--erp-ink)]'>{selectedAssignment.teacher}</span>
                             </div>
                         </div>
-                        <div className='flex justify-end gap-2 mt-5 pt-3 border-t'>
-                            <button
-                                type='button'
-                                onClick={() => setSelectedAssignment(null)}
-                                className='px-4 py-2 text-sm text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200'
+
+                        <div>
+                            <span className='mb-1 block text-xs font-semibold text-[var(--erp-slate)]'>
+                                Instructions
+                            </span>
+                            <p className='rounded-xl border border-[var(--erp-line)] bg-white p-3 leading-relaxed text-[var(--erp-slate)]'>
+                                {selectedAssignment.description}
+                            </p>
+                        </div>
+
+                        <div className='flex items-center justify-between gap-3 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]/70 p-3'>
+                            <span className='flex items-center gap-2 text-xs font-medium text-[var(--erp-ink)]'>
+                                <FileText size={16} className='text-[var(--erp-indigo)]' />
+                                {selectedAssignment.fileName}
+                            </span>
+                            <Button
+                                variant='primary'
+                                size='sm'
+                                onClick={() => handleDownload(selectedAssignment.fileName)}
                             >
-                                Close
-                            </button>
-                            <button
-                                type='button'
-                                onClick={() => {
-                                    setSelectedAssignment(null)
-                                    setSubmitAssignModal(true)
-                                }}
-                                className='px-4 py-2 text-sm text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 font-medium'
-                            >
-                                Submit Assignment
-                            </button>
+                                <Download size={14} /> Download
+                            </Button>
                         </div>
                     </div>
-                </div>
-            )}
-        </>
+                )}
+            </Dialog>
+        </section>
     )
 }
 

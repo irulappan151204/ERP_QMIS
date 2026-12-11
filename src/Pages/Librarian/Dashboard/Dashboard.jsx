@@ -72,7 +72,7 @@ const Dashboard = () => {
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
                         <div className='flex items-center gap-2.5'>
-                            <div className='p-2.5 bg-indigo-50 text-[#515DEF] rounded-xl'>
+                            <div className='p-2.5 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl'>
                                 <BookOpen size={24} />
                             </div>
                             <div>
@@ -87,13 +87,13 @@ const Dashboard = () => {
                     <div className='flex items-center gap-2 flex-wrap'>
                         <NavLink
                             to='/librarian/issued-books/add-issued-book'
-                            className='inline-flex items-center gap-1.5 px-4 py-2 bg-[#515DEF] hover:bg-[#434ecb] text-white rounded-xl text-xs font-semibold shadow-xs transition-all cursor-pointer'
+                            className='inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer'
                         >
                             <Plus size={15} /> Issue Book
                         </NavLink>
                         <NavLink
                             to='/librarian/book-management/add-book'
-                            className='inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-all cursor-pointer'
+                            className='inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-colors cursor-pointer'
                         >
                             <Plus size={15} /> Add New Title
                         </NavLink>
@@ -101,12 +101,12 @@ const Dashboard = () => {
                 </div>
 
                 {/* Borrowing Rules Banner */}
-                <div className='mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs bg-indigo-50/50 p-3 rounded-xl border border-indigo-100'>
-                    <div className='flex items-center gap-2 text-indigo-900 font-semibold'>
-                        <ShieldAlert size={16} className='text-[#515DEF]' />
+                <div className='mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs bg-[#EEF2FF]/50 p-3 rounded-xl border border-[#C7D2FE]'>
+                    <div className='flex items-center gap-2 text-[var(--erp-indigo)] font-semibold'>
+                        <ShieldAlert size={16} className='text-[var(--erp-indigo)]' />
                         <span>Institutional Borrowing Limits:</span>
                     </div>
-                    <div className='flex items-center gap-4 text-indigo-800'>
+                    <div className='flex items-center gap-4 text-[var(--erp-indigo)]'>
                         <span>Students: <strong>Max 1 Book</strong> (14 Days Loan)</span>
                         <span>•</span>
                         <span>Staff & Faculty: <strong>Max 5 Books</strong> (30 Days Loan)</span>
@@ -128,15 +128,15 @@ const Dashboard = () => {
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
                 <NavLink
                     to='/librarian/book-management/book-list'
-                    className='bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all group'
+                    className='bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors group'
                 >
                     <div className='flex items-center justify-between text-slate-500'>
-                        <span className='text-xs font-semibold uppercase tracking-wider group-hover:text-indigo-600 transition-colors'>Catalog Titles</span>
-                        <BookMarked size={18} className='text-[#515DEF]' />
+                        <span className='text-xs font-semibold uppercase tracking-wider group-hover:text-[var(--erp-indigo)] transition-colors'>Catalog Titles</span>
+                        <BookMarked size={18} className='text-[var(--erp-indigo)]' />
                     </div>
                     <div className='mt-3 flex items-baseline gap-2'>
                         <span className='text-2xl font-bold text-slate-900'>{totalTitles.toLocaleString()}</span>
-                        <span className='text-xs text-slate-400'>({totalCopies.toLocaleString()} copies)</span>
+                        <span className='text-xs text-slate-500'>({totalCopies.toLocaleString()} copies)</span>
                     </div>
                     <span className='text-xs text-emerald-600 font-medium block mt-1'>
                         98.2% catalog verified →
@@ -145,15 +145,15 @@ const Dashboard = () => {
 
                 <NavLink
                     to='/librarian/issued-books/issued-book-list'
-                    className='bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all group'
+                    className='bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors group'
                 >
                     <div className='flex items-center justify-between text-slate-500'>
-                        <span className='text-xs font-semibold uppercase tracking-wider group-hover:text-blue-600 transition-colors'>Active Circulation</span>
-                        <Clock size={18} className='text-blue-600' />
+                        <span className='text-xs font-semibold uppercase tracking-wider group-hover:text-[var(--erp-indigo)] transition-colors'>Active Circulation</span>
+                        <Clock size={18} className='text-[var(--erp-indigo)]' />
                     </div>
                     <div className='mt-3 flex items-baseline gap-2'>
-                        <span className='text-2xl font-bold text-blue-600'>{activeCirculation}</span>
-                        <span className='text-xs text-slate-400'>books currently issued</span>
+                        <span className='text-2xl font-bold text-[var(--erp-indigo)]'>{activeCirculation}</span>
+                        <span className='text-xs text-slate-500'>books currently issued</span>
                     </div>
                     <span className='text-xs text-slate-500 font-medium block mt-1'>
                         Across students & faculty →
@@ -163,7 +163,7 @@ const Dashboard = () => {
                 <button
                     type='button'
                     onClick={() => setActiveTab('overdue')}
-                    className='bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-rose-300 transition-all group text-left cursor-pointer'
+                    className='bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-rose-300 transition-colors group text-left cursor-pointer'
                 >
                     <div className='flex items-center justify-between text-slate-500'>
                         <span className='text-xs font-semibold uppercase tracking-wider group-hover:text-rose-600 transition-colors'>Overdue Returns</span>
@@ -180,7 +180,7 @@ const Dashboard = () => {
 
                 <NavLink
                     to='/librarian/members/member-list'
-                    className='bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all group'
+                    className='bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-300 transition-colors group'
                 >
                     <div className='flex items-center justify-between text-slate-500'>
                         <span className='text-xs font-semibold uppercase tracking-wider group-hover:text-emerald-600 transition-colors'>Registered Members</span>
@@ -188,7 +188,7 @@ const Dashboard = () => {
                     </div>
                     <div className='mt-3 flex items-baseline gap-2'>
                         <span className='text-2xl font-bold text-emerald-600'>1,250</span>
-                        <span className='text-xs text-slate-400'>active</span>
+                        <span className='text-xs text-slate-500'>active</span>
                     </div>
                     <span className='text-xs text-slate-500 font-medium block mt-1'>
                         1,180 Students • 70 Faculty →
@@ -201,9 +201,9 @@ const Dashboard = () => {
                 <button
                     type='button'
                     onClick={() => setActiveTab('overview')}
-                    className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${
+                    className={`px-5 py-2 rounded-xl text-xs font-bold transition-colors ${
                         activeTab === 'overview'
-                            ? 'bg-white text-[#515DEF] shadow-sm'
+                            ? 'bg-white text-[var(--erp-indigo)] shadow-sm'
                             : 'text-slate-600 hover:text-slate-900'
                     }`}
                 >
@@ -212,9 +212,9 @@ const Dashboard = () => {
                 <button
                     type='button'
                     onClick={() => setActiveTab('requests')}
-                    className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${
+                    className={`px-5 py-2 rounded-xl text-xs font-bold transition-colors ${
                         activeTab === 'requests'
-                            ? 'bg-white text-[#515DEF] shadow-sm'
+                            ? 'bg-white text-[var(--erp-indigo)] shadow-sm'
                             : 'text-slate-600 hover:text-slate-900'
                     }`}
                 >
@@ -241,7 +241,7 @@ const Dashboard = () => {
                         </div>
 
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-sm text-left'>
+                            <table className='w-full text-sm text-left tabular-nums'>
                                 <thead className='text-xs bg-slate-50 text-slate-600 uppercase font-semibold'>
                                     <tr>
                                         <th className='px-4 py-3'>Book Details</th>
@@ -258,17 +258,17 @@ const Dashboard = () => {
                                         <tr key={item.id} className='hover:bg-slate-50/50'>
                                             <td className='px-4 py-3.5'>
                                                 <span className='font-bold text-slate-900 block'>{item.bookTitle}</span>
-                                                <span className='text-xs text-slate-400'>ID: {item.bookId} • Author: {item.author}</span>
+                                                <span className='text-xs text-slate-500'>ID: {item.bookId} • Author: {item.author}</span>
                                             </td>
                                             <td className='px-4 py-3.5'>
                                                 <span className='font-semibold text-slate-800 block'>{item.memberName}</span>
-                                                <span className='text-xs text-slate-400'>{item.admissionNumber}</span>
+                                                <span className='text-xs text-slate-500'>{item.admissionNumber}</span>
                                             </td>
                                             <td className='px-4 py-3.5'>
                                                 <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                                                     item.memberType === 'Student'
-                                                        ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                                                        : 'bg-purple-50 text-purple-700 border border-purple-200'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
+                                                        : 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                 }`}>
                                                     {item.memberType}
                                                 </span>
@@ -280,14 +280,14 @@ const Dashboard = () => {
                                                 <button
                                                     type='button'
                                                     onClick={() => handleSendReminder(item.memberName, item.bookTitle)}
-                                                    className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-all'
+                                                    className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors'
                                                 >
                                                     <Send size={11} /> Send Reminder
                                                 </button>
                                                 <button
                                                     type='button'
                                                     onClick={() => handleMarkReturned(item.id)}
-                                                    className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-all'
+                                                    className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors'
                                                 >
                                                     <CheckCircle2 size={11} /> Mark Returned
                                                 </button>
@@ -304,10 +304,10 @@ const Dashboard = () => {
                         <h3 className='text-sm font-bold text-slate-900 mb-4'>Collection by Subject Category</h3>
                         <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center'>
                             {[
-                                { name: 'Science & Physics', count: '480 Titles', color: 'bg-blue-50 text-blue-700' },
-                                { name: 'Mathematics', count: '320 Titles', color: 'bg-purple-50 text-purple-700' },
+                                { name: 'Science & Physics', count: '480 Titles', color: 'bg-[#EEF2FF] text-[var(--erp-indigo)]' },
+                                { name: 'Mathematics', count: '320 Titles', color: 'bg-[#EEF2FF] text-[var(--erp-indigo)]' },
                                 { name: 'Literature & Fiction', count: '290 Titles', color: 'bg-rose-50 text-rose-700' },
-                                { name: 'Computer Science', count: '180 Titles', color: 'bg-cyan-50 text-cyan-700' },
+                                { name: 'Computer Science', count: '180 Titles', color: 'bg-[#EEF2FF] text-[var(--erp-indigo)]' },
                                 { name: 'History & Civics', count: '110 Titles', color: 'bg-amber-50 text-amber-700' },
                                 { name: 'Reference & Dict', count: '100 Titles', color: 'bg-emerald-50 text-emerald-700' },
                             ].map((cat) => (
@@ -327,18 +327,18 @@ const Dashboard = () => {
                     <div className='p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2'>
                         <div>
                             <div className='flex items-center gap-2'>
-                                <BookmarkCheck className='text-[#515DEF]' size={18} />
+                                <BookmarkCheck className='text-[var(--erp-indigo)]' size={18} />
                                 <h3 className='text-base font-bold text-slate-900'>Student & Staff Book Requests</h3>
                             </div>
                             <p className='text-xs text-slate-500 mt-0.5'>Review requisition requests for new titles or reserved library acquisitions.</p>
                         </div>
-                        <span className='text-xs font-semibold text-[#515DEF] bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200'>
+                        <span className='text-xs font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] px-3 py-1 rounded-full border border-[#C7D2FE]'>
                             {bookRequests.length} Total Requests
                         </span>
                     </div>
 
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-sm text-left'>
+                        <table className='w-full text-sm text-left tabular-nums'>
                             <thead className='text-xs bg-slate-50 text-slate-600 uppercase font-semibold'>
                                 <tr>
                                     <th className='px-4 py-3'>Requisition ID</th>
@@ -356,18 +356,18 @@ const Dashboard = () => {
                                         <td className='px-4 py-3.5 font-bold text-slate-800'>{req.id}</td>
                                         <td className='px-4 py-3.5'>
                                             <span className='font-bold text-slate-900 block'>{req.title}</span>
-                                            <span className='text-xs text-slate-400'>By: {req.author} • ISBN: {req.isbn}</span>
+                                            <span className='text-xs text-slate-500'>By: {req.author} • ISBN: {req.isbn}</span>
                                         </td>
                                         <td className='px-4 py-3.5 text-xs text-slate-600 font-medium'>{req.category}</td>
                                         <td className='px-4 py-3.5'>
                                             <span className='font-semibold text-slate-800 block text-xs'>{req.requestedBy}</span>
-                                            <span className='text-xs text-slate-400'>{req.requestedByRole}</span>
+                                            <span className='text-xs text-slate-500'>{req.requestedByRole}</span>
                                         </td>
                                         <td className='px-4 py-3.5 text-xs text-slate-600 max-w-xs'>{req.reason}</td>
                                         <td className='px-4 py-3.5'>
                                             <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                                                 req.status === 'Approved & Reserved'
-                                                    ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                     : req.status === 'Ready for Pickup'
                                                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                     : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -375,7 +375,7 @@ const Dashboard = () => {
                                                 {req.status}
                                             </span>
                                             {req.librarianRemarks && (
-                                                <span className='block text-[11px] text-slate-400 mt-0.5 italic'>
+                                                <span className='block text-xs text-slate-500 mt-0.5 italic'>
                                                     {req.librarianRemarks}
                                                 </span>
                                             )}
@@ -385,7 +385,7 @@ const Dashboard = () => {
                                                 <button
                                                     type='button'
                                                     onClick={() => handleApproveRequest(req.id)}
-                                                    className='inline-flex items-center gap-1 px-3 py-1.5 bg-[#515DEF] hover:bg-[#434ecb] text-white text-xs font-bold rounded-lg shadow-xs transition-all'
+                                                    className='inline-flex items-center gap-1 px-3 py-1.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-bold rounded-lg shadow-xs transition-colors'
                                                 >
                                                     <CheckCircle2 size={12} /> Approve & Reserve
                                                 </button>

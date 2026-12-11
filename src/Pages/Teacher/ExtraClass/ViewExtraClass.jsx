@@ -13,16 +13,16 @@ const DEFAULT_COHORT_STUDENTS = [
 ]
 
 const Section = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h2 className='text-xl font-semibold text-black mb-6'>{title}</h2>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-6'>{title}</h2>
         {children}
     </div>
 )
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] whitespace-pre-wrap break-words'>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] whitespace-pre-wrap break-words'>
             {value || '—'}
         </span>
     </div>
@@ -66,7 +66,7 @@ const ViewExtraClass = ({ listPath = null }) => {
                 <button
                     type='button'
                     onClick={() => navigate(resolvedListPath)}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
@@ -125,7 +125,7 @@ const ViewExtraClass = ({ listPath = null }) => {
                                             <button
                                                 type='button'
                                                 onClick={() => toggleStudentAttendance(stu.id)}
-                                                className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
+                                                className={`px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer transition-colors ${
                                                     isPresent
                                                         ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
                                                         : 'bg-red-100 text-red-800 hover:bg-red-200'
@@ -159,16 +159,16 @@ const ViewExtraClass = ({ listPath = null }) => {
             )}
 
             {!record ? (
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Extended class record not found or could not be loaded.
                 </div>
             ) : (
                 <>
-                    <div className='bg-white rounded-2xl shadow-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
                         <div>
-                            <h1 className='text-2xl font-semibold text-black'>{record.extraClassId}</h1>
-                            <p className='text-sm text-[#667085] mt-1'>
-                                <span className='font-medium text-[#1E1E1E]'>{record.subject}</span>
+                            <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{record.extraClassId}</h1>
+                            <p className='text-sm text-[var(--erp-slate)] mt-1'>
+                                <span className='font-medium text-[var(--erp-ink)]'>{record.subject}</span>
                                 {' · '}
                                 <span>Class {record.classSection}</span>
                                 {' · '}
@@ -220,7 +220,7 @@ const ViewExtraClass = ({ listPath = null }) => {
                                     <span>Present: <strong className='text-emerald-700'>{attendance.filter((s) => s.status === 'Present').length}</strong></span>
                                     <span>Absent: <strong className='text-red-700'>{attendance.filter((s) => s.status === 'Absent').length}</strong></span>
                                 </div>
-                                <span className='font-bold text-blue-700'>
+                                <span className='font-bold text-[var(--erp-indigo)]'>
                                     Attendance Rate: {Math.round((attendance.filter((s) => s.status === 'Present').length / (attendance.length || 1)) * 100)}%
                                 </span>
                             </div>
@@ -234,11 +234,11 @@ const ViewExtraClass = ({ listPath = null }) => {
                                             className='p-3 rounded-xl border border-slate-200/80 bg-white flex items-center justify-between'
                                         >
                                             <div>
-                                                <span className='font-mono text-[10px] text-slate-500 block'>{stu.rollNo}</span>
+                                                <span className='font-mono text-xs text-slate-500 block'>{stu.rollNo}</span>
                                                 <span className='font-bold text-slate-900 text-xs'>{stu.name}</span>
                                             </div>
                                             <span
-                                                className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+                                                className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                                                     isPresent
                                                         ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                                         : 'bg-red-50 text-red-700 border-red-200'

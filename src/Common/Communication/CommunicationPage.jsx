@@ -13,13 +13,18 @@ import ChatPanel from './Components/ChatPanel'
 import NewMessageModal from './Components/NewMessageModal'
 import ConfirmAction from '../ui/ConfirmAction'
 import FeedbackState from '../ui/FeedbackState'
-import IntegrationNotice from '../ui/IntegrationNotice'
+import { useAuth } from '../../context/AuthContext'
 
 const CommunicationPage = ({ roleKey }) => {
     const roleConfig = getCommunicationRoleConfig(roleKey)
+    const { name: authName } = useAuth()
     const navigate = useNavigate()
     const { conversationId } = useParams()
-    const currentUser = roleConfig?.currentUser || { id: 'unconfigured', name: 'Unconfigured user' }
+    const baseUser = roleConfig?.currentUser || { id: 'unconfigured', name: 'Unconfigured user' }
+    const currentUser = {
+        ...baseUser,
+        name: authName || baseUser.name,
+    }
 
     const [conversations, setConversations] = useState([])
     const [loading, setLoading] = useState(true)
@@ -86,6 +91,21 @@ const CommunicationPage = ({ roleKey }) => {
     const goToInbox = () => navigate(`${roleConfig.routeBase}/inbox`)
 
     const deleteConversation = (id) => setPendingDeleteId(id)
+
+    const togglePinConversation = (id) => {
+        const target = conversations.find((c) => c.id === id)
+        const nextPinned = !target?.pinned
+        persist(conversations.map((conv) => (conv.id === id ? { ...conv, pinned: nextPinned } : conv)))
+        toast.info(nextPinned ? 'Conversation pinned to top.' : 'Conversation unpinned.')
+    }
+
+    const toggleArchiveConversation = (id) => {
+        const target = conversations.find((c) => c.id === id)
+        const nextArchived = !target?.archived
+        persist(conversations.map((conv) => (conv.id === id ? { ...conv, archived: nextArchived, pinned: nextArchived ? false : conv.pinned } : conv)))
+        if (nextArchived && selectedId === id) goToInbox()
+        toast.info(nextArchived ? 'Conversation moved to Archive.' : 'Conversation restored to Inbox.')
+    }
 
     const confirmDeleteConversation = () => {
         const id = pendingDeleteId
@@ -174,7 +194,7 @@ const CommunicationPage = ({ roleKey }) => {
         const last = baseMessages[baseMessages.length - 1]
         const preview =
             last.type === 'image'
-                ? `📷 ${last.attachment?.name || 'Image'}`
+                ? `${last.attachment?.name || 'Image'}`
                 : last.type === 'file'
                   ? last.attachment?.name || 'Attachment'
                   : last.content
@@ -243,13 +263,8 @@ const CommunicationPage = ({ roleKey }) => {
 
     return (
         <div className='space-y-4'>
-            <IntegrationNotice
-                state='demo'
-                title='Browser-only conversations'
-                description='Messages and delivery/read transitions are simulated locally. No message, attachment or notification is sent to another user.'
-            />
-            <div className="overflow-hidden rounded-[var(--erp-radius-surface)] border border-[var(--erp-line)] bg-white">
-            <div className="flex h-[calc(100vh-13rem)] min-h-140">
+            <div className="overflow-hidden rounded-2xl border border-[var(--erp-line)] bg-white shadow-2xs">
+            <div className="flex h-[calc(100vh-8.75rem)] min-h-[540px]">
                 <div className={`${showChatOnMobile ? 'hidden' : 'flex'} w-full lg:flex lg:w-auto`}>
                     <InboxPanel
                         conversations={conversations}
@@ -262,6 +277,8 @@ const CommunicationPage = ({ roleKey }) => {
                         onRefresh={() => loadConversations(true)}
                         onNewMessage={() => setShowNewMessage(true)}
                         onOpenConversation={openConversation}
+                        onTogglePin={togglePinConversation}
+                        onToggleArchive={toggleArchiveConversation}
                         onDelete={deleteConversation}
                     />
                 </div>
@@ -278,6 +295,10 @@ const CommunicationPage = ({ roleKey }) => {
                         }
                         onBack={goToInbox}
                         onSendMessage={sendMessage}
+                        onNewMessage={() => setShowNewMessage(true)}
+                        onQuickStart={createOrOpenConversation}
+                        onTogglePin={togglePinConversation}
+                        onToggleArchive={toggleArchiveConversation}
                         showBackButton
                     />
                 </div>

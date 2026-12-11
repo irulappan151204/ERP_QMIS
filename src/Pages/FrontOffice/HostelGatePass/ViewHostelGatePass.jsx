@@ -10,8 +10,8 @@ import {
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E]'>{value || '—'}</span>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)]'>{value || '—'}</span>
     </div>
 )
 
@@ -26,12 +26,12 @@ const ViewHostelGatePass = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/front-office/hostel-gate-pass-list')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Gate pass not found.
                 </div>
             </section>
@@ -43,18 +43,18 @@ const ViewHostelGatePass = () => {
             <button
                 type='button'
                 onClick={() => navigate('/front-office/hostel-gate-pass-list')}
-                className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
             >
                 <ArrowLeft size={18} />
                 Back to list
             </button>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-wrap items-start gap-4 mb-6'>
                     <img src={record.profile || mo_user} alt='' className='w-16 h-16 rounded-full object-cover' />
                     <div>
-                        <h2 className='text-xl font-semibold text-black'>{record.studentName}</h2>
-                        <p className='text-sm text-[#667085] mt-1'>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>{record.studentName}</h2>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>
                             Gate Pass: {record.gatePassId} · Student ID: {record.studentId}
                         </p>
                         <span className={`inline-block mt-2 text-xs font-semibold px-2 py-1 rounded ${finalStatusBadgeColor[record.status] || ''}`}>

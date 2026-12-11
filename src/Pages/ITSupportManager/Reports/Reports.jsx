@@ -15,18 +15,18 @@ import {
     damageStatusBadgeColor,
 } from './reportsData'
 
-const thClass = 'px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'
-const tdClass = 'px-2 py-4 text-[#667085]'
+const thClass = 'px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'
+const tdClass = 'px-2 py-4 text-[var(--erp-slate)]'
 
 const ReportTableSection = ({ title, children, onExport }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
         <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
-            <h2 className='text-xl font-medium text-black'>{title}</h2>
+            <h2 className='text-xl font-medium text-[var(--erp-ink)]'>{title}</h2>
             {onExport && (
                 <button
                     type='button'
                     onClick={onExport}
-                    className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                    className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                 >
                     <Download size={16} />
                     Export
@@ -47,13 +47,13 @@ const Reports = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h3 className='text-base font-semibold text-[#1E1E1E] mb-4'>Report Types</h3>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h3 className='text-base font-semibold text-[var(--erp-ink)] mb-4'>Report Types</h3>
                 <div className='flex flex-wrap gap-2'>
                     <button
                         type='button'
                         onClick={() => setActiveReport('All')}
-                        className={`text-sm px-4 py-2 rounded-md border transition-all cursor-pointer ${activeReport === 'All' ? 'bg-[#515DEF] text-white border-[#515DEF]' : 'bg-white text-[#515DEF] border-[#515DEF] hover:bg-[#515DEF] hover:text-white'}`}
+                        className={`text-sm px-4 py-2 rounded-md border transition-colors cursor-pointer ${activeReport === 'All' ? 'bg-[var(--erp-indigo)] text-white border-[var(--erp-indigo)]' : 'bg-white text-[var(--erp-indigo)] border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white'}`}
                     >
                         All Reports
                     </button>
@@ -62,7 +62,7 @@ const Reports = () => {
                             key={type}
                             type='button'
                             onClick={() => setActiveReport(type)}
-                            className={`text-sm px-4 py-2 rounded-md border transition-all cursor-pointer ${activeReport === type ? 'bg-[#515DEF] text-white border-[#515DEF]' : 'bg-white text-[#515DEF] border-[#515DEF] hover:bg-[#515DEF] hover:text-white'}`}
+                            className={`text-sm px-4 py-2 rounded-md border transition-colors cursor-pointer ${activeReport === type ? 'bg-[var(--erp-indigo)] text-white border-[var(--erp-indigo)]' : 'bg-white text-[var(--erp-indigo)] border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white'}`}
                         >
                             {type}
                         </button>
@@ -70,26 +70,26 @@ const Reports = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
-                    <button className='bg-[#515DEF] text-white uppercase text-sm px-6 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'>Clear Filters</button>
-                    <select className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full md:max-w-xs'>
+                    <button className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'>Clear Filters</button>
+                    <select className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full md:max-w-xs'>
                         <option value="">From Beginning</option>
                     </select>
                 </div>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4 lg:mt-6 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>From</label>
+                        <label className='text-sm font-medium text-slate-600'>From</label>
                         <div className='relative w-full'>
-                            <DatePicker selected={fromDate} onChange={setFromDate} isClearable showMonthYearDropdown scrollableMonthYearDropdown className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none' />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <DatePicker selected={fromDate} onChange={setFromDate} isClearable showMonthYearDropdown scrollableMonthYearDropdown className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>To</label>
+                        <label className='text-sm font-medium text-slate-600'>To</label>
                         <div className='relative'>
-                            <DatePicker selected={toDate} onChange={setToDate} isClearable showMonthYearDropdown scrollableMonthYearDropdown className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none' />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <DatePicker selected={toDate} onChange={setToDate} isClearable showMonthYearDropdown scrollableMonthYearDropdown className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                 </div>
@@ -97,8 +97,8 @@ const Reports = () => {
 
             {show('Ticket Resolution Report') && (
                 <ReportTableSection title="Ticket Resolution Report" onExport={() => setExportModal(true)}>
-                    <table className="w-full text-sm text-left">
-                        <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                    <table className="w-full text-sm text-left tabular-nums">
+                        <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Ticket ID</th>
                                 <th className={thClass}>Issue Type</th>
@@ -110,8 +110,8 @@ const Reports = () => {
                         </thead>
                         <tbody>
                             {TICKET_RESOLUTION_REPORT.map((row) => (
-                                <tr key={row.ticketId} className="border-b border-[#f2f4f7] hover:bg-[#f2f4f7]">
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg`}>{row.ticketId}</td>
+                                <tr key={row.ticketId} className="border-b border-[var(--erp-line)] hover:bg-slate-50">
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg`}>{row.ticketId}</td>
                                     <td className={tdClass}>{row.issueType}</td>
                                     <td className={tdClass}>
                                         <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${priorityBadgeColor[row.priority]}`}>{row.priority}</span>
@@ -130,8 +130,8 @@ const Reports = () => {
 
             {show('Asset Utilization Report') && (
                 <ReportTableSection title="Asset Utilization Report" onExport={() => setExportModal(true)}>
-                    <table className="w-full text-sm text-left">
-                        <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                    <table className="w-full text-sm text-left tabular-nums">
+                        <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Asset ID</th>
                                 <th className={thClass}>Asset Name</th>
@@ -142,8 +142,8 @@ const Reports = () => {
                         </thead>
                         <tbody>
                             {ASSET_UTILIZATION_REPORT.map((row) => (
-                                <tr key={row.assetId} className="border-b border-[#f2f4f7] hover:bg-[#f2f4f7]">
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg`}>{row.assetId}</td>
+                                <tr key={row.assetId} className="border-b border-[var(--erp-line)] hover:bg-slate-50">
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg`}>{row.assetId}</td>
                                     <td className={`${tdClass} max-w-[180px] truncate`} title={row.assetName}>{row.assetName}</td>
                                     <td className={tdClass}>{row.assignedTo}</td>
                                     <td className={tdClass}>
@@ -159,8 +159,8 @@ const Reports = () => {
 
             {show('Damaged Assets Report') && (
                 <ReportTableSection title="Damaged Assets Report" onExport={() => setExportModal(true)}>
-                    <table className="w-full text-sm text-left">
-                        <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                    <table className="w-full text-sm text-left tabular-nums">
+                        <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Asset ID</th>
                                 <th className={thClass}>Asset Name</th>
@@ -171,8 +171,8 @@ const Reports = () => {
                         </thead>
                         <tbody>
                             {DAMAGED_ASSETS_REPORT.map((row) => (
-                                <tr key={`${row.assetId}-${row.reportedDate}`} className="border-b border-[#f2f4f7] hover:bg-[#f2f4f7]">
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg`}>{row.assetId}</td>
+                                <tr key={`${row.assetId}-${row.reportedDate}`} className="border-b border-[var(--erp-line)] hover:bg-slate-50">
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg`}>{row.assetId}</td>
                                     <td className={`${tdClass} max-w-[180px] truncate`} title={row.assetName}>{row.assetName}</td>
                                     <td className={tdClass}>{row.damageType}</td>
                                     <td className={tdClass}>{row.reportedDate}</td>
@@ -188,8 +188,8 @@ const Reports = () => {
 
             {show('Renewed Licenses Report') && (
                 <ReportTableSection title="Renewed Licenses Report" onExport={() => setExportModal(true)}>
-                    <table className="w-full text-sm text-left">
-                        <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                    <table className="w-full text-sm text-left tabular-nums">
+                        <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>License Name</th>
                                 <th className={thClass}>Vendor</th>
@@ -200,8 +200,8 @@ const Reports = () => {
                         </thead>
                         <tbody>
                             {RENEWED_LICENSES_REPORT.map((row) => (
-                                <tr key={row.licenseName} className="border-b border-[#f2f4f7] hover:bg-[#f2f4f7]">
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg`}>{row.licenseName}</td>
+                                <tr key={row.licenseName} className="border-b border-[var(--erp-line)] hover:bg-slate-50">
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg`}>{row.licenseName}</td>
                                     <td className={tdClass}>{row.vendor}</td>
                                     <td className={tdClass}>{row.renewalDate}</td>
                                     <td className={tdClass}>{row.expiryDate}</td>

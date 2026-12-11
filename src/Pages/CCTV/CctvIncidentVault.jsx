@@ -70,7 +70,7 @@ const CctvIncidentVault = () => {
             render: (row) => (
                 <div>
                     <span className='font-mono font-bold text-xs text-slate-900'>{row.id}</span>
-                    <div className='text-[10px] text-teal-700 font-semibold mt-0.5'>{row.reasonCategory}</div>
+                    <div className='text-xs text-[var(--erp-indigo)] font-semibold mt-0.5'>{row.reasonCategory}</div>
                 </div>
             ),
         },
@@ -81,7 +81,7 @@ const CctvIncidentVault = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.requesterName}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>{row.department}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>{row.department}</div>
                 </div>
             ),
         },
@@ -92,7 +92,7 @@ const CctvIncidentVault = () => {
             render: (row) => (
                 <div className='text-xs font-mono text-slate-800'>
                     <div>{row.incidentDate}</div>
-                    <div className='text-[11px] text-slate-400'>{row.timeWindowStart} - {row.timeWindowEnd}</div>
+                    <div className='text-xs text-slate-500'>{row.timeWindowStart} - {row.timeWindowEnd}</div>
                 </div>
             ),
         },
@@ -119,7 +119,7 @@ const CctvIncidentVault = () => {
                     <button
                         type='button'
                         onClick={() => setPreviewClip(row)}
-                        className='inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg bg-teal-600 text-white hover:bg-teal-700 font-semibold transition-colors shadow-xs'
+                        className='inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] font-semibold transition-colors shadow-xs'
                     >
                         <FileText className='w-3 h-3' />
                         View Evidence Dossier
@@ -142,7 +142,7 @@ const CctvIncidentVault = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Archive className='w-4 h-4' />
                             Secure Evidence Preservation
                         </div>
@@ -164,8 +164,8 @@ const CctvIncidentVault = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -174,18 +174,18 @@ const CctvIncidentVault = () => {
             {/* Filter Bar */}
             <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-center justify-between gap-4'>
                 <div className='flex items-center gap-2 text-xs font-semibold text-slate-600'>
-                    <FolderCheck className='w-4 h-4 text-teal-600' />
+                    <FolderCheck className='w-4 h-4 text-[var(--erp-indigo)]' />
                     <span>Preserved Evidence Dossiers: {filtered.length}</span>
                 </div>
 
                 <div className='relative w-full md:w-72'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search case, requester or category...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>
@@ -208,11 +208,11 @@ const CctvIncidentVault = () => {
 
             {/* Evidence Dossier Modal */}
             {previewClip && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-slate-950 rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-slate-800 text-white'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-800'>
                             <div>
-                                <span className='text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded'>
+                                <span className='text-xs font-mono font-bold bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded'>
                                     VAULT EVIDENCE DOSSIER · {previewClip.id}
                                 </span>
                                 <h3 className='text-sm font-bold mt-1 text-slate-100'>{previewClip.reasonCategory}</h3>
@@ -220,7 +220,7 @@ const CctvIncidentVault = () => {
                             <button
                                 type='button'
                                 onClick={() => setPreviewClip(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800'
+                                className='p-1 rounded-lg text-slate-500 hover:text-white hover:bg-slate-800'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -230,7 +230,7 @@ const CctvIncidentVault = () => {
                         <div className='mt-4 space-y-3.5'>
                             {/* Watermarked Evidence Payload Info */}
                             <div className='p-3.5 bg-slate-900 rounded-xl border border-slate-800 text-xs'>
-                                <div className='flex items-center justify-between text-[11px] text-slate-400 mb-1.5'>
+                                <div className='flex items-center justify-between text-xs text-slate-300 mb-1.5'>
                                     <span className='font-semibold text-slate-300'>Cryptographic Watermark Payload</span>
                                     <span className='font-mono text-emerald-400'>SECURE PRESERVED</span>
                                 </div>
@@ -242,24 +242,24 @@ const CctvIncidentVault = () => {
                             {/* Footage Metadata Grid */}
                             <div className='grid grid-cols-2 gap-3 text-xs'>
                                 <div className='p-3 bg-slate-900 rounded-xl border border-slate-800'>
-                                    <span className='text-[10px] text-slate-400 block uppercase font-semibold'>Incident Window</span>
+                                    <span className='text-xs text-slate-300 block uppercase font-semibold'>Incident Window</span>
                                     <span className='font-medium text-slate-200 mt-0.5 block'>{previewClip.incidentDate}</span>
-                                    <span className='text-[11px] text-slate-400 font-mono'>{previewClip.timeWindowStart} – {previewClip.timeWindowEnd}</span>
+                                    <span className='text-xs text-slate-300 font-mono'>{previewClip.timeWindowStart} – {previewClip.timeWindowEnd}</span>
                                 </div>
                                 <div className='p-3 bg-slate-900 rounded-xl border border-slate-800'>
-                                    <span className='text-[10px] text-slate-400 block uppercase font-semibold'>Associated Hardware</span>
+                                    <span className='text-xs text-slate-300 block uppercase font-semibold'>Associated Hardware</span>
                                     <span className='font-medium text-slate-200 mt-0.5 block'>{previewClip.cameraIds?.join(', ') || 'NVR Primary Channel'}</span>
-                                    <span className='text-[11px] text-slate-400 font-mono'>Duration: {previewClip.clipDelivery?.clipDurationSeconds ? `${previewClip.clipDelivery.clipDurationSeconds}s` : '1800s'}</span>
+                                    <span className='text-xs text-slate-300 font-mono'>Duration: {previewClip.clipDelivery?.clipDurationSeconds ? `${previewClip.clipDelivery.clipDurationSeconds}s` : '1800s'}</span>
                                 </div>
                             </div>
 
                             {/* Incident Requisition & Justification */}
                             <div className='p-3 bg-slate-900 rounded-xl border border-slate-800 text-xs'>
-                                <span className='text-[10px] text-slate-400 block uppercase font-semibold'>Requisition &amp; Chain-of-Custody</span>
+                                <span className='text-xs text-slate-300 block uppercase font-semibold'>Requisition &amp; Chain-of-Custody</span>
                                 <div className='text-slate-300 font-medium mt-1'>
                                     Requester: <span className='text-white font-semibold'>{previewClip.requesterName}</span> ({previewClip.department})
                                 </div>
-                                <div className='text-slate-400 text-[11px] mt-1 leading-relaxed'>
+                                <div className='text-slate-300 text-xs mt-1 leading-relaxed'>
                                     Official Justification: <span className='text-slate-300'>{previewClip.justificationText || previewClip.reasonCategory}</span>
                                 </div>
                             </div>
@@ -269,20 +269,20 @@ const CctvIncidentVault = () => {
                                 <div className='flex items-center gap-2'>
                                     <Lock className='w-4 h-4 text-rose-400 shrink-0' />
                                     <div>
-                                        <span className='text-[10px] text-slate-400 block uppercase font-semibold'>Retention Lock Status</span>
-                                        <span className='font-mono text-rose-300 text-[11px] font-bold'>
+                                        <span className='text-xs text-slate-500 block uppercase font-semibold'>Retention Lock Status</span>
+                                        <span className='font-mono text-rose-300 text-xs font-bold'>
                                             {previewClip.clipDelivery?.retentionLockUntil ? `Locked Until ${previewClip.clipDelivery.retentionLockUntil}` : 'Active Case Preservation Lock'}
                                         </span>
                                     </div>
                                 </div>
                                 <div className='text-right'>
-                                    <span className='text-[10px] text-slate-400 block uppercase font-semibold'>Custody Status</span>
-                                    <span className='text-emerald-400 font-semibold text-[11px]'>Dossier Verified</span>
+                                    <span className='text-xs text-slate-500 block uppercase font-semibold'>Custody Status</span>
+                                    <span className='text-emerald-400 font-semibold text-xs'>Dossier Verified</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div className='mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400'>
+                        <div className='mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500'>
                             <span>Retention Lock Active Until Case Closed</span>
                             <button
                                 type='button'

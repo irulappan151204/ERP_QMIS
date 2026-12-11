@@ -45,7 +45,7 @@ const Dashboard = () => {
                         <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                             Stores & Inventory Management
                         </h1>
-                        <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                        <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                             Central Warehouse
                         </span>
                     </div>
@@ -58,7 +58,7 @@ const Dashboard = () => {
                     <button
                         type='button'
                         onClick={() => setRequestModalOpen(true)}
-                        className='inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition-colors cursor-pointer'
+                        className='inline-flex items-center gap-2 rounded-xl bg-[var(--erp-indigo)] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer'
                     >
                         <Plus size={15} />
                         New Store Request
@@ -163,7 +163,7 @@ const Dashboard = () => {
                             <AlertTriangle size={16} className='text-amber-500' />
                             <h3 className='text-sm font-semibold text-slate-900'>Critical Low Stock Items</h3>
                         </div>
-                        <NavLink to='/stationery-store-manager/inventory' className='text-xs font-semibold text-blue-600 hover:underline'>
+                        <NavLink to='/stationery-store-manager/inventory' className='text-xs font-semibold text-[var(--erp-indigo)] hover:underline'>
                             Open Inventory
                         </NavLink>
                     </div>
@@ -175,7 +175,7 @@ const Dashboard = () => {
                             <div key={item.item} className='flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs'>
                                 <div>
                                     <p className='font-semibold text-slate-800'>{item.item}</p>
-                                    <p className='text-slate-400 mt-0.5'>Reorder threshold: {item.reorderLevel}</p>
+                                    <p className='text-slate-500 mt-0.5'>Reorder threshold: {item.reorderLevel}</p>
                                 </div>
                                 <div className='text-right'>
                                     <span className='rounded bg-amber-100 px-2 py-0.5 font-bold text-amber-800'>
@@ -190,11 +190,11 @@ const Dashboard = () => {
                 <div className='rounded-[1.25rem] border border-slate-200/80 bg-white p-5 shadow-xs'>
                     <div className='flex items-center justify-between border-b border-slate-100 pb-3 mb-3'>
                         <div className='flex items-center gap-2'>
-                            <ClipboardCheck size={16} className='text-blue-600' />
+                            <ClipboardCheck size={16} className='text-[var(--erp-indigo)]' />
                             <h3 className='text-sm font-semibold text-slate-900'>Pending Requisitions Queue</h3>
                     <DataTable caption='Pending approval queue' rows={[]} columns={[]} emptyTitle='No pending approvals' className='hidden' />
                         </div>
-                        <NavLink to='/stationery-store-manager/requests-approvals' className='text-xs font-semibold text-blue-600 hover:underline'>
+                        <NavLink to='/stationery-store-manager/requests-approvals' className='text-xs font-semibold text-[var(--erp-indigo)] hover:underline'>
                             All Requests
                         </NavLink>
                     </div>
@@ -204,9 +204,9 @@ const Dashboard = () => {
                             <div key={req.requestId} className='flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs'>
                                 <div>
                                     <p className='font-semibold text-slate-800'>{req.type}</p>
-                                    <p className='text-slate-400 mt-0.5'>{req.requestId}</p>
+                                    <p className='text-slate-500 mt-0.5'>{req.requestId}</p>
                                 </div>
-                                <span className='rounded bg-blue-50 px-2 py-0.5 font-bold text-blue-700'>
+                                <span className='rounded bg-[#EEF2FF] px-2 py-0.5 font-bold text-[var(--erp-indigo)]'>
                                     {req.status}
                                 </span>
                             </div>

@@ -233,8 +233,8 @@ const ExecuteAudit = () => {
 
             <div className='flex flex-col gap-4'>
                 <div className='flex items-center justify-between'>
-                    <h3 className='text-lg font-semibold text-black'>Checklist</h3>
-                    <span className='text-xs text-[#667085]'>Responses only · Structure is read-only</span>
+                    <h3 className='text-lg font-semibold text-[var(--erp-ink)]'>Checklist</h3>
+                    <span className='text-xs text-[var(--erp-slate)]'>Responses only · Structure is read-only</span>
                 </div>
 
                 <SectionNav

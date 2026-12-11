@@ -15,7 +15,7 @@ const StudentsList = () => {
                     <button
                         type='button'
                         onClick={() => setEditRequestModal(true)}
-                        className='w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                        className='w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                     >
                         Edit
                     </button>

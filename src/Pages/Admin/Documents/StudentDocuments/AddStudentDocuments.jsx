@@ -17,10 +17,10 @@ import {
 } from './studentDocumentsData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const readOnlyClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-[#F9FAFB] cursor-not-allowed'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-[var(--erp-canvas)] cursor-not-allowed'
 
 const selectStyles = {
     control: (base, state) => ({
@@ -152,12 +152,12 @@ const AddStudentDocuments = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>Student Documents Information</h2>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Student Documents Information</h2>
 
                 <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='admissionNumber' className='text-base font-medium text-[#1E1E1E]'>
+                        <label htmlFor='admissionNumber' className='text-sm font-medium text-[var(--erp-ink)]'>
                             Admission Number:
                         </label>
                         <Select
@@ -178,7 +178,7 @@ const AddStudentDocuments = () => {
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='studentName' className='text-base font-medium text-[#1E1E1E]'>
+                        <label htmlFor='studentName' className='text-sm font-medium text-[var(--erp-ink)]'>
                             Student Name:
                         </label>
                         <Select
@@ -196,13 +196,13 @@ const AddStudentDocuments = () => {
                             classNamePrefix='student-doc-name-select'
                         />
                         {admissionOptions.length === 0 && (
-                            <p className='text-xs text-[#667085]'>
+                            <p className='text-xs text-[var(--erp-slate)]'>
                                 Enroll students from the Admission List before adding documents.
                             </p>
                         )}
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='className' className='text-base font-medium text-[#1E1E1E]'>
+                        <label htmlFor='className' className='text-sm font-medium text-[var(--erp-ink)]'>
                             Class:
                         </label>
                         <input
@@ -215,7 +215,7 @@ const AddStudentDocuments = () => {
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='section' className='text-base font-medium text-[#1E1E1E]'>
+                        <label htmlFor='section' className='text-sm font-medium text-[var(--erp-ink)]'>
                             Section:
                         </label>
                         <input
@@ -228,29 +228,29 @@ const AddStudentDocuments = () => {
                         />
                     </div>
                     <div className='flex flex-col gap-y-2 w-full max-w-md'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Submitted Date:</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Submitted Date:</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={submittedDate}
                                 onChange={(date) => setSubmittedDate(date)}
                                 dateFormat='dd/MM/yyyy'
                                 isClearable
-                                className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </div>
                     <div className='col-span-3 flex flex-col gap-y-2'>
-                        <h2 className='text-xl font-semibold text-black'>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>
                             Documents Upload —{' '}
-                            <span className='text-base text-[#808080] font-normal'>
+                            <span className='text-base text-slate-600 font-normal'>
                                 Upload PDF, JPG, or PNG (max 5 MB)
                             </span>
                         </h2>
-                        <p className='text-sm text-[#667085]'>
+                        <p className='text-sm text-[var(--erp-slate)]'>
                             Document status is system-controlled. Each document stays Pending until you submit the form; uploaded documents are marked Submitted after a successful save.
                         </p>
                         <StudentDocumentFields
@@ -266,7 +266,7 @@ const AddStudentDocuments = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/admin/documents/student-documents')}
-                    className='bg-white text-[#515DEF] text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white hover:border-[#515DEF] transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-white text-[var(--erp-indigo)] text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white hover:border-[var(--erp-indigo)] transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Discard Changes
                 </button>
@@ -274,7 +274,7 @@ const AddStudentDocuments = () => {
                     type='button'
                     onClick={handleSave}
                     disabled={!isValid()}
-                    className='bg-[#515DEF] text-white text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full disabled:opacity-50 disabled:cursor-not-allowed'
+                    className='bg-[var(--erp-indigo)] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full disabled:opacity-50 disabled:cursor-not-allowed'
                 >
                     Save Changes
                 </button>

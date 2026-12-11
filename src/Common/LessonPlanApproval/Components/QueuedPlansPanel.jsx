@@ -7,7 +7,7 @@ const QueuedPlansPanel = ({ queuedPlans, onEdit, onRemove }) => {
     return (
         <div className='mt-8 border border-[#E8ECFF] rounded-xl p-4 bg-[#515DEF05]'>
             <div className='flex justify-between items-center mb-4'>
-                <h3 className='text-base font-semibold text-[#1E1E1E]'>
+                <h3 className='text-base font-semibold text-[var(--erp-ink)]'>
                     Queued plans ({queuedPlans.length})
                 </h3>
             </div>
@@ -15,11 +15,11 @@ const QueuedPlansPanel = ({ queuedPlans, onEdit, onRemove }) => {
                 {queuedPlans.map((plan, index) => (
                     <div
                         key={`${plan.title}-${plan.fromDate}-${index}`}
-                        className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#E4E7EC] rounded-lg px-4 py-3 bg-white'
+                        className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[var(--erp-line)] rounded-lg px-4 py-3 bg-white'
                     >
                         <div className='min-w-0'>
-                            <p className='text-sm font-medium text-[#1E1E1E]'>{plan.title}</p>
-                            <p className='text-xs text-[#667085] mt-1'>
+                            <p className='text-sm font-medium text-[var(--erp-ink)]'>{plan.title}</p>
+                            <p className='text-xs text-[var(--erp-slate)] mt-1'>
                                 {plan.fromDate} → {plan.toDate}
                             </p>
                         </div>
@@ -27,7 +27,7 @@ const QueuedPlansPanel = ({ queuedPlans, onEdit, onRemove }) => {
                             <button
                                 type='button'
                                 onClick={() => onEdit(index)}
-                                className='inline-flex items-center gap-1 text-sm text-[#515DEF] hover:underline cursor-pointer'
+                                className='inline-flex items-center gap-1 text-sm text-[var(--erp-indigo)] hover:underline cursor-pointer'
                             >
                                 <Pencil size={14} />
                                 Edit

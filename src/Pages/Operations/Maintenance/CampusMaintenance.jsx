@@ -179,7 +179,7 @@ const CampusMaintenance = () => {
 
     return (
         <section className='space-y-5'>
-            <div className='flex flex-wrap items-center justify-between gap-3 bg-white p-5 rounded-2xl shadow-md'>
+            <div className='flex flex-wrap items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-[var(--erp-line)] shadow-xs'>
                 <div>
                     <div className='flex items-center gap-2'>
                         <span className='rounded-lg bg-amber-100 p-2 text-amber-800'>
@@ -214,7 +214,7 @@ const CampusMaintenance = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md overflow-hidden'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs overflow-hidden'>
                 <div className='flex border-b border-[var(--erp-line)] px-5 pt-3 gap-5'>
                     <button
                         type='button'
@@ -261,11 +261,11 @@ const CampusMaintenance = () => {
 
             {/* Work Order Modal */}
             {isOrderModal && (
-                <div className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <h3 className='text-base font-bold text-[var(--erp-ink)]'>Dispatch Maintenance Work Order</h3>
-                            <button onClick={() => setIsOrderModal(false)} className='p-1 text-slate-400 hover:bg-slate-100 rounded-lg'>
+                            <button onClick={() => setIsOrderModal(false)} className='p-1 text-slate-500 hover:bg-slate-100 rounded-lg'>
                                 <X size={20} />
                             </button>
                         </div>
@@ -324,11 +324,11 @@ const CampusMaintenance = () => {
 
             {/* GenSet Modal */}
             {isGenModal && (
-                <div className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <h3 className='text-base font-bold text-[var(--erp-ink)]'>Log Diesel Generator Run</h3>
-                            <button onClick={() => setIsGenModal(false)} className='p-1 text-slate-400 hover:bg-slate-100 rounded-lg'>
+                            <button onClick={() => setIsGenModal(false)} className='p-1 text-slate-500 hover:bg-slate-100 rounded-lg'>
                                 <X size={20} />
                             </button>
                         </div>

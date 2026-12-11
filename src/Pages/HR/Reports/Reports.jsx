@@ -41,7 +41,7 @@ const Reports = () => {
         <section>
             <IntegrationNotice state='demo' title='Browser-generated HR reports' description='Reports read local demonstration records. CSV and print output are generated in this browser and are not authoritative regulatory, payroll or personnel reports.' />
             <PageIntro text='Each report reads the same HR records. Filters apply where the report has a department column or employee list.'>
-                <div className='flex flex-wrap gap-2 mb-4'>{REPORTS.map((item) => <button key={item} type='button' onClick={() => setType(item)} className={`text-sm px-3 py-1.5 rounded-md cursor-pointer ${type === item ? 'bg-[#515DEF] text-white' : 'border border-[#515DEF] text-[#515DEF]'}`}>{item}</button>)}</div>
+                <div className='flex flex-wrap gap-2 mb-4'>{REPORTS.map((item) => <button key={item} type='button' onClick={() => setType(item)} className={`text-sm px-3 py-1.5 rounded-md cursor-pointer ${type === item ? 'bg-[var(--erp-indigo)] text-white' : 'border border-[var(--erp-indigo)] text-[var(--erp-indigo)]'}`}>{item}</button>)}</div>
                 <select className='border rounded-md px-2 py-2 text-sm' value={department} onChange={(e) => setDepartment(e.target.value)}><option value=''>All departments</option>{DEPARTMENTS.map((item) => <option key={item}>{item}</option>)}</select>
             </PageIntro>
             <div className='mt-6 overflow-hidden rounded-[var(--erp-radius-surface)] border border-[var(--erp-line)] bg-white'>

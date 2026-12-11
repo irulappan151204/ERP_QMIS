@@ -87,7 +87,7 @@ const MarkEntryApproval = () => {
                 context={`${sessions.length} submitted assessment record${sessions.length === 1 ? '' : 's'}`}
                 actions={(
                     <>
-                        <NavLink to='/director/student-evaluation/report-cards' className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-blue-600 bg-blue-50 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-100'>
+                        <NavLink to='/director/student-evaluation/report-cards' className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--erp-indigo)] bg-[#EEF2FF] px-4 text-sm font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF]'>
                             <FileText size={16} /> Progress Report Cards
                         </NavLink>
                         <button type='button' onClick={refresh} className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--erp-line-strong)] bg-white px-4 text-sm font-semibold text-[var(--erp-ink)]'>

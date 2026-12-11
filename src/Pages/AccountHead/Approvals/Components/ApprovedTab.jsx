@@ -20,10 +20,10 @@ const ApprovedTab = () => (
             filters={(
                 <div className='flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3'>
                     <div className='relative min-w-[160px]'>
-                        <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-[#808080]' />
-                        <input type='text' placeholder='Search...' className='w-full text-sm border border-[#D9D9D9] rounded-md pl-9 pr-3 py-2' />
+                        <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-600' />
+                        <input type='text' placeholder='Search...' className='w-full text-sm border border-[var(--erp-line-strong)] rounded-md pl-9 pr-3 py-2' />
                     </div>
-                    <select className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'>
+                    <select className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'>
                         <option>All Departments</option>
                         <option>Transport</option>
                         <option>Academics</option>
@@ -33,8 +33,8 @@ const ApprovedTab = () => (
             )}
             footer={<TablePagination summary='62 approved this month' />}
         >
-            <table className='w-full text-sm text-left mt-4'>
-                <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+            <table className='w-full text-sm text-left mt-4 tabular-nums'>
+                <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                     <tr>
                         <th className={`${thClass} rounded-s-lg`}>Request ID</th>
                         <th className={thClass}>Raised By</th>
@@ -46,11 +46,11 @@ const ApprovedTab = () => (
                 </thead>
                 <tbody>
                     {APPROVED_REQUESTS.map((row) => (
-                        <tr key={row.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                            <td className={`${tdClass} rounded-s-lg font-mono text-xs text-[#1E1E1E]`}>{row.id}</td>
-                            <td className={`${tdClass} text-[#1E1E1E]`}>{row.raisedBy}</td>
+                        <tr key={row.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                            <td className={`${tdClass} rounded-s-lg font-mono text-xs text-[var(--erp-ink)]`}>{row.id}</td>
+                            <td className={`${tdClass} text-[var(--erp-ink)]`}>{row.raisedBy}</td>
                             <td className={tdClass}>{row.type}</td>
-                            <td className={`${tdClass} font-semibold text-[#1E1E1E]`}>{row.amount}</td>
+                            <td className={`${tdClass} font-semibold text-[var(--erp-ink)]`}>{row.amount}</td>
                             <td className={tdClass}>{row.approvedBy}</td>
                             <td className={`${tdClass} rounded-e-lg`}>{row.approvedOn}</td>
                         </tr>

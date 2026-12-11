@@ -347,7 +347,7 @@ export default function MaintenanceInventory() {
             {/* Page Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
                 <div className="flex items-center gap-3.5">
-                    <div className="p-3 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 shadow-2xs">
+                    <div className="p-3 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs">
                         <Wrench size={26} />
                     </div>
                     <div>
@@ -371,7 +371,7 @@ export default function MaintenanceInventory() {
                         onClick={() => setShowHistoryModal(true)}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs transition cursor-pointer"
                     >
-                        <Clock size={14} className="text-indigo-600" />
+                        <Clock size={14} className="text-[var(--erp-indigo)]" />
                         <span>Movement Log ({movements.length})</span>
                     </button>
                     <button
@@ -409,7 +409,7 @@ export default function MaintenanceInventory() {
                             })
                             setShowInwardModal(true)
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 shadow-xs transition cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] shadow-xs transition cursor-pointer"
                     >
                         <Plus size={14} />
                         <span>Log Intake (Inward)</span>
@@ -471,14 +471,14 @@ export default function MaintenanceInventory() {
                         key={cat}
                         type="button"
                         onClick={() => setSelectedCategory(cat)}
-                        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                             selectedCategory === cat
-                                ? 'bg-indigo-600 text-white shadow-xs'
+                                ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                         }`}
                     >
                         <span>{cat}</span>
-                        <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
+                        <span className={`px-1.5 py-0.2 rounded-full text-xs ${
                             selectedCategory === cat ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
                         }`}>
                             {cat === 'All Categories' ? items.length : items.filter((i) => i.category === cat).length}
@@ -492,22 +492,22 @@ export default function MaintenanceInventory() {
                 <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3 flex-1">
                         <div className="relative flex-1 max-w-md">
-                            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search by item name, SKU, rack location, or vendor..."
-                                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-indigo-500 transition"
+                                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--erp-indigo)] transition"
                             />
                         </div>
 
                         <div className="flex items-center gap-2">
-                            <Filter size={14} className="text-slate-400" />
+                            <Filter size={14} className="text-slate-500" />
                             <select
                                 value={healthFilter}
                                 onChange={(e) => setHealthFilter(e.target.value)}
-                                className="text-xs rounded-xl border border-slate-200 px-3 py-2 bg-white text-slate-700 focus:outline-hidden focus:border-indigo-500"
+                                className="text-xs rounded-xl border border-slate-200 px-3 py-2 bg-white text-slate-700 focus:outline-hidden focus:border-[var(--erp-indigo)]"
                             >
                                 <option value="All">All Stock Levels</option>
                                 <option value="Healthy">Healthy Reserves</option>
@@ -524,7 +524,7 @@ export default function MaintenanceInventory() {
 
                 {/* Spares Inventory Data Table */}
                 <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs text-slate-600">
+                    <table className="w-full text-left text-xs text-slate-600 tabular-nums">
                         <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
                             <tr>
                                 <th className="py-3 px-4">Item Code</th>
@@ -542,7 +542,7 @@ export default function MaintenanceInventory() {
                         <tbody className="divide-y divide-slate-100">
                             {filteredItems.length === 0 ? (
                                 <tr>
-                                    <td colSpan={10} className="py-12 text-center text-slate-400">
+                                    <td colSpan={10} className="py-12 text-center text-slate-500">
                                         No maintenance spares found matching the current filters.
                                     </td>
                                 </tr>
@@ -554,21 +554,21 @@ export default function MaintenanceInventory() {
 
                                     return (
                                         <tr key={item.id} className="hover:bg-slate-50/80 transition">
-                                            <td className="py-3.5 px-4 font-mono font-bold text-indigo-700">
+                                            <td className="py-3.5 px-4 font-mono font-bold text-[var(--erp-indigo)]">
                                                 {item.id}
                                             </td>
                                             <td className="py-3.5 px-4">
                                                 <div className="font-bold text-slate-900">{item.name}</div>
-                                                <div className="text-[11px] text-slate-400">Supplier: {item.supplier}</div>
+                                                <div className="text-xs text-slate-500">Supplier: {item.supplier}</div>
                                             </td>
                                             <td className="py-3.5 px-4">
-                                                <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium text-[11px]">
+                                                <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium text-xs">
                                                     {item.category}
                                                 </span>
                                             </td>
                                             <td className="py-3.5 px-4 font-medium text-slate-700">
                                                 <span className="flex items-center gap-1">
-                                                    <MapPin size={12} className="text-slate-400" />
+                                                    <MapPin size={12} className="text-slate-500" />
                                                     {item.location}
                                                 </span>
                                             </td>
@@ -578,7 +578,7 @@ export default function MaintenanceInventory() {
                                                 }`}>
                                                     {item.available}
                                                 </span>{' '}
-                                                <span className="text-[11px] text-slate-400">{item.unit}</span>
+                                                <span className="text-xs text-slate-500">{item.unit}</span>
                                             </td>
                                             <td className="py-3.5 px-4 text-center font-medium text-slate-500">
                                                 {item.minimum} {item.unit}
@@ -591,15 +591,15 @@ export default function MaintenanceInventory() {
                                             </td>
                                             <td className="py-3.5 px-4 text-center">
                                                 {isOut ? (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
                                                         <ShieldAlert size={10} /> Depleted
                                                     </span>
                                                 ) : isLow ? (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
                                                         <AlertTriangle size={10} /> Low Stock
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                                         <CheckCircle2 size={10} /> In Stock
                                                     </span>
                                                 )}
@@ -624,7 +624,7 @@ export default function MaintenanceInventory() {
                                                             })
                                                             setShowInwardModal(true)
                                                         }}
-                                                        className="p-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition cursor-pointer"
+                                                        className="p-1.5 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition cursor-pointer"
                                                     >
                                                         <Plus size={13} />
                                                     </button>
@@ -660,11 +660,11 @@ export default function MaintenanceInventory() {
 
             {/* MODAL 1: LOG STOCK INWARD (INTAKE) */}
             {showInwardModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto">
                     <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                             <div className="flex items-center gap-2">
-                                <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                                <div className="p-2 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)]">
                                     <Plus size={18} />
                                 </div>
                                 <div>
@@ -674,7 +674,7 @@ export default function MaintenanceInventory() {
                                     <p className="text-xs text-slate-500">Record incoming goods delivery & update on-hand stock</p>
                                 </div>
                             </div>
-                            <button onClick={() => setShowInwardModal(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setShowInwardModal(false)} className="text-slate-500 hover:text-slate-600">
                                 <X size={18} />
                             </button>
                         </div>
@@ -708,7 +708,7 @@ export default function MaintenanceInventory() {
                                             })
                                         }
                                     }}
-                                    className="w-full rounded-xl border border-slate-200 p-2.5 focus:border-indigo-500 focus:outline-hidden"
+                                    className="w-full rounded-xl border border-slate-200 p-2.5 focus:border-[var(--erp-indigo)] focus:outline-hidden"
                                 >
                                     <option value="">+ Register Brand New Spare SKU</option>
                                     {items.map((i) => (
@@ -728,7 +728,7 @@ export default function MaintenanceInventory() {
                                             value={inwardForm.name}
                                             onChange={(e) => setInwardForm({ ...inwardForm, name: e.target.value })}
                                             placeholder="e.g., Heavy Duty Submersible Water Pump 1HP"
-                                            className="w-full rounded-xl border border-slate-200 p-2.5 focus:border-indigo-500 focus:outline-hidden"
+                                            className="w-full rounded-xl border border-slate-200 p-2.5 focus:border-[var(--erp-indigo)] focus:outline-hidden"
                                             required
                                         />
                                     </div>
@@ -839,7 +839,7 @@ export default function MaintenanceInventory() {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700"
+                                    className="px-4 py-2 rounded-xl bg-[var(--erp-indigo)] text-white font-semibold hover:bg-[var(--erp-indigo-strong)]"
                                 >
                                     Confirm Stock Inward
                                 </button>
@@ -851,7 +851,7 @@ export default function MaintenanceInventory() {
 
             {/* MODAL 2: ISSUE SPARES OUTWARD */}
             {showOutwardModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto">
                     <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                             <div className="flex items-center gap-2">
@@ -863,7 +863,7 @@ export default function MaintenanceInventory() {
                                     <p className="text-xs text-slate-500">Deduct stock for campus maintenance repairs</p>
                                 </div>
                             </div>
-                            <button onClick={() => setShowOutwardModal(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setShowOutwardModal(false)} className="text-slate-500 hover:text-slate-600">
                                 <X size={18} />
                             </button>
                         </div>
@@ -969,11 +969,11 @@ export default function MaintenanceInventory() {
 
             {/* MODAL 3: CHRONOLOGICAL MOVEMENT LOG DRAWER */}
             {showHistoryModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto">
                     <div className="w-full max-w-3xl rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                             <div className="flex items-center gap-2">
-                                <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                                <div className="p-2 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)]">
                                     <Clock size={18} />
                                 </div>
                                 <div>
@@ -981,13 +981,13 @@ export default function MaintenanceInventory() {
                                     <p className="text-xs text-slate-500">Immutable ledger of inward intake and outward issue events</p>
                                 </div>
                             </div>
-                            <button onClick={() => setShowHistoryModal(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setShowHistoryModal(false)} className="text-slate-500 hover:text-slate-600">
                                 <X size={18} />
                             </button>
                         </div>
 
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left text-xs">
+                            <table className="w-full text-left text-xs tabular-nums">
                                 <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
                                     <tr>
                                         <th className="py-2.5 px-3">Date</th>
@@ -1004,7 +1004,7 @@ export default function MaintenanceInventory() {
                                         <tr key={m.id} className="hover:bg-slate-50/80">
                                             <td className="py-2.5 px-3 whitespace-nowrap text-slate-500">{m.date}</td>
                                             <td className="py-2.5 px-3">
-                                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${
                                                     m.type === 'Inward' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
                                                 }`}>
                                                     {m.type === 'Inward' ? <ArrowDownRight size={11} /> : <ArrowUpRight size={11} />}
@@ -1015,10 +1015,10 @@ export default function MaintenanceInventory() {
                                             <td className="py-2.5 px-3 text-center font-bold">
                                                 {m.type === 'Inward' ? `+${m.qty}` : `-${m.qty}`}
                                             </td>
-                                            <td className="py-2.5 px-3 font-mono text-[11px] text-indigo-700">{m.refNo}</td>
+                                            <td className="py-2.5 px-3 font-mono text-xs text-[var(--erp-indigo)]">{m.refNo}</td>
                                             <td className="py-2.5 px-3">
                                                 <div>{m.destination}</div>
-                                                <div className="text-[10px] text-slate-400">{m.technician}</div>
+                                                <div className="text-xs text-slate-500">{m.technician}</div>
                                             </td>
                                             <td className="py-2.5 px-3 text-slate-500">{m.remarks}</td>
                                         </tr>

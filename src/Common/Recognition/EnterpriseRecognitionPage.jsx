@@ -15,7 +15,6 @@ import {
     Calculator,
     ShieldCheck,
     Lock,
-    Sparkles,
     Download,
     FileSpreadsheet,
     FileText,
@@ -165,11 +164,11 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
     const rubricTier = useMemo(() => {
         if (domain === 'academic') {
             if (academicCalculations.percentage >= 85) return { label: 'Outstanding (3 Stars)', stars: 3, color: 'bg-emerald-100 text-emerald-800' }
-            if (academicCalculations.percentage >= 70) return { label: 'Good (2 Stars)', stars: 2, color: 'bg-blue-100 text-blue-800' }
+            if (academicCalculations.percentage >= 70) return { label: 'Good (2 Stars)', stars: 2, color: 'bg-[#EEF2FF] text-[var(--erp-indigo)]' }
             return { label: 'Developing (1 Star)', stars: 1, color: 'bg-amber-100 text-amber-800' }
         }
         if (rubricPercentage >= 90) return { label: 'Outstanding (3 Stars)', stars: 3, color: 'bg-emerald-100 text-emerald-800' }
-        if (rubricPercentage >= 80) return { label: 'Exemplary (2 Stars)', stars: 2, color: 'bg-blue-100 text-blue-800' }
+        if (rubricPercentage >= 80) return { label: 'Exemplary (2 Stars)', stars: 2, color: 'bg-[#EEF2FF] text-[var(--erp-indigo)]' }
         return { label: 'Satisfactory (1 Star)', stars: 1, color: 'bg-amber-100 text-amber-800' }
     }, [domain, academicCalculations, rubricPercentage])
 
@@ -403,7 +402,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
             } else {
                 saveNonAcademicSomRecord(selectedSomForReview)
             }
-            toast.success(`✓ Star of the Month nomination reviewed & endorsed! Ready for Principal announcement.`)
+            toast.success(`Star of the Month nomination reviewed & endorsed! Ready for Principal announcement.`)
             setReviewModalOpen(false)
             setSelectedSomForReview(null)
             setServiceRefreshKey((k) => k + 1)
@@ -423,7 +422,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
             } else {
                 saveNonAcademicSomRecord(record)
             }
-            toast.success(`🏆 Winner announced! ${record.studentName || record.employeeName} is officially Star of the Month (${record.month}).`)
+            toast.success(` Winner announced! ${record.studentName || record.employeeName} is officially Star of the Month (${record.month}).`)
             setServiceRefreshKey((k) => k + 1)
         } catch (err) {
             toast.error(err.message || 'Error announcing winner.')
@@ -445,7 +444,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
 
             const res = await awardsService.nominateSoy(payload)
             if (res.success) {
-                toast.success(`✓ ${payload.nomineeName} nominated for Star of the Year Committee Review!`)
+                toast.success(`${payload.nomineeName} nominated for Star of the Year Committee Review!`)
                 setServiceRefreshKey((k) => k + 1)
             } else {
                 toast.warning(res.error || 'Nominee did not meet criteria.')
@@ -486,7 +485,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                 categoryScores: { ...soyFormScores },
             })
             if (res.success) {
-                toast.success(`✓ Committee evaluation score of ${totalSoyScore}/100 recorded for ${selectedSoyForScore.nomineeName}! Forwarded for MD Sign-Off.`)
+                toast.success(`Committee evaluation score of ${totalSoyScore}/100 recorded for ${selectedSoyForScore.nomineeName}! Forwarded for MD Sign-Off.`)
                 setSoyScoreModalOpen(false)
                 setSelectedSoyForScore(null)
                 setServiceRefreshKey((k) => k + 1)
@@ -507,7 +506,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
             })
             if (res.success) {
                 if (approved) {
-                    toast.success(`🏆 Managing Director Final Sanction Approved! ${selectedSoyForMd.nomineeName} is awarded Star of the Year (${selectedAcademicYear})!`)
+                    toast.success(` Managing Director Final Sanction Approved! ${selectedSoyForMd.nomineeName} is awarded Star of the Year (${selectedAcademicYear})!`)
                 } else {
                     toast.info(`Nomination declined by MD.`)
                 }
@@ -533,7 +532,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
             <div style="padding:40px;text-align:center;font-family:serif;border:10px double #B45309;background:#FFFDF7;">
                 <h2 style="font-size:24px;text-transform:uppercase;letter-spacing:2px;color:#92400E;margin-bottom:4px;">Queens Matriculation & Higher Secondary School</h2>
                 <h4 style="font-size:14px;color:#78350F;text-transform:uppercase;margin-top:0;">Board of Trustees & Academic Council</h4>
-                <div style="font-size:48px;margin:20px 0;">🏆</div>
+                <div style="font-size:48px;margin:20px 0;"></div>
                 <h1 style="font-size:32px;color:#B45309;margin-bottom:8px;font-family:sans-serif;font-weight:900;">STAR OF THE YEAR AWARD</h1>
                 <p style="font-size:16px;color:#451A03;margin:0;">Academic Session: ${escapeHtml(soyWinner.academicYear || selectedAcademicYear)}</p>
                 <p style="margin:30px auto;max-width:600px;font-size:18px;line-height:1.6;color:#1F2937;">
@@ -565,7 +564,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                         <h1 className="text-2xl font-bold tracking-tight text-slate-900">
                             Institutional Recognition & Performance Awards
                         </h1>
-                        <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[var(--erp-indigo)] text-xs font-semibold">
                             Star Ratings
                         </span>
                     </div>
@@ -606,9 +605,9 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                     <button
                         type="button"
                         onClick={() => setRecognitionType('som')}
-                        className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                        className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
                             recognitionType === 'som'
-                                ? 'bg-white text-blue-900 shadow-xs'
+                                ? 'bg-white text-[var(--erp-indigo)] shadow-xs'
                                 : 'text-slate-600 hover:text-slate-900'
                         }`}
                     >
@@ -618,7 +617,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                     <button
                         type="button"
                         onClick={() => setRecognitionType('soy')}
-                        className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                        className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
                             recognitionType === 'soy'
                                 ? 'bg-white text-amber-900 shadow-xs'
                                 : 'text-slate-600 hover:text-slate-900'
@@ -633,13 +632,13 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                 {isDomainLocked ? (
                     <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold shadow-xs">
                         {domain === 'academic' ? (
-                            <div className="flex items-center gap-1.5 text-blue-900 bg-blue-50/80 px-3 py-1 rounded-lg border border-blue-200">
-                                <Users size={14} className="text-blue-600" />
+                            <div className="flex items-center gap-1.5 text-[var(--erp-indigo)] bg-[#EEF2FF]/80 px-3 py-1 rounded-lg border border-[#C7D2FE]">
+                                <Users size={14} className="text-[var(--erp-indigo)]" />
                                 <span>Academic Department (Students)</span>
                             </div>
                         ) : (
-                            <div className="flex items-center gap-1.5 text-purple-900 bg-purple-50/80 px-3 py-1 rounded-lg border border-purple-200">
-                                <Building2 size={14} className="text-purple-600" />
+                            <div className="flex items-center gap-1.5 text-[var(--erp-indigo)] bg-[#EEF2FF]/80 px-3 py-1 rounded-lg border border-[#C7D2FE]">
+                                <Building2 size={14} className="text-[var(--erp-indigo)]" />
                                 <span>Non-Academic Department (Staff)</span>
                             </div>
                         )}
@@ -649,7 +648,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                         <button
                             type="button"
                             onClick={() => setDomain('academic')}
-                            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
                                 domain === 'academic'
                                     ? 'bg-white text-slate-900 shadow-xs font-bold'
                                     : 'text-slate-600 hover:text-slate-900'
@@ -661,7 +660,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                         <button
                             type="button"
                             onClick={() => setDomain('non_academic')}
-                            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
                                 domain === 'non_academic'
                                     ? 'bg-white text-slate-900 shadow-xs font-bold'
                                     : 'text-slate-600 hover:text-slate-900'
@@ -686,7 +685,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                 <button
                                     type="button"
                                     onClick={() => setActiveAcademicSomView('workspace')}
-                                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+                                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-2 ${
                                         activeAcademicSomView === 'workspace'
                                             ? 'bg-amber-500 text-white shadow-xs'
                                             : 'text-slate-600 hover:text-slate-900 bg-slate-50 border border-slate-200'
@@ -698,9 +697,9 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                 <button
                                     type="button"
                                     onClick={() => setActiveAcademicSomView('archive')}
-                                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+                                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-2 ${
                                         activeAcademicSomView === 'archive'
-                                            ? 'bg-blue-600 text-white shadow-xs'
+                                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                             : 'text-slate-600 hover:text-slate-900 bg-slate-50 border border-slate-200'
                                     }`}
                                 >
@@ -728,7 +727,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                             <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-4">
                                 <div className="flex items-center gap-3 flex-wrap">
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
                                             Recognition Month
                                         </label>
                                         <select
@@ -743,7 +742,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                     </div>
 
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
                                             Workflow Stage
                                         </label>
                                         <select
@@ -761,13 +760,13 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                 </div>
 
                                 <div className="relative w-full sm:w-64">
-                                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                                     <input
                                         type="text"
                                         placeholder="Search candidate..."
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                        className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20"
                                     />
                                 </div>
                             </div>
@@ -776,7 +775,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
                         <div className="p-4 border-b border-slate-100 flex items-center justify-between">
                             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                                <Award size={18} className="text-blue-600" />
+                                <Award size={18} className="text-[var(--erp-indigo)]" />
                                 {domain === 'academic' ? 'Student Star of the Month Roster' : 'Employee Star of the Month Roster'}
                             </h3>
                             <span className="text-xs text-slate-500">
@@ -785,8 +784,8 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                         </div>
 
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left text-xs">
-                                <thead className="bg-slate-50/75 border-b border-slate-100 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                            <table className="w-full text-left text-xs tabular-nums">
+                                <thead className="bg-slate-50/75 border-b border-slate-100 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                                     <tr>
                                         <th className="py-3 px-4">Candidate Name & ID</th>
                                         <th className="py-3 px-4">{domain === 'academic' ? 'Class & Section' : 'Department'}</th>
@@ -807,13 +806,13 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                             <tr key={rec.id} className="hover:bg-slate-50/60 transition-colors">
                                                 <td className="py-3.5 px-4">
                                                     <span className="font-bold text-slate-900 block">{rec.studentName || rec.employeeName}</span>
-                                                    <span className="text-[11px] text-slate-400 font-mono">{rec.studentId || rec.employeeId}</span>
+                                                    <span className="text-xs text-slate-500 font-mono">{rec.studentId || rec.employeeId}</span>
                                                 </td>
                                                 <td className="py-3.5 px-4 font-semibold text-slate-800">
                                                     {rec.classSection || rec.department}
                                                 </td>
                                                 <td className="py-3.5 px-4 text-center">
-                                                    <span className="font-bold text-blue-700">{rec.score || rec.kpiScore || 98}%</span>
+                                                    <span className="font-bold text-[var(--erp-indigo)]">{rec.score || rec.kpiScore || 98}%</span>
                                                 </td>
                                                 <td className="py-3.5 px-4 max-w-xs text-xs text-slate-600 truncate" title={rec.citation}>
                                                     {rec.citation}
@@ -822,10 +821,10 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                     {rec.nominatedBy || 'Class Teacher'}
                                                 </td>
                                                 <td className="py-3.5 px-4 text-center">
-                                                    <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                                                    <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
                                                         isAnnounced ? 'bg-amber-100 text-amber-800' :
-                                                        isReviewed ? 'bg-indigo-100 text-indigo-800' :
-                                                        'bg-blue-50 text-blue-800'
+                                                        isReviewed ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]' :
+                                                        'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                     }`}>
                                                         {rec.status || 'Submitted for Review'}
                                                     </span>
@@ -839,7 +838,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                                     setSelectedSomForReview(rec)
                                                                     setReviewModalOpen(true)
                                                                 }}
-                                                                className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors cursor-pointer"
+                                                                className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition-colors cursor-pointer"
                                                             >
                                                                 Review & Endorse
                                                             </button>
@@ -879,7 +878,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
             {recognitionType === 'soy' && (
                 <div className="space-y-6">
                     {/* Annual Criteria and Executive Governance Banner */}
-                    <div className="p-5 rounded-2xl bg-linear-to-r from-amber-500/10 via-amber-400/15 to-transparent border border-amber-200">
+                    <div className="p-5 rounded-2xl bg-[var(--erp-paper)] border border-[var(--erp-line)] border-l-4 border-l-[var(--erp-amber)]">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div className="flex items-start gap-3">
                                 <div className="p-2.5 rounded-xl bg-amber-500 text-white shrink-0 mt-0.5">
@@ -906,14 +905,14 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                     Annual Candidate Leaderboard & Eligibility Evaluation
                                 </h3>
                             </div>
-                            <span className="text-xs text-slate-400">
+                            <span className="text-xs text-slate-500">
                                 Academic Session: {selectedAcademicYear}
                             </span>
                         </div>
 
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left text-xs">
-                                <thead className="bg-slate-50/75 border-b border-slate-100 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                            <table className="w-full text-left text-xs tabular-nums">
+                                <thead className="bg-slate-50/75 border-b border-slate-100 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                                     <tr>
                                         <th className="py-3 px-4 w-14">Rank</th>
                                         <th className="py-3 px-4">Candidate & Profile</th>
@@ -938,7 +937,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                 <td className="py-3.5 px-4 font-bold">
                                                     {cand.rank === 1 ? (
                                                         <span className="size-7 rounded-full bg-amber-500 text-white flex items-center justify-center font-extrabold text-xs shadow-xs">
-                                                            🏆 1
+                                                            Rank 1
                                                         </span>
                                                     ) : (
                                                         <span className="text-slate-500 ml-2">#{cand.rank}</span>
@@ -947,7 +946,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
 
                                                 <td className="py-3.5 px-4">
                                                     <div className="font-bold text-slate-900">{cand.studentName || cand.employeeName}</div>
-                                                    <div className="text-[11px] text-slate-400 font-mono">{cand.studentId || cand.employeeId}</div>
+                                                    <div className="text-xs text-slate-500 font-mono">{cand.studentId || cand.employeeId}</div>
                                                 </td>
 
                                                 <td className="py-3.5 px-4 font-semibold text-slate-800">
@@ -955,8 +954,8 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                 </td>
 
                                                 <td className="py-3.5 px-4 text-center">
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 font-bold text-xs">
-                                                        <Star size={12} className="fill-blue-600 text-blue-600" />
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF2FF] text-[var(--erp-indigo)] font-bold text-xs">
+                                                        <Star size={12} className="fill-blue-600 text-[var(--erp-indigo)]" />
                                                         <span>{cand.somCount}x Wins</span>
                                                     </span>
                                                 </td>
@@ -975,11 +974,11 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
 
                                                 <td className="py-3.5 px-4 text-center">
                                                     {cand.isEligible ? (
-                                                        <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[10px] border border-emerald-200">
-                                                            ✓ Meets Criteria (≥2 Wins)
+                                                        <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-xs border border-emerald-200">
+                                                            Meets Criteria (≥2 Wins)
                                                         </span>
                                                     ) : (
-                                                        <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-medium text-[10px]">
+                                                        <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-medium text-xs">
                                                             Pending ({cand.somCount}/2 Wins)
                                                         </span>
                                                     )}
@@ -995,20 +994,20 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                             }}
                                                             className="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer flex items-center gap-1"
                                                         >
-                                                            <ShieldCheck size={13} className="text-indigo-600" />
+                                                            <ShieldCheck size={13} className="text-[var(--erp-indigo)]" />
                                                             <span>Audit Gates</span>
                                                         </button>
                                                         {cand.isEligible && !alreadyNominated && isSupervisor && (
                                                             <button
                                                                 type="button"
                                                                 onClick={() => handleNominateForSoy(cand)}
-                                                                className="px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors cursor-pointer"
+                                                                className="px-3 py-1.5 text-xs font-bold rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white shadow-xs transition-colors cursor-pointer"
                                                             >
                                                                 Nominate for Annual Trophy
                                                             </button>
                                                         )}
                                                         {alreadyNominated && (
-                                                            <span className="text-xs font-semibold text-indigo-700">
+                                                            <span className="text-xs font-semibold text-[var(--erp-indigo)]">
                                                                 In Governance Queue →
                                                             </span>
                                                         )}
@@ -1026,17 +1025,17 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
                         <div className="p-4 border-b border-slate-100 flex items-center justify-between">
                             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                                <ShieldCheck size={18} className="text-indigo-600" />
+                                <ShieldCheck size={18} className="text-[var(--erp-indigo)]" />
                                 Star of the Year Governance Pipeline (Committee Scoring & MD Sign-Off)
                             </h3>
-                            <span className="text-xs text-slate-400">
+                            <span className="text-xs text-slate-500">
                                 {serviceSoyList.length} Nominations in Registry
                             </span>
                         </div>
 
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left text-xs">
-                                <thead className="bg-slate-50/75 border-b border-slate-100 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                            <table className="w-full text-left text-xs tabular-nums">
+                                <thead className="bg-slate-50/75 border-b border-slate-100 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                                     <tr>
                                         <th className="py-3 px-4">Nominee Name & ID</th>
                                         <th className="py-3 px-4">Academic Year</th>
@@ -1050,7 +1049,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                 <tbody className="divide-y divide-slate-100 text-slate-700">
                                     {serviceSoyList.length === 0 ? (
                                         <tr>
-                                            <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
+                                            <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
                                                 No candidates currently in the SOY governance pipeline.
                                             </td>
                                         </tr>
@@ -1064,22 +1063,22 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                 <tr key={soy.id} className="hover:bg-slate-50/60">
                                                     <td className="py-3.5 px-4">
                                                         <span className="font-bold text-slate-900 block">{soy.nomineeName}</span>
-                                                        <span className="text-[11px] text-slate-400 font-mono">{soy.nomineeId}</span>
+                                                        <span className="text-xs text-slate-500 font-mono">{soy.nomineeId}</span>
                                                     </td>
                                                     <td className="py-3.5 px-4 font-semibold text-slate-800">
                                                         {soy.academicYear}
                                                     </td>
-                                                    <td className="py-3.5 px-4 text-center font-bold text-indigo-700">
+                                                    <td className="py-3.5 px-4 text-center font-bold text-[var(--erp-indigo)]">
                                                         {soy.eligibilityVerification?.somWinsCount || 2}x Wins
                                                     </td>
                                                     <td className="py-3.5 px-4 text-center font-bold text-slate-800">
                                                         {soy.committeeEvaluation?.score ? `${soy.committeeEvaluation.score} / 100` : 'Pending'}
                                                     </td>
                                                     <td className="py-3.5 px-4 text-center">
-                                                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                                                        <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
                                                             isSelected ? 'bg-amber-100 text-amber-800' :
-                                                            isPendingMd ? 'bg-purple-100 text-purple-800' :
-                                                            'bg-blue-100 text-blue-800'
+                                                            isPendingMd ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]' :
+                                                            'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         }`}>
                                                             {soy.status}
                                                         </span>
@@ -1093,7 +1092,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => handleOpenSoyScoring(soy)}
-                                                                    className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors cursor-pointer flex items-center gap-1"
+                                                                    className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition-colors cursor-pointer flex items-center gap-1"
                                                                 >
                                                                     <Edit3 size={13} />
                                                                     Evaluate Score
@@ -1106,7 +1105,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                                         setSelectedSoyForMd(soy)
                                                                         setMdSignOffModalOpen(true)
                                                                     }}
-                                                                    className="px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-600 hover:bg-purple-700 text-white shadow-xs transition-colors cursor-pointer flex items-center gap-1"
+                                                                    className="px-2.5 py-1 text-xs font-bold rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white shadow-xs transition-colors cursor-pointer flex items-center gap-1"
                                                                 >
                                                                     <ShieldCheck size={13} />
                                                                     MD Final Sign-Off
@@ -1137,14 +1136,14 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
 
             {/* MODAL: Review & Endorse SOM */}
             {reviewModalOpen && selectedSomForReview && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
                     <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                             <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                                <Award size={18} className="text-indigo-600" />
+                                <Award size={18} className="text-[var(--erp-indigo)]" />
                                 Review & Endorse Nomination
                             </h3>
-                            <button type="button" onClick={() => setReviewModalOpen(false)} className="text-slate-400">
+                            <button type="button" onClick={() => setReviewModalOpen(false)} className="text-slate-500">
                                 <X size={20} />
                             </button>
                         </div>
@@ -1158,7 +1157,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                 rows={3}
                                 value={reviewRemarks}
                                 onChange={(e) => setReviewRemarks(e.target.value)}
-                                className="w-full p-3 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500"
+                                className="w-full p-3 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)]"
                             />
                         </div>
                         <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -1168,7 +1167,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                             <button
                                 type="button"
                                 onClick={handleConfirmSomReview}
-                                className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl cursor-pointer"
+                                className="px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl cursor-pointer"
                             >
                                 Confirm Endorsement
                             </button>
@@ -1179,7 +1178,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
 
             {/* MODAL: SOY 4-Tier Candidate Audit & Evaluation */}
             {soyAuditModalOpen && selectedCandForAudit && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
                     <div className="bg-white rounded-2xl shadow-xl max-w-2xl w-full p-6 space-y-5 animate-in zoom-in-95 duration-150">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                             <div className="flex items-center gap-2.5">
@@ -1195,7 +1194,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                     </p>
                                 </div>
                             </div>
-                            <button type="button" onClick={() => setSoyAuditModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+                            <button type="button" onClick={() => setSoyAuditModalOpen(false)} className="text-slate-500 hover:text-slate-600">
                                 <X size={20} />
                             </button>
                         </div>
@@ -1229,7 +1228,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                 }`}>
                                     <div className="flex items-center justify-between mb-1">
                                         <span className="font-bold text-slate-800">Gate 1: Monthly SOM Wins</span>
-                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                                             selectedCandForAudit.somCount >= 2 ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'
                                         }`}>
                                             {selectedCandForAudit.somCount >= 2 ? 'PASSED' : 'FAILED'}
@@ -1251,7 +1250,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                 }`}>
                                     <div className="flex items-center justify-between mb-1">
                                         <span className="font-bold text-slate-800">Gate 2: Cumulative GPA</span>
-                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                                             (Number(selectedCandForAudit.gpa || selectedCandForAudit.avgScore / 10) >= 8.5 || Number(selectedCandForAudit.avgScore) >= 85)
                                                 ? 'bg-emerald-200 text-emerald-900'
                                                 : 'bg-rose-200 text-rose-900'
@@ -1273,7 +1272,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                 }`}>
                                     <div className="flex items-center justify-between mb-1">
                                         <span className="font-bold text-slate-800">Gate 3: Session Attendance</span>
-                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                                             Number(selectedCandForAudit.attendance) >= 95 ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'
                                         }`}>
                                             {Number(selectedCandForAudit.attendance) >= 95 ? 'PASSED' : 'FAILED'}
@@ -1291,7 +1290,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                 <div className="p-3 rounded-xl border border-emerald-200 bg-emerald-50/70 text-xs">
                                     <div className="flex items-center justify-between mb-1">
                                         <span className="font-bold text-slate-800">Gate 4: Disciplinary Record</span>
-                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-200 text-emerald-900">
+                                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900">
                                             PASSED
                                         </span>
                                     </div>
@@ -1339,7 +1338,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                         setSoyAuditModalOpen(false)
                                         handleNominateForSoy(selectedCandForAudit)
                                     }}
-                                    className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs cursor-pointer flex items-center gap-1.5"
+                                    className="px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-xs cursor-pointer flex items-center gap-1.5"
                                 >
                                     <Trophy size={14} />
                                     Submit Formal SOY Nomination
@@ -1352,7 +1351,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
 
             {/* MODAL: SOY Dedicated Marks Entry & Calculation Form */}
             {soyScoreModalOpen && selectedSoyForScore && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto">
                     <div className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
                         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
                             <div className="flex items-center gap-2.5">
@@ -1368,7 +1367,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                     </p>
                                 </div>
                             </div>
-                            <button type="button" onClick={() => setSoyScoreModalOpen(false)} className="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                            <button type="button" onClick={() => setSoyScoreModalOpen(false)} className="text-slate-500 hover:text-slate-600 p-1 rounded-lg">
                                 <X size={20} />
                             </button>
                         </div>
@@ -1391,7 +1390,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                     <div className="flex items-center justify-between">
                                         <div>
                                             <span className="text-xs font-bold text-slate-800 block">1. Monthly SOM Performance Consistency</span>
-                                            <span className="text-[11px] text-slate-500">Cumulative average of monthly scores and academic/operational KPI (Weight: 30%)</span>
+                                            <span className="text-xs text-slate-500">Cumulative average of monthly scores and academic/operational KPI (Weight: 30%)</span>
                                         </div>
                                         <div className="flex items-center gap-1.5 shrink-0">
                                             <input
@@ -1412,7 +1411,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                     <div className="flex items-center justify-between">
                                         <div>
                                             <span className="text-xs font-bold text-slate-800 block">2. Annual Session Attendance & Regularity</span>
-                                            <span className="text-[11px] text-slate-500">Punctual daily attendance, biometric logs, and zero unauthorized absences (Weight: 20%)</span>
+                                            <span className="text-xs text-slate-500">Punctual daily attendance, biometric logs, and zero unauthorized absences (Weight: 20%)</span>
                                         </div>
                                         <div className="flex items-center gap-1.5 shrink-0">
                                             <input
@@ -1433,7 +1432,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                     <div className="flex items-center justify-between">
                                         <div>
                                             <span className="text-xs font-bold text-slate-800 block">3. Institutional Milestones & Leadership</span>
-                                            <span className="text-[11px] text-slate-500">Inter-school competitions, committee contributions, innovation & problem-solving (Weight: 25%)</span>
+                                            <span className="text-xs text-slate-500">Inter-school competitions, committee contributions, innovation & problem-solving (Weight: 25%)</span>
                                         </div>
                                         <div className="flex items-center gap-1.5 shrink-0">
                                             <input
@@ -1454,7 +1453,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                     <div className="flex items-center justify-between">
                                         <div>
                                             <span className="text-xs font-bold text-slate-800 block">4. Disciplinary & Ethics Record</span>
-                                            <span className="text-[11px] text-slate-500">Institutional code of conduct compliance, peer respect, and 0 infractions (Weight: 10%)</span>
+                                            <span className="text-xs text-slate-500">Institutional code of conduct compliance, peer respect, and 0 infractions (Weight: 10%)</span>
                                         </div>
                                         <div className="flex items-center gap-1.5 shrink-0">
                                             <input
@@ -1475,7 +1474,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                     <div className="flex items-center justify-between">
                                         <div>
                                             <span className="text-xs font-bold text-slate-800 block">5. Selection Committee Viva & Comprehensive Review</span>
-                                            <span className="text-[11px] text-slate-500">Annual jury evaluation, peer standing, and character citation (Weight: 15%)</span>
+                                            <span className="text-xs text-slate-500">Annual jury evaluation, peer standing, and character citation (Weight: 15%)</span>
                                         </div>
                                         <div className="flex items-center gap-1.5 shrink-0">
                                             <input
@@ -1493,16 +1492,16 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                             </div>
 
                             {/* Real-Time Total Marks & Results Calculation Card */}
-                            <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="p-4 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
-                                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-900 block">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--erp-indigo)] block">
                                         Calculated Total Composite Marks:
                                     </span>
                                     <div className="flex items-center gap-2 mt-0.5">
                                         <span className="text-xl font-extrabold text-indigo-950">
                                             {totalSoyScore} / 100 Marks
                                         </span>
-                                        <span className="text-xs font-semibold text-indigo-700">
+                                        <span className="text-xs font-semibold text-[var(--erp-indigo)]">
                                             ({totalSoyScore}%)
                                         </span>
                                     </div>
@@ -1512,14 +1511,14 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                         totalSoyScore >= 90
                                             ? 'bg-amber-100 text-amber-900 border border-amber-300'
                                             : totalSoyScore >= 80
-                                            ? 'bg-blue-100 text-blue-900 border border-blue-300'
+                                            ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                             : 'bg-slate-100 text-slate-800'
                                     }`}>
                                         {totalSoyScore >= 90
-                                            ? '🏆 Gold Distinction · Recommended for Annual Rolling Trophy'
+                                            ? ' Gold Distinction · Recommended for Annual Rolling Trophy'
                                             : totalSoyScore >= 80
-                                            ? '🎖️ Silver Distinction · Recommended for Annual Merit Citation'
-                                            : '📜 Commended for Service'}
+                                            ? ' Silver Distinction · Recommended for Annual Merit Citation'
+                                            : ' Commended for Service'}
                                     </span>
                                 </div>
                             </div>
@@ -1543,7 +1542,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                             <button
                                 type="button"
                                 onClick={handleConfirmSoyScore}
-                                className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs cursor-pointer flex items-center gap-1.5"
+                                className="px-5 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-xs cursor-pointer flex items-center gap-1.5"
                             >
                                 <CheckCircle2 size={14} />
                                 Submit Calculated Score ({totalSoyScore}/100) & Forward for MD Sign-Off
@@ -1555,25 +1554,25 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
 
             {/* MODAL: MD Final Sign-Off for SOY */}
             {mdSignOffModalOpen && selectedSoyForMd && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
                     <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                            <h3 className="text-base font-bold text-purple-900 flex items-center gap-2">
+                            <h3 className="text-base font-bold text-[var(--erp-indigo)] flex items-center gap-2">
                                 <Trophy size={20} className="text-amber-500" />
                                 Managing Director Executive Final Sign-Off
                             </h3>
-                            <button type="button" onClick={() => setMdSignOffModalOpen(false)} className="text-slate-400">
+                            <button type="button" onClick={() => setMdSignOffModalOpen(false)} className="text-slate-500">
                                 <X size={20} />
                             </button>
                         </div>
-                        <div className="p-3 bg-purple-50 rounded-xl text-xs space-y-1">
+                        <div className="p-3 bg-[#EEF2FF] rounded-xl text-xs space-y-1">
                             <span className="font-bold text-purple-950 block text-sm">{selectedSoyForMd.nomineeName}</span>
                             <span>Committee Score: <b>{selectedSoyForMd.committeeEvaluation?.score}/100</b></span>
-                            <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold flex items-center gap-1.5 my-1">
+                            <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-1.5 my-1">
                                 <CheckCircle2 size={13} className="text-emerald-600 shrink-0" />
                                 <span>4-Tier Eligibility Audit Cleared · Recommended by Selection Committee</span>
                             </div>
-                            <p className="text-purple-800 italic mt-1">"{selectedSoyForMd.committeeEvaluation?.remarks}"</p>
+                            <p className="text-[var(--erp-indigo)] italic mt-1">"{selectedSoyForMd.committeeEvaluation?.remarks}"</p>
                         </div>
                         <div>
                             <label className="block text-xs font-bold text-slate-700 uppercase mb-1">MD Executive Remarks</label>
@@ -1621,11 +1620,11 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
 
             {/* MODAL: Nominate SOM */}
             {isNominateModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto">
                     <div className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
                         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
                             <div className="flex items-center gap-2.5">
-                                <div className="p-2 rounded-xl bg-blue-50 text-blue-600">
+                                <div className="p-2 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)]">
                                     <Award size={18} />
                                 </div>
                                 <div>
@@ -1641,7 +1640,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                             <button
                                 type="button"
                                 onClick={() => setIsNominateModalOpen(false)}
-                                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg transition-colors cursor-pointer"
+                                className="text-slate-500 hover:text-slate-600 p-1 rounded-lg transition-colors cursor-pointer"
                             >
                                 <X size={20} />
                             </button>
@@ -1684,26 +1683,26 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                             )}
 
                             {selectedCandidate && (
-                                <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 animate-in fade-in space-y-4">
+                                <div className="p-4 rounded-2xl bg-[#EEF2FF]/70 border border-[#C7D2FE] animate-in fade-in space-y-4">
                                     <div className="flex items-center justify-between">
-                                        <h4 className="text-xs font-bold text-blue-900 uppercase tracking-wider flex items-center gap-2">
-                                            <Sparkles size={14} className="text-blue-600" />
+                                        <h4 className="text-xs font-bold text-[var(--erp-indigo)] uppercase tracking-wider flex items-center gap-2">
+                                            <Award size={14} className="text-[var(--erp-indigo)]" />
                                             <span>Step 2: 5-Criteria Rubric Evaluation & Award Citation</span>
                                         </h4>
-                                        <span className="text-xs font-semibold text-blue-700">
+                                        <span className="text-xs font-semibold text-[var(--erp-indigo)]">
                                             Candidate: {selectedCandidate.name} ({selectedCandidate.id})
                                         </span>
                                     </div>
 
                                     {/* Evaluation Form: Canonical 12 Categories for Academic, 5 Rubrics for Non-Academic */}
                                     {domain === 'academic' ? (
-                                        <div className="bg-white rounded-xl p-4 border border-blue-200 space-y-4">
+                                        <div className="bg-white rounded-xl p-4 border border-[#C7D2FE] space-y-4">
                                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                                 <div>
                                                     <h5 className="text-xs font-bold text-slate-900">
                                                         Canonical 12-Category Evaluation (Strict 1 / 2 / 3 Integer Star Scale)
                                                     </h5>
-                                                    <p className="text-[11px] text-slate-500 mt-0.5">
+                                                    <p className="text-xs text-slate-500 mt-0.5">
                                                         Select 1, 2, or 3 integer stars per category. Fractional .5 scales are not permitted.
                                                     </p>
                                                 </div>
@@ -1712,11 +1711,11 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                         <span className="text-xs font-extrabold text-amber-600 block">
                                                             {academicCalculations.averageStars} / 3.0 ⭐
                                                         </span>
-                                                        <span className="text-[10px] text-slate-500 font-semibold">
+                                                        <span className="text-xs text-slate-500 font-semibold">
                                                             ({academicCalculations.percentage}%)
                                                         </span>
                                                     </div>
-                                                    <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${rubricTier.color}`}>
+                                                    <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${rubricTier.color}`}>
                                                         {rubricTier.label}
                                                     </span>
                                                 </div>
@@ -1724,28 +1723,28 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
 
                                             {/* Bulk Marks Quick-Fill Toolbar */}
                                             <div className="flex items-center gap-2 p-2 bg-slate-50 rounded-lg border border-slate-200">
-                                                <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1">
-                                                    <Sparkles size={12} className="text-amber-500" />
+                                                <span className="text-xs font-bold text-slate-600 flex items-center gap-1">
+                                                    <Star size={12} className="text-amber-500" />
                                                     <span>Bulk Set:</span>
                                                 </span>
                                                 <button
                                                     type="button"
                                                     onClick={() => setAcademicCategoryStars(Object.fromEntries(DEFAULT_SOM_CHECKLIST.map((c) => [c.id, '3'])))}
-                                                    className="px-2 py-1 text-[11px] font-bold rounded-md bg-amber-500 hover:bg-amber-600 text-white cursor-pointer transition-colors shadow-2xs"
+                                                    className="px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-500 hover:bg-amber-600 text-white cursor-pointer transition-colors shadow-2xs"
                                                 >
                                                     All 3 ⭐
                                                 </button>
                                                 <button
                                                     type="button"
                                                     onClick={() => setAcademicCategoryStars(Object.fromEntries(DEFAULT_SOM_CHECKLIST.map((c) => [c.id, '2'])))}
-                                                    className="px-2 py-1 text-[11px] font-bold rounded-md bg-blue-600 hover:bg-blue-700 text-white cursor-pointer transition-colors shadow-2xs"
+                                                    className="px-2.5 py-1 text-xs font-bold rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white cursor-pointer transition-colors shadow-2xs"
                                                 >
                                                     All 2 ⭐
                                                 </button>
                                                 <button
                                                     type="button"
                                                     onClick={() => setAcademicCategoryStars(Object.fromEntries(DEFAULT_SOM_CHECKLIST.map((c) => [c.id, '1'])))}
-                                                    className="px-2 py-1 text-[11px] font-bold rounded-md bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer transition-colors shadow-2xs"
+                                                    className="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer transition-colors shadow-2xs"
                                                 >
                                                     All 1 ⭐
                                                 </button>
@@ -1762,7 +1761,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                                 <span className="text-xs font-bold text-slate-800 block truncate">
                                                                     {cat.name}
                                                                 </span>
-                                                                <span className="text-[10px] text-slate-500">
+                                                                <span className="text-xs text-slate-500">
                                                                     {cat.subs?.length || 1} subparameters
                                                                 </span>
                                                             </div>
@@ -1793,7 +1792,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => setAcademicCategoryStars((prev) => ({ ...prev, [cat.id]: currentVal === 'NA' ? '3' : 'NA' }))}
-                                                                    className={`px-1.5 py-1 text-[10px] font-bold rounded cursor-pointer ${
+                                                                    className={`px-1.5 py-1 text-xs font-bold rounded cursor-pointer ${
                                                                         currentVal === 'NA'
                                                                             ? 'bg-slate-700 text-white'
                                                                             : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -1808,26 +1807,26 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="bg-white rounded-xl p-4 border border-blue-200 space-y-3.5">
+                                        <div className="bg-white rounded-xl p-4 border border-[#C7D2FE] space-y-3.5">
                                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                                 <div>
                                                     <h5 className="text-xs font-bold text-slate-900">
                                                         Interactive 5-Criteria Evaluation Rubric (Non-Academic Department, 20 Marks Each = 100 Marks Max)
                                                     </h5>
-                                                    <p className="text-[11px] text-slate-500 mt-0.5">
+                                                    <p className="text-xs text-slate-500 mt-0.5">
                                                         Rate Shift Punctuality, Operational Diligence, Equipment Safety Upkeep, Turnaround Speed, and Teamwork.
                                                     </p>
                                                 </div>
                                                 <div className="flex items-center gap-2 shrink-0">
                                                     <div className="text-right">
-                                                        <span className="text-xs font-bold text-blue-700 block">
+                                                        <span className="text-xs font-bold text-[var(--erp-indigo)] block">
                                                             {totalRubricScore} / 100 Marks
                                                         </span>
-                                                        <span className="text-[10px] text-slate-500 font-semibold">
+                                                        <span className="text-xs text-slate-500 font-semibold">
                                                             ({rubricPercentage}%)
                                                         </span>
                                                     </div>
-                                                    <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${rubricTier.color}`}>
+                                                    <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${rubricTier.color}`}>
                                                         {rubricTier.label}
                                                     </span>
                                                 </div>
@@ -1854,7 +1853,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                                     <span className="text-xs font-bold text-slate-800 block">
                                                                         {crit.label}
                                                                     </span>
-                                                                    <span className="text-[10px] text-slate-500">
+                                                                    <span className="text-xs text-slate-500">
                                                                         {crit.desc}
                                                                     </span>
                                                                 </div>
@@ -1864,10 +1863,10 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                                                             key={pts}
                                                                             type="button"
                                                                             onClick={() => updateScore(pts)}
-                                                                            className={`px-2 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                                                                            className={`px-2 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer ${
                                                                                 currentVal === pts
-                                                                                    ? 'bg-blue-600 text-white shadow-xs scale-105'
-                                                                                    : 'bg-white text-slate-600 border border-slate-200 hover:border-blue-300'
+                                                                                    ? 'bg-[var(--erp-indigo)] text-white shadow-xs scale-105'
+                                                                                    : 'bg-white text-slate-600 border border-slate-200 hover:border-[var(--erp-indigo)]'
                                                                             }`}
                                                                             title={`${pts} / 20 Marks`}
                                                                         >
@@ -1901,7 +1900,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                             </label>
                                             <div className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-200 bg-white text-slate-900 flex items-center justify-between">
                                                 <span>{totalRubricScore} / 100 Marks ({rubricPercentage}%)</span>
-                                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${rubricTier.color}`}>
+                                                <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${rubricTier.color}`}>
                                                     {rubricTier.label}
                                                 </span>
                                             </div>
@@ -1929,7 +1928,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                             value={citationText}
                                             onChange={(e) => setCitationText(e.target.value)}
                                             placeholder="Describe the candidate's achievements, conduct, and contributions warranting Star of the Month recognition..."
-                                            className="w-full p-3 text-xs rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                            className="w-full p-3 text-xs rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20"
                                         />
                                     </div>
                                 </div>
@@ -1955,7 +1954,7 @@ const EnterpriseRecognitionPage = ({ view = 'som', defaultDomain }) => {
                                     type="button"
                                     disabled={!selectedCandidate}
                                     onClick={handleSubmitNomination}
-                                    className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
+                                    className="px-4 py-2 text-xs font-semibold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
                                 >
                                     Submit Nomination for Review
                                 </button>

@@ -18,16 +18,16 @@ const PosTerminalsTab = () => {
 
     return (
         <div className='space-y-5'>
-            <div className='rounded-2xl border border-blue-200/80 bg-blue-50/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
+            <div className='rounded-2xl border border-[#C7D2FE]/80 bg-[#EEF2FF]/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
                 <div>
-                    <h3 className='text-sm font-bold text-blue-900'>Live EDC Payment Gateway Synchronization</h3>
-                    <p className='text-xs text-blue-800 mt-0.5'>
+                    <h3 className='text-sm font-bold text-[var(--erp-indigo)]'>Live EDC Payment Gateway Synchronization</h3>
+                    <p className='text-xs text-[var(--erp-indigo)] mt-0.5'>
                         Connected payment terminals automatically synchronize swipe batches and UPI dynamic QR transactions into the central finance ledger.
                     </p>
                 </div>
                 <NavLink
                     to='/account-head/pos-sync'
-                    className='inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold text-xs hover:bg-blue-700 transition shadow-sm whitespace-nowrap'
+                    className='inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--erp-indigo)] text-white font-semibold text-xs hover:bg-[var(--erp-indigo-strong)] transition shadow-sm whitespace-nowrap'
                 >
                     Open POS / EDC Workspace <ArrowRight size={14} />
                 </NavLink>

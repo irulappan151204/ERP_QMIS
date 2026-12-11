@@ -90,8 +90,8 @@ const SalaryStatement = () => {
             />
             <FinancialActionFlow current='Review' completed={['Calculate']} title='Payroll lifecycle' />
             <div className='flex gap-2'>
-                <button type='button' className={`px-3 py-2 rounded-md text-sm cursor-pointer ${tab === 'statement' ? 'bg-[#515DEF] text-white' : 'bg-white border'}`} onClick={() => setTab('statement')}>Statement</button>
-                <button type='button' className={`px-3 py-2 rounded-md text-sm cursor-pointer ${tab === 'summary' ? 'bg-[#515DEF] text-white' : 'bg-white border'}`} onClick={() => setTab('summary')}>Payroll Summary</button>
+                <button type='button' className={`px-3 py-2 rounded-md text-sm cursor-pointer ${tab === 'statement' ? 'bg-[var(--erp-indigo)] text-white' : 'bg-white border'}`} onClick={() => setTab('statement')}>Statement</button>
+                <button type='button' className={`px-3 py-2 rounded-md text-sm cursor-pointer ${tab === 'summary' ? 'bg-[var(--erp-indigo)] text-white' : 'bg-white border'}`} onClick={() => setTab('summary')}>Payroll Summary</button>
             </div>
             {tab === 'summary' ? (
                 <div className='overflow-hidden rounded-[var(--erp-radius-surface)] border border-[var(--erp-line)] bg-white'>
@@ -106,7 +106,7 @@ const SalaryStatement = () => {
                         rowKey='employeeId'
                         emptyTitle='No payroll records match these filters'
                         emptyDescription='Change category, department, status or search to review other employees.'
-                        renderActions={(row) => row.paymentStatus !== 'Paid' ? <button type='button' className='min-h-9 rounded-md border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)]' onClick={() => setPaymentCandidate(row)}>Record demo payment</button> : undefined}
+                        renderActions={(row) => row.paymentStatus !== 'Paid' ? <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)]' onClick={() => setPaymentCandidate(row)}>Record demo payment</button> : undefined}
                     />
                     <p className='border-t border-[var(--erp-line)] px-4 py-3 text-xs text-[var(--erp-slate)]'>Basic is {PAYROLL_CONFIG.basicSalaryPercentage}% of payable gross. Permission already reduces pay through the late/permission day rule. Extra deduction is the special deduction. Approved disciplinary actions use the daily rate (gross ÷ working days): Warning 0 days, Memo 1 day, Suspended 2 days. The same amount is deducted in net salary.</p>
                 </div>
@@ -151,8 +151,8 @@ const Payslip = () => {
                     <select className='min-w-0 w-full border rounded-md px-2 py-2 text-sm' value={active || ''} onChange={(e) => setActive(e.target.value)}>{slips.map((item) => <option key={item.employeeId} value={item.employeeId}>{item.employeeName}</option>)}</select>
                 </div>
             </PageIntro>
-            {model && <div className='bg-white rounded-2xl shadow-md p-4 mt-4 text-sm'>
-                <p className='text-center text-xs text-[#667085]'>{model.school.contactLine}</p>
+            {model && <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-4 text-sm'>
+                <p className='text-center text-xs text-[var(--erp-slate)]'>{model.school.contactLine}</p>
                 <h2 className='text-center text-xl font-semibold mt-3'>{model.school.name}</h2>
                 <p className='text-center'>{model.school.affiliation}</p>
                 <p className='text-center'>{model.school.addressLine}</p>
@@ -165,8 +165,8 @@ const Payslip = () => {
                     <p>ESI Insurance No. {model.esiNumber}</p><p>DOJ: {model.doj}</p>
                 </div>
                 <div className='grid md:grid-cols-2 gap-4 mt-4'>
-                    <table className='w-full border-collapse'><thead><tr><th className='border px-2 py-2 text-left' colSpan={2}>Earnings</th></tr><tr><th className='border px-2 py-2 text-left'>Particulars</th><th className='border px-2 py-2 text-left'>Amount</th></tr></thead><tbody>{model.earnings.map((line) => <tr key={line.particular}><td className='border px-2 py-2'>{line.particular}</td><td className='border px-2 py-2'>{model.formatAmount(line.amount)}</td></tr>)}</tbody></table>
-                    <table className='w-full border-collapse'><thead><tr><th className='border px-2 py-2 text-left' colSpan={2}>Deductions</th></tr><tr><th className='border px-2 py-2 text-left'>Particulars</th><th className='border px-2 py-2 text-left'>Amount</th></tr></thead><tbody>{model.deductions.map((line) => <tr key={line.particular}><td className='border px-2 py-2'>{line.particular}{line.detail ? <div className='text-xs text-[#667085]'>{line.detail}</div> : null}</td><td className='border px-2 py-2'>{model.formatAmount(line.amount)}</td></tr>)}</tbody></table>
+                    <table className='w-full border-collapse tabular-nums'><thead><tr><th className='border px-2 py-2 text-left' colSpan={2}>Earnings</th></tr><tr><th className='border px-2 py-2 text-left'>Particulars</th><th className='border px-2 py-2 text-left'>Amount</th></tr></thead><tbody>{model.earnings.map((line) => <tr key={line.particular}><td className='border px-2 py-2'>{line.particular}</td><td className='border px-2 py-2'>{model.formatAmount(line.amount)}</td></tr>)}</tbody></table>
+                    <table className='w-full border-collapse tabular-nums'><thead><tr><th className='border px-2 py-2 text-left' colSpan={2}>Deductions</th></tr><tr><th className='border px-2 py-2 text-left'>Particulars</th><th className='border px-2 py-2 text-left'>Amount</th></tr></thead><tbody>{model.deductions.map((line) => <tr key={line.particular}><td className='border px-2 py-2'>{line.particular}{line.detail ? <div className='text-xs text-[var(--erp-slate)]'>{line.detail}</div> : null}</td><td className='border px-2 py-2'>{model.formatAmount(line.amount)}</td></tr>)}</tbody></table>
                 </div>
                 <div className='grid sm:grid-cols-2 gap-2 mt-3 font-medium'>
                     <p>Gross Earnings {model.formatAmount(model.grossEarnings)}</p>
@@ -233,9 +233,9 @@ const SalaryAdvance = () => {
     return (
         <section>
             <PageIntro text='Approval labels stand in for Finance, JD Admin, Director, and MD. Approved advances deduct on the salary statement.' />
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-4'>
                 <PrimaryButton onClick={() => employees[0] && setForm({ employeeId: employees[0].id, amount: '', months: 6, reason: '', requestedDate: '2026-09-24', remarks: '' })}>New request</PrimaryButton>
-                <div className='mt-4 overflow-hidden rounded-xl border border-[var(--erp-line)]'><DataTable caption='Salary advance register' rows={rows} columns={columns} rowKey='id' emptyTitle='No salary advances found' emptyDescription='Submit an advance request to begin the governed review chain.' renderActions={(row) => !['APPROVED', 'REJECTED', 'CLOSED'].includes(row.status) ? <button type='button' className='min-h-9 rounded-md border border-[#515DEF] px-3 text-xs font-semibold text-[#515DEF]' onClick={() => setAdvanceCandidate(row)}>Advance step</button> : null} /></div>
+                <div className='mt-4 overflow-hidden rounded-xl border border-[var(--erp-line)]'><DataTable caption='Salary advance register' rows={rows} columns={columns} rowKey='id' emptyTitle='No salary advances found' emptyDescription='Submit an advance request to begin the governed review chain.' renderActions={(row) => !['APPROVED', 'REJECTED', 'CLOSED'].includes(row.status) ? <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)]' onClick={() => setAdvanceCandidate(row)}>Advance step</button> : null} /></div>
             </div>
             {form && <Modal title='Salary advance' onClose={() => setForm(null)}>
                 <form onSubmit={save} className='grid gap-3'>
@@ -271,7 +271,7 @@ const CtcView = () => {
     return (
         <section>
             <PageIntro text='CTC is derived from gross, employer PF, employer ESI, and other employer benefits.' />
-            <div className='bg-white rounded-2xl shadow-md mt-4 overflow-hidden'><DataTable caption='CTC register' rows={rows} columns={columns} rowKey='employeeId' emptyTitle='No CTC records found' emptyDescription='CTC appears when active employee payroll data is available.' /></div>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs mt-4 overflow-hidden'><DataTable caption='CTC register' rows={rows} columns={columns} rowKey='employeeId' emptyTitle='No CTC records found' emptyDescription='CTC appears when active employee payroll data is available.' /></div>
         </section>
     )
 }
@@ -316,9 +316,9 @@ const ReferralBonus = () => {
     return (
         <section>
             <PageIntro text={`Referral bonus uses ${PAYROLL_CONFIG.referralBonusPercentage}% of the joined candidate gross salary.`} />
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-4'>
                 <PrimaryButton onClick={() => employees[0] && setForm({ referrerId: employees[0].id, position: '', department: employees[0].department || 'Academic', joiningDate: '', grossSalary: '', remarks: '' })}>Add referral</PrimaryButton>
-                <div className='mt-4 overflow-hidden rounded-xl border border-[var(--erp-line)]'><DataTable caption='Referral bonus register' rows={rows} columns={columns} rowKey='id' emptyTitle='No referrals found' emptyDescription='Add a referral to track eligibility and bonus approval.' renderActions={(row) => row.status !== 'Paid' ? <button type='button' className='min-h-9 rounded-md border border-[#515DEF] px-3 text-xs font-semibold text-[#515DEF]' onClick={() => setReferralCandidate(row)}>Move to {nextReferralStatus(row.status)}</button> : null} /></div>
+                <div className='mt-4 overflow-hidden rounded-xl border border-[var(--erp-line)]'><DataTable caption='Referral bonus register' rows={rows} columns={columns} rowKey='id' emptyTitle='No referrals found' emptyDescription='Add a referral to track eligibility and bonus approval.' renderActions={(row) => row.status !== 'Paid' ? <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)]' onClick={() => setReferralCandidate(row)}>Move to {nextReferralStatus(row.status)}</button> : null} /></div>
             </div>
             {form && <Modal title='Referral' onClose={() => setForm(null)}><form onSubmit={save} className='grid gap-3'>
                 <select className='border rounded-md px-2 py-2' value={form.referrerId} onChange={(e) => setForm({ ...form, referrerId: e.target.value })}>{employees.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
@@ -452,8 +452,8 @@ const ClaimCompensation = () => {
                 <div>
                     <p className='text-xs font-medium text-[var(--erp-ink)]'>{row.purpose}</p>
                     {row.billAttachment && (
-                        <p className='text-[11px] text-[var(--erp-indigo)] font-semibold mt-0.5'>
-                            📎 {row.billAttachment}
+                        <p className='text-xs text-[var(--erp-indigo)] font-semibold mt-0.5'>
+                            {row.billAttachment}
                         </p>
                     )}
                 </div>
@@ -466,7 +466,7 @@ const ClaimCompensation = () => {
         <section className='space-y-4'>
             <PageIntro text='Staff Expense & Compensation Claims Workflow. Multi-tier approval governance: Employee Submission -> HOD Endorsement -> HR Verification -> Finance Disbursement.' />
 
-            <form onSubmit={save} className='bg-white rounded-2xl shadow-md p-5 space-y-4'>
+            <form onSubmit={save} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-5 space-y-4'>
                 <h3 className='text-base font-bold text-[var(--erp-ink)]'>Submit New Compensation Claim</h3>
                 <div className='grid md:grid-cols-3 gap-4'>
                     <div>
@@ -533,13 +533,13 @@ const ClaimCompensation = () => {
                     </div>
                 </div>
                 <div className='flex justify-end'>
-                    <button type='submit' className='bg-[#515DEF] text-white rounded-lg px-5 py-2 text-sm font-semibold hover:bg-[#434dbd] cursor-pointer'>
+                    <button type='submit' className='bg-[var(--erp-indigo)] text-white rounded-lg px-5 py-2 text-sm font-semibold hover:bg-[var(--erp-indigo-strong)] cursor-pointer'>
                         Submit Claim for HOD Approval
                     </button>
                 </div>
             </form>
 
-            <div className='bg-white rounded-2xl shadow-md overflow-hidden'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs overflow-hidden'>
                 <DataTable
                     caption='Claim compensation register'
                     rows={rows}
@@ -551,13 +551,13 @@ const ClaimCompensation = () => {
                         row.status !== 'Finance Disbursed' ? (
                             <button
                                 type='button'
-                                className='min-h-9 rounded-md border border-[#515DEF] px-3 text-xs font-semibold text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                                className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                                 onClick={() => setClaimCandidate(row)}
                             >
                                 {row.status === 'Submitted' ? 'HOD Endorse' : row.status === 'HOD Endorsed' ? 'HR Verify' : 'Disburse'}
                             </button>
                         ) : (
-                            <span className='text-xs font-semibold text-emerald-600'>✓ Disbursed</span>
+                            <span className='text-xs font-semibold text-emerald-600'>Disbursed</span>
                         )
                     )}
                 />

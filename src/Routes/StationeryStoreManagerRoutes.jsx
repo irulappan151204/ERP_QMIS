@@ -16,7 +16,7 @@ import ViewIssueReturn from '../Pages/StationeryStoreManager/IssueReturns/ViewIs
 import RequestsApprovalsList from '../Pages/StationeryStoreManager/RequestsApprovals/RequestsApprovalsList'
 import AddRequest from '../Pages/StationeryStoreManager/RequestsApprovals/AddRequest'
 import ViewRequest from '../Pages/StationeryStoreManager/RequestsApprovals/ViewRequest'
-import UniversalReportsAnalyticsWorkspace from '../Common/ReportsAnalytics/UniversalReportsAnalyticsWorkspace'
+import { UniversalReportsAnalyticsWorkspace } from './LazySharedWorkspaces'
 import AnnouncementList from '../Pages/StationeryStoreManager/Announcement/AnnouncementList'
 import ViewAnnouncement from '../Pages/StationeryStoreManager/Announcement/ViewAnnouncement'
 

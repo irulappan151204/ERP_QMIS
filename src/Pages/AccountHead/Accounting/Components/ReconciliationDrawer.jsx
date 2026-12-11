@@ -3,7 +3,7 @@ import { Check } from 'lucide-react'
 import { ConfirmAction, Drawer, StatusBadge } from '../../../../Common/ui'
 
 const SectionLabel = ({ children }) => (
-    <p className='mb-2 text-[10px] font-semibold uppercase tracking-wide text-[var(--erp-muted)]'>{children}</p>
+    <p className='mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--erp-muted)]'>{children}</p>
 )
 
 const DetailRow = ({ label, value }) => (
@@ -84,9 +84,9 @@ const ReconciliationDrawer = ({
                     </div>
 
                     <dl className='grid grid-cols-3 gap-3'>
-                        <div className='rounded-lg border border-[var(--erp-line)] bg-[var(--erp-canvas)] px-3 py-2.5 text-center'><dt className='text-[10px] uppercase text-[var(--erp-muted)]'>ERP</dt><dd className='mt-1 text-sm font-semibold text-[var(--erp-ink)]'>{entry.erpAmount}</dd></div>
-                        <div className='rounded-lg border border-[var(--erp-line)] bg-[var(--erp-canvas)] px-3 py-2.5 text-center'><dt className='text-[10px] uppercase text-[var(--erp-muted)]'>Bank</dt><dd className='mt-1 text-sm font-semibold text-[var(--erp-ink)]'>{entry.bankAmount}</dd></div>
-                        <div className='rounded-lg border border-[#F6C9BD] bg-[#FFF5F2] px-3 py-2.5 text-center'><dt className='text-[10px] uppercase text-[var(--erp-red)]'>Difference</dt><dd className='mt-1 text-sm font-semibold text-[var(--erp-red)]'>{entry.difference}</dd></div>
+                        <div className='rounded-lg border border-[var(--erp-line)] bg-[var(--erp-canvas)] px-3 py-2.5 text-center'><dt className='text-xs uppercase text-[var(--erp-muted)]'>ERP</dt><dd className='mt-1 text-sm font-semibold text-[var(--erp-ink)]'>{entry.erpAmount}</dd></div>
+                        <div className='rounded-lg border border-[var(--erp-line)] bg-[var(--erp-canvas)] px-3 py-2.5 text-center'><dt className='text-xs uppercase text-[var(--erp-muted)]'>Bank</dt><dd className='mt-1 text-sm font-semibold text-[var(--erp-ink)]'>{entry.bankAmount}</dd></div>
+                        <div className='rounded-lg border border-[#F6C9BD] bg-[#FFF5F2] px-3 py-2.5 text-center'><dt className='text-xs uppercase text-[var(--erp-red)]'>Difference</dt><dd className='mt-1 text-sm font-semibold text-[var(--erp-red)]'>{entry.difference}</dd></div>
                     </dl>
 
                     <EntryPanel title='ERP entry' entry={detail.erpEntry} emptyMessage='No matching ERP entry is recorded. Select an available suggestion before confirming a match.' />
@@ -108,7 +108,7 @@ const ReconciliationDrawer = ({
                                     >
                                         <div className='flex items-start justify-between gap-2'>
                                             <p className='text-sm font-medium text-[var(--erp-ink)]'>{suggestion.label}</p>
-                                            <span className={`shrink-0 rounded px-2 py-0.5 text-[10px] font-semibold ${confidenceTone[suggestion.confidence] || confidenceTone.Low}`}>{suggestion.confidence}</span>
+                                            <span className={`shrink-0 rounded px-2 py-0.5 text-xs font-semibold ${confidenceTone[suggestion.confidence] || confidenceTone.Low}`}>{suggestion.confidence}</span>
                                         </div>
                                         <p className='mt-1.5 text-xs text-[var(--erp-muted)]'>ERP {suggestion.erpAmount} · Bank {suggestion.bankAmount}</p>
                                     </button>

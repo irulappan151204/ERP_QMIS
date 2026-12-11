@@ -5,16 +5,16 @@ import mo_user from '../../../assets/images/no-profile.png'
 import { getStudentFullProfileById } from './studentFullProfileData'
 
 const Section = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h2 className='text-xl font-semibold text-black mb-6'>{title}</h2>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-6'>{title}</h2>
         {children}
     </div>
 )
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] whitespace-pre-wrap wrap-break-word'>{value || '—'}</span>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] whitespace-pre-wrap wrap-break-word'>{value || '—'}</span>
     </div>
 )
 
@@ -29,12 +29,12 @@ const ViewStudentFullDetails = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/coordinator/user-management/students-list')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Student record not found or could not be loaded.
                 </div>
             </section>
@@ -56,24 +56,24 @@ const ViewStudentFullDetails = () => {
                 <button
                     type='button'
                     onClick={() => navigate(`/coordinator/user-management/students-list/view/${id}`)}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to student profile
                 </button>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
                     <img
                         src={a.profileImage || mo_user}
                         alt=''
-                        className='w-20 h-20 rounded-full object-cover ring-2 ring-indigo-100'
+                        className='w-20 h-20 rounded-full object-cover ring-2 ring-[#C7D2FE]'
                     />
                     <div className='flex-1'>
-                        <h1 className='text-2xl font-semibold text-black'>{displayName}</h1>
-                        <p className='text-sm text-[#667085] mt-1'>
-                            <span className='font-medium text-[#1E1E1E]'>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{displayName}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>
+                            <span className='font-medium text-[var(--erp-ink)]'>
                                 Admission No: {a.admissionNumber}
                             </span>
                             {' · '}

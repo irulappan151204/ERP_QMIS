@@ -166,7 +166,7 @@ const AddAdmission = () => {
                                     className={`flex min-h-16 w-full items-start gap-2 rounded-xl border p-3 text-left transition-colors ${isActive ? 'border-[var(--erp-indigo)] bg-[var(--erp-indigo-soft)]' : 'border-[var(--erp-line)] bg-white hover:border-[var(--erp-line-strong)]'}`}
                                 >
                                     <span className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full ${stage.complete ? 'bg-[var(--erp-green)] text-white' : isActive ? 'bg-[var(--erp-indigo)] text-white' : 'text-[var(--erp-muted)]'}`}>
-                                        {stage.complete ? <Check aria-hidden='true' size={13} /> : isActive ? <span className='text-[10px] font-bold'>{index + 1}</span> : <Circle aria-hidden='true' size={16} />}
+                                        {stage.complete ? <Check aria-hidden='true' size={13} /> : isActive ? <span className='text-xs font-bold'>{index + 1}</span> : <Circle aria-hidden='true' size={16} />}
                                     </span>
                                     <span>
                                         <span className='block text-sm font-semibold text-[var(--erp-ink)]'>{stage.label}</span>

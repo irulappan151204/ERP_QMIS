@@ -43,14 +43,14 @@ const StudentSearch = ({ students, academicYear, onAcademicYearChange, selectedS
     }
 
     return (
-        <div className='bg-white rounded-2xl shadow-md p-4'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
             <div className='grid grid-cols-1 lg:grid-cols-3 gap-4'>
                 <div>
-                    <label className='block text-xs text-[#667085] mb-1.5'>Academic Year</label>
+                    <label className='block text-xs text-[var(--erp-slate)] mb-1.5'>Academic Year</label>
                     <select
                         value={academicYear}
                         onChange={(event) => onAcademicYearChange(event.target.value)}
-                        className='w-full text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 bg-white focus:outline-none focus:border-[#515DEF]'
+                        className='w-full text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 bg-white focus:outline-none focus:border-[var(--erp-indigo)]'
                     >
                         {FINANCE_ACADEMIC_YEARS.map((year) => (
                             <option key={year} value={year}>{year}</option>
@@ -58,7 +58,7 @@ const StudentSearch = ({ students, academicYear, onAcademicYearChange, selectedS
                     </select>
                 </div>
                 <div className='lg:col-span-2'>
-                    <label className='block text-xs text-[#667085] mb-1.5'>
+                    <label className='block text-xs text-[var(--erp-slate)] mb-1.5'>
                         Student Search
                     </label>
                     <Select

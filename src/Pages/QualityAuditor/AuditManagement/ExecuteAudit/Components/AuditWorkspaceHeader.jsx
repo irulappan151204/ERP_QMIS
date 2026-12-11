@@ -7,10 +7,10 @@ const statusColors = {
     Draft: 'bg-white/20 text-white',
     Assigned: 'bg-[#2196F3]/30 text-white',
     'In Progress': 'bg-[#FF9800]/30 text-white',
-    Submitted: 'bg-[#4CAF50]/30 text-white',
+    Submitted: 'bg-[#047857]/30 text-white',
     'Under Review': 'bg-[#9C27B0]/30 text-white',
-    Approved: 'bg-[#4CAF50]/40 text-white',
-    Closed: 'bg-[#667085]/40 text-white',
+    Approved: 'bg-[#047857]/40 text-white',
+    Closed: 'bg-[var(--erp-slate)]/40 text-white',
 }
 
 const AuditWorkspaceHeader = ({ header, timeline, lastSavedAt }) => {
@@ -18,8 +18,8 @@ const AuditWorkspaceHeader = ({ header, timeline, lastSavedAt }) => {
     const statusClass = statusColors[header.status] ?? 'bg-white/20 text-white'
 
     return (
-        <div className='rounded-2xl overflow-hidden shadow-lg border border-[#515DEF]/10'>
-            <div className='bg-gradient-to-br from-[#515DEF] via-[#5B63E8] to-[#7B83FF] px-5 py-6 sm:px-6 sm:py-7'>
+        <div className='rounded-2xl overflow-hidden shadow-2xs border border-[var(--erp-line)]'>
+            <div className='bg-[var(--erp-indigo)] px-5 py-6 sm:px-6 sm:py-7'>
                 <div className='flex items-center gap-2 mb-4'>
                     <div className='size-9 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm'>
                         <ClipboardCheck size={20} className='text-white' />
@@ -60,11 +60,11 @@ const AuditWorkspaceHeader = ({ header, timeline, lastSavedAt }) => {
                 <AuditTimeline timeline={timeline} layout='horizontal' />
             </div>
 
-            <div className='bg-white px-5 py-3 sm:px-6 flex flex-wrap gap-x-6 gap-y-1 text-xs text-[#667085]'>
-                <span><span className='text-[#808080]'>Campus</span> · {header.campus}</span>
-                <span><span className='text-[#808080]'>Building</span> · {header.building}</span>
-                <span><span className='text-[#808080]'>Area</span> · {header.area}</span>
-                <span><span className='text-[#808080]'>Date</span> · {header.auditDate} at {header.auditTime}</span>
+            <div className='bg-white px-5 py-3 sm:px-6 flex flex-wrap gap-x-6 gap-y-1 text-xs text-[var(--erp-slate)]'>
+                <span><span className='text-slate-600'>Campus</span> · {header.campus}</span>
+                <span><span className='text-slate-600'>Building</span> · {header.building}</span>
+                <span><span className='text-slate-600'>Area</span> · {header.area}</span>
+                <span><span className='text-slate-600'>Date</span> · {header.auditDate} at {header.auditTime}</span>
             </div>
         </div>
     )

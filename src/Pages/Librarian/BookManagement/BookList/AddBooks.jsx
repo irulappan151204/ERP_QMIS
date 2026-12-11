@@ -16,21 +16,21 @@ const AddBooks = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>Book Information</h2>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Book Information</h2>
 
                 <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Book ID:</label>
-                        <input type="text" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full' />
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Book ID:</label>
+                        <input type="text" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full' />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Title:</label>
-                        <input type="text" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full' />
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Title:</label>
+                        <input type="text" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full' />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Category:</label>
-                        <select name="" id="" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'>
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Category:</label>
+                        <select name="" id="" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'>
                             <option value="">Select category</option>
                             <option value="mathematics">Mathematics</option>
                             <option value="physics">Physics</option>
@@ -42,29 +42,29 @@ const AddBooks = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Author:</label>
-                        <input type="text" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full' />
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Author:</label>
+                        <input type="text" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full' />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Published Year:</label>
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Published Year:</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={publishedDate}
                                 onChange={(date) => setPublishedDate(date)}
                                 dateFormat="dd/MM/yyyy"
                                 isClearable
-                                className="w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none"
+                                className="w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none"
                             />
 
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Total Copies:</label>
-                        <select name="" id="" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'>
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Total Copies:</label>
+                        <select name="" id="" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'>
                             <option value="">Select total copies</option>
                             <option value="1">1</option>
                             <option value="2">2</option>
@@ -79,8 +79,8 @@ const AddBooks = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Available Copies:</label>
-                        <select name="" id="" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'>
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Available Copies:</label>
+                        <select name="" id="" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'>
                             <option value="">Select available copies</option>
                             <option value="0">0</option>
                             <option value="1">1</option>
@@ -96,8 +96,8 @@ const AddBooks = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Shelf Location:</label>
-                        <select name="" id="" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'>
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Shelf Location:</label>
+                        <select name="" id="" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'>
                             <option value="">Select shelf location</option>
                             <option value="A1">A1</option>
                             <option value="A2">A2</option>
@@ -111,16 +111,16 @@ const AddBooks = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Published Name:</label>
-                        <input type="text" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full' />
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Published Name:</label>
+                        <input type="text" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full' />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>ISBN Number:</label>
-                        <input type="text" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full' />
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>ISBN Number:</label>
+                        <input type="text" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full' />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Language:</label>
-                        <select name="" id="" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'>
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Language:</label>
+                        <select name="" id="" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'>
                             <option value="">Select language</option>
                             <option value="english">English</option>
                             <option value="tamil">Tamil</option>
@@ -128,21 +128,21 @@ const AddBooks = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Edition:</label>
-                        <input type="text" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full' />
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Edition:</label>
+                        <input type="text" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full' />
                     </div>
                     <div className='lg:col-span-3 flex flex-col gap-y-2'>
-                        <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Book Image:</label>
+                        <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Book Image:</label>
                         <ProfileUpload />
                     </div>
                 </div>
             </div>
 
             <div className='flex sm:justify-end justify-center gap-x-4 mt-6'>
-                <button className='bg-white text-[#515DEF] text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white hover:border-[#515DEF] transition-all duration-200 cursor-pointer md:w-auto w-full'>
+                <button className='bg-white text-[var(--erp-indigo)] text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white hover:border-[var(--erp-indigo)] transition-colors duration-200 cursor-pointer md:w-auto w-full'>
                     Discard Changes
                 </button>
-                <button onClick={() => setGenerateQrCodeModal(true)} className='bg-[#515DEF] text-white text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full'>
+                <button onClick={() => setGenerateQrCodeModal(true)} className='bg-[var(--erp-indigo)] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full'>
                     Save Changes
                 </button>
             </div>
@@ -150,7 +150,7 @@ const AddBooks = () => {
 
             <div>
                 {generateQrCodeModal && (
-                    <div className='fixed inset-0 z-50 flex items-center justify-center'>
+                    <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center overflow-y-auto'>
                         <div
                             className="absolute inset-0 bg-black/40"
                             onClick={() => setGenerateQrCodeModal(false)}
@@ -163,15 +163,15 @@ const AddBooks = () => {
                                 </button>
                             </div>
                             <div className='pt-4 text-center'>
-                                <h3 className='text-2xl font-semibold text-[#1E1E1E]'>Preview</h3>
-                                <p className='text-base text-[#1E1E1E] font-medium mt-2'>Your generated QR code for the book</p>
+                                <h3 className='text-2xl font-semibold text-[var(--erp-ink)]'>Preview</h3>
+                                <p className='text-base text-[var(--erp-ink)] font-medium mt-2'>Your generated QR code for the book</p>
 
                                 <div className='flex justify-center items-center mb-4 shadow-md p-6 rounded-md mt-2'>
                                     <img src={qrCode} alt="QR Code" className='w-56 h-56 object-cover' />
                                 </div>
 
                                 <div className='flex gap-x-4 mt-5'>
-                                    <button onClick={onConfirm} className='bg-[#34C759] text-white text-sm text-center px-4 py-2.5 rounded-md border border-[#34C759] hover:opacity-90 transition-all duration-200 cursor-pointer w-full'>
+                                    <button onClick={onConfirm} className='bg-[var(--erp-indigo)] text-white text-sm text-center px-4 py-2.5 rounded-xl border border-[#34C759] hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer w-full'>
                                         Print QR Code
                                     </button>
                                 </div>

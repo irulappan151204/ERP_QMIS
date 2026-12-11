@@ -7,7 +7,7 @@ import StateCityFields from '../../../../../Common/CommonComponents/StateCityFie
 import CountrySelect from '../../../../../Common/CommonComponents/CountrySelect'
 import { GENDER_OPTIONS } from '../../AdmissionEnquiry/admissionEnquiryData'
 
-const inputClass = 'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+const inputClass = 'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const StudentInfo = ({ form, onChange }) => {
     const update = (key, value) => onChange?.(key, value)
@@ -15,19 +15,19 @@ const StudentInfo = ({ form, onChange }) => {
     return (
         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 lg:mt-8 mt-2'>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='firstName' className='text-base font-medium text-[#1E1E1E]'>First Name:</label>
+                <label htmlFor='firstName' className='text-sm font-medium text-[var(--erp-ink)]'>First Name:</label>
                 <input id='firstName' type='text' value={form.firstName} onChange={(e) => update('firstName', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='middleName' className='text-base font-medium text-[#1E1E1E]'>Middle Name:</label>
+                <label htmlFor='middleName' className='text-sm font-medium text-[var(--erp-ink)]'>Middle Name:</label>
                 <input id='middleName' type='text' value={form.middleName} onChange={(e) => update('middleName', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='lastName' className='text-base font-medium text-[#1E1E1E]'>Last Name:</label>
+                <label htmlFor='lastName' className='text-sm font-medium text-[var(--erp-ink)]'>Last Name:</label>
                 <input id='lastName' type='text' value={form.lastName} onChange={(e) => update('lastName', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='gender' className='text-base font-medium text-[#1E1E1E]'>Gender:</label>
+                <label htmlFor='gender' className='text-sm font-medium text-[var(--erp-ink)]'>Gender:</label>
                 <select id='gender' value={form.gender} onChange={(e) => update('gender', e.target.value)} className={inputClass}>
                     <option value=''>Select Gender</option>
                     {GENDER_OPTIONS.map((item) => (
@@ -36,28 +36,28 @@ const StudentInfo = ({ form, onChange }) => {
                 </select>
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='religion' className='text-base font-medium text-[#1E1E1E]'>Religion:</label>
+                <label htmlFor='religion' className='text-sm font-medium text-[var(--erp-ink)]'>Religion:</label>
                 <input id='religion' type='text' value={form.religion} onChange={(e) => update('religion', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='caste' className='text-base font-medium text-[#1E1E1E]'>Caste:</label>
+                <label htmlFor='caste' className='text-sm font-medium text-[var(--erp-ink)]'>Caste:</label>
                 <input id='caste' type='text' value={form.caste} onChange={(e) => update('caste', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='address' className='text-base font-medium text-[#1E1E1E]'>Address:</label>
+                <label htmlFor='address' className='text-sm font-medium text-[var(--erp-ink)]'>Address:</label>
                 <input id='address' type='text' value={form.address} onChange={(e) => update('address', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='dateOfBirth' className='text-base font-medium text-[#1E1E1E]'>Date Of Birth:</label>
+                <label htmlFor='dateOfBirth' className='text-sm font-medium text-[var(--erp-ink)]'>Date Of Birth:</label>
                 <div className='relative'>
                     <DatePicker
                         selected={form.dateOfBirth}
                         onChange={(date) => update('dateOfBirth', date)}
                         dateFormat='dd/MM/yyyy'
                         isClearable
-                        className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                        className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                     />
-                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                 </div>
             </div>
             <CountrySelect id='studentCountry' value={form.country} onChange={(value) => update('country', value)} selectClassName={inputClass} />
@@ -70,27 +70,27 @@ const StudentInfo = ({ form, onChange }) => {
                 cityId='studentCity'
             />
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='zipCode' className='text-base font-medium text-[#1E1E1E]'>Zip Code:</label>
+                <label htmlFor='zipCode' className='text-sm font-medium text-[var(--erp-ink)]'>Zip Code:</label>
                 <input id='zipCode' type='text' value={form.zipCode} onChange={(e) => update('zipCode', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='mobileNumber' className='text-base font-medium text-[#1E1E1E]'>Mobile Number:</label>
+                <label htmlFor='mobileNumber' className='text-sm font-medium text-[var(--erp-ink)]'>Mobile Number:</label>
                 <input id='mobileNumber' type='text' value={form.mobileNumber} onChange={(e) => update('mobileNumber', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='altMobileNumber' className='text-base font-medium text-[#1E1E1E]'>Alternative Mobile Number:</label>
+                <label htmlFor='altMobileNumber' className='text-sm font-medium text-[var(--erp-ink)]'>Alternative Mobile Number:</label>
                 <input id='altMobileNumber' type='text' value={form.altMobileNumber} onChange={(e) => update('altMobileNumber', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='email' className='text-base font-medium text-[#1E1E1E]'>Email:</label>
+                <label htmlFor='email' className='text-sm font-medium text-[var(--erp-ink)]'>Email:</label>
                 <input id='email' type='text' value={form.email} onChange={(e) => update('email', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='previousSchool' className='text-base font-medium text-[#1E1E1E]'>Previous School:</label>
+                <label htmlFor='previousSchool' className='text-sm font-medium text-[var(--erp-ink)]'>Previous School:</label>
                 <input id='previousSchool' type='text' value={form.previousSchool} onChange={(e) => update('previousSchool', e.target.value)} className={inputClass} />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='bloodGroup' className='text-base font-medium text-[#1E1E1E]'>Blood Group:</label>
+                <label htmlFor='bloodGroup' className='text-sm font-medium text-[var(--erp-ink)]'>Blood Group:</label>
                 <select id='bloodGroup' value={form.bloodGroup} onChange={(e) => update('bloodGroup', e.target.value)} className={inputClass}>
                     <option value=''>Select Blood Group</option>
                     {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((item) => (
@@ -99,22 +99,22 @@ const StudentInfo = ({ form, onChange }) => {
                 </select>
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='height' className='text-base font-medium text-[#1E1E1E]'>Height:</label>
+                <label htmlFor='height' className='text-sm font-medium text-[var(--erp-ink)]'>Height:</label>
                 <input id='height' type='text' value={form.height} onChange={(e) => update('height', e.target.value)} className={inputClass} />
             </div>
             <div className='cols-span-1 md:col-span-3 lg:col-span-3 flex flex-col md:flex-row gap-6'>
                 <div className='flex flex-col gap-y-2 w-full'>
-                    <label htmlFor='weight' className='text-base font-medium text-[#1E1E1E]'>Weight:</label>
+                    <label htmlFor='weight' className='text-sm font-medium text-[var(--erp-ink)]'>Weight:</label>
                     <input id='weight' type='text' value={form.weight} onChange={(e) => update('weight', e.target.value)} className={inputClass} />
                 </div>
                 <div className='flex flex-col gap-y-2 w-full'>
-                    <label htmlFor='medicalHistory' className='text-base font-medium text-[#1E1E1E]'>Medical History:</label>
+                    <label htmlFor='medicalHistory' className='text-sm font-medium text-[var(--erp-ink)]'>Medical History:</label>
                     <input id='medicalHistory' type='text' value={form.medicalHistory} onChange={(e) => update('medicalHistory', e.target.value)} className={inputClass} />
                 </div>
             </div>
             <div className='cols-span-1 md:col-span-3 lg:col-span-3'>
                 <div className='flex flex-col gap-y-2'>
-                    <label className='text-base font-medium text-[#1E1E1E]'>Profile Image:</label>
+                    <label className='text-sm font-medium text-[var(--erp-ink)]'>Profile Image:</label>
                     <ProfileUpload value={form.profileImage} onChange={(value) => update('profileImage', value)} />
                 </div>
             </div>

@@ -41,7 +41,7 @@ const HostelDetails = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-6'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6'>
                 <div className='flex flex-col md:flex-row items-center gap-6'>
                     <img src={hostel_img} alt="hostel-img" className='w-56 h-auto object-cover rounded-xl' />
                     <div className='flex flex-col gap-y-2 flex-1'>
@@ -63,7 +63,7 @@ const HostelDetails = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-6 space-y-6'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6 space-y-6'>
                 <h2 className='text-xl font-bold text-slate-900'>Hostel Bed Allocation & Facilities</h2>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <div className='flex flex-col gap-y-1'>
@@ -76,7 +76,7 @@ const HostelDetails = () => {
                     </div>
                     <div className='flex flex-col gap-y-1'>
                         <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Allocated Room</span>
-                        <span className='text-sm text-indigo-700 font-bold'>Room {roomNo}</span>
+                        <span className='text-sm text-[var(--erp-indigo)] font-bold'>Room {roomNo}</span>
                     </div>
                     <div className='flex flex-col gap-y-1'>
                         <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Floor Number</span>
@@ -104,7 +104,7 @@ const HostelDetails = () => {
                     </div>
                 </div>
 
-                <div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#EDF4FE] p-4 rounded-xl border border-blue-200'>
+                <div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#EDF4FE] p-4 rounded-xl border border-[#C7D2FE]'>
                     <div className='flex gap-x-3 items-start'>
                         <ShieldAlert className='w-5 h-5 text-[#0A5DFE] shrink-0 mt-0.5' />
                         <span className='text-xs text-slate-700'>
@@ -115,7 +115,7 @@ const HostelDetails = () => {
                     <button
                         type='button'
                         onClick={() => toast.info('Hostel Rules & Regulations: 1. Maintain silence during study hours (19:00 - 21:30). 2. Visitors permitted only on Sundays (14:00 - 17:00). 3. Any room property damage will be debited from caution deposit. 4. Biometric checkout required for campus leave.')}
-                        className='text-[#0A5DFE] text-xs font-semibold bg-white px-4 py-2 rounded-lg border border-[#0A5DFE] hover:bg-[#0A5DFE] hover:text-white transition-all cursor-pointer whitespace-nowrap'
+                        className='text-[#0A5DFE] text-xs font-semibold bg-white px-4 py-2 rounded-lg border border-[#0A5DFE] hover:bg-[#0A5DFE] hover:text-white transition-colors cursor-pointer whitespace-nowrap'
                     >
                         View Hostel Rules
                     </button>

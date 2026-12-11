@@ -48,7 +48,7 @@ const OPERATIONAL_DEPARTMENTS = [
         key: 'academics',
         title: 'Academics & Faculty',
         icon: BookOpen,
-        color: 'text-blue-600 bg-blue-50 border-blue-200',
+        color: 'text-[var(--erp-indigo)] bg-[#EEF2FF] border-[#C7D2FE]',
         route: '/super-admin/attendance/students/list',
         primaryMetric: '1,240 Enrolled Students',
         subMetric: '96% Operational Index',
@@ -72,7 +72,7 @@ const OPERATIONAL_DEPARTMENTS = [
         key: 'transport',
         title: 'Transport Logistics',
         icon: Bus,
-        color: 'text-indigo-600 bg-indigo-50 border-indigo-200',
+        color: 'text-[var(--erp-indigo)] bg-[#EEF2FF] border-[#C7D2FE]',
         route: '/super-admin/transport-overview',
         primaryMetric: '5 Fleet Vehicles',
         subMetric: '8 Daily Transit Routes',
@@ -84,7 +84,7 @@ const OPERATIONAL_DEPARTMENTS = [
         key: 'hr',
         title: 'Human Resources (HR)',
         icon: Users,
-        color: 'text-purple-600 bg-purple-50 border-purple-200',
+        color: 'text-[var(--erp-indigo)] bg-[#EEF2FF] border-[#C7D2FE]',
         route: '/super-admin/user-database/employees',
         primaryMetric: '248 Employees',
         subMetric: '92% Average Attendance',
@@ -120,7 +120,7 @@ const OPERATIONAL_DEPARTMENTS = [
         key: 'security',
         title: 'Perimeter & Security',
         icon: ShieldCheck,
-        color: 'text-cyan-600 bg-cyan-50 border-cyan-200',
+        color: 'text-[var(--erp-indigo)] bg-[#EEF2FF] border-[#C7D2FE]',
         route: '/super-admin/gate-pass',
         primaryMetric: '100% Gate Clearance',
         subMetric: '0 Open Incidents',
@@ -147,11 +147,11 @@ const ProgressBar = ({ label, value, target, color }) => (
         </div>
         <div className='h-2 rounded-full bg-slate-100 overflow-hidden border border-slate-200'>
             <div
-                className='h-full rounded-full transition-all duration-500'
+                className='h-full rounded-full transition-[width] duration-500'
                 style={{ width: `${Math.min(value, 100)}%`, backgroundColor: color }}
             />
         </div>
-        <p className='text-[10px] text-slate-400 mt-1'>Target: {target}%</p>
+        <p className='text-xs text-slate-500 mt-1'>Target: {target}%</p>
     </div>
 )
 
@@ -301,7 +301,7 @@ const Dashboard = () => {
                         <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                             Super Admin Executive Dashboard
                         </h1>
-                        <span className='px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold'>
+                        <span className='px-2.5 py-0.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[var(--erp-indigo)] text-xs font-semibold'>
                             Enterprise Governance
                         </span>
                     </div>
@@ -313,7 +313,7 @@ const Dashboard = () => {
                 <div className='flex items-center gap-2 flex-wrap'>
                     <Link
                         to='/super-admin/approvals'
-                        className='px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-colors inline-flex items-center gap-1.5'
+                        className='px-3.5 py-2 text-xs font-semibold rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] hover:bg-[#EEF2FF] transition-colors inline-flex items-center gap-1.5'
                     >
                         <ClipboardCheck size={14} />
                         <span>Pending Approvals ({RECENT_APPROVALS.length})</span>
@@ -340,13 +340,13 @@ const Dashboard = () => {
                             <Link
                                 key={link.path}
                                 to={link.path}
-                                className='p-3 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-xs transition-all flex flex-col justify-between group'
+                                className='p-3 rounded-xl bg-white border border-slate-200 hover:border-[var(--erp-indigo)] hover:shadow-xs transition-colors flex flex-col justify-between group'
                             >
                                 <div className='flex items-center justify-between'>
-                                    <div className='size-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors'>
+                                    <div className='size-8 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors'>
                                         <Icon size={16} />
                                     </div>
-                                    <span className='text-[11px] font-bold text-indigo-600 group-hover:translate-x-0.5 transition-transform'>
+                                    <span className='text-xs font-bold text-[var(--erp-indigo)] group-hover:translate-x-0.5 transition-transform'>
                                         {link.count}
                                     </span>
                                 </div>
@@ -363,11 +363,11 @@ const Dashboard = () => {
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
                 <Link
                     to='/super-admin/finance/overview'
-                    className='bg-white rounded-2xl border border-slate-200 p-4 shadow-xs border-l-4 border-l-indigo-600 hover:border-indigo-400 hover:shadow-md transition-all group'
+                    className='bg-white rounded-2xl border border-slate-200 p-4 shadow-xs border-l-4 border-l-indigo-600 hover:border-[var(--erp-indigo)] hover:shadow-md transition-colors group'
                 >
                     <div className='flex items-center justify-between'>
-                        <span className='text-xs font-semibold uppercase tracking-wider text-slate-400 block'>Net Operating Surplus</span>
-                        <ArrowUpRight size={14} className='text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform' />
+                        <span className='text-xs font-semibold uppercase tracking-wider text-slate-500 block'>Net Operating Surplus</span>
+                        <ArrowUpRight size={14} className='text-slate-500 group-hover:text-[var(--erp-indigo)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform' />
                     </div>
                     <p className='text-2xl font-bold text-slate-900 mt-1'>{EXECUTIVE_SUMMARY.netSurplus}</p>
                     <span className='text-xs text-emerald-600 font-semibold inline-flex items-center gap-0.5 mt-1'>
@@ -376,12 +376,12 @@ const Dashboard = () => {
                 </Link>
 
                 <Link
-                    to='/super-admin/finance/accounts'
-                    className='bg-white rounded-2xl border border-slate-200 p-4 shadow-xs border-l-4 border-l-emerald-600 hover:border-emerald-400 hover:shadow-md transition-all group'
+                    to='/super-admin/finance/accounting'
+                    className='bg-white rounded-2xl border border-slate-200 p-4 shadow-xs border-l-4 border-l-emerald-600 hover:border-emerald-400 hover:shadow-md transition-colors group'
                 >
                     <div className='flex items-center justify-between'>
-                        <span className='text-xs font-semibold uppercase tracking-wider text-slate-400 block'>Fee Collection Rate</span>
-                        <ArrowUpRight size={14} className='text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform' />
+                        <span className='text-xs font-semibold uppercase tracking-wider text-slate-500 block'>Fee Collection Rate</span>
+                        <ArrowUpRight size={14} className='text-slate-500 group-hover:text-emerald-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform' />
                     </div>
                     <p className='text-2xl font-bold text-slate-900 mt-1'>{EXECUTIVE_SUMMARY.feeCollectionRate}%</p>
                     <span className='text-xs text-slate-500 font-medium block mt-1'>
@@ -391,25 +391,25 @@ const Dashboard = () => {
 
                 <Link
                     to='/super-admin/audit-reports/overview'
-                    className='bg-white rounded-2xl border border-slate-200 p-4 shadow-xs border-l-4 border-l-blue-600 hover:border-blue-400 hover:shadow-md transition-all group'
+                    className='bg-white rounded-2xl border border-slate-200 p-4 shadow-xs border-l-4 border-l-blue-600 hover:border-[var(--erp-indigo)] hover:shadow-md transition-colors group'
                 >
                     <div className='flex items-center justify-between'>
-                        <span className='text-xs font-semibold uppercase tracking-wider text-slate-400 block'>Institutional Compliance</span>
-                        <ArrowUpRight size={14} className='text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform' />
+                        <span className='text-xs font-semibold uppercase tracking-wider text-slate-500 block'>Institutional Compliance</span>
+                        <ArrowUpRight size={14} className='text-slate-500 group-hover:text-[var(--erp-indigo)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform' />
                     </div>
                     <p className='text-2xl font-bold text-slate-900 mt-1'>88%</p>
-                    <span className='text-xs text-blue-600 font-semibold inline-flex items-center gap-0.5 mt-1'>
+                    <span className='text-xs text-[var(--erp-indigo)] font-semibold inline-flex items-center gap-0.5 mt-1'>
                         <ShieldCheck size={13} /> Grade A Regulatory Rating
                     </span>
                 </Link>
 
                 <Link
                     to='/super-admin/approvals'
-                    className='bg-white rounded-2xl border border-slate-200 p-4 shadow-xs border-l-4 border-l-amber-500 hover:border-amber-400 hover:shadow-md transition-all group'
+                    className='bg-white rounded-2xl border border-slate-200 p-4 shadow-xs border-l-4 border-l-amber-500 hover:border-amber-400 hover:shadow-md transition-colors group'
                 >
                     <div className='flex items-center justify-between'>
-                        <span className='text-xs font-semibold uppercase tracking-wider text-slate-400 block'>Pending Decisions</span>
-                        <ArrowUpRight size={14} className='text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform' />
+                        <span className='text-xs font-semibold uppercase tracking-wider text-slate-500 block'>Pending Decisions</span>
+                        <ArrowUpRight size={14} className='text-slate-500 group-hover:text-amber-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform' />
                     </div>
                     <p className='text-2xl font-bold text-slate-900 mt-1'>{RECENT_APPROVALS.length}</p>
                     <span className='text-xs text-amber-600 font-medium block mt-1'>
@@ -436,7 +436,7 @@ const Dashboard = () => {
                             <Link
                                 key={dept.key}
                                 to={dept.route}
-                                className='bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between group'
+                                className='bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex flex-col justify-between group'
                             >
                                 <div>
                                     <div className='flex items-start justify-between gap-2 mb-3'>
@@ -445,13 +445,13 @@ const Dashboard = () => {
                                                 <Icon size={18} />
                                             </div>
                                             <div className='min-w-0'>
-                                                <h3 className='text-sm font-bold text-slate-900 truncate group-hover:text-indigo-600 transition-colors'>
+                                                <h3 className='text-sm font-bold text-slate-900 truncate group-hover:text-[var(--erp-indigo)] transition-colors'>
                                                     {dept.title}
                                                 </h3>
-                                                <span className='text-[11px] text-slate-400'>{dept.subMetric}</span>
+                                                <span className='text-xs text-slate-500'>{dept.subMetric}</span>
                                             </div>
                                         </div>
-                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${dept.badgeColor}`}>
+                                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold border shrink-0 ${dept.badgeColor}`}>
                                             {dept.badge}
                                         </span>
                                     </div>
@@ -464,7 +464,7 @@ const Dashboard = () => {
                                     </p>
                                 </div>
 
-                                <div className='mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600 group-hover:text-indigo-700'>
+                                <div className='mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[var(--erp-indigo)] group-hover:text-[var(--erp-indigo)]'>
                                     <span>Access Workspace</span>
                                     <ChevronRight size={14} className='group-hover:translate-x-1 transition-transform' />
                                 </div>
@@ -478,7 +478,7 @@ const Dashboard = () => {
             <div className='grid grid-cols-1 xl:grid-cols-3 gap-6'>
                 <Panel
                     title='Budgeted vs Actuals & Compliance Trend'
-                    action={<span className='text-xs text-slate-400'>Click chart to drill down</span>}
+                    action={<span className='text-xs text-slate-500'>Click chart to drill down</span>}
                     className='xl:col-span-2'
                 >
                     <ReactECharts
@@ -490,7 +490,7 @@ const Dashboard = () => {
                 </Panel>
                 <Panel
                     title='Performance & Compliance Targets'
-                    action={<span className='text-xs text-slate-400'>Annual targets</span>}
+                    action={<span className='text-xs text-slate-500'>Annual targets</span>}
                 >
                     <div className='space-y-4 pt-1'>
                         {PROGRESS_METRICS.map((metric) => (
@@ -502,7 +502,7 @@ const Dashboard = () => {
 
             {/* Revenue Breakdown, Audit Severity & Approvals Queue */}
             <div className='grid grid-cols-1 lg:grid-cols-3 gap-6'>
-                <Panel title='Revenue Stream Allocation' action={<span className='text-xs text-slate-400'>Click slice to view</span>}>
+                <Panel title='Revenue Stream Allocation' action={<span className='text-xs text-slate-500'>Click slice to view</span>}>
                     <ReactECharts
                         option={incomeMixOption}
                         style={{ height: 240, cursor: 'pointer' }}
@@ -514,7 +514,7 @@ const Dashboard = () => {
                             <button
                                 key={item.name}
                                 onClick={() => onIncomeMixClick({ name: item.name })}
-                                className='flex items-center gap-1.5 text-xs text-slate-600 hover:text-indigo-600 transition-colors text-left'
+                                className='flex items-center gap-1.5 text-xs text-slate-600 hover:text-[var(--erp-indigo)] transition-colors text-left'
                             >
                                 <span className='size-2 rounded-full shrink-0' style={{ backgroundColor: item.color }} />
                                 <span className='truncate'>{item.name} ({item.percent}%)</span>
@@ -523,7 +523,7 @@ const Dashboard = () => {
                     </div>
                 </Panel>
 
-                <Panel title='Active Findings by Severity' action={<span className='text-xs text-slate-400'>Click bar to view</span>}>
+                <Panel title='Active Findings by Severity' action={<span className='text-xs text-slate-500'>Click bar to view</span>}>
                     <ReactECharts
                         option={findingsSeverityOption}
                         style={{ height: 260, cursor: 'pointer' }}
@@ -535,7 +535,7 @@ const Dashboard = () => {
                 <Panel
                     title='Pending Approvals Queue'
                     action={
-                        <Link to='/super-admin/approvals' className='text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5'>
+                        <Link to='/super-admin/approvals' className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] flex items-center gap-0.5'>
                             <span>View All</span>
                             <ArrowRight size={12} />
                         </Link>
@@ -546,15 +546,15 @@ const Dashboard = () => {
                             <Link
                                 key={item.id}
                                 to={`/super-admin/approvals/view/${item.id}`}
-                                className='p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 transition-colors block text-xs'
+                                className='p-2.5 rounded-xl border border-slate-200 hover:border-[var(--erp-indigo)] hover:bg-slate-50 transition-colors block text-xs'
                             >
                                 <div className='flex items-center justify-between gap-1 mb-1'>
                                     <span className='font-bold text-slate-800 truncate'>{item.title}</span>
-                                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${APPROVAL_PRIORITY_COLORS[item.priority] ?? 'bg-slate-100 text-slate-600'}`}>
+                                    <span className={`px-2 py-0.5 rounded-md text-xs font-bold ${APPROVAL_PRIORITY_COLORS[item.priority] ?? 'bg-slate-100 text-slate-600'}`}>
                                         {item.priority}
                                     </span>
                                 </div>
-                                <span className='text-[11px] text-slate-500'>{item.department} · {item.category}</span>
+                                <span className='text-xs text-slate-500'>{item.department} · {item.category}</span>
                             </Link>
                         ))}
                     </div>
@@ -565,7 +565,7 @@ const Dashboard = () => {
             <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
                 <Panel
                     title='Module Operational Health'
-                    action={<Link to='/super-admin/module-health' className='text-xs font-semibold text-indigo-600 hover:underline'>Health Report</Link>}
+                    action={<Link to='/super-admin/module-health' className='text-xs font-semibold text-[var(--erp-indigo)] hover:underline'>Health Report</Link>}
                 >
                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
                         {MODULE_HEALTH.map((item) => (
@@ -574,12 +574,12 @@ const Dashboard = () => {
                                     <p className='text-xs font-bold text-slate-800'>{item.module}</p>
                                     <div className='flex items-center gap-2 mt-1'>
                                         <div className='w-20 h-1.5 rounded-full bg-slate-200 overflow-hidden'>
-                                            <div className='h-full rounded-full bg-indigo-600' style={{ width: `${item.score}%` }} />
+                                            <div className='h-full rounded-full bg-[var(--erp-indigo)]' style={{ width: `${item.score}%` }} />
                                         </div>
-                                        <span className='text-[10px] font-bold text-indigo-600'>{item.score}%</span>
+                                        <span className='text-xs font-bold text-[var(--erp-indigo)]'>{item.score}%</span>
                                     </div>
                                 </div>
-                                <span className={`px-2 py-0.5 rounded-lg text-[10px] font-bold ${MODULE_STATUS_COLORS[item.status]}`}>
+                                <span className={`px-2 py-0.5 rounded-lg text-xs font-bold ${MODULE_STATUS_COLORS[item.status]}`}>
                                     {item.status}
                                 </span>
                             </div>
@@ -589,16 +589,16 @@ const Dashboard = () => {
 
                 <Panel
                     title='Critical Inventory Watchlist'
-                    action={<Link to='/super-admin/tasks' className='text-xs font-semibold text-indigo-600 hover:underline'>Stores</Link>}
+                    action={<Link to='/super-admin/tasks' className='text-xs font-semibold text-[var(--erp-indigo)] hover:underline'>Stores</Link>}
                 >
                     <div className='space-y-2 max-h-[220px] overflow-y-auto pr-1'>
                         {INVENTORY_ALERTS.map((row) => (
                             <div key={`${row.department}-${row.item}`} className='p-2.5 rounded-xl border border-slate-200 flex items-center justify-between text-xs'>
                                 <div className='min-w-0 pr-2'>
                                     <span className='font-bold text-slate-800 block truncate'>{row.item}</span>
-                                    <span className='text-[10px] text-slate-400'>{row.department} · {row.alertType}</span>
+                                    <span className='text-xs text-slate-500'>{row.department} · {row.alertType}</span>
                                 </div>
-                                <span className='px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 shrink-0'>
+                                <span className='px-2 py-0.5 rounded-md text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 shrink-0'>
                                     {row.status}
                                 </span>
                             </div>

@@ -73,23 +73,23 @@ const StudentAllocationDetail = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>{pageTitle}</h2>
-                <p className='text-sm text-[#667085] mt-1'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>{pageTitle}</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>
                     {isPrincipal && record.allocationStatus !== 'Allocated' ? (
                         <>
                             Assign class and section for{' '}
-                            <span className='font-medium text-[#1E1E1E]'>{record.studentName}</span>.
+                            <span className='font-medium text-[var(--erp-ink)]'>{record.studentName}</span>.
                         </>
                     ) : isApprover ? (
                         <>
                             Review the proposed section for{' '}
-                            <span className='font-medium text-[#1E1E1E]'>{record.studentName}</span> and approve or reject.
+                            <span className='font-medium text-[var(--erp-ink)]'>{record.studentName}</span> and approve or reject.
                         </>
                     ) : readOnly ? (
                         <>
                             Allocation details for{' '}
-                            <span className='font-medium text-[#1E1E1E]'>{record.studentName}</span>.
+                            <span className='font-medium text-[var(--erp-ink)]'>{record.studentName}</span>.
                             {record.allocationStatus === 'Pending Approval'
                                 ? ' Awaiting Principal approval.'
                                 : record.allocationStatus === 'Allocated'
@@ -99,16 +99,16 @@ const StudentAllocationDetail = () => {
                     ) : (
                         <>
                             Review admission details for{' '}
-                            <span className='font-medium text-[#1E1E1E]'>{record.studentName}</span> and assign a section.
+                            <span className='font-medium text-[var(--erp-ink)]'>{record.studentName}</span> and assign a section.
                         </>
                     )}
                 </p>
                 <div className='lg:mt-8 mt-4'>
-                    <h3 className='text-lg font-semibold text-black mb-4'>Admission Information</h3>
+                    <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Admission Information</h3>
                     {isPrincipal && record.allocationStatus !== 'Allocated' && (
                         <div className='mb-4 max-w-sm'>
-                            <label className='text-base font-medium text-[#1E1E1E]'>Class</label>
-                            <select value={className} onChange={(event) => setClassName(event.target.value)} className='mt-2 text-sm border border-[#D9D9D9] rounded-md px-2 py-3 w-full'>
+                            <label className='text-sm font-medium text-[var(--erp-ink)]'>Class</label>
+                            <select value={className} onChange={(event) => setClassName(event.target.value)} className='mt-2 text-sm border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'>
                                 <option value=''>Select class</option>
                                 {getClassOptions().map((item) => <option key={item} value={item}>{item}</option>)}
                             </select>
@@ -127,7 +127,7 @@ const StudentAllocationDetail = () => {
                 <button
                     type='button'
                     onClick={() => navigate(listPath)}
-                    className='bg-white text-[#515DEF] text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white hover:border-[#515DEF] transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-white text-[var(--erp-indigo)] text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white hover:border-[var(--erp-indigo)] transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     {readOnly && !showApproveReject ? 'Back' : 'Discard Changes'}
                 </button>
@@ -136,14 +136,14 @@ const StudentAllocationDetail = () => {
                         <button
                             type='button'
                             onClick={handleReject}
-                            className='bg-white text-[#FF0000] text-sm text-center px-12 py-2 rounded-md border border-[#FF0000] hover:bg-[#FF0000] hover:text-white transition-all duration-200 cursor-pointer md:w-auto w-full'
+                            className='bg-white text-[#DC2626] text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[#DC2626] hover:bg-[#DC2626] hover:text-white transition-colors duration-200 cursor-pointer md:w-auto w-full'
                         >
                             Reject
                         </button>
                         <button
                             type='button'
                             onClick={handleApprove}
-                            className='bg-[#4CAF50] text-white text-sm text-center px-12 py-2 rounded-md border border-[#4CAF50] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full'
+                            className='bg-[#047857] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[#047857] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full'
                         >
                             Approve
                         </button>
@@ -154,7 +154,7 @@ const StudentAllocationDetail = () => {
                         type='button'
                         onClick={handleComplete}
                         disabled={!className || !section}
-                        className='bg-[#515DEF] text-white text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full disabled:opacity-50 disabled:cursor-not-allowed'
+                        className='bg-[var(--erp-indigo)] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full disabled:opacity-50 disabled:cursor-not-allowed'
                     >
                         Complete allocation
                     </button>
@@ -164,7 +164,7 @@ const StudentAllocationDetail = () => {
                         type='button'
                         onClick={handleSubmit}
                         disabled={!section}
-                        className='bg-[#515DEF] text-white text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full disabled:opacity-50 disabled:cursor-not-allowed'
+                        className='bg-[var(--erp-indigo)] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full disabled:opacity-50 disabled:cursor-not-allowed'
                     >
                         Submit for Approval
                     </button>

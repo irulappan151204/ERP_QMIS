@@ -59,9 +59,8 @@ export const SUBMISSION_STATUS_CONFIG = {
     },
 }
 
-export const SUBMISSIONS_LIST = []
-
 export {
+    SUBMISSIONS_LIST,
     getStoredSubmissions,
     saveStudentSubmission,
     gradeStudentSubmission,

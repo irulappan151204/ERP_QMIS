@@ -55,7 +55,7 @@ const FineRulesTab = () => {
                     <FormField label='Fine Value'><input className={fieldClass} value={form.fineValue} onChange={(event) => setForm((prev) => ({ ...prev, fineValue: event.target.value }))} /></FormField>
                     <FormField label='Maximum Fine'><input className={fieldClass} value={form.maximumFine} onChange={(event) => setForm((prev) => ({ ...prev, maximumFine: event.target.value }))} /></FormField>
                 </FormGrid>
-                <button type='button' onClick={addRule} className='mt-4 inline-flex items-center gap-2 bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md cursor-pointer'>
+                <button type='button' onClick={addRule} className='mt-4 inline-flex items-center gap-2 bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl cursor-pointer'>
                     <Plus size={16} /> Save Rule
                 </button>
             </SettingsPanel>

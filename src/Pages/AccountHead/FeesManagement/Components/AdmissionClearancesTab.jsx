@@ -111,7 +111,7 @@ export default function AdmissionClearancesTab() {
                         <Clock size={18} className='text-amber-600' />
                     </div>
                     <p className='mt-2 text-2xl font-bold text-amber-950'>{pendingCount} Students</p>
-                    <p className='text-[11px] text-amber-600 mt-0.5'>PRM admission submitted · pending fee billing</p>
+                    <p className='text-xs text-amber-600 mt-0.5'>PRM admission submitted · pending fee billing</p>
                 </div>
 
                 <div className='rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4'>
@@ -120,16 +120,16 @@ export default function AdmissionClearancesTab() {
                         <GraduationCap size={18} className='text-emerald-600' />
                     </div>
                     <p className='mt-2 text-2xl font-bold text-emerald-950'>{enrolledCount} Students</p>
-                    <p className='text-[11px] text-emerald-600 mt-0.5'>Active enrolled students with UIS profile</p>
+                    <p className='text-xs text-emerald-600 mt-0.5'>Active enrolled students with UIS profile</p>
                 </div>
 
-                <div className='rounded-2xl border border-blue-200 bg-blue-50/50 p-4'>
+                <div className='rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF]/50 p-4'>
                     <div className='flex items-center justify-between'>
-                        <span className='text-xs font-semibold text-blue-700'>Standard Admission Fee</span>
-                        <DollarSign size={18} className='text-blue-600' />
+                        <span className='text-xs font-semibold text-[var(--erp-indigo)]'>Standard Admission Fee</span>
+                        <DollarSign size={18} className='text-[var(--erp-indigo)]' />
                     </div>
                     <p className='mt-2 text-2xl font-bold text-blue-950'>₹5,000 / Student</p>
-                    <p className='text-[11px] text-blue-600 mt-0.5'>Registration &amp; admission processing tariff</p>
+                    <p className='text-xs text-[var(--erp-indigo)] mt-0.5'>Registration &amp; admission processing tariff</p>
                 </div>
             </div>
 
@@ -137,13 +137,13 @@ export default function AdmissionClearancesTab() {
             <div className='flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200'>
                 <div className='flex flex-wrap items-center gap-3 flex-1 min-w-[280px]'>
                     <div className='relative flex-1 max-w-sm'>
-                        <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' />
+                        <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500' />
                         <input
                             type='text'
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder='Search student, admission ID, class or parent...'
-                            className='w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-xl outline-none focus:border-indigo-500'
+                            className='w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-xl outline-none focus:border-[var(--erp-indigo)]'
                         />
                     </div>
                     <div className='flex items-center gap-2'>
@@ -174,7 +174,7 @@ export default function AdmissionClearancesTab() {
                             onClick={() => setStatusFilter('All')}
                             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition ${
                                 statusFilter === 'All'
-                                    ? 'bg-indigo-100 text-indigo-800 border border-indigo-300'
+                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                             }`}
                         >
@@ -186,8 +186,8 @@ export default function AdmissionClearancesTab() {
 
             {/* Admissions Clearance Table */}
             <div className='overflow-x-auto rounded-2xl border border-slate-200 bg-white'>
-                <table className='w-full text-left text-xs'>
-                    <thead className='bg-slate-50 text-slate-600 uppercase text-[10px] font-semibold tracking-wider border-b border-slate-200'>
+                <table className='w-full text-left text-xs tabular-nums'>
+                    <thead className='bg-slate-50 text-slate-600 uppercase text-xs font-semibold tracking-wider border-b border-slate-200'>
                         <tr>
                             <th className='py-3 px-4'>Admission ID</th>
                             <th className='py-3 px-4'>Student Name</th>
@@ -201,7 +201,7 @@ export default function AdmissionClearancesTab() {
                     <tbody className='divide-y divide-slate-100'>
                         {filteredAdmissions.length === 0 ? (
                             <tr>
-                                <td colSpan={7} className='py-8 text-center text-slate-400'>
+                                <td colSpan={7} className='py-8 text-center text-slate-500'>
                                     No admission records match the current filters.
                                 </td>
                             </tr>
@@ -210,44 +210,44 @@ export default function AdmissionClearancesTab() {
                                 const isEnrolled = adm.status === 'Enrolled'
                                 return (
                                     <tr key={adm.id} className='hover:bg-slate-50/80 transition-colors'>
-                                        <td className='py-3 px-4 font-mono font-semibold text-indigo-900'>
+                                        <td className='py-3 px-4 font-mono font-semibold text-[var(--erp-indigo)]'>
                                             {adm.admissionNumber || adm.id}
                                         </td>
                                         <td className='py-3 px-4 font-medium text-slate-900'>
                                             <div>{getStudentDisplayName(adm)}</div>
-                                            <span className='text-[10px] text-slate-400'>{adm.email || '—'}</span>
+                                            <span className='text-xs text-slate-500'>{adm.email || '—'}</span>
                                         </td>
                                         <td className='py-3 px-4 text-slate-700'>
                                             {adm.className || 'Not assigned'}
                                         </td>
                                         <td className='py-3 px-4 text-slate-600'>
                                             <div>{adm.parentMobileNumber || adm.mobileNumber || '—'}</div>
-                                            <span className='text-[10px] text-slate-400'>{adm.fatherName || adm.motherName || '—'}</span>
+                                            <span className='text-xs text-slate-500'>{adm.fatherName || adm.motherName || '—'}</span>
                                         </td>
                                         <td className='py-3 px-4 font-semibold text-slate-900'>
                                             ₹{adm.registrationFees || '5,000'}
                                         </td>
                                         <td className='py-3 px-4'>
                                             {isEnrolled ? (
-                                                <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200'>
+                                                <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200'>
                                                     <CheckCircle2 size={12} /> Fee Paid &amp; Enrolled
                                                 </span>
                                             ) : (
-                                                <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200'>
+                                                <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200'>
                                                     <Clock size={12} /> Pending Finance
                                                 </span>
                                             )}
                                         </td>
                                         <td className='py-3 px-4 text-right'>
                                             {isEnrolled ? (
-                                                <span className='text-[11px] font-semibold text-slate-400'>
+                                                <span className='text-xs font-semibold text-slate-500'>
                                                     UIS #{adm.enrolledStudentId || 'Active'}
                                                 </span>
                                             ) : (
                                                 <button
                                                     type='button'
                                                     onClick={() => handleOpenModal(adm)}
-                                                    className='inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors'
+                                                    className='inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg text-xs font-semibold shadow-xs transition-colors'
                                                 >
                                                     <Receipt size={13} /> Collect Fee &amp; Enrol
                                                 </button>
@@ -263,14 +263,14 @@ export default function AdmissionClearancesTab() {
 
             {/* Collect Fee & Approve Enrolment Modal */}
             {isPaymentModalOpen && selectedAdmission && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs overflow-y-auto'>
                     <div className='bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden'>
                         <div className='px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50'>
                             <div className='flex items-center gap-2'>
-                                <ShieldCheck size={20} className='text-indigo-600' />
+                                <ShieldCheck size={20} className='text-[var(--erp-indigo)]' />
                                 <div>
                                     <h3 className='text-sm font-bold text-slate-900'>Admission Fee Collection &amp; Enrolment</h3>
-                                    <p className='text-[11px] text-slate-500'>
+                                    <p className='text-xs text-slate-500'>
                                         Candidate: {getStudentDisplayName(selectedAdmission)} ({selectedAdmission.admissionNumber || selectedAdmission.id})
                                     </p>
                                 </div>
@@ -278,16 +278,16 @@ export default function AdmissionClearancesTab() {
                             <button
                                 type='button'
                                 onClick={() => setIsPaymentModalOpen(false)}
-                                className='p-1 text-slate-400 hover:text-slate-600 rounded-lg'
+                                className='p-1 text-slate-500 hover:text-slate-600 rounded-lg'
                             >
                                 <X size={18} />
                             </button>
                         </div>
 
                         <form onSubmit={handleConfirmPayment} className='p-6 space-y-4 text-xs'>
-                            <div className='p-3 bg-indigo-50 border border-indigo-100 rounded-xl space-y-1 text-indigo-900'>
+                            <div className='p-3 bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl space-y-1 text-[var(--erp-indigo)]'>
                                 <p className='font-semibold'>Admission Workflow Connection:</p>
-                                <p className='text-[11px] text-indigo-700'>
+                                <p className='text-xs text-[var(--erp-indigo)]'>
                                     Upon recording fee clearance, the student status will transition from <span className='font-semibold'>Pending Finance Approval</span> to <span className='font-semibold'>Enrolled</span>, creating their official UIS student profile and parent credentials.
                                 </p>
                             </div>
@@ -372,7 +372,7 @@ export default function AdmissionClearancesTab() {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold shadow-xs flex items-center gap-1.5'
+                                    className='px-5 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl font-semibold shadow-xs flex items-center gap-1.5'
                                 >
                                     <UserCheck size={14} /> Confirm Payment &amp; Enrol
                                 </button>

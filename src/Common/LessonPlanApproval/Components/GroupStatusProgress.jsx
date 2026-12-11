@@ -4,10 +4,10 @@ import { approvalStatusBarColor, markAsDoneBarColor } from '../lessonPlanApprova
 const LegendItem = ({ color, label, count }) => {
     if (!count) return null
     return (
-        <span className='inline-flex items-center gap-1.5 text-xs text-[#667085]'>
+        <span className='inline-flex items-center gap-1.5 text-xs text-[var(--erp-slate)]'>
             <span className='size-2 rounded-full shrink-0' style={{ backgroundColor: color }} />
             <span>{label}</span>
-            <span className='font-semibold text-[#1E1E1E]'>{count}</span>
+            <span className='font-semibold text-[var(--erp-ink)]'>{count}</span>
         </span>
     )
 }
@@ -15,7 +15,7 @@ const LegendItem = ({ color, label, count }) => {
 const GroupStatusProgress = ({ group, mode = 'approval' }) => {
     if (mode === 'mark-as-done') {
         const { doneCount, pendingCount, total } = group.markAsDoneSummary
-        if (!total) return <span className='text-xs text-[#667085]'>—</span>
+        if (!total) return <span className='text-xs text-[var(--erp-slate)]'>—</span>
 
         const segments = [
             { key: 'Done', count: doneCount, color: markAsDoneBarColor.Done },
@@ -24,7 +24,7 @@ const GroupStatusProgress = ({ group, mode = 'approval' }) => {
 
         return (
             <div className='space-y-2 min-w-[140px]'>
-                <div className='flex h-2 w-full overflow-hidden rounded-full bg-[#EDEEF5]'>
+                <div className='flex h-2 w-full overflow-hidden rounded-full bg-[var(--erp-canvas)]'>
                     {segments.map((segment) => (
                         <div
                             key={segment.key}
@@ -46,7 +46,7 @@ const GroupStatusProgress = ({ group, mode = 'approval' }) => {
 
     const { counts } = group.approvalSummary
     const total = counts.Pending + counts.Approved + counts.Rejected
-    if (!total) return <span className='text-xs text-[#667085]'>—</span>
+    if (!total) return <span className='text-xs text-[var(--erp-slate)]'>—</span>
 
     const segments = [
         { key: 'Pending', count: counts.Pending, color: approvalStatusBarColor.Pending },
@@ -56,7 +56,7 @@ const GroupStatusProgress = ({ group, mode = 'approval' }) => {
 
     return (
         <div className='space-y-2 min-w-[140px]'>
-            <div className='flex h-2 w-full overflow-hidden rounded-full bg-[#EDEEF5]'>
+            <div className='flex h-2 w-full overflow-hidden rounded-full bg-[var(--erp-canvas)]'>
                 {segments.map((segment) => (
                     <div
                         key={segment.key}

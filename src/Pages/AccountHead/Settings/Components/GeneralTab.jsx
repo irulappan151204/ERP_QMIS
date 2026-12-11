@@ -154,17 +154,17 @@ const GeneralTab = () => {
                 title='Demo data'
                 sub='Local browser storage used by the current frontend prototype.'
             >
-                <div className='space-y-3 text-sm text-[#667085]'>
+                <div className='space-y-3 text-sm text-[var(--erp-slate)]'>
                     <IntegrationNotice
                         state='demo'
                         title='Finance API not connected'
                         description='Transactions, receipts, cheque updates, and settings on this screen are stored only in this browser and are not suitable as financial records.'
                     />
-                    <p>Local demo persistence: <span className='font-medium text-[#1E1E1E]'>Enabled</span></p>
-                    <p>Storage key: <span className='font-mono text-xs text-[#1E1E1E]'>{financePersistence?.storageKey}</span></p>
+                    <p>Local demo persistence: <span className='font-medium text-[var(--erp-ink)]'>Enabled</span></p>
+                    <p>Storage key: <span className='font-mono text-xs text-[var(--erp-ink)]'>{financePersistence?.storageKey}</span></p>
                     <p>
                         Last saved:{' '}
-                        <span className='text-[#1E1E1E]'>
+                        <span className='text-[var(--erp-ink)]'>
                             {financePersistence?.lastSavedAt
                                 ? formatDisplayDateTime(financePersistence.lastSavedAt)
                                 : 'Not saved yet'}
@@ -177,7 +177,7 @@ const GeneralTab = () => {
                     <button
                         type='button'
                         onClick={() => setResetConfirmOpen(true)}
-                        className='inline-flex items-center gap-2 text-sm font-medium text-[#FF5722] border border-[#FF5722] px-4 py-2 rounded-md hover:bg-[#FF5722] hover:text-white transition-colors cursor-pointer'
+                        className='inline-flex items-center gap-2 text-sm font-medium text-[#DC2626] border border-[#DC2626] px-4 py-2 rounded-md hover:bg-[#DC2626] hover:text-white transition-colors cursor-pointer'
                     >
                         <RotateCcw size={16} />
                         Reset Finance Demo Data

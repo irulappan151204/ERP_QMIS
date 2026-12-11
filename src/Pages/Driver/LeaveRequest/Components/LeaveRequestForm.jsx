@@ -9,10 +9,10 @@ import {
 } from '../leaveRequestData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 w-full focus:outline-none focus:border-[#515DEF]'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-xl px-3 py-3 w-full focus:outline-none focus:border-[var(--erp-indigo)]'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 w-full bg-white focus:outline-none focus:border-[#515DEF]'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-xl px-3 py-3 w-full bg-white focus:outline-none focus:border-[var(--erp-indigo)]'
 
 const parseDate = (value) => {
     if (!value) return null
@@ -34,7 +34,7 @@ const LeaveRequestForm = ({ record, readOnly = false, showRequestId = false }) =
 
     const renderField = (label, content) => (
         <div className='flex flex-col gap-y-2'>
-            <label className='text-base font-medium text-[#1E1E1E]'>{label}</label>
+            <label className='text-sm font-medium text-[var(--erp-ink)]'>{label}</label>
             {content}
         </div>
     )
@@ -83,9 +83,9 @@ const LeaveRequestForm = ({ record, readOnly = false, showRequestId = false }) =
                         dateFormat='dd-MM-yyyy'
                         isClearable
                         placeholderText='Select date'
-                        className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none focus:border-[#515DEF]'
+                        className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-xl px-3 py-3 pr-10 focus:outline-none focus:border-[var(--erp-indigo)]'
                     />
-                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                 </div>,
             )}
             {renderField(
@@ -97,9 +97,9 @@ const LeaveRequestForm = ({ record, readOnly = false, showRequestId = false }) =
                         dateFormat='dd-MM-yyyy'
                         isClearable
                         placeholderText='Select date'
-                        className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none focus:border-[#515DEF]'
+                        className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-xl px-3 py-3 pr-10 focus:outline-none focus:border-[var(--erp-indigo)]'
                     />
-                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                 </div>,
             )}
             {renderField(
@@ -109,7 +109,7 @@ const LeaveRequestForm = ({ record, readOnly = false, showRequestId = false }) =
                     readOnly
                     value={totalDays || ''}
                     placeholder='Auto-calculated'
-                    className={`${inputClass} bg-[#F9FAFB]`}
+                    className={`${inputClass} bg-[var(--erp-canvas)]`}
                 />,
             )}
             {renderField(
@@ -121,9 +121,9 @@ const LeaveRequestForm = ({ record, readOnly = false, showRequestId = false }) =
                         dateFormat='dd-MM-yyyy'
                         isClearable
                         placeholderText='Select date'
-                        className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none focus:border-[#515DEF]'
+                        className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-xl px-3 py-3 pr-10 focus:outline-none focus:border-[var(--erp-indigo)]'
                     />
-                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                    <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                 </div>,
             )}
             {renderField(

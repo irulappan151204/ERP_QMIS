@@ -17,8 +17,8 @@ import { summarizePermissionChanges } from '../../../Common/ui/governance'
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] wrap-break-word'>{value || '—'}</span>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] wrap-break-word'>{value || '—'}</span>
     </div>
 )
 
@@ -85,7 +85,7 @@ const ViewAdminUser = () => {
                 >
                     Back to list
                 </Button>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Administrator user not found.
                 </div>
             </section>
@@ -110,16 +110,16 @@ const ViewAdminUser = () => {
                 Back to list
             </Button>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-wrap items-center gap-3'>
-                    <div className='p-2 rounded-xl bg-[#515DEF]/10 text-[#515DEF]'>
+                    <div className='p-2 rounded-xl bg-[var(--erp-indigo)]/10 text-[var(--erp-indigo)]'>
                         <ShieldCheck size={20} />
                     </div>
                     <div className='min-w-0 flex-1'>
-                        <h1 className='text-2xl font-semibold text-black'>{user.name}</h1>
-                        <p className='text-sm text-[#667085] mt-1'>{user.email}</p>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{user.name}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>{user.email}</p>
                     </div>
-                    <span className='inline-flex px-3 py-1.5 rounded-lg text-sm font-semibold bg-[#515DEF33] text-[#515DEF]'>
+                    <span className='inline-flex px-3 py-1.5 rounded-lg text-sm font-semibold bg-[#515DEF33] text-[var(--erp-indigo)]'>
                         {ADMIN_ROLE_LABEL}
                     </span>
                     <span className={`inline-flex px-3 py-1.5 rounded-lg text-sm font-semibold ${statusBadgeColor[user.status]}`}>
@@ -128,8 +128,8 @@ const ViewAdminUser = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-lg font-semibold text-black mb-6'>Account Details</h2>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-lg font-semibold text-[var(--erp-ink)] mb-6'>Account Details</h2>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <Field label='Admin ID' value={user.id} />
                     <Field label='Employee ID' value={user.employeeId} />
@@ -143,9 +143,9 @@ const ViewAdminUser = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-wrap items-center justify-between gap-3 mb-4'>
-                    <h2 className='text-lg font-semibold text-black'>Module Permissions</h2>
+                    <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>Module Permissions</h2>
                     {!user.isSystem && (
                         <button
                             type='button'
@@ -162,7 +162,7 @@ const ViewAdminUser = () => {
                                     setMessage('')
                                 }
                             }}
-                            className='text-sm font-semibold text-[#515DEF] hover:underline cursor-pointer'
+                            className='text-sm font-semibold text-[var(--erp-indigo)] hover:underline cursor-pointer'
                         >
                             {isEditing ? 'Cancel Edit' : 'Edit Permissions'}
                         </button>
@@ -178,12 +178,12 @@ const ViewAdminUser = () => {
                             className='mb-5'
                         />
                         <div className='mb-6 max-w-xs'>
-                            <label htmlFor='status' className='text-sm font-medium text-[#808080] block mb-2'>Status</label>
+                            <label htmlFor='status' className='text-sm font-medium text-slate-600 block mb-2'>Status</label>
                             <select
                                 id='status'
                                 value={form.status}
                                 onChange={(event) => setForm((prev) => ({ ...prev, status: event.target.value }))}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 w-full bg-white focus:outline-none focus:border-[#515DEF]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 w-full bg-white focus:outline-none focus:border-[var(--erp-indigo)]'
                             >
                                 {ADMIN_USER_STATUSES.map((item) => (
                                     <option key={item} value={item}>{item}</option>
@@ -198,13 +198,13 @@ const ViewAdminUser = () => {
                         <div className='mt-5 grid gap-3 sm:grid-cols-2' aria-live='polite'>
                             <div className='rounded-xl border border-[#4CAF5033] bg-[#4CAF500D] p-3'>
                                 <p className='text-sm font-semibold text-[#257A29]'>Access to grant</p>
-                                <p className='mt-1 text-sm text-[#667085]'>
+                                <p className='mt-1 text-sm text-[var(--erp-slate)]'>
                                     {permissionChanges.granted.length ? permissionChanges.granted.join(', ') : 'No new module access.'}
                                 </p>
                             </div>
                             <div className='rounded-xl border border-[#F4433633] bg-[#F443360D] p-3'>
                                 <p className='text-sm font-semibold text-[#B42318]'>Access to remove</p>
-                                <p className='mt-1 text-sm text-[#667085]'>
+                                <p className='mt-1 text-sm text-[var(--erp-slate)]'>
                                     {permissionChanges.revoked.length ? permissionChanges.revoked.join(', ') : 'No module access removed.'}
                                 </p>
                             </div>
@@ -213,12 +213,12 @@ const ViewAdminUser = () => {
                 ) : (
                     <div className='flex flex-wrap gap-2'>
                         {permissionLabels.length === 0 ? (
-                            <span className='text-sm text-[#667085]'>No module permissions assigned.</span>
+                            <span className='text-sm text-[var(--erp-slate)]'>No module permissions assigned.</span>
                         ) : (
                             permissionLabels.map((label) => (
                                 <span
                                     key={label}
-                                    className='inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#515DEF33] text-[#515DEF]'
+                                    className='inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#515DEF33] text-[var(--erp-indigo)]'
                                 >
                                     {label}
                                 </span>
@@ -229,13 +229,13 @@ const ViewAdminUser = () => {
             </div>
 
             {message && (
-                <div className='rounded-xl border border-[#4CAF5033] bg-[#4CAF500D] px-4 py-3 text-sm text-[#4CAF50]'>
+                <div className='rounded-xl border border-[#4CAF5033] bg-[#4CAF500D] px-4 py-3 text-sm text-[#047857]'>
                     {message}
                 </div>
             )}
 
             {error && (
-                <div className='rounded-xl border border-[#FF572233] bg-[#FF57220D] px-4 py-3 text-sm text-[#FF5722]'>
+                <div className='rounded-xl border border-[#F3B8C2] bg-[#FDECEF] px-4 py-3 text-sm text-[#DC2626]'>
                     {error}
                 </div>
             )}

@@ -10,13 +10,13 @@ import {
 } from '../requestsData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const readOnlyClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-[#F9F9F9]'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-[#F9F9F9]'
 
 const RequestInfo = () => {
     const [requiredByDate, setRequiredByDate] = useState(null)
@@ -24,10 +24,10 @@ const RequestInfo = () => {
     return (
         <div className='space-y-8 lg:mt-8 mt-2'>
             <div>
-                <h3 className='text-base font-semibold text-[#1E1E1E] mb-4'>Basic Information</h3>
+                <h3 className='text-base font-semibold text-[var(--erp-ink)] mb-4'>Basic Information</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="request-type" className='text-base font-medium text-[#1E1E1E]'>Request Type *</label>
+                        <label htmlFor="request-type" className='text-sm font-medium text-[var(--erp-ink)]'>Request Type *</label>
                         <select id="request-type" className={selectClass} defaultValue="">
                             <option value="" disabled>Select request type</option>
                             {REQUEST_TYPE_OPTIONS.map((type) => (
@@ -36,15 +36,15 @@ const RequestInfo = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2 lg:col-span-2'>
-                        <label htmlFor="request-title" className='text-base font-medium text-[#1E1E1E]'>Request Title *</label>
+                        <label htmlFor="request-title" className='text-sm font-medium text-[var(--erp-ink)]'>Request Title *</label>
                         <input type="text" id="request-title" placeholder="Enter request title" className={inputClass} />
                     </div>
                     <div className='lg:col-span-3 flex flex-col gap-y-2'>
-                        <label htmlFor="description" className='text-base font-medium text-[#1E1E1E]'>Description *</label>
+                        <label htmlFor="description" className='text-sm font-medium text-[var(--erp-ink)]'>Description *</label>
                         <textarea id="description" rows={3} placeholder="Describe the request in detail" className={`${inputClass} resize-none`} />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="priority" className='text-base font-medium text-[#1E1E1E]'>Priority *</label>
+                        <label htmlFor="priority" className='text-sm font-medium text-[var(--erp-ink)]'>Priority *</label>
                         <select id="priority" className={selectClass} defaultValue="">
                             <option value="" disabled>Select priority</option>
                             {PRIORITY_OPTIONS.map((priority) => (
@@ -53,7 +53,7 @@ const RequestInfo = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Required By Date</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Required By Date</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={requiredByDate}
@@ -61,23 +61,23 @@ const RequestInfo = () => {
                                 isClearable
                                 dateFormat="dd/MM/yyyy"
                                 placeholderText="Select date"
-                                className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                 </div>
             </div>
 
             <div>
-                <h3 className='text-base font-semibold text-[#1E1E1E] mb-4'>Amount Information</h3>
+                <h3 className='text-base font-semibold text-[var(--erp-ink)] mb-4'>Amount Information</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="estimated-amount" className='text-base font-medium text-[#1E1E1E]'>Estimated Amount</label>
+                        <label htmlFor="estimated-amount" className='text-sm font-medium text-[var(--erp-ink)]'>Estimated Amount</label>
                         <input type="text" id="estimated-amount" placeholder="e.g. ₹45,000" className={inputClass} />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="budget-category" className='text-base font-medium text-[#1E1E1E]'>Budget Category</label>
+                        <label htmlFor="budget-category" className='text-sm font-medium text-[var(--erp-ink)]'>Budget Category</label>
                         <select id="budget-category" className={selectClass} defaultValue="">
                             <option value="">Select category</option>
                             {BUDGET_CATEGORIES.map((category) => (
@@ -89,22 +89,22 @@ const RequestInfo = () => {
             </div>
 
             <div>
-                <h3 className='text-base font-semibold text-[#1E1E1E] mb-4'>Routing Information</h3>
+                <h3 className='text-base font-semibold text-[var(--erp-ink)] mb-4'>Routing Information</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Requested By</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Requested By</label>
                         <input type="text" readOnly value={AUTO_FILLED.requestedBy} className={readOnlyClass} />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Department</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Department</label>
                         <input type="text" readOnly value={AUTO_FILLED.department} className={readOnlyClass} />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Sent To</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Sent To</label>
                         <input type="text" readOnly value={AUTO_FILLED.sentTo} className={readOnlyClass} />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Status</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Status</label>
                         <input type="text" readOnly value={AUTO_FILLED.status} className={readOnlyClass} />
                     </div>
                 </div>

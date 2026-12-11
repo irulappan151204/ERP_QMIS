@@ -22,9 +22,9 @@ const ViewAdmissionEnquiry = () => {
 
     if (!record || !form) {
         return (
-            <section className='bg-white rounded-2xl shadow-md p-8 text-center'>
-                <h2 className='text-xl font-semibold text-[#0C1E5B]'>Enquiry not found</h2>
-                <NavLink to={routeBase} className='inline-block mt-4 text-[#515DEF] hover:underline'>
+            <section className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Enquiry not found</h2>
+                <NavLink to={routeBase} className='inline-block mt-4 text-[var(--erp-indigo)] hover:underline'>
                     Back to Admission Enquiry List
                 </NavLink>
             </section>
@@ -42,23 +42,23 @@ const ViewAdmissionEnquiry = () => {
             <button
                 type='button'
                 onClick={() => navigate(routeBase)}
-                className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
             >
                 <ArrowLeft size={18} />
                 Back to list
             </button>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-wrap items-start justify-between gap-3 mb-2'>
                     <div>
-                        <h2 className='text-xl font-semibold text-black'>Admission Enquiry Details</h2>
-                        <p className='text-sm text-[#667085] mt-1'>ID: {record.id} · Status: {record.status}</p>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Admission Enquiry Details</h2>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>ID: {record.id} · Status: {record.status}</p>
                     </div>
                     {record.status !== 'Success' && !isAdminView && (
                         <button
                             type='button'
                             onClick={handleMarkSuccess}
-                            className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 cursor-pointer'
+                            className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                         >
                             Mark as Success
                         </button>

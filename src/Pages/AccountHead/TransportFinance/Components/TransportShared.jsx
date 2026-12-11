@@ -12,10 +12,10 @@ import {
 } from 'lucide-react'
 
 const ICON_TONES = {
-    info: 'bg-[#515DEF1A] text-[#515DEF]',
-    success: 'bg-[#4CAF501A] text-[#4CAF50]',
+    info: 'bg-[#EEF2FF] text-[var(--erp-indigo)]',
+    success: 'bg-[#EAF7EF] text-[#047857]',
     warning: 'bg-[#FF98001A] text-[#FF9800]',
-    danger: 'bg-[#FF57221A] text-[#FF5722]',
+    danger: 'bg-[#FDECEF] text-[#DC2626]',
 }
 
 const SUMMARY_ICON_MAP = {
@@ -52,7 +52,7 @@ const SUMMARY_ICON_MAP = {
 export const Panel = ({ title, action, children, className = '' }) => (
     <div className={`bg-white rounded-2xl shadow-md p-4 h-full ${className}`}>
         <div className='flex justify-between items-center mb-4 gap-3'>
-            <h3 className='text-base font-semibold text-[#1E1E1E]'>{title}</h3>
+            <h3 className='text-base font-semibold text-[var(--erp-ink)]'>{title}</h3>
             {action}
         </div>
         {children}
@@ -64,21 +64,21 @@ export const SummaryCards = ({ cards }) => (
         {cards.map((card) => {
             const Icon = SUMMARY_ICON_MAP[card.label] ?? Bus
             return (
-                <div key={card.label} className='bg-white rounded-2xl shadow-md p-4'>
+                <div key={card.label} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                     <div className='flex items-start justify-between gap-2 mb-3'>
                         <div className={`p-2 rounded-xl ${ICON_TONES[card.iconTone]}`}>
                             <Icon size={18} />
                         </div>
                     </div>
-                    <p className='text-xs text-[#808080]'>{card.label}</p>
-                    <p className='text-xl font-semibold text-[#1E1E1E] mt-1'>{card.value}</p>
+                    <p className='text-xs text-slate-600'>{card.label}</p>
+                    <p className='text-xl font-semibold text-[var(--erp-ink)] mt-1'>{card.value}</p>
                     {card.sub && (
                         <p className={`text-xs mt-1 ${
                             card.subTone === 'success'
-                                ? 'text-[#4CAF50] font-medium'
+                                ? 'text-[#047857] font-medium'
                                 : card.subTone === 'danger'
-                                    ? 'text-[#FF5722] font-medium'
-                                    : 'text-[#667085]'
+                                    ? 'text-[#DC2626] font-medium'
+                                    : 'text-[var(--erp-slate)]'
                         }`}>
                             {card.sub}
                         </p>
@@ -92,11 +92,11 @@ export const SummaryCards = ({ cards }) => (
 export const StaffAvatar = ({ initials, name }) => (
     <div className='flex items-center gap-2'>
         {initials ? (
-            <div className='size-6 rounded-full bg-[#515DEF1A] text-[#515DEF] text-[10px] font-semibold flex items-center justify-center shrink-0'>
+            <div className='size-6 rounded-full bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-semibold flex items-center justify-center shrink-0'>
                 {initials}
             </div>
         ) : null}
-        <span className='text-[#1E1E1E]'>{name}</span>
+        <span className='text-[var(--erp-ink)]'>{name}</span>
     </div>
 )
 

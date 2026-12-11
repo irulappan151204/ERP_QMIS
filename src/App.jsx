@@ -2,7 +2,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import AuthLayout from "./Layout/AuthLayout";
 import { ROLE_HOME_PATHS, ROLES, useAuth } from "./context/AuthContext";
-import FeedbackState from './Common/ui/FeedbackState'
+import PortalTransitionLoader from './Common/ui/PortalTransitionLoader'
 import './App.css'
 
 const SuperAdminLayout = lazy(() => import("./Layout/SuperAdminLayout"));
@@ -49,9 +49,11 @@ const AppContent = () => {
 
   if (!isSessionReady) {
     return (
-      <main className='grid min-h-screen place-items-center bg-[var(--erp-canvas)] p-4'>
-        <FeedbackState kind='loading' title='Restoring your workspace' description='Checking the current browser session before loading role-specific information.' className='w-full max-w-xl' />
-      </main>
+      <PortalTransitionLoader
+        kind='loading'
+        title='Restoring your workspace'
+        subtitle='Checking the current browser session before loading role-specific information.'
+      />
     );
   }
 
@@ -71,7 +73,7 @@ const AppContent = () => {
 
   if (pathname === '/my-profile') {
     return (
-      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-400">Loading profile...</div>}>
+      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">Loading profile...</div>}>
         <AppShell roleKey={role} showBreadcrumb={true}>
           <MyProfilePage />
         </AppShell>
@@ -88,8 +90,12 @@ const AppContent = () => {
   }
 
   if (pathname === '/approvals') {
+    const blockedApprovalRoles = new Set([ROLES.STUDENT, ROLES.PARENT, ROLES.DRIVER, ROLES.GATEKEEPER]);
+    if (blockedApprovalRoles.has(role)) {
+      return <Navigate to={ROLE_HOME_PATHS[role] ?? "/signin"} replace />;
+    }
     return (
-      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-400">Loading approval center...</div>}>
+      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">Loading approval center...</div>}>
         <AppShell roleKey={role} showBreadcrumb={true}>
           <ApprovalCenterPage />
         </AppShell>
@@ -320,51 +326,15 @@ const AppContent = () => {
     return <CctvLayout />;
   }
 
-  if (
-    (pathname === "/pro" || pathname.startsWith("/pro/")) ||
-    pathname.startsWith("/file-room") ||
-    pathname.startsWith("/cctv") ||
-    pathname.startsWith("/super-admin") ||
-    pathname.startsWith("/librarian") ||
-    pathname.startsWith("/front-office") ||
-    pathname.startsWith("/student") ||
-    pathname.startsWith("/parent") ||
-    pathname.startsWith("/coordinator") ||
-    pathname.startsWith("/teacher") ||
-    pathname.startsWith("/gate-keeper") ||
-    pathname.startsWith("/gatekeeper-manager") ||
-    pathname.startsWith("/director") ||
-    pathname.startsWith("/principal") ||
-    pathname.startsWith("/canteen-manager") ||
-    pathname.startsWith("/it-support-manager") ||
-    pathname.startsWith("/stationery-store-manager") ||
-    pathname.startsWith("/housekeeping-manager") ||
-    pathname.startsWith("/maintenance-manager") ||
-    pathname.startsWith("/transport-manager") ||
-    pathname.startsWith("/process-auditor") ||
-    pathname.startsWith("/quality-auditor") ||
-    pathname.startsWith("/hr") ||
-    pathname.startsWith("/account-head") ||
-    pathname.startsWith("/driver") ||
-    pathname.startsWith("/joint-director-audit") ||
-    pathname.startsWith("/joint-director-assistant") ||
-    pathname.startsWith("/joint-director")
-  ) {
-    return <Navigate to={ROLE_HOME_PATHS[role] ?? "/signin"} replace />;
-  }
-
   return <Navigate to={ROLE_HOME_PATHS[role] ?? "/signin"} replace />;
 }
 
 const LayoutLoading = () => (
-  <main className='grid min-h-screen place-items-center bg-[var(--erp-canvas)] p-4'>
-    <FeedbackState
-      kind='loading'
-      title='Loading role workspace'
-      description='Preparing the navigation and tools available to this signed-in role.'
-      className='w-full max-w-xl'
-    />
-  </main>
+  <PortalTransitionLoader
+    kind='loading'
+    title='Loading role workspace'
+    subtitle='Preparing the navigation and tools available to this signed-in role.'
+  />
 )
 
 const App = () => (

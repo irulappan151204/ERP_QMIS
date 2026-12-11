@@ -24,7 +24,7 @@ const ClassRoutine = () => {
                     <div>
                         <div className='flex items-center gap-2'>
                             <h2 className='text-xl font-bold text-slate-800'>Coordinator Timetable Oversight</h2>
-                            <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200'>
+                            <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                 <ShieldCheck size={12} />
                                 {COORDINATOR_INFO.wing}
                             </span>
@@ -42,9 +42,9 @@ const ClassRoutine = () => {
                         <button
                             type='button'
                             onClick={() => setActiveTab('my-schedule')}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
                                 activeTab === 'my-schedule'
-                                    ? 'bg-white text-[#515DEF] shadow-sm'
+                                    ? 'bg-white text-[var(--erp-indigo)] shadow-sm'
                                     : 'text-slate-600 hover:text-slate-900'
                             }`}
                         >
@@ -54,9 +54,9 @@ const ClassRoutine = () => {
                         <button
                             type='button'
                             onClick={() => setActiveTab('supervised-classes')}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
                                 activeTab === 'supervised-classes'
-                                    ? 'bg-white text-[#515DEF] shadow-sm'
+                                    ? 'bg-white text-[var(--erp-indigo)] shadow-sm'
                                     : 'text-slate-600 hover:text-slate-900'
                             }`}
                         >
@@ -77,9 +77,9 @@ const ClassRoutine = () => {
                                         key={cls.id}
                                         type='button'
                                         onClick={() => setSelectedClassId(cls.id)}
-                                        className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
+                                        className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
                                             selectedClassId === cls.id
-                                                ? 'bg-[#515DEF] text-white shadow-sm'
+                                                ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                                         }`}
                                     >
@@ -88,7 +88,7 @@ const ClassRoutine = () => {
                                 ))}
                             </div>
                         </div>
-                        <span className='text-xs text-slate-400'>
+                        <span className='text-xs text-slate-500'>
                             Restricted to Secondary Wing (Grades 9 to 12)
                         </span>
                     </div>

@@ -23,19 +23,19 @@ const ResponseControl = ({ parameter, value, onChange }) => {
                             key={starValue}
                             type='button'
                             onClick={() => setRating(starValue)}
-                            className='p-0.5 cursor-pointer transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#515DEF]/40 rounded'
+                            className='p-0.5 cursor-pointer transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--erp-indigo)]/40 rounded'
                             aria-label={`${starValue} star${starValue !== 1 ? 's' : ''}`}
                             aria-pressed={filled}
                         >
                             <Star
                                 size={22}
-                                className={filled ? 'text-[#FFC107] fill-[#FFC107]' : 'text-[#D9D9D9]'}
+                                className={filled ? 'text-[#FFC107] fill-[#FFC107]' : 'text-[var(--erp-line-strong)]'}
                             />
                         </button>
                     )
                 })}
             </div>
-            <span className='text-sm font-semibold text-[#1E1E1E]'>
+            <span className='text-sm font-semibold text-[var(--erp-ink)]'>
                 Rating: {rating ? `${rating} / ${QUALITY_RATING_MAX}` : `— / ${QUALITY_RATING_MAX}`}
             </span>
         </div>

@@ -20,43 +20,43 @@ const PendingActionsReport = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4 mb-8'>
-                <p className='text-sm text-[#667085]'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mb-8'>
+                <p className='text-sm text-[var(--erp-slate)]'>
                     Observations with open corrective actions awaiting resolution.
                 </p>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
-                    <h2 className='text-xl font-medium text-black'>Pending Actions</h2>
+                    <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Pending Actions</h2>
                     <button
                         type='button'
                         onClick={() => setExportModal(true)}
-                        className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                        className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                     >
                         <Download size={16} />
                         Export
                     </button>
                 </div>
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left rtl:text-right min-w-[900px]'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left rtl:text-right min-w-[900px] tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Observation</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Department</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Assigned To</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Due Date</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Days Left</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Status</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg'>Actions</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Observation</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Department</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Assigned To</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Due Date</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Days Left</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Status</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg'>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             {records.map((record) => (
-                                <tr key={record.id} className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                                <tr key={record.id} className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50'>
                                     <td className='px-2 py-4 rounded-s-lg max-w-[200px]'>
-                                        <span className='block text-xs text-[#515DEF]'>{record.observationId}</span>
-                                        <span className='block font-medium text-[#1E1E1E] truncate' title={record.observation}>{record.observation}</span>
+                                        <span className='block text-xs text-[var(--erp-indigo)]'>{record.observationId}</span>
+                                        <span className='block font-medium text-[var(--erp-ink)] truncate' title={record.observation}>{record.observation}</span>
                                     </td>
                                     <td className='px-2 py-4 whitespace-nowrap'>{record.department}</td>
                                     <td className='px-2 py-4 whitespace-nowrap'>{record.assignedTo}</td>
@@ -70,10 +70,10 @@ const PendingActionsReport = () => {
                                         </span>
                                     </td>
                                     <td className='px-2 py-4 text-center rounded-e-lg'>
-                                        <Dropdown buttonContent={<EllipsisIcon size={16} className='text-black' />}>
+                                        <Dropdown buttonContent={<EllipsisIcon size={16} className='text-[var(--erp-ink)]' />}>
                                             <NavLink
                                                 to={`/process-auditor/reports/observation-reports/view/${record.observationId}`}
-                                                className='block w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                                                className='block w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                                             >
                                                 View
                                             </NavLink>
@@ -87,17 +87,17 @@ const PendingActionsReport = () => {
             </div>
 
             <div className='flex justify-between items-center px-4 mt-4'>
-                <p className='text-sm font-medium text-[#515DEF]'>
+                <p className='text-sm font-medium text-[var(--erp-indigo)]'>
                     Showing 1 to {records.length} of {records.length} entries
                 </p>
                 <div className='flex justify-center gap-x-2 flex-wrap'>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer'>
                         <ChevronLeft size={16} />
                     </button>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-[#515DEF] text-white border border-[#515DEF] rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-[var(--erp-indigo)] text-white border border-[var(--erp-indigo)] rounded-full cursor-pointer'>
                         1
                     </button>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer'>
                         <ChevronRight size={16} />
                     </button>
                 </div>

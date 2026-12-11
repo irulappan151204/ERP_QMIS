@@ -169,7 +169,7 @@ const ProInspections = () => {
             required: true,
             render: (row) => (
                 <div className='flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-900'>
-                    <Calendar className='w-3.5 h-3.5 text-slate-400' />
+                    <Calendar className='w-3.5 h-3.5 text-slate-500' />
                     {row.inspectionDate}
                 </div>
             ),
@@ -181,7 +181,7 @@ const ProInspections = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.inspectingBody}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>{row.inspectingOfficials || 'Officer details on file'}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>{row.inspectingOfficials || 'Officer details on file'}</div>
                 </div>
             ),
         },
@@ -203,7 +203,7 @@ const ProInspections = () => {
                 <div className='max-w-xs'>
                     <p className='text-xs text-slate-700 line-clamp-2'>{row.observations}</p>
                     {row.deficienciesNoted && (
-                        <div className='text-[11px] text-rose-600 font-semibold mt-1 flex items-center gap-1'>
+                        <div className='text-xs text-rose-600 font-semibold mt-1 flex items-center gap-1'>
                             <AlertTriangle className='w-3 h-3' />
                             Deficiency Flagged
                         </div>
@@ -237,7 +237,7 @@ const ProInspections = () => {
                                 setSelectedInspection(row)
                                 setShowResponseModal(true)
                             }}
-                            className='text-xs px-2.5 py-1.5 rounded-lg bg-teal-600 text-white hover:bg-teal-700 font-semibold transition-colors'
+                            className='text-xs px-2.5 py-1.5 rounded-lg bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] font-semibold transition-colors'
                         >
                             Respond
                         </button>
@@ -262,7 +262,7 @@ const ProInspections = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <ClipboardList className='w-4 h-4' />
                             Regulatory &amp; Board Oversight
                         </div>
@@ -285,7 +285,7 @@ const ProInspections = () => {
                         <button
                             type='button'
                             onClick={() => setShowLogModal(true)}
-                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Log New Inspection
@@ -294,8 +294,8 @@ const ProInspections = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -309,7 +309,7 @@ const ProInspections = () => {
                         <select
                             value={purposeFilter}
                             onChange={(e) => setPurposeFilter(e.target.value)}
-                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             {PURPOSES.map((p) => (
                                 <option key={p} value={p}>{p === 'ALL' ? 'All Inspection Types' : p}</option>
@@ -322,7 +322,7 @@ const ProInspections = () => {
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             <option value='ALL'>All Statuses</option>
                             <option value='Under Inspection'>Under Inspection</option>
@@ -334,13 +334,13 @@ const ProInspections = () => {
                 </div>
 
                 <div className='relative w-full md:w-64'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search inspecting body or remarks...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>
@@ -363,14 +363,14 @@ const ProInspections = () => {
 
             {/* Log New Inspection Modal */}
             {showLogModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <h3 className='text-base font-bold text-slate-900'>Log Regulatory Inspection</h3>
                             <button
                                 type='button'
                                 onClick={() => setShowLogModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -385,7 +385,7 @@ const ProInspections = () => {
                                         required
                                         value={form.inspectionDate}
                                         onChange={(e) => setForm({ ...form, inspectionDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -393,7 +393,7 @@ const ProInspections = () => {
                                     <select
                                         value={form.purpose}
                                         onChange={(e) => setForm({ ...form, purpose: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Routine Annual Inspection'>Routine Annual Inspection</option>
                                         <option value='Affiliation Extension'>Affiliation Extension</option>
@@ -412,7 +412,7 @@ const ProInspections = () => {
                                     value={form.inspectingBody}
                                     onChange={(e) => setForm({ ...form, inspectingBody: e.target.value })}
                                     placeholder='e.g. CEO Madurai Inspection Team'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -423,7 +423,7 @@ const ProInspections = () => {
                                     value={form.inspectingOfficials}
                                     onChange={(e) => setForm({ ...form, inspectingOfficials: e.target.value })}
                                     placeholder='e.g. Dr. P. Ramanathan (CEO), Thiru K. Murugan (DEO)'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -435,7 +435,7 @@ const ProInspections = () => {
                                     value={form.observations}
                                     onChange={(e) => setForm({ ...form, observations: e.target.value })}
                                     placeholder='Key findings, verbal directions, or review remarks...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -446,7 +446,7 @@ const ProInspections = () => {
                                     value={form.deficienciesNoted}
                                     onChange={(e) => setForm({ ...form, deficienciesNoted: e.target.value })}
                                     placeholder='Areas requiring formal rectification or compliance filing...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -457,7 +457,7 @@ const ProInspections = () => {
                                         type='date'
                                         value={form.complianceSubmissionDeadline}
                                         onChange={(e) => setForm({ ...form, complianceSubmissionDeadline: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -465,7 +465,7 @@ const ProInspections = () => {
                                     <select
                                         value={form.status}
                                         onChange={(e) => setForm({ ...form, status: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Action Required'>Action Required</option>
                                         <option value='Under Inspection'>Under Inspection</option>
@@ -485,7 +485,7 @@ const ProInspections = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Save Inspection
                                 </button>
@@ -497,7 +497,7 @@ const ProInspections = () => {
 
             {/* Submit Compliance Response Modal */}
             {showResponseModal && selectedInspection && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
@@ -507,7 +507,7 @@ const ProInspections = () => {
                             <button
                                 type='button'
                                 onClick={() => setShowResponseModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -531,7 +531,7 @@ const ProInspections = () => {
                                     value={complianceResponseText}
                                     onChange={(e) => setComplianceResponseText(e.target.value)}
                                     placeholder='Describe actions taken, attached certificates, and compliance declarations...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -545,7 +545,7 @@ const ProInspections = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     <Send className='w-3.5 h-3.5' />
                                     Submit Formal Compliance
@@ -558,11 +558,11 @@ const ProInspections = () => {
 
             {/* Inspection Review Modal */}
             {selectedInspection && !showResponseModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className='text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded'>
                                     {selectedInspection.purpose}
                                 </span>
                                 <h3 className='text-sm font-bold text-slate-900 mt-1'>{selectedInspection.inspectingBody}</h3>
@@ -570,7 +570,7 @@ const ProInspections = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedInspection(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -579,21 +579,21 @@ const ProInspections = () => {
                         <div className='mt-4 space-y-3 text-xs'>
                             <div className='grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100'>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Inspection Date</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Inspection Date</span>
                                     <span className='font-mono font-bold text-slate-900'>{selectedInspection.inspectionDate}</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Status</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Status</span>
                                     <StatusBadge status={selectedInspection.status} />
                                 </div>
                                 <div className='col-span-2'>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Officials</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Officials</span>
                                     <span className='text-slate-800 font-medium'>{selectedInspection.inspectingOfficials || 'On File'}</span>
                                 </div>
                             </div>
 
                             <div>
-                                <span className='text-slate-400 block text-[11px] font-medium'>Observations &amp; Log</span>
+                                <span className='text-slate-500 block text-xs font-medium'>Observations &amp; Log</span>
                                 <p className='text-slate-800 whitespace-pre-wrap mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-100'>
                                     {selectedInspection.observations}
                                 </p>
@@ -601,14 +601,14 @@ const ProInspections = () => {
 
                             {selectedInspection.deficienciesNoted && (
                                 <div className='p-3 bg-rose-50 rounded-xl border border-rose-100'>
-                                    <span className='text-rose-800 font-bold block text-[11px]'>Deficiencies Noted:</span>
+                                    <span className='text-rose-800 font-bold block text-xs'>Deficiencies Noted:</span>
                                     <p className='text-rose-900 text-xs mt-0.5'>{selectedInspection.deficienciesNoted}</p>
                                 </div>
                             )}
 
                             {selectedInspection.complianceSubmissionDeadline && (
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Statutory Response Deadline</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Statutory Response Deadline</span>
                                     <span className='font-mono font-bold text-amber-700'>{selectedInspection.complianceSubmissionDeadline}</span>
                                 </div>
                             )}

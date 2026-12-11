@@ -23,7 +23,7 @@ export { EnterpriseExamManagementPage, EnterprisePerformanceAnalyticsPage }
 export function DemoActivityPage() {
     const rows = getActivityLogs()
     return (
-        <div className='bg-white rounded-2xl shadow-md p-4 overflow-x-auto'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 overflow-x-auto'>
             <h2 className='text-xl font-semibold mb-3'>Demo activity log</h2>
             <IntegrationNotice
                 state='demo'
@@ -31,11 +31,11 @@ export function DemoActivityPage() {
                 description='This view records selected actions in this browser. It is not an immutable security or compliance audit trail.'
                 className='mb-4'
             />
-            <table className='w-full text-sm'>
-                <thead className='text-xs bg-[#EDEEF5]'><tr>{['When', 'Actor', 'Action', 'Module', 'Record', 'Details'].map((label) => <th key={label} className='px-2 py-3 text-left'>{label}</th>)}</tr></thead>
+            <table className='w-full text-sm tabular-nums'>
+                <thead className='text-xs bg-[var(--erp-canvas)]'><tr>{['When', 'Actor', 'Action', 'Module', 'Record', 'Details'].map((label) => <th key={label} className='px-2 py-3 text-left'>{label}</th>)}</tr></thead>
                 <tbody>
                     {rows.slice(0, 40).map((row) => (
-                        <tr key={row.id} className='border-b border-[#f2f4f7]'>
+                        <tr key={row.id} className='border-b border-[var(--erp-line)]'>
                             <td className='px-2 py-3 whitespace-nowrap'>{row.timestamp?.replace('T', ' ').slice(0, 19)}</td>
                             <td className='px-2 py-3'>{row.actor}</td>
                             <td className='px-2 py-3'>{row.action}</td>
@@ -52,7 +52,7 @@ export function DemoActivityPage() {
 import { ensureSeed, saveJson } from './storage'
 import RegisterPage from './RegisterPage'
 
-const inputClass = 'text-sm border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+const inputClass = 'text-sm border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
 
 export function BiometricAttendancePage({ canOverride = false }) {
     const actor = canOverride ? 'Teacher' : 'Coordinator'
@@ -81,7 +81,7 @@ export function BiometricAttendancePage({ canOverride = false }) {
     return (
         <section className='space-y-4'>
             <EntryClosureGate moduleName='Attendance' actor={actor} />
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <h2 className='text-xl font-semibold'>Biometric attendance</h2>
                 <IntegrationNotice
                     state='demo'
@@ -89,21 +89,21 @@ export function BiometricAttendancePage({ canOverride = false }) {
                     description={`Source label: ESSL. Last local sync: ${lastSync ? new Date(lastSync).toLocaleString() : 'Not synced'}. No attendance device is contacted.`}
                     className='mt-3'
                 />
-                <button type='button' onClick={sync} className='mt-3 bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md cursor-pointer'>Sync Biometric Data</button>
+                <button type='button' onClick={sync} className='mt-3 bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl cursor-pointer'>Sync Biometric Data</button>
                 {canOverride && (
                     <label className='block mt-3 text-sm'>Override reason
                         <input value={reason} onChange={(event) => setReason(event.target.value)} className={`${inputClass} mt-1 max-w-md`} />
                     </label>
                 )}
             </div>
-            <div className='bg-white rounded-2xl shadow-md p-4 overflow-x-auto'>
-                <table className='w-full text-sm'>
-                    <thead className='text-xs bg-[#EDEEF5]'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 overflow-x-auto'>
+                <table className='w-full text-sm tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)]'>
                         <tr>{['Person', 'Punch', 'Biometric status', 'Final status', 'Changed by', 'Reason', canOverride ? 'Override' : ''].filter(Boolean).map((label) => <th key={label} className='px-2 py-3 text-left'>{label}</th>)}</tr>
                     </thead>
                     <tbody>
                         {rows.map((row) => (
-                            <tr key={row.id} className='border-b border-[#f2f4f7]'>
+                            <tr key={row.id} className='border-b border-[var(--erp-line)]'>
                                 <td className='px-2 py-3'>{row.person}</td>
                                 <td className='px-2 py-3'>{row.punchTime || '—'}</td>
                                 <td className='px-2 py-3'><StatusBadge status={row.biometricStatus} /></td>
@@ -114,7 +114,7 @@ export function BiometricAttendancePage({ canOverride = false }) {
                                     <td className='px-2 py-3'>
                                         <div className='flex gap-1 flex-wrap'>
                                             {['Present', 'Absent', 'Half Day', 'OD'].map((status) => (
-                                                <button key={status} type='button' onClick={() => override(row.id, status)} className='text-xs border border-[#515DEF] text-[#515DEF] rounded px-2 py-1 cursor-pointer'>{status}</button>
+                                                <button key={status} type='button' onClick={() => override(row.id, status)} className='text-xs border border-[var(--erp-indigo)] text-[var(--erp-indigo)] rounded px-2 py-1 cursor-pointer'>{status}</button>
                                             ))}
                                         </div>
                                     </td>
@@ -158,14 +158,14 @@ export function BookFeePage() {
     const rows = bookFeeRows()
     const total = rows.reduce((sum, row) => sum + row.total, 0)
     return (
-        <div className='bg-white rounded-2xl shadow-md p-4 overflow-x-auto'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 overflow-x-auto'>
             <h2 className='text-xl font-semibold mb-1'>Book fee breakup</h2>
-            <p className='text-sm text-[#667085] mb-4'>Multiple vendor rows contribute to one assigned book fee. Line total ₹{total}. Assigned fee on the student record is ₹{rows[0]?.assignedFee}.</p>
-            <table className='w-full text-sm'>
-                <thead className='text-xs bg-[#EDEEF5]'><tr>{['Student', 'Year', 'Vendor', 'Book', 'Qty', 'Unit', 'Line total'].map((label) => <th key={label} className='px-2 py-3 text-left'>{label}</th>)}</tr></thead>
+            <p className='text-sm text-[var(--erp-slate)] mb-4'>Multiple vendor rows contribute to one assigned book fee. Line total ₹{total}. Assigned fee on the student record is ₹{rows[0]?.assignedFee}.</p>
+            <table className='w-full text-sm tabular-nums'>
+                <thead className='text-xs bg-[var(--erp-canvas)]'><tr>{['Student', 'Year', 'Vendor', 'Book', 'Qty', 'Unit', 'Line total'].map((label) => <th key={label} className='px-2 py-3 text-left'>{label}</th>)}</tr></thead>
                 <tbody>
                     {rows.map((row) => (
-                        <tr key={row.id} className='border-b border-[#f2f4f7]'>
+                        <tr key={row.id} className='border-b border-[var(--erp-line)]'>
                             <td className='px-2 py-3'>{row.student}</td>
                             <td className='px-2 py-3'>{row.academicYear}</td>
                             <td className='px-2 py-3'>{row.vendor}</td>
@@ -201,23 +201,23 @@ export function BudgetPage() {
     }
     return (
         <section className='space-y-4'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <h2 className='text-xl font-semibold'>Annual budget vs actual</h2>
                 <ReactECharts option={option} style={{ height: 280 }} />
             </div>
-            <div className='bg-white rounded-2xl shadow-md p-4 overflow-x-auto'>
-                <table className='w-full text-sm'>
-                    <thead className='text-xs bg-[#EDEEF5]'><tr>{['Department', 'Budget', 'Actual', 'Balance', 'Utilization %', 'Variance', 'Flag'].map((label) => <th key={label} className='px-2 py-3 text-left'>{label}</th>)}</tr></thead>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 overflow-x-auto'>
+                <table className='w-full text-sm tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)]'><tr>{['Department', 'Budget', 'Actual', 'Balance', 'Utilization %', 'Variance', 'Flag'].map((label) => <th key={label} className='px-2 py-3 text-left'>{label}</th>)}</tr></thead>
                     <tbody>
                         {rows.map((row) => (
-                            <tr key={row.id} className='border-b border-[#f2f4f7]'>
+                            <tr key={row.id} className='border-b border-[var(--erp-line)]'>
                                 <td className='px-2 py-3'>{row.department}{row.category ? ` · ${row.category}` : ''}</td>
-                                <td className='px-2 py-3'><input type='number' value={row.budget} onChange={(event) => updateAnnualBudget(row.id, 'budget', event.target.value)} className='w-28 border border-[#D9D9D9] rounded-md px-2 py-1' /></td>
-                                <td className='px-2 py-3'><input type='number' value={row.actual} onChange={(event) => updateAnnualBudget(row.id, 'actual', event.target.value)} className='w-28 border border-[#D9D9D9] rounded-md px-2 py-1' /></td>
+                                <td className='px-2 py-3'><input type='number' value={row.budget} onChange={(event) => updateAnnualBudget(row.id, 'budget', event.target.value)} className='w-28 border border-[var(--erp-line-strong)] rounded-md px-2 py-1' /></td>
+                                <td className='px-2 py-3'><input type='number' value={row.actual} onChange={(event) => updateAnnualBudget(row.id, 'actual', event.target.value)} className='w-28 border border-[var(--erp-line-strong)] rounded-md px-2 py-1' /></td>
                                 <td className='px-2 py-3'>{row.balance}</td>
                                 <td className='px-2 py-3'>{row.utilization.toFixed(1)}</td>
                                 <td className='px-2 py-3'>{row.variance}</td>
-                                <td className={`px-2 py-3 font-medium ${row.variance < 0 ? 'text-[#FF5722]' : 'text-[#4CAF50]'}`}>{row.variance < 0 ? 'Increase' : 'Decrease'}</td>
+                                <td className={`px-2 py-3 font-medium ${row.variance < 0 ? 'text-[#DC2626]' : 'text-[#047857]'}`}>{row.variance < 0 ? 'Increase' : 'Decrease'}</td>
                             </tr>
                         ))}
                     </tbody>
@@ -233,17 +233,17 @@ export function FeeProjectionPanel() {
     const [applied, setApplied] = useState(stored.applied)
     const projected = projectFee(stored.currentFee, increase)
     return (
-        <div className='bg-white rounded-2xl shadow-md p-4 mt-4'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-4'>
             <h3 className='text-lg font-semibold'>Next-year fee projection</h3>
-            <p className='text-sm text-[#667085] mt-1'>Current fee ₹{stored.currentFee}. Projected = current + current × increase %.</p>
+            <p className='text-sm text-[var(--erp-slate)] mt-1'>Current fee ₹{stored.currentFee}. Projected = current + current × increase %.</p>
             <div className='flex flex-wrap gap-3 items-end mt-3'>
                 <label className='text-sm'>Increase %
                     <input type='number' value={increase} onChange={(event) => setIncrease(event.target.value)} className={`${inputClass} mt-1 w-28`} />
                 </label>
                 <p className='text-sm'>Preview: <strong>₹{projected.toFixed(0)}</strong></p>
-                <button type='button' className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md cursor-pointer' onClick={() => { saveFeeProjection({ ...stored, increasePct: Number(increase), projected, applied: true, academicYear: '2027-28' }); setApplied(true); toast.success('2027-28 fee structure preview stored locally.') }}>Apply to 2027-28</button>
+                <button type='button' className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl cursor-pointer' onClick={() => { saveFeeProjection({ ...stored, increasePct: Number(increase), projected, applied: true, academicYear: '2027-28' }); setApplied(true); toast.success('2027-28 fee structure preview stored locally.') }}>Apply to 2027-28</button>
             </div>
-            {applied && <p className='text-sm text-[#4CAF50] mt-2'>A local 2027-28 projection is stored. It does not delete the current year fee.</p>}
+            {applied && <p className='text-sm text-[#047857] mt-2'>A local 2027-28 projection is stored. It does not delete the current year fee.</p>}
         </div>
     )
 }
@@ -295,7 +295,7 @@ export function IssueStockPage() {
     return (
         <section className='space-y-4'>
             <EntryClosureGate moduleName='Inventory' actor='Stores Manager' />
-            <form onSubmit={submit} className='bg-white rounded-2xl shadow-md p-4 grid grid-cols-1 md:grid-cols-4 gap-3'>
+            <form onSubmit={submit} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 grid grid-cols-1 md:grid-cols-4 gap-3'>
                 <label className='grid gap-1 text-sm font-medium text-[var(--erp-ink)]'>Inventory item
                     <select value={form.itemName} onChange={(event) => setForm({ ...form, itemName: event.target.value })} className={inputClass}>{items.map((item) => <option key={item.id}>{item.name}</option>)}</select>
                 </label>
@@ -328,7 +328,7 @@ export function MovementTable({ rows, department }) {
         { key: 'status', label: 'Status', render: (row) => <StatusBadge status={row.status} /> },
     ]
     return (
-        <div className='bg-white rounded-2xl shadow-md overflow-hidden'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs overflow-hidden'>
             <h2 className='px-4 py-4 text-lg font-semibold'>Inventory movement {department ? `· ${department}` : ''}</h2>
             <DataTable caption='Inventory movement register' rows={visible} columns={columns} rowKey='id' emptyTitle='No stock movements found' emptyDescription='Issued and received stock movements appear here in chronological order.' />
         </div>
@@ -357,7 +357,7 @@ export function RequirementsPage({ department, requestedBy, lockDepartment = fal
     }
     return (
         <section className='space-y-4'>
-            <form onSubmit={submit} className='bg-white rounded-2xl shadow-md p-4 grid grid-cols-1 md:grid-cols-4 gap-3'>
+            <form onSubmit={submit} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 grid grid-cols-1 md:grid-cols-4 gap-3'>
                 <label className='grid gap-1 text-sm font-medium text-[var(--erp-ink)]'>Academic year
                     <select value={form.year} onChange={(event) => setForm({ ...form, year: event.target.value })} className={inputClass}><option>2026-27</option><option>2025-26</option></select>
                 </label>
@@ -372,7 +372,7 @@ export function RequirementsPage({ department, requestedBy, lockDepartment = fal
                 </label>
                 <button className='min-h-10 rounded-lg bg-[var(--erp-indigo)] px-4 text-sm font-semibold text-white md:col-start-4'>Submit requirement</button>
             </form>
-            <div className='bg-white rounded-2xl shadow-md overflow-hidden'><DataTable caption='Inventory requirement register' rows={visible} columns={columns} rowKey='id' emptyTitle='No inventory requirements found' emptyDescription='Submitted requirements appear here for Stores planning.' /></div>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs overflow-hidden'><DataTable caption='Inventory requirement register' rows={visible} columns={columns} rowKey='id' emptyTitle='No inventory requirements found' emptyDescription='Submitted requirements appear here for Stores planning.' /></div>
         </section>
     )
 }
@@ -391,18 +391,18 @@ export function ReentryPage() {
     }
     return (
         <section className='space-y-4'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <h2 className='text-xl font-semibold'>Entry closure and re-entry</h2>
-                <p className='text-sm text-[#667085] mt-1'>Mark Entry for September is {closed ? 'closed' : 'open'} in this demo. Server enforcement is not used.</p>
-                <button type='button' onClick={ask} className='mt-3 bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md cursor-pointer'>Request re-entry</button>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>Mark Entry for September is {closed ? 'closed' : 'open'} in this demo. Server enforcement is not used.</p>
+                <button type='button' onClick={ask} className='mt-3 bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl cursor-pointer'>Request re-entry</button>
             </div>
-            <div className='bg-white rounded-2xl shadow-md p-4 overflow-x-auto'>
-                <table className='w-full text-sm'>
-                    <thead className='text-xs bg-[#EDEEF5]'><tr>{['ID', 'Module', 'Requested by', 'Reason', 'Status', 'Action'].map((label) => <th key={label} className='px-2 py-3 text-left'>{label}</th>)}</tr></thead>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 overflow-x-auto'>
+                <table className='w-full text-sm tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)]'><tr>{['ID', 'Module', 'Requested by', 'Reason', 'Status', 'Action'].map((label) => <th key={label} className='px-2 py-3 text-left'>{label}</th>)}</tr></thead>
                     <tbody>
-                        {rows.length === 0 && <tr><td colSpan={6} className='px-2 py-6 text-[#667085]'>No re-entry requests yet.</td></tr>}
+                        {rows.length === 0 && <tr><td colSpan={6} className='px-2 py-6 text-[var(--erp-slate)]'>No re-entry requests yet.</td></tr>}
                         {rows.map((row) => (
-                            <tr key={row.id} className='border-b border-[#f2f4f7]'>
+                            <tr key={row.id} className='border-b border-[var(--erp-line)]'>
                                 <td className='px-2 py-3'>{row.id}</td>
                                 <td className='px-2 py-3'>{row.module}</td>
                                 <td className='px-2 py-3'>{row.requestedBy}</td>
@@ -472,18 +472,18 @@ export function AssetImportPage() {
         toast.success(`${imported.length} demo asset records imported locally.`)
     }
     return (
-        <section className='bg-white rounded-2xl shadow-md p-4 space-y-3'>
+        <section className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 space-y-3'>
             <h2 className='text-xl font-semibold'>Initial data import</h2>
-            <p className='text-sm text-[#667085]'>Browser-side CSV preview. No server upload.</p>
+            <p className='text-sm text-[var(--erp-slate)]'>Browser-side CSV preview. No server upload.</p>
             <div className='flex flex-wrap gap-2'>
-                <button type='button' onClick={download} className='border border-[#515DEF] text-[#515DEF] text-sm px-3 py-2 rounded-md cursor-pointer'>Download Import Template</button>
-                <label className='bg-[#515DEF] text-white text-sm px-3 py-2 rounded-md cursor-pointer'>Upload File<input type='file' accept='.csv,text/csv' className='hidden' onChange={onFile} /></label>
-                <button type='button' onClick={importRows} disabled={!preview.length} className='bg-[#515DEF] text-white text-sm px-3 py-2 rounded-md cursor-pointer disabled:opacity-50'>Import Demo Records</button>
+                <button type='button' onClick={download} className='border border-[var(--erp-indigo)] text-[var(--erp-indigo)] text-sm px-3 py-2 rounded-xl cursor-pointer'>Download Import Template</button>
+                <label className='bg-[var(--erp-indigo)] text-white text-sm px-3 py-2 rounded-xl cursor-pointer'>Upload File<input type='file' accept='.csv,text/csv' className='hidden' onChange={onFile} /></label>
+                <button type='button' onClick={importRows} disabled={!preview.length} className='bg-[var(--erp-indigo)] text-white text-sm px-3 py-2 rounded-xl cursor-pointer disabled:opacity-50'>Import Demo Records</button>
             </div>
             {message && <p className='text-sm'>{message}</p>}
             {preview.length > 0 && (
                 <div className="overflow-x-auto">
-                    <table className='w-full text-sm'>
+                    <table className='w-full text-sm tabular-nums'>
                         <thead><tr>{['Name', 'Category', 'Qty', 'Serial', 'Validate'].map((label) => <th key={label} className='text-left px-2 py-2'>{label}</th>)}</tr></thead>
                         <tbody>{preview.map((row) => <tr key={row.serialNumber}><td className='px-2 py-2'>{row.assetName}</td><td>{row.category}</td><td>{row.quantity}</td><td>{row.serialNumber}</td><td>{row.valid ? 'Valid' : 'Invalid'}</td></tr>)}</tbody>
                     </table>
@@ -497,9 +497,9 @@ export function MyProfilePage({ roleLabel }) {
     return (
         <section className='grid grid-cols-1 lg:grid-cols-2 gap-4'>
             {['Personal Details', 'Employment Details', 'Attendance', 'Leave Requests'].map((title) => (
-                <div key={title} className='bg-white rounded-2xl shadow-md p-4'>
+                <div key={title} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                     <h2 className='text-lg font-semibold'>{title}</h2>
-                    <p className='text-sm text-[#667085] mt-2'>
+                    <p className='text-sm text-[var(--erp-slate)] mt-2'>
                         {title === 'Personal Details' && `${roleLabel} demo profile. Name is taken from the signed-in session when available.`}
                         {title === 'Employment Details' && 'Department and designation stay on the existing employee record. This page does not copy a second employee master.'}
                         {title === 'Attendance' && 'Attendance continues to come from the existing My Attendance module, including the ESSL demo sync.'}

@@ -14,10 +14,10 @@ import {
 } from 'lucide-react'
 
 export const ICON_TONES = {
-    info: 'bg-[#515DEF1A] text-[#515DEF]',
-    success: 'bg-[#4CAF501A] text-[#4CAF50]',
+    info: 'bg-[#EEF2FF] text-[var(--erp-indigo)]',
+    success: 'bg-[#EAF7EF] text-[#047857]',
     warning: 'bg-[#FF98001A] text-[#FF9800]',
-    danger: 'bg-[#FF57221A] text-[#FF5722]',
+    danger: 'bg-[#FDECEF] text-[#DC2626]',
 }
 
 const TILE_ICON_MAP = {
@@ -45,18 +45,18 @@ export const InfoTile = ({ icon, label, value, iconTone = 'info', isStatus, stat
     const Icon = TILE_ICON_MAP[icon] ?? Bus
 
     return (
-        <div className='flex items-center gap-4 p-4 rounded-xl border border-[#F2F4F7] bg-white hover:border-[#515DEF33] hover:shadow-sm transition-all duration-200'>
+        <div className='flex items-center gap-4 p-4 rounded-xl border border-[var(--erp-line)] bg-white hover:border-[#515DEF33] hover:shadow-sm transition-colors duration-200'>
             <div className={`p-3 rounded-xl shrink-0 ${ICON_TONES[iconTone]}`}>
                 <Icon size={22} />
             </div>
             <div className='min-w-0 flex-1'>
-                <p className='text-sm text-[#667085]'>{label}</p>
+                <p className='text-sm text-[var(--erp-slate)]'>{label}</p>
                 {isStatus ? (
                     <span className={`inline-flex mt-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${statusClassName}`}>
                         {value}
                     </span>
                 ) : (
-                    <p className='text-base font-semibold text-[#1E1E1E] mt-0.5 wrap-break-word'>
+                    <p className='text-base font-semibold text-[var(--erp-ink)] mt-0.5 wrap-break-word'>
                         {value}
                     </p>
                 )}

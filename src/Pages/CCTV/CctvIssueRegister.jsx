@@ -191,7 +191,7 @@ const CctvIssueRegister = () => {
             render: (row) => (
                 <div>
                     <span className='font-mono font-bold text-xs text-slate-900'>{row.id}</span>
-                    <div className='text-[10px] text-slate-400 font-mono mt-0.5'>{row.date}</div>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>{row.date}</div>
                 </div>
             ),
         },
@@ -202,7 +202,7 @@ const CctvIssueRegister = () => {
             render: (row) => (
                 <div className='max-w-xs'>
                     <div className='font-bold text-slate-900 text-xs'>{row.assetName}</div>
-                    <div className='text-[10px] text-teal-700 font-mono mt-0.5'>ID: {row.assetId} · {row.zone}</div>
+                    <div className='text-xs text-[var(--erp-indigo)] font-mono mt-0.5'>ID: {row.assetId} · {row.zone}</div>
                 </div>
             ),
         },
@@ -215,13 +215,13 @@ const CctvIssueRegister = () => {
                     <div className='text-xs font-semibold text-slate-800'>{row.defectCategory}</div>
                     <div className='mt-1'>
                         <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            className={`px-2 py-0.5 rounded text-xs font-bold ${
                                 row.severity === 'Critical'
                                     ? 'bg-rose-100 text-rose-800 border border-rose-200'
                                     : row.severity === 'High'
                                     ? 'bg-amber-100 text-amber-800 border border-amber-200'
                                     : row.severity === 'Medium'
-                                    ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                     : 'bg-slate-100 text-slate-700'
                             }`}
                         >
@@ -238,7 +238,7 @@ const CctvIssueRegister = () => {
             render: (row) => (
                 <div className='text-xs'>
                     <div className='font-medium text-slate-900'>{row.assignedTechnician}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Reported: {row.reportedBy}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Reported: {row.reportedBy}</div>
                 </div>
             ),
         },
@@ -250,7 +250,7 @@ const CctvIssueRegister = () => {
                 <div>
                     <StatusBadge status={row.status} />
                     {row.rectifiedDate && (
-                        <div className='text-[10px] text-emerald-700 font-mono mt-1'>
+                        <div className='text-xs text-emerald-700 font-mono mt-1'>
                             Rectified: {row.rectifiedDate} ({row.rectifiedTime || ''})
                         </div>
                     )}
@@ -274,7 +274,7 @@ const CctvIssueRegister = () => {
                         <button
                             type='button'
                             onClick={() => openResolveModal(row)}
-                            className='inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white font-semibold transition-colors shadow-xs'
                         >
                             <Wrench className='w-3 h-3' />
                             {row.status === 'Open' ? 'Take Up' : 'Rectify'}
@@ -291,7 +291,7 @@ const CctvIssueRegister = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Wrench className='w-4 h-4' />
                             Equipment &amp; Hardware Maintenance
                         </div>
@@ -314,7 +314,7 @@ const CctvIssueRegister = () => {
                         <button
                             type='button'
                             onClick={() => setShowCreateModal(true)}
-                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Report Defect / Issue
@@ -323,8 +323,8 @@ const CctvIssueRegister = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -335,22 +335,22 @@ const CctvIssueRegister = () => {
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Total Reported Issues</div>
                     <div className='text-2xl font-bold text-slate-900 mt-1 font-mono'>{kpiMetrics.total}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Hardware &amp; Network faults</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Hardware &amp; Network faults</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Critical / High Open</div>
                     <div className='text-2xl font-bold text-rose-600 mt-1 font-mono'>{kpiMetrics.criticalOpen}</div>
-                    <div className='text-[10px] text-rose-500 mt-0.5 font-semibold'>Immediate action needed</div>
+                    <div className='text-xs text-rose-500 mt-0.5 font-semibold'>Immediate action needed</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>In Progress</div>
                     <div className='text-2xl font-bold text-amber-600 mt-1 font-mono'>{kpiMetrics.inProgress}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>With assigned technicians</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>With assigned technicians</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Rectified / Resolved</div>
                     <div className='text-2xl font-bold text-emerald-600 mt-1 font-mono'>{kpiMetrics.rectified}</div>
-                    <div className='text-[10px] text-emerald-600 mt-0.5 font-medium'>Restored to operational health</div>
+                    <div className='text-xs text-emerald-600 mt-0.5 font-medium'>Restored to operational health</div>
                 </div>
             </div>
 
@@ -358,20 +358,20 @@ const CctvIssueRegister = () => {
             <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3'>
                 <div className='flex items-center gap-2 w-full md:w-auto flex-wrap'>
                     <div className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search defect, asset ID...'
-                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
 
                     <select
                         value={selectedZone}
                         onChange={(e) => setSelectedZone(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         {ZONES.map((z) => (
                             <option key={z} value={z}>{z}</option>
@@ -381,7 +381,7 @@ const CctvIssueRegister = () => {
                     <select
                         value={selectedSeverity}
                         onChange={(e) => setSelectedSeverity(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         <option value='ALL'>All Severities</option>
                         {SEVERITIES.map((s) => (
@@ -392,7 +392,7 @@ const CctvIssueRegister = () => {
                     <select
                         value={selectedStatus}
                         onChange={(e) => setSelectedStatus(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         <option value='ALL'>All Statuses</option>
                         <option value='Open'>Open</option>
@@ -424,7 +424,7 @@ const CctvIssueRegister = () => {
 
             {/* Create Defect Modal */}
             {showCreateModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div className='flex items-center gap-2'>
@@ -434,7 +434,7 @@ const CctvIssueRegister = () => {
                             <button
                                 type='button'
                                 onClick={() => setShowCreateModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -449,7 +449,7 @@ const CctvIssueRegister = () => {
                                         required
                                         value={form.date}
                                         onChange={(e) => setForm({ ...form, date: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -457,7 +457,7 @@ const CctvIssueRegister = () => {
                                     <select
                                         value={form.severity}
                                         onChange={(e) => setForm({ ...form, severity: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {SEVERITIES.map((s) => (
                                             <option key={s} value={s}>{s}</option>
@@ -472,7 +472,7 @@ const CctvIssueRegister = () => {
                                     <select
                                         value={form.zone}
                                         onChange={(e) => setForm({ ...form, zone: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {ZONES.filter((z) => z !== 'All Zones').map((z) => (
                                             <option key={z} value={z}>{z}</option>
@@ -486,7 +486,7 @@ const CctvIssueRegister = () => {
                                         value={form.assetId}
                                         onChange={(e) => setForm({ ...form, assetId: e.target.value })}
                                         placeholder='e.g. CAM-04 or NVR-1'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -498,7 +498,7 @@ const CctvIssueRegister = () => {
                                     required
                                     value={form.assetName}
                                     onChange={(e) => setForm({ ...form, assetName: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -507,7 +507,7 @@ const CctvIssueRegister = () => {
                                 <select
                                     value={form.defectCategory}
                                     onChange={(e) => setForm({ ...form, defectCategory: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 >
                                     {DEFECT_CATEGORIES.map((c) => (
                                         <option key={c} value={c}>{c}</option>
@@ -522,7 +522,7 @@ const CctvIssueRegister = () => {
                                         type='text'
                                         value={form.assignedTechnician}
                                         onChange={(e) => setForm({ ...form, assignedTechnician: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -531,7 +531,7 @@ const CctvIssueRegister = () => {
                                         type='text'
                                         value={form.reportedBy}
                                         onChange={(e) => setForm({ ...form, reportedBy: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -543,7 +543,7 @@ const CctvIssueRegister = () => {
                                     value={form.notes}
                                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
                                     placeholder='Specify symptoms, error logs, or observed signal distortion...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -557,7 +557,7 @@ const CctvIssueRegister = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Log Issue Ticket
                                 </button>
@@ -569,17 +569,17 @@ const CctvIssueRegister = () => {
 
             {/* Resolve / Status Progression Modal */}
             {resolvingIssue && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div className='flex items-center gap-2'>
-                                <Wrench className='w-4 h-4 text-teal-600' />
+                                <Wrench className='w-4 h-4 text-[var(--erp-indigo)]' />
                                 <h3 className='text-sm font-bold text-slate-900'>Update Issue Lifecycle &amp; Rectification</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setResolvingIssue(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -596,7 +596,7 @@ const CctvIssueRegister = () => {
                                 <select
                                     value={resolveForm.status}
                                     onChange={(e) => setResolveForm({ ...resolveForm, status: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 >
                                     <option value='In Progress'>In Progress (Work Assigned)</option>
                                     <option value='Rectified'>Rectified (Hardware Restored)</option>
@@ -612,7 +612,7 @@ const CctvIssueRegister = () => {
                                             required
                                             value={resolveForm.rectifiedDate}
                                             onChange={(e) => setResolveForm({ ...resolveForm, rectifiedDate: e.target.value })}
-                                            className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                            className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                         />
                                     </div>
                                     <div>
@@ -622,7 +622,7 @@ const CctvIssueRegister = () => {
                                             required
                                             value={resolveForm.rectifiedTime}
                                             onChange={(e) => setResolveForm({ ...resolveForm, rectifiedTime: e.target.value })}
-                                            className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                            className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                         />
                                     </div>
                                 </div>
@@ -635,7 +635,7 @@ const CctvIssueRegister = () => {
                                     required
                                     value={resolveForm.assignedTechnician}
                                     onChange={(e) => setResolveForm({ ...resolveForm, assignedTechnician: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -646,7 +646,7 @@ const CctvIssueRegister = () => {
                                     value={resolveForm.notes}
                                     onChange={(e) => setResolveForm({ ...resolveForm, notes: e.target.value })}
                                     placeholder='Specify parts replaced, test results, or work done...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -660,7 +660,7 @@ const CctvIssueRegister = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Save Update
                                 </button>
@@ -672,11 +672,11 @@ const CctvIssueRegister = () => {
 
             {/* Details Modal */}
             {selectedIssue && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className='text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded font-mono'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded font-mono'>
                                     {selectedIssue.id}
                                 </span>
                                 <h3 className='text-sm font-bold text-slate-900 mt-1'>{selectedIssue.assetName}</h3>
@@ -684,7 +684,7 @@ const CctvIssueRegister = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedIssue(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -714,12 +714,12 @@ const CctvIssueRegister = () => {
                                 </div>
                                 <div className='flex justify-between'>
                                     <span className='text-slate-500'>Assigned Tech:</span>
-                                    <span className='font-bold text-teal-800'>{selectedIssue.assignedTechnician}</span>
+                                    <span className='font-bold text-[var(--erp-indigo)]'>{selectedIssue.assignedTechnician}</span>
                                 </div>
                             </div>
 
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1'>
-                                <span className='text-[11px] text-slate-500 block font-medium'>Notes &amp; Observations:</span>
+                                <span className='text-xs text-slate-500 block font-medium'>Notes &amp; Observations:</span>
                                 <p className='text-slate-800'>{selectedIssue.notes || 'No notes provided.'}</p>
                             </div>
 
@@ -729,7 +729,7 @@ const CctvIssueRegister = () => {
                                         <CheckCircle2 className='w-4 h-4 text-emerald-600' />
                                         Rectified on {selectedIssue.rectifiedDate} at {selectedIssue.rectifiedTime || 'N/A'}
                                     </div>
-                                    <div className='text-[11px] text-emerald-700'>Hardware and network stream restored and validated.</div>
+                                    <div className='text-xs text-emerald-700'>Hardware and network stream restored and validated.</div>
                                 </div>
                             )}
                         </div>

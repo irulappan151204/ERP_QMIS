@@ -302,11 +302,16 @@ export const adminSidebarLinks = [
     },
     {
         id: 6,
-        title: "Activities & Monitoring",
+        title: "Activity Monitoring",
+        to: "/admin/activity-monitoring",
+        icon: BarChart3,
+    },
+    {
+        id: 601,
+        title: "Student Activities",
         to: "#0",
         icon: Trophy,
         subLinks: [
-            { icon: BarChart3, title: "Activity Monitoring", to: "/admin/activity-monitoring" },
             { icon: Palette, title: "Cultural", to: "/admin/activities/cultural-list" },
             { icon: Dumbbell, title: "Sports", to: "/admin/activities/sports-list" },
             { icon: Trophy, title: "Chess Result", to: "/admin/activities/chess-result" },
@@ -2922,11 +2927,16 @@ export const directorSidebarLinks = [
     },
     {
         id: 6,
-        title: "Activities & Monitoring",
+        title: "Activity Monitoring",
+        to: "/director/activity-monitoring",
+        icon: BarChart3,
+    },
+    {
+        id: 601,
+        title: "Student Activities",
         to: "#0",
         icon: Trophy,
         subLinks: [
-            { icon: BarChart3, title: "Activity Monitoring", to: "/director/activity-monitoring" },
             { icon: Palette, title: "Cultural", to: "/director/activities/cultural-list" },
             { icon: Dumbbell, title: "Sports", to: "/director/activities/sports-list" },
             { icon: Trophy, title: "Chess Result", to: "/director/activities/chess-result" },

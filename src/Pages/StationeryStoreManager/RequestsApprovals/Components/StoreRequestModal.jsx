@@ -151,19 +151,19 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
     }
 
     return (
-        <div className='fixed inset-0 z-400 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+        <div role='dialog' aria-modal='true' className='fixed inset-0 z-400 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
             <div className='relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[1.25rem] border border-slate-200 bg-white p-6 shadow-2xl font-inter'>
                 {/* Header */}
                 <div className='flex items-center justify-between border-b border-slate-100 pb-4'>
                     <div className='flex items-center gap-2.5'>
-                        <div className='flex size-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600'>
+                        <div className='flex size-9 items-center justify-center rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)]'>
                             <Package size={18} />
                         </div>
                         <div>
                             <h2 className='text-base font-bold text-slate-900'>
                                 New Department Store Requisition
                             </h2>
-                            <p className='text-xs text-slate-400'>
+                            <p className='text-xs text-slate-500'>
                                 Multi-item stock request with instant inventory availability check
                             </p>
                         </div>
@@ -171,7 +171,7 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                     <button
                         type='button'
                         onClick={onClose}
-                        className='rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700'
+                        className='rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700'
                     >
                         <X size={18} />
                     </button>
@@ -205,7 +205,7 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                                 required
                                 value={requiredDate}
                                 onChange={(e) => setRequiredDate(e.target.value)}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                             />
                         </div>
                     </div>
@@ -216,7 +216,7 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                             <select
                                 value={department}
                                 onChange={(e) => setDepartment(e.target.value)}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                             >
                                 {DEPARTMENTS.map((dept) => (
                                     <option key={dept} value={dept}>{dept}</option>
@@ -230,7 +230,7 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                                 required
                                 value={requestedBy}
                                 onChange={(e) => setRequestedBy(e.target.value)}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                             />
                         </div>
                         <div>
@@ -238,7 +238,7 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                             <select
                                 value={priority}
                                 onChange={(e) => setPriority(e.target.value)}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                             >
                                 <option value='Urgent'>Urgent (Within 24 Hours)</option>
                                 <option value='High'>High Priority</option>
@@ -257,7 +257,7 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                             placeholder='State why these items are required and specify target curriculum/exam/department context...'
                             value={purpose}
                             onChange={(e) => setPurpose(e.target.value)}
-                            className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                            className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                         />
                     </div>
 
@@ -265,13 +265,13 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                     <div className='rounded-xl border border-slate-200 p-4 bg-slate-50/50 space-y-3'>
                         <div className='flex items-center justify-between border-b border-slate-200/80 pb-2'>
                             <h3 className='font-bold text-slate-900 text-xs flex items-center gap-1.5'>
-                                <Package size={14} className='text-blue-600' />
+                                <Package size={14} className='text-[var(--erp-indigo)]' />
                                 Requested Item Line-Items ({lineItems.length})
                             </h3>
                             <button
                                 type='button'
                                 onClick={addLineItem}
-                                className='inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors cursor-pointer'
+                                className='inline-flex items-center gap-1 text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] transition-colors cursor-pointer'
                             >
                                 <Plus size={14} /> Add Line Item
                             </button>
@@ -286,11 +286,11 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                                         className='flex flex-col sm:flex-row sm:items-center gap-3 bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs'
                                     >
                                         <div className='flex-1 min-w-0'>
-                                            <label className='block text-[10px] font-semibold text-slate-400 uppercase mb-1'>Select Catalog Item</label>
+                                            <label className='block text-xs font-semibold text-slate-500 uppercase mb-1'>Select Catalog Item</label>
                                             <select
                                                 value={line.itemId}
                                                 onChange={(e) => handleItemChange(idx, e.target.value)}
-                                                className='w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                                className='w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                             >
                                                 {INVENTORY_ITEMS.map((item) => (
                                                     <option key={item.itemId} value={item.itemId}>
@@ -301,24 +301,24 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                                         </div>
 
                                         <div className='w-24 shrink-0'>
-                                            <label className='block text-[10px] font-semibold text-slate-400 uppercase mb-1'>Requested Qty</label>
+                                            <label className='block text-xs font-semibold text-slate-500 uppercase mb-1'>Requested Qty</label>
                                             <input
                                                 type='number'
                                                 min='1'
                                                 value={line.quantity}
                                                 onChange={(e) => handleQuantityChange(idx, e.target.value)}
-                                                className='w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-blue-500 focus:outline-none'
+                                                className='w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-[var(--erp-indigo)] focus:outline-none'
                                             />
                                         </div>
 
                                         <div className='w-40 shrink-0 text-center sm:text-left'>
-                                            <label className='block text-[10px] font-semibold text-slate-400 uppercase mb-1'>Stock Status</label>
+                                            <label className='block text-xs font-semibold text-slate-500 uppercase mb-1'>Stock Status</label>
                                             {isInsufficient ? (
-                                                <span className='inline-flex items-center gap-1 rounded bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-700 border border-amber-200'>
+                                                <span className='inline-flex items-center gap-1 rounded bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-700 border border-amber-200'>
                                                     <AlertCircle size={12} /> Stockout ({line.availableQuantity} left)
                                                 </span>
                                             ) : (
-                                                <span className='inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700 border border-emerald-200'>
+                                                <span className='inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200'>
                                                     <CheckCircle2 size={12} /> In Stock ({line.availableQuantity} {line.unit})
                                                 </span>
                                             )}
@@ -328,7 +328,7 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                                             <button
                                                 type='button'
                                                 onClick={() => removeLineItem(idx)}
-                                                className='p-1.5 text-slate-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors self-end sm:self-center cursor-pointer'
+                                                className='p-1.5 text-slate-500 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors self-end sm:self-center cursor-pointer'
                                                 title='Remove line'
                                             >
                                                 <Trash2 size={15} />
@@ -340,11 +340,11 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                         </div>
 
                         {hasPurchaseTrigger && (
-                            <div className='rounded-xl border border-blue-200 bg-blue-50/70 p-3 flex items-start gap-2.5 text-xs text-blue-800'>
-                                <AlertCircle size={16} className='text-blue-600 shrink-0 mt-0.5' />
+                            <div className='rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]/70 p-3 flex items-start gap-2.5 text-xs text-[var(--erp-indigo)]'>
+                                <AlertCircle size={16} className='text-[var(--erp-indigo)] shrink-0 mt-0.5' />
                                 <div>
                                     <p className='font-bold'>Automatic Purchase Request Trigger Activated</p>
-                                    <p className='mt-0.5 text-[11px] text-blue-700'>
+                                    <p className='mt-0.5 text-xs text-[var(--erp-indigo)]'>
                                         One or more requested quantities exceed available central store stock. Submitting this request will automatically spawn linked Purchase Request (<strong className='font-mono'>PR-2026-AUTO</strong>) and forward it to Finance & Procurement for PO generation.
                                     </p>
                                 </div>
@@ -355,13 +355,13 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                     {/* Workflow Chain Preview */}
                     <div className='rounded-xl border border-slate-200 bg-slate-50/50 p-3.5'>
                         <p className='font-bold text-slate-800 mb-2'>Configured Approval Chain</p>
-                        <div className='flex items-center gap-2 flex-wrap text-[11px] font-medium text-slate-500'>
-                            <span className='rounded bg-blue-100 text-blue-800 px-2 py-0.5 font-bold'>1. Requester Submit</span>
-                            <ArrowRight size={13} className='text-slate-400' />
+                        <div className='flex items-center gap-2 flex-wrap text-xs font-medium text-slate-500'>
+                            <span className='rounded bg-[#EEF2FF] text-[var(--erp-indigo)] px-2 py-0.5 font-bold'>1. Requester Submit</span>
+                            <ArrowRight size={13} className='text-slate-500' />
                             <span className='rounded bg-slate-200 text-slate-700 px-2 py-0.5'>2. Team Leader Endorsement</span>
-                            <ArrowRight size={13} className='text-slate-400' />
+                            <ArrowRight size={13} className='text-slate-500' />
                             <span className='rounded bg-slate-200 text-slate-700 px-2 py-0.5'>3. HOD Authorization</span>
-                            <ArrowRight size={13} className='text-slate-400' />
+                            <ArrowRight size={13} className='text-slate-500' />
                             <span className='rounded bg-slate-200 text-slate-700 px-2 py-0.5'>4. Stores Stock Issue</span>
                         </div>
                     </div>
@@ -377,7 +377,7 @@ const StoreRequestModal = ({ open, onClose, onSubmitSuccess }) => {
                         </button>
                         <button
                             type='submit'
-                            className='rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition-colors cursor-pointer'
+                            className='rounded-xl bg-[var(--erp-indigo)] px-5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer'
                         >
                             Submit Store Request
                         </button>

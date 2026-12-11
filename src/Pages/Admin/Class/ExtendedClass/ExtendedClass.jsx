@@ -241,39 +241,39 @@ const ExtendedClass = () => {
     return (
         <section>
             {/* Filters Box */}
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
                     <button
                         type='button'
                         onClick={handleClearFilters}
-                        className='bg-[#515DEF] text-white uppercase text-sm px-6 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'
                     >
                         Clear Filters
                     </button>
                     <div className='flex items-center gap-2'>
-                        <Filter size={16} className='text-slate-400' />
+                        <Filter size={16} className='text-slate-500' />
                         <span className='text-xs font-semibold text-slate-500 uppercase'>Extended Class Oversight</span>
                     </div>
                 </div>
                 <div className='grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='search' className='text-base font-medium text-[#808080]'>Search</label>
+                        <label htmlFor='search' className='text-sm font-medium text-slate-600'>Search</label>
                         <input
                             type='text'
                             id='search'
                             placeholder='ID, Topic, Subject, Teacher...'
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className='text-sm font-normal text-slate-700 border border-[#D9D9D9] rounded-md px-3 py-2 w-full focus:outline-[#515DEF]'
+                            className='text-sm font-normal text-slate-700 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 w-full focus:outline-[var(--erp-indigo)]'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='status' className='text-base font-medium text-[#808080]'>Status</label>
+                        <label htmlFor='status' className='text-sm font-medium text-slate-600'>Status</label>
                         <select
                             id='status'
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='text-sm font-normal text-slate-700 border border-[#D9D9D9] rounded-md px-3 py-2 w-full focus:outline-[#515DEF]'
+                            className='text-sm font-normal text-slate-700 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 w-full focus:outline-[var(--erp-indigo)]'
                         >
                             <option value='All'>All Statuses</option>
                             <option value='Scheduled'>Scheduled</option>
@@ -281,7 +281,7 @@ const ExtendedClass = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>From Date</label>
+                        <label className='text-sm font-medium text-slate-600'>From Date</label>
                         <div className='relative w-full'>
                             <DatePicker
                                 selected={fromDate}
@@ -290,17 +290,17 @@ const ExtendedClass = () => {
                                 placeholderText='DD/MM/YYYY'
                                 showMonthYearDropdown={true}
                                 scrollableMonthYearDropdown={true}
-                                className='w-full text-sm text-slate-700 border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-[#515DEF]'
+                                className='w-full text-sm text-slate-700 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </div>
 
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>To Date</label>
+                        <label className='text-sm font-medium text-slate-600'>To Date</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={toDate}
@@ -309,11 +309,11 @@ const ExtendedClass = () => {
                                 placeholderText='DD/MM/YYYY'
                                 showMonthYearDropdown={true}
                                 scrollableMonthYearDropdown={true}
-                                className='w-full text-sm text-slate-700 border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-[#515DEF]'
+                                className='w-full text-sm text-slate-700 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </div>
@@ -321,17 +321,17 @@ const ExtendedClass = () => {
             </div>
 
             {/* List Table */}
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
                     <div>
-                        <h2 className='text-xl font-medium text-black'>Extended Class Sessions</h2>
+                        <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Extended Class Sessions</h2>
                         <p className='text-xs text-slate-500 mt-0.5'>Create, Receive (Check-in/Complete), and View extended learning classes</p>
                     </div>
                     <div className='flex gap-x-2'>
                         <button
                             type='button'
                             onClick={() => setCreateModalOpen(true)}
-                            className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                            className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                         >
                             <Plus size={16} />
                             Create Extended Class
@@ -339,7 +339,7 @@ const ExtendedClass = () => {
                         <button
                             type='button'
                             onClick={() => setExportModal(true)}
-                            className='border border-slate-200 text-slate-700 text-sm px-4 py-2 rounded-md hover:bg-slate-50 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                            className='border border-slate-200 text-slate-700 text-sm px-4 py-2 rounded-md hover:bg-slate-50 transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                         >
                             <Download size={16} />
                             Export
@@ -348,33 +348,33 @@ const ExtendedClass = () => {
                 </div>
 
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left rtl:text-right'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr className='rounded-lg'>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Class & Sec</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Subject & Topic</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Teacher</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Date & Time</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Venue</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Status</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase'>Receive Action</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg text-center'>Actions</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Class & Sec</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Subject & Topic</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Teacher</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Date & Time</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Venue</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Status</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Receive Action</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg text-center'>Actions</th>
                             </tr>
                         </thead>
 
                         <tbody>
                             {filteredClasses.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className='text-center py-8 text-slate-400'>
+                                    <td colSpan={8} className='text-center py-8 text-slate-500'>
                                         No extended class records found matching filters.
                                     </td>
                                 </tr>
                             ) : (
                                 filteredClasses.map((item) => (
-                                    <tr key={item.id} className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7] rounded-lg'>
+                                    <tr key={item.id} className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50 rounded-lg'>
                                         <td className='px-3 py-4 font-semibold text-slate-800 rounded-s-lg whitespace-nowrap'>
                                             {item.className} - {item.section}
-                                            <span className='block text-xs font-normal text-slate-400'>{item.id}</span>
+                                            <span className='block text-xs font-normal text-slate-500'>{item.id}</span>
                                         </td>
                                         <td className='px-3 py-4 max-w-xs'>
                                             <span className='font-medium text-slate-900 block'>{item.subject}</span>
@@ -383,7 +383,7 @@ const ExtendedClass = () => {
                                         <td className='px-3 py-4 whitespace-nowrap text-slate-700'>{item.teacher}</td>
                                         <td className='px-3 py-4 whitespace-nowrap'>
                                             <span className='block text-slate-800 font-medium'>{item.scheduledDate}</span>
-                                            <span className='block text-xs text-slate-400'>{item.startTime} – {item.endTime}</span>
+                                            <span className='block text-xs text-slate-500'>{item.startTime} – {item.endTime}</span>
                                         </td>
                                         <td className='px-3 py-4 whitespace-nowrap text-slate-600'>{item.venue}</td>
                                         <td className='px-3 py-4 whitespace-nowrap'>
@@ -404,7 +404,7 @@ const ExtendedClass = () => {
                                                 <button
                                                     type='button'
                                                     onClick={() => handleOpenReceive(item)}
-                                                    className='inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-sm transition-all'
+                                                    className='inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-sm transition-colors'
                                                 >
                                                     <CheckCircle2 size={13} />
                                                     Receive Class
@@ -416,11 +416,11 @@ const ExtendedClass = () => {
                                             )}
                                         </td>
                                         <td className='px-3 py-4 text-center rounded-e-lg'>
-                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-black' />}>
+                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-[var(--erp-ink)]' />}>
                                                 <button
                                                     type='button'
                                                     onClick={() => setViewModalClass(item)}
-                                                    className='w-full flex items-center gap-2 text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer text-xs'
+                                                    className='w-full flex items-center gap-2 text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer text-xs'
                                                 >
                                                     <Eye size={14} />
                                                     View Details
@@ -438,7 +438,7 @@ const ExtendedClass = () => {
                                                 <button
                                                     type='button'
                                                     onClick={() => setEditRequestModal(true)}
-                                                    className='w-full flex items-center gap-2 text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer text-xs'
+                                                    className='w-full flex items-center gap-2 text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer text-xs'
                                                 >
                                                     <Edit2 size={14} />
                                                     Edit
@@ -465,18 +465,18 @@ const ExtendedClass = () => {
 
             {/* Pagination */}
             <div className='flex justify-between items-center px-4 mt-4'>
-                <p className='text-sm font-medium text-[#515DEF]'>
+                <p className='text-sm font-medium text-[var(--erp-indigo)]'>
                     Showing 1 to {filteredClasses.length} of {classesList.length} entries
                 </p>
 
                 <div className='flex justify-center gap-x-2 flex-wrap'>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer'>
                         <ChevronLeft size={16} />
                     </button>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-[#515DEF] text-white border border-[#515DEF] rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-[var(--erp-indigo)] text-white border border-[var(--erp-indigo)] rounded-full cursor-pointer'>
                         1
                     </button>
-                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer'>
+                    <button type='button' className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer'>
                         <ChevronRight size={16} />
                     </button>
                 </div>
@@ -484,14 +484,14 @@ const ExtendedClass = () => {
 
             {/* VIEW MODAL */}
             {viewModalClass && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <h3 className='text-lg font-bold text-slate-800'>Extended Class Details</h3>
                             <button
                                 type='button'
                                 onClick={() => setViewModalClass(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+                                className='p-1 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-600'
                             >
                                 <X size={20} />
                             </button>
@@ -499,25 +499,25 @@ const ExtendedClass = () => {
                         <div className='space-y-3 text-sm'>
                             <div className='grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100'>
                                 <div>
-                                    <span className='text-xs text-slate-400 block'>Class & Section</span>
+                                    <span className='text-xs text-slate-500 block'>Class & Section</span>
                                     <span className='font-semibold text-slate-800'>{viewModalClass.className} - {viewModalClass.section}</span>
                                 </div>
                                 <div>
-                                    <span className='text-xs text-slate-400 block'>Extended Class ID</span>
+                                    <span className='text-xs text-slate-500 block'>Extended Class ID</span>
                                     <span className='font-semibold text-slate-800'>{viewModalClass.id}</span>
                                 </div>
                                 <div>
-                                    <span className='text-xs text-slate-400 block'>Subject</span>
+                                    <span className='text-xs text-slate-500 block'>Subject</span>
                                     <span className='font-semibold text-slate-800'>{viewModalClass.subject}</span>
                                 </div>
                                 <div>
-                                    <span className='text-xs text-slate-400 block'>Assigned Teacher</span>
+                                    <span className='text-xs text-slate-500 block'>Assigned Teacher</span>
                                     <span className='font-semibold text-slate-800'>{viewModalClass.teacher}</span>
                                 </div>
                             </div>
 
                             <div>
-                                <span className='text-xs text-slate-400 block'>Session Topic & Objectives</span>
+                                <span className='text-xs text-slate-500 block'>Session Topic & Objectives</span>
                                 <p className='text-slate-700 font-medium bg-slate-50 p-2.5 rounded-lg border border-slate-100 mt-1'>
                                     {viewModalClass.topic}
                                 </p>
@@ -525,19 +525,19 @@ const ExtendedClass = () => {
 
                             <div className='grid grid-cols-2 gap-3'>
                                 <div>
-                                    <span className='text-xs text-slate-400 block'>Scheduled Date</span>
+                                    <span className='text-xs text-slate-500 block'>Scheduled Date</span>
                                     <span className='font-medium text-slate-700'>{viewModalClass.scheduledDate}</span>
                                 </div>
                                 <div>
-                                    <span className='text-xs text-slate-400 block'>Timings</span>
+                                    <span className='text-xs text-slate-500 block'>Timings</span>
                                     <span className='font-medium text-slate-700'>{viewModalClass.startTime} – {viewModalClass.endTime}</span>
                                 </div>
                                 <div>
-                                    <span className='text-xs text-slate-400 block'>Venue</span>
+                                    <span className='text-xs text-slate-500 block'>Venue</span>
                                     <span className='font-medium text-slate-700'>{viewModalClass.venue}</span>
                                 </div>
                                 <div>
-                                    <span className='text-xs text-slate-400 block'>Enrolled Students</span>
+                                    <span className='text-xs text-slate-500 block'>Enrolled Students</span>
                                     <span className='font-medium text-slate-700'>{viewModalClass.enrolledCount} students</span>
                                 </div>
                             </div>
@@ -576,7 +576,7 @@ const ExtendedClass = () => {
 
             {/* RECEIVE MODAL */}
             {receiveModalClass && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <div className='flex items-center gap-2'>
@@ -586,7 +586,7 @@ const ExtendedClass = () => {
                             <button
                                 type='button'
                                 onClick={() => setReceiveModalClass(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+                                className='p-1 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-600'
                             >
                                 <X size={20} />
                             </button>
@@ -610,7 +610,7 @@ const ExtendedClass = () => {
                                     max={receiveModalClass.enrolledCount}
                                     value={receiveForm.attendedCount}
                                     onChange={(e) => setReceiveForm({ ...receiveForm, attendedCount: e.target.value })}
-                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     placeholder='e.g. 38'
                                 />
                             </div>
@@ -624,7 +624,7 @@ const ExtendedClass = () => {
                                     required
                                     value={receiveForm.receivedBy}
                                     onChange={(e) => setReceiveForm({ ...receiveForm, receivedBy: e.target.value })}
-                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -636,7 +636,7 @@ const ExtendedClass = () => {
                                     rows={3}
                                     value={receiveForm.sessionNotes}
                                     onChange={(e) => setReceiveForm({ ...receiveForm, sessionNotes: e.target.value })}
-                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     placeholder='Describe topics covered, student doubts resolved...'
                                 />
                             </div>
@@ -663,17 +663,17 @@ const ExtendedClass = () => {
 
             {/* CREATE MODAL */}
             {createModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <div className='flex items-center gap-2'>
-                                <Plus className='text-[#515DEF]' size={20} />
+                                <Plus className='text-[var(--erp-indigo)]' size={20} />
                                 <h3 className='text-lg font-bold text-slate-800'>Create Extended Class</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setCreateModalOpen(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+                                className='p-1 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-600'
                             >
                                 <X size={20} />
                             </button>
@@ -686,7 +686,7 @@ const ExtendedClass = () => {
                                     <select
                                         value={createForm.className}
                                         onChange={(e) => setCreateForm({ ...createForm, className: e.target.value })}
-                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     >
                                         <option value='Class 9'>Class 9</option>
                                         <option value='Class 10'>Class 10</option>
@@ -699,7 +699,7 @@ const ExtendedClass = () => {
                                     <select
                                         value={createForm.section}
                                         onChange={(e) => setCreateForm({ ...createForm, section: e.target.value })}
-                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     >
                                         <option value='A'>Section A</option>
                                         <option value='B'>Section B</option>
@@ -714,7 +714,7 @@ const ExtendedClass = () => {
                                     <select
                                         value={createForm.subject}
                                         onChange={(e) => setCreateForm({ ...createForm, subject: e.target.value })}
-                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     >
                                         <option value='Mathematics'>Mathematics</option>
                                         <option value='Physics'>Physics</option>
@@ -731,7 +731,7 @@ const ExtendedClass = () => {
                                         required
                                         value={createForm.teacher}
                                         onChange={(e) => setCreateForm({ ...createForm, teacher: e.target.value })}
-                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     />
                                 </div>
                             </div>
@@ -744,7 +744,7 @@ const ExtendedClass = () => {
                                     placeholder='e.g. Remedial Concept Revision, Board Exam Prep...'
                                     value={createForm.topic}
                                     onChange={(e) => setCreateForm({ ...createForm, topic: e.target.value })}
-                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -756,7 +756,7 @@ const ExtendedClass = () => {
                                         required
                                         value={createForm.scheduledDate}
                                         onChange={(e) => setCreateForm({ ...createForm, scheduledDate: e.target.value })}
-                                        className='w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     />
                                 </div>
                                 <div>
@@ -766,7 +766,7 @@ const ExtendedClass = () => {
                                         required
                                         value={createForm.startTime}
                                         onChange={(e) => setCreateForm({ ...createForm, startTime: e.target.value })}
-                                        className='w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     />
                                 </div>
                                 <div>
@@ -776,7 +776,7 @@ const ExtendedClass = () => {
                                         required
                                         value={createForm.endTime}
                                         onChange={(e) => setCreateForm({ ...createForm, endTime: e.target.value })}
-                                        className='w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     />
                                 </div>
                             </div>
@@ -789,7 +789,7 @@ const ExtendedClass = () => {
                                         required
                                         value={createForm.venue}
                                         onChange={(e) => setCreateForm({ ...createForm, venue: e.target.value })}
-                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     />
                                 </div>
                                 <div>
@@ -800,7 +800,7 @@ const ExtendedClass = () => {
                                         min='1'
                                         value={createForm.enrolledCount}
                                         onChange={(e) => setCreateForm({ ...createForm, enrolledCount: e.target.value })}
-                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     />
                                 </div>
                             </div>
@@ -815,7 +815,7 @@ const ExtendedClass = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 bg-[#515DEF] hover:bg-[#434ecb] text-white rounded-lg text-sm font-semibold shadow-sm'
+                                    className='px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg text-sm font-semibold shadow-sm'
                                 >
                                     Schedule Extended Class
                                 </button>

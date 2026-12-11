@@ -118,7 +118,7 @@ export function ProcurementBoard({ department, requestedBy }) {
 
     return (
         <section className='space-y-6'>
-            <div className='rounded-2xl bg-white p-4 shadow-md sm:p-5'>
+            <div className='rounded-2xl bg-white p-4 shadow-2xs sm:p-5'>
                 <div className='flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between'>
                     <div>
                         <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Purchase workflow</h2>
@@ -150,7 +150,7 @@ export function ProcurementBoard({ department, requestedBy }) {
                     <button type='submit' className='min-h-10 rounded-lg bg-[var(--erp-indigo)] px-4 text-sm font-semibold text-white'>Create request</button>
                 </form>
             </div>
-            <div className='overflow-hidden rounded-2xl bg-white shadow-md'>
+            <div className='overflow-hidden rounded-2xl bg-white shadow-2xs'>
                 <div className='border-b border-[var(--erp-line)] px-4 py-4 sm:px-5'>
                     <h3 className='font-semibold text-[var(--erp-ink)]'>Requests requiring action</h3>
                     <p className='mt-1 text-sm text-[var(--erp-slate)]'>{visible.length} request{visible.length === 1 ? '' : 's'} in the current department scope.</p>
@@ -172,7 +172,7 @@ export function ProcurementBoard({ department, requestedBy }) {
                     )}
                 />
             </div>
-            <div className='overflow-hidden rounded-2xl bg-white shadow-md'>
+            <div className='overflow-hidden rounded-2xl bg-white shadow-2xs'>
                 <div className='border-b border-[var(--erp-line)] px-4 py-4 sm:px-5'>
                     <h3 className='font-semibold text-[var(--erp-ink)]'>Purchase orders</h3>
                     <p className='mt-1 text-sm text-[var(--erp-slate)]'>Orders generated after the PO-raised approval stage.</p>
@@ -260,23 +260,23 @@ export function SharedDeviationsPage() {
     const visible = rows.filter((row) => stream === 'All' || row.stream === stream)
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <h2 className='text-xl font-semibold'>Shared audit deviations</h2>
-                <p className='text-sm text-[#667085] mt-1'>Process and Quality stay separate working streams. This index is the shared compliance view.</p>
-                <select value={stream} onChange={(event) => setStream(event.target.value)} className='mt-3 border border-[#D9D9D9] rounded-md px-2 py-2 text-sm'>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>Process and Quality stay separate working streams. This index is the shared compliance view.</p>
+                <select value={stream} onChange={(event) => setStream(event.target.value)} className='mt-3 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 text-sm'>
                     <option>All</option>
                     <option>PROCESS</option>
                     <option>QUALITY</option>
                 </select>
             </div>
-            <div className='bg-white rounded-2xl shadow-md p-4 overflow-x-auto'>
-                <table className='w-full text-sm'>
-                    <thead className='text-xs bg-[#EDEEF5]'>
-                        <tr>{['ID', 'Stream', 'Component', 'Department', 'Severity', 'RCA', 'ATR', 'Status'].map((label) => <th key={label} className='px-2 py-3 text-left text-[#0C1E5B]'>{label}</th>)}</tr>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 overflow-x-auto'>
+                <table className='w-full text-sm tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)]'>
+                        <tr>{['ID', 'Stream', 'Component', 'Department', 'Severity', 'RCA', 'ATR', 'Status'].map((label) => <th key={label} className='px-2 py-3 text-left text-[var(--erp-ink)]'>{label}</th>)}</tr>
                     </thead>
                     <tbody>
                         {visible.map((row) => (
-                            <tr key={row.id} className='border-b border-[#f2f4f7]'>
+                            <tr key={row.id} className='border-b border-[var(--erp-line)]'>
                                 <td className='px-2 py-3'>{row.observationId}</td>
                                 <td className='px-2 py-3'>{row.stream}</td>
                                 <td className='px-2 py-3'>{row.component}</td>
@@ -290,7 +290,7 @@ export function SharedDeviationsPage() {
                     </tbody>
                 </table>
                 <h3 className='font-semibold mt-6 mb-2'>Component comparison remarks</h3>
-                <ul className='text-sm text-[#667085] space-y-2'>
+                <ul className='text-sm text-[var(--erp-slate)] space-y-2'>
                     {OVERALL_REMARKS.map((row) => (
                         <li key={row.component}><strong>{row.component}.</strong> PQA appreciation: {row.pqaAppreciation}. PQA improvement: {row.pqaImprovement}. SPQA appreciation: {row.spqaAppreciation}. SPQA improvement: {row.spqaImprovement}.</li>
                     ))}
@@ -303,15 +303,15 @@ export function SharedDeviationsPage() {
 export function CriticalInventoryPage() {
     const rows = useMemo(() => criticalAlerts(), [])
     return (
-        <div className='bg-white rounded-2xl shadow-md p-4 overflow-x-auto'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 overflow-x-auto'>
             <h2 className='text-xl font-semibold mb-4'>Critical inventory alerts</h2>
-            <table className='w-full text-sm'>
-                <thead className='text-xs bg-[#EDEEF5]'>
+            <table className='w-full text-sm tabular-nums'>
+                <thead className='text-xs bg-[var(--erp-canvas)]'>
                     <tr>{['Module', 'Item', 'Requirement', 'Available', 'Difference', 'Status'].map((label) => <th key={label} className='px-2 py-3 text-left'>{label}</th>)}</tr>
                 </thead>
                 <tbody>
                     {rows.map((row) => (
-                        <tr key={row.item} className='border-b border-[#f2f4f7]'>
+                        <tr key={row.item} className='border-b border-[var(--erp-line)]'>
                             <td className='px-2 py-3'>{row.module}</td>
                             <td className='px-2 py-3'>{row.item}</td>
                             <td className='px-2 py-3'>{row.required}</td>

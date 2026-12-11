@@ -7,6 +7,7 @@ import {
     getAllEmployeeActivities,
     ACTIVITY_ACTIONS
 } from '../employeeActivityMonitoringData.js'
+import { ENTERPRISE_EMPLOYEES } from '../../AttendanceAndLeave/attendanceLeaveData.js'
 import { exportDataset } from '../../ui/exportUtils.js'
 
 test('1. Super Admin & Director have unrestricted organization-wide activity visibility', () => {
@@ -241,4 +242,128 @@ test('9. exportDataset captures an EXPORT event in the activity monitoring strea
     const exportEvent = afterActivities.find((a) => a.action === 'EXPORT' && a.title.includes('Automated Test Export Roster'))
     assert.ok(exportEvent, 'exportDataset should automatically capture an EXPORT action event')
     assert.equal(exportEvent.action, 'EXPORT')
+})
+
+test('10. Lower-grade roles never see higher-grade activities or student co-curricular pollution', () => {
+    const adminData = getHierarchicalActivityMonitoring({ viewerRole: 'admin' })
+    assert.ok(adminData.activities.length > 0)
+    assert.ok(
+        adminData.activities.every((a) => !['director', 'superadmin', 'md'].includes((a.roleKey || a.role || '').toLowerCase())),
+        'Admin should not see Director or SuperAdmin executive telemetry'
+    )
+
+    const coordinatorData = getHierarchicalActivityMonitoring({ viewerRole: 'coordinator' })
+    assert.ok(coordinatorData.activities.length > 0)
+    assert.ok(
+        coordinatorData.activities.every((a) => !['principal', 'admin', 'director', 'superadmin'].includes((a.roleKey || a.role || '').toLowerCase())),
+        'Coordinator should only see own level and lower grades (no Principal/Director/Admin)'
+    )
+
+    const auditorData = getHierarchicalActivityMonitoring({ viewerRole: 'qualityauditor' })
+    assert.ok(
+        auditorData.activities.every((a) => (a.roleKey || a.role || '').toLowerCase() !== 'jointdirectoraudit'),
+        'Quality Auditor should not see Joint Director Audit leadership events'
+    )
+
+    const directorData = getHierarchicalActivityMonitoring({ viewerRole: 'director' })
+    const coCurricularLeak = directorData.activities.filter((a) =>
+        /^(student\s*activities|cultural|sports|chess(\s*result)?|competitions)$/i.test((a.moduleRef || a.category || '').trim())
+    )
+    assert.equal(coCurricularLeak.length, 0, 'Employee activity stream must not include Cultural/Sports/Chess/Student Activities')
+})
+
+test('11. scopeMode="lower-grade" returns strictly subordinate roles and isolates scopedActivities for dropdowns', () => {
+    const principalLower = getHierarchicalActivityMonitoring({ viewerRole: 'principal', scopeMode: 'lower-grade' })
+    assert.ok(principalLower.activities.length > 0, 'Principal should have subordinate Coordinator/Teacher activity')
+    assert.ok(
+        principalLower.activities.every((a) => (a.roleKey || a.role || '').toLowerCase() !== 'principal'),
+        'Lower-grade mode for Principal must exclude Principal own events'
+    )
+
+    const teacherLower = getHierarchicalActivityMonitoring({
+        viewerRole: 'teacher',
+        viewerEmployeeId: 'EMP-TCH-001',
+        scopeMode: 'lower-grade'
+    })
+    assert.equal(teacherLower.activities.length, 0, 'Teacher has no lower-grade staff roles beneath them')
+
+    const coordFiltered = getHierarchicalActivityMonitoring({
+        viewerRole: 'coordinator',
+        departmentFilter: 'Academics & Teaching',
+        actionFilter: 'APPROVE'
+    })
+    assert.ok(Array.isArray(coordFiltered.scopedActivities))
+    assert.ok(
+        coordFiltered.scopedActivities.every((a) => (a.department || '').includes('Academic')),
+        'scopedActivities for Coordinator stays constrained to Academic scope even for UI dropdown derivation'
+    )
+})
+
+test('12. Academic Head & all department supervisors see complete authorized rosters, lower-grade members, and detailed logs', () => {
+    const academicHead = getHierarchicalActivityMonitoring({
+        viewerRole: 'coordinator',
+        viewerEmployeeId: 'EMP-CRD-001',
+        employeesDirectory: ENTERPRISE_EMPLOYEES
+    })
+    assert.ok(
+        academicHead.authorizedMembers.length >= 7,
+        'Academic Head must see all Academic teachers, librarian, and coordinator profiles'
+    )
+    const academicIds = new Set(academicHead.authorizedMembers.map((m) => m.employeeId))
+    assert.ok(academicIds.has('EMP-TCH-014'), 'Academic Head sees Class Teacher Priya Menon')
+    assert.ok(academicIds.has('EMP-TCH-006'), 'Academic Head sees Faculty Ananya Roy')
+    assert.ok(academicIds.has('EMP-TCH-007'), 'Academic Head sees Faculty Dr. Subramanian')
+    assert.ok(academicIds.has('EMP-LIB-001'), 'Academic Head sees Chief Librarian')
+    assert.ok(!academicIds.has('EMP-PRN-001'), 'Academic Head does not see higher-grade Principal')
+    assert.ok(!academicIds.has('EMP-DIR-001'), 'Academic Head does not see higher-grade Director')
+    assert.ok(
+        academicHead.authorizedMembers.every((m) => Array.isArray(m.activities) && m.activities.length > 0),
+        'All authorized Academic members expose detailed individual activity histories'
+    )
+
+    const rolesToCheck = [
+        'principal',
+        'admin',
+        'jointdirector',
+        'jointdirectoraudit',
+        'prm',
+        'pro',
+        'gatekeepermanager',
+        'maintenancemanager',
+        'housekeepingmanager',
+        'canteenmanager',
+        'itsupportmanager',
+        'stationerystoremanager',
+        'transportmanager',
+        'accounthead',
+        'hr',
+        'fileroom',
+        'cctv'
+    ]
+    for (const role of rolesToCheck) {
+        const res = getHierarchicalActivityMonitoring({
+            viewerRole: role,
+            employeesDirectory: ENTERPRISE_EMPLOYEES
+        })
+        assert.ok(res.authorizedMembers.length > 0, `${role} should have authorized team members in directory`)
+        assert.ok(res.activities.length > 0, `${role} should have operational activity logs visible`)
+    }
+
+    const securityMgr = getHierarchicalActivityMonitoring({
+        viewerRole: 'gatekeepermanager',
+        viewerEmployeeId: 'EMP-GKM-001',
+        employeesDirectory: ENTERPRISE_EMPLOYEES
+    })
+    assert.ok(
+        securityMgr.authorizedMembers.some((m) => m.employeeId === 'EMP-GK-001'),
+        'Gatekeeper Manager must see subordinate Gatekeeper member and activities'
+    )
+
+    const jdAudit = getHierarchicalActivityMonitoring({
+        viewerRole: 'jointdirectoraudit',
+        viewerEmployeeId: 'EMP-JDAUD-001',
+        employeesDirectory: ENTERPRISE_EMPLOYEES
+    })
+    const auditIds = new Set(jdAudit.authorizedMembers.map((m) => m.employeeId))
+    assert.ok(auditIds.has('EMP-PA-001') && auditIds.has('EMP-QA-001'), 'JD Audit sees Process and Quality Auditors')
 })

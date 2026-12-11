@@ -18,18 +18,18 @@ const formatCurrency = (amount) => `₹${amount.toLocaleString('en-IN')}`
 
 const CurrencyInput = ({ label, required = false, value, onChange }) => (
     <div className='flex flex-col gap-y-2'>
-        <label className='text-sm font-medium text-[#808080]'>
+        <label className='text-sm font-medium text-slate-600'>
             {label}
-            {required && <span className='text-[#FF5722]'> *</span>}
+            {required && <span className='text-[#DC2626]'> *</span>}
         </label>
         <div className='relative'>
-            <span className='absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#667085]'>₹</span>
+            <span className='absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[var(--erp-slate)]'>₹</span>
             <input
                 type='text'
                 inputMode='numeric'
                 value={value}
                 onChange={(event) => onChange(event.target.value.replace(/[^\d]/g, ''))}
-                className='w-full text-sm border border-[#D9D9D9] rounded-md pl-8 pr-3 py-2.5 focus:outline-none focus:border-[#515DEF]'
+                className='w-full text-sm border border-[var(--erp-line-strong)] rounded-xl pl-8 pr-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]'
             />
         </div>
     </div>
@@ -76,16 +76,16 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
     if (!isOpen) return null
 
     return (
-        <div className='fixed inset-0 z-50 flex items-center justify-center p-4'>
+        <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto'>
             <div className='absolute inset-0 bg-black/40' onClick={onClose} aria-hidden='true' />
 
             <div className='relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-xl'>
-                <div className='flex items-center justify-between px-6 py-4 border-b border-[#F2F4F7]'>
-                    <h2 className='text-lg font-semibold text-[#1E1E1E]'>Define Fees Structure</h2>
+                <div className='flex items-center justify-between px-6 py-4 border-b border-[var(--erp-line)]'>
+                    <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>Define Fees Structure</h2>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='text-[#667085] hover:text-[#FF5722] transition-colors cursor-pointer'
+                        className='text-[var(--erp-slate)] hover:text-[#DC2626] transition-colors cursor-pointer'
                         aria-label='Close modal'
                     >
                         <X size={20} />
@@ -95,13 +95,13 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
                 <div className='px-6 py-5 space-y-6'>
                     <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-sm font-medium text-[#808080]'>
-                                Grade <span className='text-[#FF5722]'>*</span>
+                            <label className='text-sm font-medium text-slate-600'>
+                                Grade <span className='text-[#DC2626]'>*</span>
                             </label>
                             <select
                                 value={form.grade}
                                 onChange={(event) => updateField('grade')(event.target.value)}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 focus:outline-none focus:border-[#515DEF]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]'
                             >
                                 <option value=''>Select Grade</option>
                                 {MODAL_GRADES.map((grade) => (
@@ -111,13 +111,13 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
                         </div>
 
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-sm font-medium text-[#808080]'>
-                                Academic Year <span className='text-[#FF5722]'>*</span>
+                            <label className='text-sm font-medium text-slate-600'>
+                                Academic Year <span className='text-[#DC2626]'>*</span>
                             </label>
                             <select
                                 value={form.academicYear}
                                 onChange={(event) => updateField('academicYear')(event.target.value)}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 focus:outline-none focus:border-[#515DEF]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]'
                             >
                                 {FINANCE_ACADEMIC_YEARS.map((year) => (
                                     <option key={year} value={year}>{year}</option>
@@ -126,7 +126,7 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
                         </div>
 
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-sm font-medium text-[#808080]'>Fee Category</label>
+                            <label className='text-sm font-medium text-slate-600'>Fee Category</label>
                             <select
                                 value={form.feeCategoryId}
                                 onChange={(event) => {
@@ -137,7 +137,7 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
                                         feeHead: category?.name || prev.feeHead,
                                     }))
                                 }}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 focus:outline-none focus:border-[#515DEF]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]'
                             >
                                 {feeCategories.filter((item) => item.active).map((category) => (
                                     <option key={category.id} value={category.id}>{category.name}</option>
@@ -148,12 +148,12 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
 
                     <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-sm font-medium text-[#808080]'>Fee Head</label>
-                            <input value={form.feeHead} onChange={(event) => updateField('feeHead')(event.target.value)} className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5' />
+                            <label className='text-sm font-medium text-slate-600'>Fee Head</label>
+                            <input value={form.feeHead} onChange={(event) => updateField('feeHead')(event.target.value)} className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2.5' />
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-sm font-medium text-[#808080]'>Frequency</label>
-                            <select value={form.frequency} onChange={(event) => updateField('frequency')(event.target.value)} className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5'>
+                            <label className='text-sm font-medium text-slate-600'>Frequency</label>
+                            <select value={form.frequency} onChange={(event) => updateField('frequency')(event.target.value)} className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2.5'>
                                 {FEE_FREQUENCIES.map((item) => (
                                     <option key={item.id} value={item.id}>{item.label}</option>
                                 ))}
@@ -161,12 +161,12 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
                         </div>
                         <CurrencyInput label='Amount' required value={form.amount} onChange={updateField('amount')} />
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-sm font-medium text-[#808080]'>Due Day of Month</label>
-                            <input value={form.dueDayOfMonth} onChange={(event) => updateField('dueDayOfMonth')(event.target.value.replace(/[^\d]/g, ''))} className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5' />
+                            <label className='text-sm font-medium text-slate-600'>Due Day of Month</label>
+                            <input value={form.dueDayOfMonth} onChange={(event) => updateField('dueDayOfMonth')(event.target.value.replace(/[^\d]/g, ''))} className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2.5' />
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-sm font-medium text-[#808080]'>Fine Rule</label>
-                            <select value={form.fineRuleId} onChange={(event) => updateField('fineRuleId')(event.target.value)} className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5'>
+                            <label className='text-sm font-medium text-slate-600'>Fine Rule</label>
+                            <select value={form.fineRuleId} onChange={(event) => updateField('fineRuleId')(event.target.value)} className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2.5'>
                                 <option value=''>None</option>
                                 {fineRules.map((rule) => (
                                     <option key={rule.id} value={rule.id}>{rule.name}</option>
@@ -174,8 +174,8 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-sm font-medium text-[#808080]'>Status</label>
-                            <select value={form.status} onChange={(event) => updateField('status')(event.target.value)} className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5'>
+                            <label className='text-sm font-medium text-slate-600'>Status</label>
+                            <select value={form.status} onChange={(event) => updateField('status')(event.target.value)} className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2.5'>
                                 <option value='ACTIVE'>Active</option>
                                 <option value='INACTIVE'>Inactive</option>
                             </select>
@@ -184,11 +184,11 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
 
                     <div className='flex flex-wrap gap-4 text-sm'>
                         <label className='inline-flex items-center gap-2 cursor-pointer'>
-                            <input type='checkbox' checked={form.concessionApplicable} onChange={(event) => updateField('concessionApplicable')(event.target.checked)} className='accent-[#515DEF]' />
+                            <input type='checkbox' checked={form.concessionApplicable} onChange={(event) => updateField('concessionApplicable')(event.target.checked)} className='accent-[var(--erp-indigo)]' />
                             Concession applicable
                         </label>
                         <label className='inline-flex items-center gap-2 cursor-pointer'>
-                            <input type='checkbox' checked={form.mandatory} onChange={(event) => updateField('mandatory')(event.target.checked)} className='accent-[#515DEF]' />
+                            <input type='checkbox' checked={form.mandatory} onChange={(event) => updateField('mandatory')(event.target.checked)} className='accent-[var(--erp-indigo)]' />
                             Mandatory
                         </label>
                     </div>
@@ -198,7 +198,7 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
                             value={form.newCategory}
                             onChange={(event) => updateField('newCategory')(event.target.value)}
                             placeholder='Add custom fee category'
-                            className='flex-1 text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5'
+                            className='flex-1 text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2.5'
                         />
                         <button
                             type='button'
@@ -208,29 +208,29 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
                                 toast.success('Category added to master data.')
                                 setForm((prev) => ({ ...prev, newCategory: '' }))
                             }}
-                            className='text-sm border border-[#515DEF] text-[#515DEF] px-4 py-2 rounded-md cursor-pointer'
+                            className='text-sm border border-[var(--erp-indigo)] text-[var(--erp-indigo)] px-4 py-2 rounded-xl cursor-pointer'
                         >
                             Add category
                         </button>
                     </div>
 
-                    <div className='flex items-center gap-4 rounded-xl border border-[#515DEF33] bg-[#515DEF0D] px-4 py-4'>
-                        <div className='size-12 rounded-full bg-[#515DEF] text-white flex items-center justify-center shrink-0'>
+                    <div className='flex items-center gap-4 rounded-xl border border-[#515DEF33] bg-[#EEF2FF] px-4 py-4'>
+                        <div className='size-12 rounded-full bg-[var(--erp-indigo)] text-white flex items-center justify-center shrink-0'>
                             <Calculator size={22} />
                         </div>
                         <div className='flex-1 min-w-0'>
-                            <p className='text-xs font-semibold text-[#808080] uppercase tracking-wide'>Total Per Student</p>
-                            <p className='text-xs text-[#667085] mt-0.5'>Inclusive of all standard components</p>
+                            <p className='text-xs font-semibold text-slate-600 uppercase tracking-wide'>Total Per Student</p>
+                            <p className='text-xs text-[var(--erp-slate)] mt-0.5'>Inclusive of all standard components</p>
                         </div>
-                        <p className='text-2xl font-bold text-[#515DEF] shrink-0'>{formatCurrency(totalAmount)}</p>
+                        <p className='text-2xl font-bold text-[var(--erp-indigo)] shrink-0'>{formatCurrency(totalAmount)}</p>
                     </div>
                 </div>
 
-                <div className='flex flex-col-reverse sm:flex-row sm:justify-end gap-3 px-6 py-4 border-t border-[#F2F4F7]'>
+                <div className='flex flex-col-reverse sm:flex-row sm:justify-end gap-3 px-6 py-4 border-t border-[var(--erp-line)]'>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='sm:min-w-[120px] text-sm font-medium text-[#667085] border border-[#D9D9D9] px-5 py-2.5 rounded-md hover:bg-[#F9F9F9] transition-colors cursor-pointer'
+                        className='sm:min-w-[120px] text-sm font-medium text-[var(--erp-slate)] border border-[var(--erp-line-strong)] px-5 py-2.5 rounded-md hover:bg-slate-50 transition-colors cursor-pointer'
                     >
                         Cancel
                     </button>
@@ -257,7 +257,7 @@ const DefineFeeStructureModal = ({ isOpen, onClose, onSave, onAddCategory }) => 
                             toast.success('Fee structure saved.')
                             onClose()
                         }}
-                        className='sm:min-w-[160px] bg-[#515DEF] text-white text-sm font-medium px-5 py-2.5 rounded-md hover:opacity-90 transition-all cursor-pointer'
+                        className='sm:min-w-[160px] bg-[var(--erp-indigo)] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-[width] cursor-pointer'
                     >
                         Save Fee Structure
                     </button>

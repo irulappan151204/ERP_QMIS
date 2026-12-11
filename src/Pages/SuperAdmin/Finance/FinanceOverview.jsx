@@ -61,39 +61,39 @@ const FinanceOverview = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h1 className='text-2xl font-semibold text-black'>Finance Overview</h1>
-                <p className='text-sm text-[#667085] mt-2'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>Finance Overview</h1>
+                <p className='text-sm text-[var(--erp-slate)] mt-2'>
                     School-wide financial governance view — collections, fees, wallets, transport costs, accounting, and reports.
                 </p>
             </div>
 
             <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4'>
                 {summary.map((item) => (
-                    <div key={item.label} className='bg-white rounded-2xl shadow-md p-5'>
-                        <p className='text-sm font-medium text-[#808080]'>{item.label}</p>
-                        <p className='text-2xl font-bold text-[#0C1E5B] mt-2'>{item.value}</p>
-                        {item.sub && <p className='text-sm text-[#667085] mt-2'>{item.sub}</p>}
+                    <div key={item.label} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-5'>
+                        <p className='text-sm font-medium text-slate-600'>{item.label}</p>
+                        <p className='text-2xl font-bold text-[var(--erp-ink)] mt-2'>{item.value}</p>
+                        {item.sub && <p className='text-sm text-[var(--erp-slate)] mt-2'>{item.sub}</p>}
                     </div>
                 ))}
             </div>
 
             <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-                <div className='bg-white rounded-2xl shadow-md p-4'>
-                    <h2 className='text-lg font-semibold text-black mb-4'>Income vs Expenditure (₹ Lakhs)</h2>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                    <h2 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Income vs Expenditure (₹ Lakhs)</h2>
                     <ReactECharts option={incomeExpenseOption} style={{ height: 280 }} />
                 </div>
-                <div className='bg-white rounded-2xl shadow-md p-4'>
-                    <h2 className='text-lg font-semibold text-black mb-4'>Collection Split — Today</h2>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                    <h2 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Collection Split — Today</h2>
                     <ReactECharts option={collectionSplitOption} style={{ height: 220 }} />
                     <div className='grid grid-cols-2 gap-4 mt-2'>
-                        <div className='rounded-xl border border-[#E4E7EC] p-3'>
-                            <p className='text-xs text-[#808080]'>Online ({COLLECTION_SPLIT.onlinePercent}%)</p>
-                            <p className='text-sm font-semibold text-[#515DEF] mt-1'>{COLLECTION_SPLIT.onlineAmount}</p>
+                        <div className='rounded-xl border border-[var(--erp-line)] p-3'>
+                            <p className='text-xs text-slate-600'>Online ({COLLECTION_SPLIT.onlinePercent}%)</p>
+                            <p className='text-sm font-semibold text-[var(--erp-indigo)] mt-1'>{COLLECTION_SPLIT.onlineAmount}</p>
                         </div>
-                        <div className='rounded-xl border border-[#E4E7EC] p-3'>
-                            <p className='text-xs text-[#808080]'>Offline</p>
-                            <p className='text-sm font-semibold text-[#515DEF] mt-1'>{COLLECTION_SPLIT.offlineAmount}</p>
+                        <div className='rounded-xl border border-[var(--erp-line)] p-3'>
+                            <p className='text-xs text-slate-600'>Offline</p>
+                            <p className='text-sm font-semibold text-[var(--erp-indigo)] mt-1'>{COLLECTION_SPLIT.offlineAmount}</p>
                         </div>
                     </div>
                 </div>

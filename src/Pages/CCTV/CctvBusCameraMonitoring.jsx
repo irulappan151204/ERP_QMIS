@@ -166,7 +166,7 @@ const CctvBusCameraMonitoring = () => {
             render: (row) => (
                 <div>
                     <span className='font-mono font-bold text-xs text-slate-900'>{row.id}</span>
-                    <div className='text-[10px] text-slate-400 font-mono mt-0.5'>{row.date}</div>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>{row.date}</div>
                 </div>
             ),
         },
@@ -176,7 +176,7 @@ const CctvBusCameraMonitoring = () => {
             required: true,
             render: (row) => (
                 <div className='flex items-center gap-1.5'>
-                    <Bus className='w-4 h-4 text-teal-600' />
+                    <Bus className='w-4 h-4 text-[var(--erp-indigo)]' />
                     <span className='font-bold text-slate-900 text-xs'>{row.busNo}</span>
                 </div>
             ),
@@ -186,7 +186,7 @@ const CctvBusCameraMonitoring = () => {
             label: 'Triple-Channel Status (Front / Cabin / Rear)',
             required: true,
             render: (row) => (
-                <div className='flex items-center gap-1 text-[10px] font-mono'>
+                <div className='flex items-center gap-1 text-xs font-mono'>
                     <span
                         className={`px-1.5 py-0.5 rounded font-semibold ${
                             row.frontCameraStatus.includes('Working')
@@ -226,12 +226,12 @@ const CctvBusCameraMonitoring = () => {
             required: true,
             render: (row) => (
                 <div className='text-xs'>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                         row.recordingHealth === 'Normal' ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'
                     }`}>
                         {row.recordingHealth}
                     </span>
-                    <div className='text-[10px] text-slate-500 font-mono mt-0.5'>{row.footageQuality}</div>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>{row.footageQuality}</div>
                 </div>
             ),
         },
@@ -301,7 +301,7 @@ const CctvBusCameraMonitoring = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Camera className='w-4 h-4' />
                             In-Transit Fleet Surveillance &amp; Safety
                         </div>
@@ -324,7 +324,7 @@ const CctvBusCameraMonitoring = () => {
                         <button
                             type='button'
                             onClick={() => setShowAuditModal(true)}
-                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Audit Bus Cameras
@@ -333,8 +333,8 @@ const CctvBusCameraMonitoring = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -345,22 +345,22 @@ const CctvBusCameraMonitoring = () => {
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Buses Audited</div>
                     <div className='text-2xl font-bold text-slate-900 mt-1 font-mono'>{kpiMetrics.total}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>In-bus surveillance kits</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>In-bus surveillance kits</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>100% Functional Kits</div>
                     <div className='text-2xl font-bold text-emerald-600 mt-1 font-mono'>{kpiMetrics.allWorking}</div>
-                    <div className='text-[10px] text-emerald-600 mt-0.5 font-medium'>All 3 cameras operational</div>
+                    <div className='text-xs text-emerald-600 mt-0.5 font-medium'>All 3 cameras operational</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Defects Flagged</div>
                     <div className='text-2xl font-bold text-amber-600 mt-1 font-mono'>{kpiMetrics.defective}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Lens blur / degraded channels</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Lens blur / degraded channels</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Safety Incidents</div>
                     <div className='text-2xl font-bold text-rose-600 mt-1 font-mono'>{kpiMetrics.incidents}</div>
-                    <div className='text-[10px] text-rose-500 mt-0.5 font-semibold'>Driver or cabin infractions</div>
+                    <div className='text-xs text-rose-500 mt-0.5 font-semibold'>Driver or cabin infractions</div>
                 </div>
             </div>
 
@@ -368,20 +368,20 @@ const CctvBusCameraMonitoring = () => {
             <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3'>
                 <div className='flex items-center gap-3 w-full md:w-auto flex-wrap'>
                     <div className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search bus, inspector, behavior...'
-                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
 
                     <select
                         value={filterIncident}
                         onChange={(e) => setFilterIncident(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         <option value='ALL'>All Observations</option>
                         <option value='INCIDENT'>Incidents / Faults Only</option>
@@ -412,17 +412,17 @@ const CctvBusCameraMonitoring = () => {
 
             {/* Audit Modal */}
             {showAuditModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div className='flex items-center gap-2'>
-                                <Camera className='w-5 h-5 text-teal-600' />
+                                <Camera className='w-5 h-5 text-[var(--erp-indigo)]' />
                                 <h3 className='text-base font-bold text-slate-900'>Audit In-Bus Surveillance System</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setShowAuditModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -437,7 +437,7 @@ const CctvBusCameraMonitoring = () => {
                                         required
                                         value={form.date}
                                         onChange={(e) => setForm({ ...form, date: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -448,7 +448,7 @@ const CctvBusCameraMonitoring = () => {
                                         value={form.busNo}
                                         onChange={(e) => setForm({ ...form, busNo: e.target.value })}
                                         placeholder='e.g. BUS-04'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -459,7 +459,7 @@ const CctvBusCameraMonitoring = () => {
                                 </span>
                                 <div className='grid grid-cols-3 gap-2'>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-slate-700 mb-1'>Front Road Cam</label>
+                                        <label className='block text-xs font-semibold text-slate-700 mb-1'>Front Road Cam</label>
                                         <select
                                             value={form.frontCameraStatus}
                                             onChange={(e) => setForm({ ...form, frontCameraStatus: e.target.value })}
@@ -471,7 +471,7 @@ const CctvBusCameraMonitoring = () => {
                                         </select>
                                     </div>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-slate-700 mb-1'>Cabin Dome Cam</label>
+                                        <label className='block text-xs font-semibold text-slate-700 mb-1'>Cabin Dome Cam</label>
                                         <select
                                             value={form.cabinCameraStatus}
                                             onChange={(e) => setForm({ ...form, cabinCameraStatus: e.target.value })}
@@ -483,7 +483,7 @@ const CctvBusCameraMonitoring = () => {
                                         </select>
                                     </div>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-slate-700 mb-1'>Rear Exit Cam</label>
+                                        <label className='block text-xs font-semibold text-slate-700 mb-1'>Rear Exit Cam</label>
                                         <select
                                             value={form.rearCameraStatus}
                                             onChange={(e) => setForm({ ...form, rearCameraStatus: e.target.value })}
@@ -503,7 +503,7 @@ const CctvBusCameraMonitoring = () => {
                                     <select
                                         value={form.recordingHealth}
                                         onChange={(e) => setForm({ ...form, recordingHealth: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {RECORDING_HEALTHS.map((h) => (
                                             <option key={h} value={h}>{h}</option>
@@ -517,7 +517,7 @@ const CctvBusCameraMonitoring = () => {
                                         value={form.footageQuality}
                                         onChange={(e) => setForm({ ...form, footageQuality: e.target.value })}
                                         placeholder='1080p Clear (30fps)'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -530,7 +530,7 @@ const CctvBusCameraMonitoring = () => {
                                     value={form.safetyObservation}
                                     onChange={(e) => setForm({ ...form, safetyObservation: e.target.value })}
                                     placeholder='Specify driver discipline, seatbelt compliance, cabin order...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -541,7 +541,7 @@ const CctvBusCameraMonitoring = () => {
                                     required
                                     value={form.inspectorName}
                                     onChange={(e) => setForm({ ...form, inspectorName: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -567,7 +567,7 @@ const CctvBusCameraMonitoring = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Record Camera Audit
                                 </button>
@@ -579,11 +579,11 @@ const CctvBusCameraMonitoring = () => {
 
             {/* Details Modal */}
             {selectedAudit && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className='text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded font-mono'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded font-mono'>
                                     {selectedAudit.id}
                                 </span>
                                 <h3 className='text-sm font-bold text-slate-900 mt-1'>Bus {selectedAudit.busNo} Surveillance Review</h3>
@@ -591,7 +591,7 @@ const CctvBusCameraMonitoring = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedAudit(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -618,25 +618,25 @@ const CctvBusCameraMonitoring = () => {
                             </div>
 
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1'>
-                                <span className='text-slate-600 font-bold block text-[11px]'>Camera Channels Status:</span>
-                                <div className='grid grid-cols-3 gap-1 pt-1 text-[11px] font-mono'>
+                                <span className='text-slate-600 font-bold block text-xs'>Camera Channels Status:</span>
+                                <div className='grid grid-cols-3 gap-1 pt-1 text-xs font-mono'>
                                     <div className='p-2 bg-white rounded border border-slate-200'>
-                                        <div className='text-[10px] text-slate-400'>Front Road</div>
+                                        <div className='text-xs text-slate-500'>Front Road</div>
                                         <div className='font-bold mt-0.5'>{selectedAudit.frontCameraStatus}</div>
                                     </div>
                                     <div className='p-2 bg-white rounded border border-slate-200'>
-                                        <div className='text-[10px] text-slate-400'>Cabin Dome</div>
+                                        <div className='text-xs text-slate-500'>Cabin Dome</div>
                                         <div className='font-bold mt-0.5'>{selectedAudit.cabinCameraStatus}</div>
                                     </div>
                                     <div className='p-2 bg-white rounded border border-slate-200'>
-                                        <div className='text-[10px] text-slate-400'>Rear Exit</div>
+                                        <div className='text-xs text-slate-500'>Rear Exit</div>
                                         <div className='font-bold mt-0.5'>{selectedAudit.rearCameraStatus}</div>
                                     </div>
                                 </div>
                             </div>
 
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1'>
-                                <span className='text-[11px] text-slate-500 block font-medium'>Safety Observations:</span>
+                                <span className='text-xs text-slate-500 block font-medium'>Safety Observations:</span>
                                 <p className='text-slate-900'>{selectedAudit.safetyObservation}</p>
                             </div>
                         </div>

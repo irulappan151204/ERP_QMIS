@@ -14,14 +14,14 @@ import {
 } from './reportsAnalyticsData'
 
 const ReportWidget = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h3 className='text-lg font-semibold text-black mb-4'>{title}</h3>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>{title}</h3>
         <div className='relative overflow-x-auto'>{children}</div>
     </div>
 )
 
-const thClass = 'px-2 py-3 text-[#0C1E5B] font-medium uppercase text-xs'
-const tdClass = 'px-2 py-3 text-[#667085] text-sm'
+const thClass = 'px-2 py-3 text-[var(--erp-ink)] font-medium uppercase text-xs'
+const tdClass = 'px-2 py-3 text-[var(--erp-slate)] text-sm'
 
 const ReportsAnalytics = () => (
         <section className='space-y-6'>
@@ -35,8 +35,8 @@ const ReportsAnalytics = () => (
             <ExecutiveFindingSummary findings={FINDINGS} />
 
             <ReportWidget title='Audit Summary Report'>
-                <table className='w-full text-sm text-left'>
-                    <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                <table className='w-full text-sm text-left tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                         <tr>
                             <th className={`${thClass} rounded-s-lg`}>Audit ID</th>
                             <th className={thClass}>Department</th>
@@ -47,8 +47,8 @@ const ReportsAnalytics = () => (
                     </thead>
                     <tbody>
                         {AUDIT_SUMMARY_REPORT.map((row) => (
-                            <tr key={row.auditId} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg`}>{row.auditId}</td>
+                            <tr key={row.auditId} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg`}>{row.auditId}</td>
                                 <td className={tdClass}>{row.department}</td>
                                 <td className={tdClass}>{row.type}</td>
                                 <td className={`${tdClass} text-center`}>{row.findings}</td>
@@ -64,8 +64,8 @@ const ReportsAnalytics = () => (
             </ReportWidget>
 
             <ReportWidget title='Findings Analysis Report'>
-                <table className='w-full text-sm text-left'>
-                    <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                <table className='w-full text-sm text-left tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                         <tr>
                             <th className={`${thClass} rounded-s-lg`}>Finding ID</th>
                             <th className={thClass}>Department</th>
@@ -75,8 +75,8 @@ const ReportsAnalytics = () => (
                     </thead>
                     <tbody>
                         {FINDINGS_ANALYSIS_REPORT.map((row) => (
-                            <tr key={row.findingId} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg`}>{row.findingId}</td>
+                            <tr key={row.findingId} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg`}>{row.findingId}</td>
                                 <td className={tdClass}>{row.department}</td>
                                 <td className={tdClass}>
                                     <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${severityBadgeColor[row.severity]}`}>
@@ -95,8 +95,8 @@ const ReportsAnalytics = () => (
             </ReportWidget>
 
             <ReportWidget title='Compliance Performance Report'>
-                <table className='w-full text-sm text-left'>
-                    <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                <table className='w-full text-sm text-left tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                         <tr>
                             <th className={`${thClass} rounded-s-lg`}>Department</th>
                             <th className={thClass}>Total Findings</th>
@@ -107,17 +107,17 @@ const ReportsAnalytics = () => (
                     </thead>
                     <tbody>
                         {COMPLIANCE_PERFORMANCE_REPORT.map((row) => (
-                            <tr key={row.department} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg`}>{row.department}</td>
+                            <tr key={row.department} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg`}>{row.department}</td>
                                 <td className={`${tdClass} text-center`}>{row.totalFindings}</td>
-                                <td className={`${tdClass} text-center text-[#4CAF50] font-medium`}>{row.closed}</td>
+                                <td className={`${tdClass} text-center text-[#047857] font-medium`}>{row.closed}</td>
                                 <td className={`${tdClass} text-center ${row.pending > 0 ? 'text-[#FF9800] font-medium' : ''}`}>{row.pending}</td>
                                 <td className={`${tdClass} rounded-e-lg`}>
                                     <div className='flex items-center gap-3'>
-                                        <div className='flex-1 h-2 bg-[#EDEEF5] rounded-full overflow-hidden max-w-[120px]'>
-                                            <div className='h-full bg-[#515DEF] rounded-full' style={{ width: `${row.compliance}%` }} />
+                                        <div className='flex-1 h-2 bg-[var(--erp-canvas)] rounded-full overflow-hidden max-w-[120px]'>
+                                            <div className='h-full bg-[var(--erp-indigo)] rounded-full' style={{ width: `${row.compliance}%` }} />
                                         </div>
-                                        <span className='font-semibold text-[#1E1E1E]'>{row.compliance}%</span>
+                                        <span className='font-semibold text-[var(--erp-ink)]'>{row.compliance}%</span>
                                     </div>
                                 </td>
                             </tr>
@@ -128,8 +128,8 @@ const ReportsAnalytics = () => (
 
             <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
                 <ReportWidget title='Recurring Issues Report'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Department</th>
                                 <th className={thClass}>Issue Type</th>
@@ -138,10 +138,10 @@ const ReportsAnalytics = () => (
                         </thead>
                         <tbody>
                             {RECURRING_ISSUES_REPORT.map((row) => (
-                                <tr key={`${row.department}-${row.issueType}`} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg whitespace-nowrap`}>{row.department}</td>
+                                <tr key={`${row.department}-${row.issueType}`} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg whitespace-nowrap`}>{row.department}</td>
                                     <td className={tdClass}>{row.issueType}</td>
-                                    <td className={`${tdClass} text-center font-semibold text-[#515DEF] rounded-e-lg`}>{row.occurrences}</td>
+                                    <td className={`${tdClass} text-center font-semibold text-[var(--erp-indigo)] rounded-e-lg`}>{row.occurrences}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -149,8 +149,8 @@ const ReportsAnalytics = () => (
                 </ReportWidget>
 
                 <ReportWidget title='Risk Analysis Report'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Risk Area</th>
                                 <th className={thClass}>Department</th>
@@ -160,8 +160,8 @@ const ReportsAnalytics = () => (
                         </thead>
                         <tbody>
                             {RISK_ANALYSIS_REPORT.map((row) => (
-                                <tr key={row.riskArea} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg max-w-[160px]`}>{row.riskArea}</td>
+                                <tr key={row.riskArea} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg max-w-[160px]`}>{row.riskArea}</td>
                                     <td className={`${tdClass} whitespace-nowrap`}>{row.department}</td>
                                     <td className={tdClass}>
                                         <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${severityBadgeColor[row.severity]}`}>

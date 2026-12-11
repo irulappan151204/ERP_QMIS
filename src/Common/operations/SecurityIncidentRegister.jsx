@@ -82,7 +82,7 @@ const SecurityIncidentRegister = ({ managerMode = false, actor, createPath = '',
 
     return (
         <section className='space-y-5'>
-            <div className='rounded-2xl bg-white p-4 shadow-md sm:p-5'>
+            <div className='rounded-2xl bg-white p-4 shadow-2xs sm:p-5'>
                 <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>{managerMode ? 'Incident command queue' : 'Security incident register'}</h2>
                 <p className='mt-1 text-sm text-[var(--erp-slate)]'>{managerMode ? 'Review breached and high-priority incidents first, confirm ownership, and record each response stage.' : 'Report and track gate, visitor, material and campus-security incidents through the shared manager queue.'}</p>
                 <IntegrationNotice
@@ -92,7 +92,7 @@ const SecurityIncidentRegister = ({ managerMode = false, actor, createPath = '',
                     description='Production must enforce role-based assignment, server timestamps, notification delivery, escalation policy, evidence retention and an append-only safety audit log.'
                 />
             </div>
-            <div className='overflow-hidden rounded-2xl bg-white shadow-md'>
+            <div className='overflow-hidden rounded-2xl bg-white shadow-2xs'>
                 <DataToolbar
                     query={query}
                     onQueryChange={setQuery}

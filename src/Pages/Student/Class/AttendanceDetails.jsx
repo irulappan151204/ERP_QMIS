@@ -37,10 +37,10 @@ const DEFAULT_RECENT_ATTENDANCE = [
 ]
 
 const recentStatusStyles = {
-    P: 'bg-[#E8F0FE] text-[#0C1E5B]',
+    P: 'bg-[#E8F0FE] text-[var(--erp-ink)]',
     A: 'bg-[#FDF3F4] text-[#980E0F]',
     L: 'bg-[#FEF7E8] text-[#B76E00]',
-    H: 'bg-[#EDEEF5] text-[#808080]',
+    H: 'bg-[var(--erp-canvas)] text-slate-600',
 }
 
 const AttendanceDetails = () => {
@@ -113,10 +113,10 @@ const AttendanceDetails = () => {
     return (
         <section>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-2'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-2'>
                 <div className='grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end'>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>Select Month</label>
+                        <label className='text-sm font-medium text-slate-600'>Select Month</label>
 
                         <div className='relative w-full'>
                             <DatePicker
@@ -125,23 +125,23 @@ const AttendanceDetails = () => {
                                 isClearable={true}
                                 showMonthYearDropdown={true}
                                 scrollableMonthYearDropdown={true}
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                             />
 
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </div>
 
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="class" className='text-base font-medium text-[#808080]'>Exams Filter</label>
+                        <label htmlFor="class" className='text-sm font-medium text-slate-600'>Exams Filter</label>
                         <select
                             id="class"
                             value={examFilter}
                             onChange={(e) => setExamFilter(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                         >
                             <option value="">All</option>
                             <option value="term1">Term 1</option>
@@ -152,7 +152,7 @@ const AttendanceDetails = () => {
                     <button
                         type='button'
                         onClick={handleDownloadReport}
-                        className='bg-[#515DEF] text-white flex items-center gap-x-2 justify-center uppercase text-sm px-6 py-3 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white flex items-center gap-x-2 justify-center uppercase text-sm px-6 py-3 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'
                     >
                         <Download className='w-4 h-4' />
                         Download Report
@@ -161,23 +161,23 @@ const AttendanceDetails = () => {
                     <button
                         type='button'
                         onClick={handleClearFilters}
-                        className='bg-[#515DEF] text-white uppercase text-sm px-6 py-3 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-3 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'
                     >
                         Clear Filters
                     </button>
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-6'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-6'>
                 <div className='grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4'>
-                    <div className='bg-[#F0F8FE] border border-[#D2E2F0] rounded-xl p-4 flex justify-center items-center'>
+                    <div className='bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl p-4 flex justify-center items-center'>
                         <div className='flex flex-col items-center gap-4'>
                             <div className='flex items-center justify-center w-20 h-20 rounded-full bg-[#BFD9F8] p-4'>
-                                <CalendarRange className='text-[#515DEF] w-10 h-10' />
+                                <CalendarRange className='text-[var(--erp-indigo)] w-10 h-10' />
                             </div>
                             <div className='flex flex-col items-center gap-y-2'>
-                                <h3 className='text-lg font-bold text-[#0C1E5B]'>Total Working Days</h3>
-                                <span className='text-4xl font-bold text-[#0C1E5B]'>{totalWorkingDays}</span>
+                                <h3 className='text-lg font-bold text-[var(--erp-ink)]'>Total Working Days</h3>
+                                <span className='text-4xl font-bold text-[var(--erp-ink)]'>{totalWorkingDays}</span>
                             </div>
                         </div>
                     </div>
@@ -203,14 +203,14 @@ const AttendanceDetails = () => {
                             </div>
                         </div>
                     </div>
-                    <div className='bg-[#F9F7FE] border border-[#DFDDEF] rounded-xl p-4 flex justify-center items-center'>
+                    <div className='bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl p-4 flex justify-center items-center'>
                         <div className='flex flex-col items-center gap-4'>
                             <div className='flex items-center justify-center w-20 h-20 rounded-full bg-[#E1D7FD] p-4'>
-                                <BadgePercent className='text-[#2515B4] w-10 h-10' />
+                                <BadgePercent className='text-[var(--erp-indigo)] w-10 h-10' />
                             </div>
                             <div className='flex flex-col items-center gap-y-2'>
-                                <h3 className='text-lg font-bold text-[#2515B4]'>Attendance Percentage</h3>
-                                <span className='text-4xl font-bold text-[#2515B4]'>{overallPercentage.toFixed(2)}%</span>
+                                <h3 className='text-lg font-bold text-[var(--erp-indigo)]'>Attendance Percentage</h3>
+                                <span className='text-4xl font-bold text-[var(--erp-indigo)]'>{overallPercentage.toFixed(2)}%</span>
                                 <span className={`text-sm font-medium ${overallPercentage >= 75 ? 'text-[#008000]' : 'text-[#D32F2F]'}`}>
                                     {overallPercentage >= 75 ? 'Good' : 'Needs Attention'}
                                 </span>
@@ -226,8 +226,8 @@ const AttendanceDetails = () => {
                 </div>
 
                 <div className='col-span-2'>
-                    <div className='bg-white rounded-2xl shadow-md p-6 flex flex-col gap-6 h-full'>
-                        <h3 className='text-xl font-bold text-[#0C1E5B] text-center'>Overall Attendance</h3>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6 flex flex-col gap-6 h-full'>
+                        <h3 className='text-xl font-bold text-[var(--erp-ink)] text-center'>Overall Attendance</h3>
 
                         <div className='relative w-[200px] h-[200px] mx-auto shrink-0'>
                             <ReactECharts
@@ -236,7 +236,7 @@ const AttendanceDetails = () => {
                                 opts={{ renderer: 'svg' }}
                             />
                             <div className='absolute inset-0 flex flex-col items-center justify-center pointer-events-none'>
-                                <span className='text-2xl font-bold text-[#0C1E5B]'>
+                                <span className='text-2xl font-bold text-[var(--erp-ink)]'>
                                     {attendanceStats.percentage.toFixed(2)}%
                                 </span>
                                 <span className='text-sm font-medium text-[#FF8C00] mt-1'>
@@ -247,22 +247,22 @@ const AttendanceDetails = () => {
 
                         <div className='flex flex-col gap-4'>
                             <div className='flex items-center justify-between'>
-                                <span className='text-base font-bold text-[#0C1E5B]'>Total Classes</span>
-                                <span className='text-base font-bold text-[#0C1E5B]'>{attendanceStats.totalClasses}</span>
+                                <span className='text-base font-bold text-[var(--erp-ink)]'>Total Classes</span>
+                                <span className='text-base font-bold text-[var(--erp-ink)]'>{attendanceStats.totalClasses}</span>
                             </div>
                             <div className='flex items-center justify-between'>
-                                <span className='text-base font-bold text-[#0C1E5B]'>Classes Attended</span>
-                                <span className='text-base font-bold text-[#0C1E5B]'>{attendanceStats.classesAttended}</span>
+                                <span className='text-base font-bold text-[var(--erp-ink)]'>Classes Attended</span>
+                                <span className='text-base font-bold text-[var(--erp-ink)]'>{attendanceStats.classesAttended}</span>
                             </div>
                             <div className='flex items-center justify-between'>
-                                <span className='text-base font-bold text-[#0C1E5B]'>Classes Missed</span>
-                                <span className='text-base font-bold text-[#0C1E5B]'>{attendanceStats.classesMissed}</span>
+                                <span className='text-base font-bold text-[var(--erp-ink)]'>Classes Missed</span>
+                                <span className='text-base font-bold text-[var(--erp-ink)]'>{attendanceStats.classesMissed}</span>
                             </div>
                         </div>
 
                         <hr className='border-t border-[#E0E0E0] rounded-full' />
 
-                        <p className='text-sm text-[#808080]'>
+                        <p className='text-sm text-slate-600'>
                             Note: Minimum {attendanceStats.minimumRequired}% attendance required
                         </p>
                     </div>
@@ -272,17 +272,17 @@ const AttendanceDetails = () => {
 
             <div className='grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-x-6 gap-y-4 mt-6'>
                 <div className='col-span-4'>
-                    <div className='bg-white rounded-2xl shadow-md p-6'>
-                        <h3 className='text-lg font-bold text-[#0C1E5B] mb-4'>Subject-wise Attendance Summary</h3>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6'>
+                        <h3 className='text-lg font-bold text-[var(--erp-ink)] mb-4'>Subject-wise Attendance Summary</h3>
                         <div className="relative overflow-x-auto">
-                            <table className="w-full text-sm text-left rtl:text-right">
-                                <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                            <table className="w-full text-sm text-left rtl:text-right tabular-nums">
+                                <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                                     <tr>
-                                        <th className="px-4 py-3.5 text-[#0C1E5B] font-semibold rounded-s-lg">Subject</th>
-                                        <th className="px-4 py-3.5 text-[#0C1E5B] font-semibold text-center">Total Classes</th>
-                                        <th className="px-4 py-3.5 text-[#0C1E5B] font-semibold text-center">Present</th>
-                                        <th className="px-4 py-3.5 text-[#0C1E5B] font-semibold text-center">Absent</th>
-                                        <th className="px-4 py-3.5 text-[#0C1E5B] font-semibold text-center rounded-e-lg">Percentage</th>
+                                        <th className="px-4 py-3.5 text-[var(--erp-ink)] font-semibold rounded-s-lg">Subject</th>
+                                        <th className="px-4 py-3.5 text-[var(--erp-ink)] font-semibold text-center">Total Classes</th>
+                                        <th className="px-4 py-3.5 text-[var(--erp-ink)] font-semibold text-center">Present</th>
+                                        <th className="px-4 py-3.5 text-[var(--erp-ink)] font-semibold text-center">Absent</th>
+                                        <th className="px-4 py-3.5 text-[var(--erp-ink)] font-semibold text-center rounded-e-lg">Percentage</th>
                                     </tr>
                                 </thead>
 
@@ -290,7 +290,7 @@ const AttendanceDetails = () => {
                                     {subjectWiseAttendance.map((row) => (
                                         <tr
                                             key={row.subject}
-                                            className="border-b text-[#0C1E5B] border-[#E0E0E0] hover:bg-[#f9fafb]"
+                                            className="border-b text-[var(--erp-ink)] border-[#E0E0E0] hover:bg-[var(--erp-canvas)]"
                                         >
                                             <td className="px-4 py-4 font-medium rounded-s-lg">{row.subject}</td>
                                             <td className="px-4 py-4 text-center">{row.total}</td>
@@ -301,7 +301,7 @@ const AttendanceDetails = () => {
                                                     <span className="font-medium">{row.percentage.toFixed(2)}%</span>
                                                     <div className="w-full h-1.5 bg-[#E0E0E0] rounded-full overflow-hidden">
                                                         <div
-                                                            className="h-full bg-[#4CAF50] rounded-full"
+                                                            className="h-full bg-[#047857] rounded-full"
                                                             style={{ width: `${row.percentage}%` }}
                                                         />
                                                     </div>
@@ -316,8 +316,8 @@ const AttendanceDetails = () => {
                 </div>
 
                 <div className='col-span-2'>
-                    <div className='bg-white rounded-2xl shadow-md p-6 flex flex-col h-full'>
-                        <h3 className='text-lg font-bold text-[#0C1E5B] mb-4'>Recent Attendance</h3>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6 flex flex-col h-full'>
+                        <h3 className='text-lg font-bold text-[var(--erp-ink)] mb-4'>Recent Attendance</h3>
 
                         <div className='flex flex-col gap-5 flex-1'>
                             {recentAttendance.map((item) => (
@@ -328,14 +328,14 @@ const AttendanceDetails = () => {
                                         {item.status}
                                     </span>
                                     <div className='flex flex-1 items-center justify-between gap-2 min-w-0'>
-                                        <span className='text-sm font-bold text-[#0C1E5B] whitespace-nowrap'>{item.date}</span>
-                                        <span className='text-sm text-[#0C1E5B] truncate'>{item.subject}</span>
+                                        <span className='text-sm font-bold text-[var(--erp-ink)] whitespace-nowrap'>{item.date}</span>
+                                        <span className='text-sm text-[var(--erp-ink)] truncate'>{item.subject}</span>
                                     </div>
                                 </div>
                             ))}
                         </div>
 
-                        <NavLink to={`${routePrefix}/class/attendance-report`} className='flex justify-center items-center gap-1.5 text-base font-medium text-[#515DEF] text-center underline-offset-8 underline decoration-[#515DEF] mt-6 hover:opacity-80 transition-opacity cursor-pointer'>
+                        <NavLink to={`${routePrefix}/class/attendance-report`} className='flex justify-center items-center gap-1.5 text-base font-medium text-[var(--erp-indigo)] text-center underline-offset-8 underline decoration-[var(--erp-indigo)] mt-6 hover:opacity-80 transition-opacity cursor-pointer'>
                             View Full Report
                             <ArrowRight className='w-4 h-4' />
                         </NavLink>

@@ -49,7 +49,7 @@ const announcementColumns = [
 ]
 
 const QueuePanel = ({ title, description, action, children }) => (
-    <article className='overflow-hidden rounded-2xl bg-white shadow-md'>
+    <article className='overflow-hidden rounded-2xl bg-white shadow-2xs'>
         <div className='flex flex-col gap-3 border-b border-[var(--erp-line)] p-4 sm:flex-row sm:items-start sm:justify-between'>
             <div>
                 <h3 className='font-semibold text-[var(--erp-ink)]'>{title}</h3>
@@ -63,7 +63,7 @@ const QueuePanel = ({ title, description, action, children }) => (
 
 const Dashboard = () => (
     <section className='space-y-5'>
-        <div className='rounded-2xl bg-white p-4 shadow-md sm:p-5'>
+        <div className='rounded-2xl bg-white p-4 shadow-2xs sm:p-5'>
             <div className='flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between'>
                 <div>
                     <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Campus Infrastructure & Maintenance Operations</h2>
@@ -89,7 +89,7 @@ const Dashboard = () => (
                     <NavLink
                         key={card.label}
                         to={to}
-                        className='rounded-2xl bg-white p-4 shadow-md hover:shadow-lg hover:border-indigo-300 border border-transparent transition-all group'
+                        className='rounded-2xl bg-white p-4 shadow-md hover:shadow-lg hover:border-[var(--erp-indigo)] border border-transparent transition-colors group'
                     >
                         <div className='flex items-start justify-between gap-3'>
                             <div className='min-w-0'>

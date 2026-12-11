@@ -25,9 +25,9 @@ import mo_user from '../../assets/images/no-profile.png'
 
 const statusBadgeClasses = {
     Active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    Graduated: 'bg-blue-50 text-blue-700 border-blue-200',
+    Graduated: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
     Withdrawn: 'bg-slate-100 text-slate-700 border-slate-300',
-    Promoted: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    Promoted: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
 }
 
 const StudentDatabaseListView = ({
@@ -106,7 +106,7 @@ const StudentDatabaseListView = ({
             {/* Quick KPI Count Strip */}
             <div className='grid grid-cols-2 sm:grid-cols-4 gap-3'>
                 <div className='bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3'>
-                    <div className='p-2 bg-indigo-50 text-indigo-600 rounded-xl'>
+                    <div className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl'>
                         <Users size={18} />
                     </div>
                     <div>
@@ -124,12 +124,12 @@ const StudentDatabaseListView = ({
                     </div>
                 </div>
                 <div className='bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3'>
-                    <div className='p-2 bg-blue-50 text-blue-600 rounded-xl'>
+                    <div className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl'>
                         <GraduationCap size={18} />
                     </div>
                     <div>
                         <div className='text-xs text-slate-500 font-medium'>Graduated</div>
-                        <div className='text-lg font-bold text-blue-700'>{graduatedCount}</div>
+                        <div className='text-lg font-bold text-[var(--erp-indigo)]'>{graduatedCount}</div>
                     </div>
                 </div>
                 <div className='bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3'>
@@ -160,7 +160,7 @@ const StudentDatabaseListView = ({
                                 placeholder='Search by Name, Student ID, or Admission No...'
                                 className={`${inputClass} pl-9`}
                             />
-                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
 
@@ -270,8 +270,8 @@ const StudentDatabaseListView = ({
             {/* Compact Student Directory Table */}
             <div className='bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden'>
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-[11px] uppercase bg-slate-50/90 text-slate-600 font-semibold border-b border-slate-200/80 tracking-wider'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs uppercase bg-slate-50/90 text-slate-600 font-semibold border-b border-slate-200/80 tracking-wider'>
                             <tr>
                                 <th scope='col' className='px-4 py-3 text-center w-14'>Profile Photo</th>
                                 <th scope='col' className='px-4 py-3'>Name</th>
@@ -307,7 +307,7 @@ const StudentDatabaseListView = ({
                                         <td className='px-4 py-3'>
                                             <Link
                                                 to={`${routeBase}/view/${student.id}`}
-                                                className='font-semibold text-slate-900 hover:text-indigo-600 transition-colors'
+                                                className='font-semibold text-slate-900 hover:text-[var(--erp-indigo)] transition-colors'
                                             >
                                                 {student.name}
                                             </Link>
@@ -361,7 +361,7 @@ const StudentDatabaseListView = ({
                                         <td className='px-4 py-3 text-right'>
                                             <Link
                                                 to={`${routeBase}/view/${student.id}`}
-                                                className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#3F46C7] bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer'
+                                                className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#3F46C7] bg-[#EEF2FF] hover:bg-[#EEF2FF] rounded-lg transition-colors cursor-pointer'
                                             >
                                                 <Eye size={14} />
                                                 View Profile

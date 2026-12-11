@@ -193,16 +193,16 @@ export default function GatekeeperDashboard() {
                         setActiveVisitorFilter('active')
                         document.getElementById('visitors-section')?.scrollIntoView({ behavior: 'smooth' })
                     }}
-                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-blue-300 transition-all flex items-center justify-between text-left cursor-pointer group'
+                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex items-center justify-between text-left cursor-pointer group'
                 >
                     <div>
-                        <p className='text-[11px] font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-600 transition-colors'>
+                        <p className='text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-[var(--erp-indigo)] transition-colors'>
                             Visitors Currently Inside
                         </p>
                         <h3 className='text-2xl font-bold text-slate-900 mt-1'>{kpis.visitorsCurrentlyInside}</h3>
-                        <p className='text-[10px] text-blue-600 font-medium mt-0.5'>Active badges on campus →</p>
+                        <p className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5'>Active badges on campus →</p>
                     </div>
-                    <div className='rounded-xl bg-blue-50 p-3 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors'>
+                    <div className='rounded-xl bg-[#EEF2FF] p-3 text-[var(--erp-indigo)] group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors'>
                         <Users size={22} />
                     </div>
                 </button>
@@ -214,14 +214,14 @@ export default function GatekeeperDashboard() {
                         setActiveStudentFilter('actionable')
                         document.getElementById('student-passes-section')?.scrollIntoView({ behavior: 'smooth' })
                     }}
-                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all flex items-center justify-between text-left cursor-pointer group'
+                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-emerald-300 transition-colors flex items-center justify-between text-left cursor-pointer group'
                 >
                     <div>
-                        <p className='text-[11px] font-semibold uppercase tracking-wider text-slate-500 group-hover:text-emerald-600 transition-colors'>
+                        <p className='text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-emerald-600 transition-colors'>
                             Student Passes Awaiting Exit
                         </p>
                         <h3 className='text-2xl font-bold text-slate-900 mt-1'>{kpis.studentPassesAwaitingExit}</h3>
-                        <p className='text-[10px] text-emerald-600 font-medium mt-0.5'>Sanctioned &amp; Ready for Exit →</p>
+                        <p className='text-xs text-emerald-600 font-medium mt-0.5'>Sanctioned &amp; Ready for Exit →</p>
                     </div>
                     <div className='rounded-xl bg-emerald-50 p-3 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors'>
                         <ArrowRightLeft size={22} />
@@ -235,16 +235,16 @@ export default function GatekeeperDashboard() {
                         setActiveStudentFilter('all')
                         document.getElementById('student-passes-section')?.scrollIntoView({ behavior: 'smooth' })
                     }}
-                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-indigo-300 transition-all flex items-center justify-between text-left cursor-pointer group'
+                    className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex items-center justify-between text-left cursor-pointer group'
                 >
                     <div>
-                        <p className='text-[11px] font-semibold uppercase tracking-wider text-slate-500 group-hover:text-indigo-600 transition-colors'>
+                        <p className='text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-[var(--erp-indigo)] transition-colors'>
                             Students Currently Outside
                         </p>
                         <h3 className='text-2xl font-bold text-slate-900 mt-1'>{kpis.studentsCurrentlyOutside}</h3>
-                        <p className='text-[10px] text-indigo-600 font-medium mt-0.5'>Departure logged, awaiting return →</p>
+                        <p className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5'>Departure logged, awaiting return →</p>
                     </div>
-                    <div className='rounded-xl bg-indigo-50 p-3 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors'>
+                    <div className='rounded-xl bg-[#EEF2FF] p-3 text-[var(--erp-indigo)] group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors'>
                         <Clock size={22} />
                     </div>
                 </button>
@@ -257,14 +257,14 @@ export default function GatekeeperDashboard() {
                         setStudentSearch('Overdue')
                         document.getElementById('student-passes-section')?.scrollIntoView({ behavior: 'smooth' })
                     }}
-                    className={`rounded-2xl border p-4 shadow-xs hover:shadow-md transition-all flex items-center justify-between text-left cursor-pointer group ${
+                    className={`rounded-2xl border p-4 shadow-xs hover:shadow-md transition-colors flex items-center justify-between text-left cursor-pointer group ${
                         kpis.overdueReturns > 0
                             ? 'border-rose-200 bg-rose-50/40 hover:border-rose-400'
                             : 'border-slate-200/80 bg-white hover:border-rose-300'
                     }`}
                 >
                     <div>
-                        <p className={`text-[11px] font-semibold uppercase tracking-wider ${
+                        <p className={`text-xs font-semibold uppercase tracking-wider ${
                             kpis.overdueReturns > 0 ? 'text-rose-700' : 'text-slate-500'
                         }`}>
                             Overdue Returns
@@ -274,8 +274,8 @@ export default function GatekeeperDashboard() {
                         }`}>
                             {kpis.overdueReturns}
                         </h3>
-                        <p className={`text-[10px] font-medium mt-0.5 ${
-                            kpis.overdueReturns > 0 ? 'text-rose-600' : 'text-slate-400'
+                        <p className={`text-xs font-medium mt-0.5 ${
+                            kpis.overdueReturns > 0 ? 'text-rose-600' : 'text-slate-500'
                         }`}>
                             {kpis.overdueReturns > 0 ? 'Immediate security attention →' : 'All returns within schedule →'}
                         </p>
@@ -292,12 +292,12 @@ export default function GatekeeperDashboard() {
             <div id='visitors-section' className='rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden'>
                 <div className='p-4 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-50/50'>
                     <div className='flex items-center gap-2'>
-                        <div className='rounded-lg bg-blue-100 p-1.5 text-blue-700'>
+                        <div className='rounded-lg bg-[#EEF2FF] p-1.5 text-[var(--erp-indigo)]'>
                             <Users size={16} />
                         </div>
                         <div>
                             <h2 className='text-sm font-bold text-slate-900'>1. Campus Visitors Register</h2>
-                            <p className='text-[11px] text-slate-500'>
+                            <p className='text-xs text-slate-500'>
                                 Active guests and parent check-ins synchronized from Front Office / PRM.
                             </p>
                         </div>
@@ -305,13 +305,13 @@ export default function GatekeeperDashboard() {
 
                     <div className='flex items-center gap-2'>
                         <div className='relative w-48 md:w-64'>
-                            <Search size={13} className='absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400' />
+                            <Search size={13} className='absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500' />
                             <input
                                 type='text'
                                 value={visitorSearch}
                                 onChange={(e) => setVisitorSearch(e.target.value)}
                                 placeholder='Search visitor, badge, person...'
-                                className='w-full rounded-xl border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs focus:border-blue-500 focus:outline-none'
+                                className='w-full rounded-xl border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs focus:border-[var(--erp-indigo)] focus:outline-none'
                             />
                         </div>
                         <div className='flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs'>
@@ -320,7 +320,7 @@ export default function GatekeeperDashboard() {
                                 onClick={() => setActiveVisitorFilter('active')}
                                 className={`rounded-md px-2.5 py-1 font-semibold transition cursor-pointer ${
                                     activeVisitorFilter === 'active'
-                                        ? 'bg-blue-600 text-white'
+                                        ? 'bg-[var(--erp-indigo)] text-white'
                                         : 'text-slate-600 hover:text-slate-900'
                                 }`}
                             >
@@ -331,7 +331,7 @@ export default function GatekeeperDashboard() {
                                 onClick={() => setActiveVisitorFilter('all')}
                                 className={`rounded-md px-2.5 py-1 font-semibold transition cursor-pointer ${
                                     activeVisitorFilter === 'all'
-                                        ? 'bg-blue-600 text-white'
+                                        ? 'bg-[var(--erp-indigo)] text-white'
                                         : 'text-slate-600 hover:text-slate-900'
                                 }`}
                             >
@@ -342,9 +342,9 @@ export default function GatekeeperDashboard() {
                 </div>
 
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-left text-xs'>
+                    <table className='w-full text-left text-xs tabular-nums'>
                         <thead>
-                            <tr className='border-b border-slate-100 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                            <tr className='border-b border-slate-100 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                 <th className='py-3 px-4'>Visitor Name</th>
                                 <th className='py-3 px-4'>Person to Meet</th>
                                 <th className='py-3 px-4'>Department</th>
@@ -357,7 +357,7 @@ export default function GatekeeperDashboard() {
                         <tbody className='divide-y divide-slate-100 text-slate-700'>
                             {filteredVisitors.length === 0 ? (
                                 <tr>
-                                    <td colSpan={7} className='py-8 text-center text-slate-400'>
+                                    <td colSpan={7} className='py-8 text-center text-slate-500'>
                                         No visitors currently found in this register.
                                     </td>
                                 </tr>
@@ -368,13 +368,13 @@ export default function GatekeeperDashboard() {
                                         <tr key={v.id} className='hover:bg-slate-50/70 transition-colors'>
                                             <td className='py-3 px-4'>
                                                 <div className='font-semibold text-slate-900'>{v.visitorName}</div>
-                                                <div className='text-[10px] text-slate-400'>
+                                                <div className='text-xs text-slate-500'>
                                                     {v.phone} • {v.visitorOrganization || 'Guest'}
                                                 </div>
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-medium text-slate-800'>{v.personToMeet}</div>
-                                                <div className='text-[10px] text-slate-400 truncate max-w-xs' title={v.purpose}>
+                                                <div className='text-xs text-slate-500 truncate max-w-xs' title={v.purpose}>
                                                     Purpose: {v.purpose}
                                                 </div>
                                             </td>
@@ -383,17 +383,17 @@ export default function GatekeeperDashboard() {
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-mono text-slate-800'>{v.entryTime}</div>
-                                                <div className='text-[10px] text-slate-400'>{v.entryDate}</div>
+                                                <div className='text-xs text-slate-500'>{v.entryDate}</div>
                                             </td>
                                             <td className='py-3 px-4'>
-                                                <span className='rounded bg-blue-50 px-2.5 py-0.5 font-mono font-bold text-blue-700 border border-blue-200'>
+                                                <span className='rounded bg-[#EEF2FF] px-2.5 py-0.5 font-mono font-bold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                                     {v.badgeNumber}
                                                 </span>
                                             </td>
                                             <td className='py-3 px-4 text-center'>
-                                                <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                                <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${
                                                     isInside
-                                                        ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                         : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                 }`}>
                                                     {isInside ? 'Checked In' : 'Checked Out'}
@@ -404,7 +404,7 @@ export default function GatekeeperDashboard() {
                                                     <button
                                                         type='button'
                                                         onClick={() => setSelectedVisitor(v)}
-                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer'
+                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer'
                                                     >
                                                         <Eye size={12} /> Verify Visitor
                                                     </button>
@@ -413,7 +413,7 @@ export default function GatekeeperDashboard() {
                                                             type='button'
                                                             disabled={actionLoading}
                                                             onClick={() => handleVisitorCheckout(v.id)}
-                                                            className='inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-rose-700 transition cursor-pointer disabled:opacity-50'
+                                                            className='inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-rose-700 transition cursor-pointer disabled:opacity-50'
                                                         >
                                                             <LogOut size={12} /> Record Check-out
                                                         </button>
@@ -438,7 +438,7 @@ export default function GatekeeperDashboard() {
                         </div>
                         <div>
                             <h2 className='text-sm font-bold text-slate-900'>2. Student Gate Passes Register</h2>
-                            <p className='text-[11px] text-slate-500'>
+                            <p className='text-xs text-slate-500'>
                                 Approved passes awaiting departure or outside campus. Verification &amp; exit/return logging.
                             </p>
                         </div>
@@ -446,13 +446,13 @@ export default function GatekeeperDashboard() {
 
                     <div className='flex items-center gap-2'>
                         <div className='relative w-48 md:w-64'>
-                            <Search size={13} className='absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400' />
+                            <Search size={13} className='absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500' />
                             <input
                                 type='text'
                                 value={studentSearch}
                                 onChange={(e) => setStudentSearch(e.target.value)}
                                 placeholder='Search student, class, pass ID...'
-                                className='w-full rounded-xl border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs focus:border-blue-500 focus:outline-none'
+                                className='w-full rounded-xl border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs focus:border-[var(--erp-indigo)] focus:outline-none'
                             />
                         </div>
                         <div className='flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs'>
@@ -483,9 +483,9 @@ export default function GatekeeperDashboard() {
                 </div>
 
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-left text-xs'>
+                    <table className='w-full text-left text-xs tabular-nums'>
                         <thead>
-                            <tr className='border-b border-slate-100 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                            <tr className='border-b border-slate-100 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                 <th className='py-3 px-4'>Student Name &amp; ID</th>
                                 <th className='py-3 px-4'>Class &amp; Section</th>
                                 <th className='py-3 px-4'>Gate Pass ID</th>
@@ -499,7 +499,7 @@ export default function GatekeeperDashboard() {
                         <tbody className='divide-y divide-slate-100 text-slate-700'>
                             {filteredStudentPasses.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className='py-8 text-center text-slate-400'>
+                                    <td colSpan={8} className='py-8 text-center text-slate-500'>
                                         No student gate passes in this register view.
                                     </td>
                                 </tr>
@@ -513,11 +513,11 @@ export default function GatekeeperDashboard() {
                                         <tr key={p.id} className='hover:bg-slate-50/70 transition-colors'>
                                             <td className='py-3 px-4'>
                                                 <div className='font-semibold text-slate-900'>{p.studentName}</div>
-                                                <div className='font-mono text-[10px] text-blue-600'>{p.studentId}</div>
+                                                <div className='font-mono text-xs text-[var(--erp-indigo)]'>{p.studentId}</div>
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-medium text-slate-800'>{p.classSection}</div>
-                                                <div className='text-[10px] text-slate-400 truncate max-w-[140px]' title={p.accompanyingPerson}>
+                                                <div className='text-xs text-slate-500 truncate max-w-[140px]' title={p.accompanyingPerson}>
                                                     Escort: {p.accompanyingPerson || 'Parent / Guardian'}
                                                 </div>
                                             </td>
@@ -530,16 +530,16 @@ export default function GatekeeperDashboard() {
                                                 {p.approvedBy ? (
                                                     <div>
                                                         <div className='font-semibold text-emerald-800'>{p.approvedBy.name}</div>
-                                                        <div className='text-[10px] text-emerald-600'>{p.approvedBy.roleLabel}</div>
+                                                        <div className='text-xs text-emerald-600'>{p.approvedBy.roleLabel}</div>
                                                     </div>
                                                 ) : (
-                                                    <span className='text-[11px] text-amber-600 italic'>Awaiting Sanction</span>
+                                                    <span className='text-xs text-amber-600 italic'>Awaiting Sanction</span>
                                                 )}
                                             </td>
                                             <td className='py-3 px-4 font-mono'>
                                                 <div>{formatOutTimeForDisplay(p.expectedDepartureTime || p.outTime)}</div>
                                                 {p.actualDepartureTime && (
-                                                    <div className='text-[10px] text-indigo-600 font-semibold'>
+                                                    <div className='text-xs text-[var(--erp-indigo)] font-semibold'>
                                                         Exit: {p.actualDepartureTime.split(' ').slice(1).join(' ')}
                                                     </div>
                                                 )}
@@ -547,19 +547,19 @@ export default function GatekeeperDashboard() {
                                             <td className='py-3 px-4 font-mono'>
                                                 <div>{formatOutTimeForDisplay(p.expectedReturnTime)}</div>
                                                 {p.actualReturnTime && (
-                                                    <div className='text-[10px] text-emerald-600 font-semibold'>
+                                                    <div className='text-xs text-emerald-600 font-semibold'>
                                                         Ret: {p.actualReturnTime.split(' ').slice(1).join(' ')}
                                                     </div>
                                                 )}
                                             </td>
                                             <td className='py-3 px-4 text-center'>
-                                                <span className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                                                <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold ${
                                                     p.isOverdue
                                                         ? 'bg-rose-50 text-rose-700 border-rose-300'
                                                         : p.status === 'Approved' || p.status === 'Ready for Exit'
-                                                        ? 'bg-blue-50 text-blue-700 border-blue-200'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
                                                         : p.status === 'Exit Recorded'
-                                                        ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
                                                         : p.status === 'Returned'
                                                         ? 'bg-slate-100 text-slate-700 border-slate-300'
                                                         : 'bg-amber-50 text-amber-700 border-amber-200'
@@ -572,7 +572,7 @@ export default function GatekeeperDashboard() {
                                                     <button
                                                         type='button'
                                                         onClick={() => setSelectedStudentPass(p)}
-                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer'
+                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer'
                                                         title='Verify Student & Scan QR'
                                                     >
                                                         <QrCode size={12} /> Verify Student
@@ -582,7 +582,7 @@ export default function GatekeeperDashboard() {
                                                             type='button'
                                                             disabled={actionLoading}
                                                             onClick={() => handleRecordExit(p.id)}
-                                                            className='inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-700 transition cursor-pointer disabled:opacity-50'
+                                                            className='inline-flex items-center gap-1 rounded-lg bg-[var(--erp-indigo)] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer disabled:opacity-50'
                                                         >
                                                             <LogOut size={12} /> Record Exit
                                                         </button>
@@ -592,7 +592,7 @@ export default function GatekeeperDashboard() {
                                                             type='button'
                                                             disabled={actionLoading}
                                                             onClick={() => handleRecordReturn(p.id)}
-                                                            className='inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700 transition cursor-pointer disabled:opacity-50'
+                                                            className='inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700 transition cursor-pointer disabled:opacity-50'
                                                         >
                                                             <LogIn size={12} /> Record Return
                                                         </button>
@@ -610,7 +610,7 @@ export default function GatekeeperDashboard() {
 
             {/* MODAL 1: VISITOR BADGE VERIFICATION (Printable Badge) */}
             {selectedVisitor && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-sm rounded-2xl bg-white shadow-2xl overflow-hidden'>
                         <div className='flex items-center justify-between bg-blue-900 px-4 py-3 text-white'>
                             <span className='text-xs font-bold uppercase tracking-wider'>Visitor Gate Pass Badge</span>
@@ -625,8 +625,8 @@ export default function GatekeeperDashboard() {
                         <div className='p-5 space-y-4 text-center bg-white'>
                             <div className='border-b border-slate-100 pb-3'>
                                 <h3 className='text-base font-extrabold text-slate-900'>{selectedVisitor.campusName || CAMPUS_NAME}</h3>
-                                <p className='text-[10px] uppercase font-bold text-blue-700 tracking-wider mt-0.5'>Official Visitor Pass</p>
-                                <div className='inline-block mt-2 rounded bg-blue-50 border border-blue-200 px-3 py-1 font-mono text-sm font-bold text-blue-900'>
+                                <p className='text-xs uppercase font-bold text-[var(--erp-indigo)] tracking-wider mt-0.5'>Official Visitor Pass</p>
+                                <div className='inline-block mt-2 rounded bg-[#EEF2FF] border border-[#C7D2FE] px-3 py-1 font-mono text-sm font-bold text-[var(--erp-indigo)]'>
                                     {selectedVisitor.badgeNumber}
                                 </div>
                             </div>
@@ -655,16 +655,16 @@ export default function GatekeeperDashboard() {
                                     <rect x='75' y='65' width='15' height='15' fill='#1E3A8A' />
                                     <rect x='45' y='75' width='10' height='10' fill='#1E3A8A' />
                                 </svg>
-                                <span className='font-mono text-[9px] text-slate-400 mt-1'>BARCODE: {selectedVisitor.badgeBarcode || selectedVisitor.badgeNumber}</span>
+                                <span className='font-mono text-[9px] text-slate-500 mt-1'>BARCODE: {selectedVisitor.badgeBarcode || selectedVisitor.badgeNumber}</span>
                             </div>
 
                             <div className='space-y-1.5 text-xs text-left bg-slate-50 p-3 rounded-xl border border-slate-100'>
-                                <div><span className='text-slate-400'>Visitor:</span> <span className='font-bold text-slate-900'>{selectedVisitor.visitorName}</span></div>
-                                <div><span className='text-slate-400'>Meeting:</span> <span className='font-bold text-slate-900'>{selectedVisitor.personToMeet}</span></div>
-                                <div><span className='text-slate-400'>Department:</span> <span className='font-semibold text-slate-800'>{selectedVisitor.department}</span></div>
-                                <div><span className='text-slate-400'>Entry Time:</span> <span className='font-mono font-bold text-slate-900'>{selectedVisitor.entryDate} {selectedVisitor.entryTime}</span></div>
-                                <div><span className='text-slate-400'>Visitors Count:</span> <span className='font-semibold'>{selectedVisitor.numberOfVisitors || 1} Person(s)</span></div>
-                                <div><span className='text-slate-400'>Recorded By:</span> <span className='text-slate-600'>{selectedVisitor.recordedBy}</span></div>
+                                <div><span className='text-slate-500'>Visitor:</span> <span className='font-bold text-slate-900'>{selectedVisitor.visitorName}</span></div>
+                                <div><span className='text-slate-500'>Meeting:</span> <span className='font-bold text-slate-900'>{selectedVisitor.personToMeet}</span></div>
+                                <div><span className='text-slate-500'>Department:</span> <span className='font-semibold text-slate-800'>{selectedVisitor.department}</span></div>
+                                <div><span className='text-slate-500'>Entry Time:</span> <span className='font-mono font-bold text-slate-900'>{selectedVisitor.entryDate} {selectedVisitor.entryTime}</span></div>
+                                <div><span className='text-slate-500'>Visitors Count:</span> <span className='font-semibold'>{selectedVisitor.numberOfVisitors || 1} Person(s)</span></div>
+                                <div><span className='text-slate-500'>Recorded By:</span> <span className='text-slate-600'>{selectedVisitor.recordedBy}</span></div>
                             </div>
                         </div>
                         <div className='flex items-center justify-end gap-2 bg-slate-50 px-4 py-3 border-t border-slate-100'>
@@ -678,7 +678,7 @@ export default function GatekeeperDashboard() {
                             <button
                                 type='button'
                                 onClick={() => window.print()}
-                                className='inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer'
+                                className='inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-indigo)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                             >
                                 <Printer size={13} /> Print Badge
                             </button>
@@ -689,17 +689,18 @@ export default function GatekeeperDashboard() {
 
             {/* MODAL 2: STUDENT PASS VERIFICATION & SECURITY ACTIONS */}
             {selectedStudentPass && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs'>
-                    <div className='w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden'>
-                        <div className='flex items-center justify-between bg-slate-900 px-5 py-3.5 text-white'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto'>
+                    <div className='w-full max-w-md rounded-2xl border border-[var(--erp-line)] bg-white shadow-2xl overflow-hidden'>
+                        <div className='flex items-center justify-between bg-[#EEF2FF] border-b border-[#C7D2FE] px-5 py-3.5 text-[var(--erp-ink)]'>
                             <div className='flex items-center gap-2'>
-                                <ShieldCheck size={18} className='text-emerald-400' />
-                                <span className='text-xs font-bold uppercase tracking-wider'>Gatekeeper Pass Verification</span>
+                                <ShieldCheck size={18} className='text-emerald-600' />
+                                <span className='text-xs font-bold uppercase tracking-wider text-[var(--erp-indigo)]'>Gatekeeper Pass Verification</span>
                             </div>
                             <button
                                 type='button'
+                                aria-label='Close verification modal'
                                 onClick={() => setSelectedStudentPass(null)}
-                                className='rounded-lg p-1 text-slate-300 hover:text-white cursor-pointer'
+                                className='rounded-lg p-1 text-slate-500 hover:bg-white hover:text-[var(--erp-ink)] cursor-pointer'
                             >
                                 <X size={16} />
                             </button>
@@ -712,46 +713,46 @@ export default function GatekeeperDashboard() {
                                     <div className='text-slate-500 font-mono'>ID: {selectedStudentPass.studentId} • {selectedStudentPass.classSection}</div>
                                     <div className='text-slate-600 font-medium mt-1'>{selectedStudentPass.department}</div>
                                 </div>
-                                <span className='rounded bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-mono font-bold text-emerald-800 text-[11px]'>
+                                <span className='rounded bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-mono font-bold text-emerald-800 text-xs'>
                                     {selectedStudentPass.gatePassId || selectedStudentPass.id}
                                 </span>
                             </div>
 
                             <div className='grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100'>
                                 <div>
-                                    <span className='text-[10px] uppercase font-bold text-slate-400 block'>Reason</span>
+                                    <span className='text-xs uppercase font-bold text-slate-500 block'>Reason</span>
                                     <span className='font-medium text-slate-800'>{selectedStudentPass.reason}</span>
                                 </div>
                                 <div>
-                                    <span className='text-[10px] uppercase font-bold text-slate-400 block'>Escort</span>
+                                    <span className='text-xs uppercase font-bold text-slate-500 block'>Escort</span>
                                     <span className='font-medium text-slate-800'>{selectedStudentPass.accompanyingPerson || 'Parent / Guardian'}</span>
                                 </div>
                                 <div>
-                                    <span className='text-[10px] uppercase font-bold text-slate-400 block'>Scheduled Departure</span>
+                                    <span className='text-xs uppercase font-bold text-slate-500 block'>Scheduled Departure</span>
                                     <span className='font-mono font-medium text-slate-800'>{formatOutTimeForDisplay(selectedStudentPass.expectedDepartureTime || selectedStudentPass.outTime)}</span>
                                 </div>
                                 <div>
-                                    <span className='text-[10px] uppercase font-bold text-slate-400 block'>Scheduled Return</span>
+                                    <span className='text-xs uppercase font-bold text-slate-500 block'>Scheduled Return</span>
                                     <span className='font-mono font-medium text-slate-800'>{formatOutTimeForDisplay(selectedStudentPass.expectedReturnTime)}</span>
                                 </div>
                             </div>
 
                             <div className='rounded-xl border border-emerald-200 bg-emerald-50/70 p-3'>
-                                <div className='text-[10px] uppercase font-bold text-emerald-800'>Sanctioning Approver</div>
+                                <div className='text-xs uppercase font-bold text-emerald-800'>Sanctioning Approver</div>
                                 <div className='font-bold text-emerald-950 text-xs mt-0.5'>
                                     {selectedStudentPass.approvedBy ? selectedStudentPass.approvedBy.name : 'Pending Sanction'}
                                 </div>
-                                <div className='text-[10px] text-emerald-700'>
+                                <div className='text-xs text-emerald-700'>
                                     {selectedStudentPass.approvedBy ? `${selectedStudentPass.approvedBy.roleLabel} • ${selectedStudentPass.approvedBy.timestamp}` : 'Cannot clear exit without authorized executive approval'}
                                 </div>
                             </div>
 
                             <div className='rounded-xl border border-slate-200 bg-white p-3 space-y-1'>
-                                <div className='text-[10px] uppercase font-bold text-slate-500'>Perimeter Movement Record</div>
-                                <div className='text-[11px] text-slate-700'>
+                                <div className='text-xs uppercase font-bold text-slate-500'>Perimeter Movement Record</div>
+                                <div className='text-xs text-slate-700'>
                                     Actual Exit: <span className='font-mono font-semibold'>{selectedStudentPass.actualDepartureTime || 'Not yet exited'}</span>
                                 </div>
-                                <div className='text-[11px] text-slate-700'>
+                                <div className='text-xs text-slate-700'>
                                     Actual Return: <span className='font-mono font-semibold'>{selectedStudentPass.actualReturnTime || 'Not yet returned'}</span>
                                 </div>
                             </div>
@@ -770,7 +771,7 @@ export default function GatekeeperDashboard() {
                                     type='button'
                                     disabled={actionLoading}
                                     onClick={() => handleRecordExit(selectedStudentPass.id)}
-                                    className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer'
+                                    className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                                 >
                                     <LogOut size={13} /> Confirm Exit Recorded
                                 </button>

@@ -21,7 +21,6 @@ import {
     GraduationCap,
     HelpCircle,
     Sliders,
-    Sparkles,
     Calendar,
     ArrowUpRight,
     ArrowDownRight,
@@ -499,7 +498,7 @@ export function EnterprisePerformanceAnalyticsPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
                 <div>
                     <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
+                        <div className="p-2.5 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl">
                             <BarChart3 className="w-6 h-6" />
                         </div>
                         <div>
@@ -514,21 +513,21 @@ export function EnterprisePerformanceAnalyticsPage() {
                 <div className="flex items-center gap-2.5 flex-wrap">
                     <button
                         onClick={handleExportCSV}
-                        className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors shadow-2xs"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-gray-700 bg-white border border-[var(--erp-line)] rounded-xl hover:bg-gray-50 transition-colors shadow-2xs"
                     >
                         <Download className="w-4 h-4 text-gray-500" />
                         Export Dataset
                     </button>
                     <button
                         onClick={handlePrint}
-                        className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors shadow-2xs"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-gray-700 bg-white border border-[var(--erp-line)] rounded-xl hover:bg-gray-50 transition-colors shadow-2xs"
                     >
                         <Printer className="w-4 h-4 text-gray-500" />
                         Print Analytics
                     </button>
                     <button
                         onClick={() => toast.info('Refreshed live evaluation records')}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[var(--erp-indigo)] bg-[#EEF2FF] hover:bg-[#EEF2FF] rounded-xl transition-colors"
                     >
                         <RefreshCw className="w-4 h-4" />
                         Sync Data
@@ -541,9 +540,9 @@ export function EnterprisePerformanceAnalyticsPage() {
                 <button
                     type="button"
                     onClick={() => setPrimaryAnalyticsView('class')}
-                    className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                    className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-colors ${
                         primaryAnalyticsView === 'class'
-                            ? 'bg-white text-indigo-600 shadow-sm'
+                            ? 'bg-white text-[var(--erp-indigo)] shadow-sm'
                             : 'text-slate-600 hover:text-slate-900'
                     }`}
                 >
@@ -555,9 +554,9 @@ export function EnterprisePerformanceAnalyticsPage() {
                     onClick={() => {
                         setPrimaryAnalyticsView('individual')
                     }}
-                    className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                    className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-colors ${
                         primaryAnalyticsView === 'individual'
-                            ? 'bg-white text-indigo-600 shadow-sm'
+                            ? 'bg-white text-[var(--erp-indigo)] shadow-sm'
                             : 'text-slate-600 hover:text-slate-900'
                     }`}
                 >
@@ -583,9 +582,9 @@ export function EnterprisePerformanceAnalyticsPage() {
                                     <button
                                         key={tab.id}
                                         onClick={() => setComparisonMode(tab.id)}
-                                        className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
+                                        className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors ${
                                             isActive
-                                                ? 'bg-indigo-600 text-white shadow-sm'
+                                                ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                                 : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                                         }`}
                                     >
@@ -601,7 +600,7 @@ export function EnterprisePerformanceAnalyticsPage() {
             <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs space-y-4">
                 <div className="flex items-center justify-between flex-wrap gap-2 border-b border-gray-100 pb-3">
                     <div className="flex items-center gap-2 text-sm font-semibold text-gray-800">
-                        <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
+                        <SlidersHorizontal className="w-4 h-4 text-[var(--erp-indigo)]" />
                         <span>Comparison Control Matrix</span>
                     </div>
                     <span className="text-xs text-gray-500 font-medium">Academic Session: 2025-2026 | CBSE Board Curriculum</span>
@@ -613,7 +612,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                         <select
                             value={selectedClass}
                             onChange={(e) => setSelectedClass(e.target.value)}
-                            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-gray-50/50"
+                            className="w-full px-3 py-2 text-sm border border-[var(--erp-line)] rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none bg-gray-50/50"
                         >
                             {MASTER_ANALYTICS_DATA.classes.map(c => <option key={c} value={c}>{c}</option>)}
                         </select>
@@ -624,7 +623,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                         <select
                             value={primaryCohort}
                             onChange={(e) => setPrimaryCohort(e.target.value)}
-                            className="w-full px-3 py-2 text-sm border border-indigo-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-indigo-50/30 font-medium text-indigo-900"
+                            className="w-full px-3 py-2 text-sm border border-[#C7D2FE] rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none bg-[#EEF2FF]/30 font-medium text-[var(--erp-indigo)]"
                         >
                             {MASTER_ANALYTICS_DATA.sections.map(s => <option key={s} value={s}>{s}</option>)}
                         </select>
@@ -646,7 +645,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                         <select
                             value={selectedTerm}
                             onChange={(e) => setSelectedTerm(e.target.value)}
-                            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-gray-50/50"
+                            className="w-full px-3 py-2 text-sm border border-[var(--erp-line)] rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none bg-gray-50/50"
                         >
                             {MASTER_ANALYTICS_DATA.terms.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
                         </select>
@@ -671,7 +670,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                         <span className="text-sm text-gray-400">vs {secondaryData.overallAvg}%</span>
                     </div>
                     <p className="text-xs text-gray-500 mt-1">
-                        <span className="font-semibold text-indigo-600">{primaryCohort}</span> compared to <span className="font-semibold text-gray-700">{comparisonCohort}</span>
+                        <span className="font-semibold text-[var(--erp-indigo)]">{primaryCohort}</span> compared to <span className="font-semibold text-gray-700">{comparisonCohort}</span>
                     </p>
                 </div>
 
@@ -705,7 +704,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                         </span>
                     </div>
                     <div className="mt-3 flex items-baseline gap-2">
-                        <span className="text-2xl font-bold text-indigo-600">{primaryData.distinctionRate}%</span>
+                        <span className="text-2xl font-bold text-[var(--erp-indigo)]">{primaryData.distinctionRate}%</span>
                         <span className="text-sm text-gray-400">vs {secondaryData.distinctionRate}%</span>
                     </div>
                     <p className="text-xs text-gray-500 mt-1">
@@ -743,7 +742,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                 {chartViewType === 'radar' && '5-Dimensional Competency Spider Radar'}
                             </h2>
                             <p className="text-xs text-gray-500 mt-0.5">
-                                Comparative view: <span className="font-semibold text-indigo-600">{primaryCohort}</span> vs <span className="font-semibold text-emerald-600">{comparisonCohort}</span>
+                                Comparative view: <span className="font-semibold text-[var(--erp-indigo)]">{primaryCohort}</span> vs <span className="font-semibold text-emerald-600">{comparisonCohort}</span>
                             </p>
                         </div>
 
@@ -752,7 +751,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                             <button
                                 onClick={() => setChartViewType('grouped-bar')}
                                 className={`px-2.5 py-1.5 rounded-lg transition-colors ${
-                                    chartViewType === 'grouped-bar' ? 'bg-white text-indigo-600 shadow-2xs font-semibold' : 'text-gray-600 hover:text-gray-900'
+                                    chartViewType === 'grouped-bar' ? 'bg-white text-[var(--erp-indigo)] shadow-2xs font-semibold' : 'text-gray-600 hover:text-gray-900'
                                 }`}
                             >
                                 Bar Comparison
@@ -760,7 +759,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                             <button
                                 onClick={() => setChartViewType('stacked-grade')}
                                 className={`px-2.5 py-1.5 rounded-lg transition-colors ${
-                                    chartViewType === 'stacked-grade' ? 'bg-white text-indigo-600 shadow-2xs font-semibold' : 'text-gray-600 hover:text-gray-900'
+                                    chartViewType === 'stacked-grade' ? 'bg-white text-[var(--erp-indigo)] shadow-2xs font-semibold' : 'text-gray-600 hover:text-gray-900'
                                 }`}
                             >
                                 Grade Bands
@@ -768,7 +767,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                             <button
                                 onClick={() => setChartViewType('trajectory')}
                                 className={`px-2.5 py-1.5 rounded-lg transition-colors ${
-                                    chartViewType === 'trajectory' ? 'bg-white text-indigo-600 shadow-2xs font-semibold' : 'text-gray-600 hover:text-gray-900'
+                                    chartViewType === 'trajectory' ? 'bg-white text-[var(--erp-indigo)] shadow-2xs font-semibold' : 'text-gray-600 hover:text-gray-900'
                                 }`}
                             >
                                 Trajectory
@@ -776,7 +775,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                             <button
                                 onClick={() => setChartViewType('radar')}
                                 className={`px-2.5 py-1.5 rounded-lg transition-colors ${
-                                    chartViewType === 'radar' ? 'bg-white text-indigo-600 shadow-2xs font-semibold' : 'text-gray-600 hover:text-gray-900'
+                                    chartViewType === 'radar' ? 'bg-white text-[var(--erp-indigo)] shadow-2xs font-semibold' : 'text-gray-600 hover:text-gray-900'
                                 }`}
                             >
                                 Competency Radar
@@ -797,15 +796,15 @@ export function EnterprisePerformanceAnalyticsPage() {
                     <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-xs">
                         <div className="flex items-center justify-between mb-3">
                             <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-1.5">
-                                <Sparkles className="w-4 h-4 text-amber-500" />
+                                <BarChart3 className="w-4 h-4 text-[var(--erp-indigo)]" />
                                 Automated Diagnostic Insights
                             </h3>
                         </div>
 
                         <div className="space-y-2.5 text-xs text-gray-600">
-                            <div className="p-3 bg-indigo-50/60 rounded-xl border border-indigo-100">
-                                <span className="font-semibold text-indigo-900 block mb-1">Top Subject Variance:</span>
-                                Mathematics shows the highest variance of <span className="font-bold text-indigo-700">11.3%</span> between {primaryCohort} (82.5%) and {comparisonCohort} (71.2%).
+                            <div className="p-3 bg-[#EEF2FF]/60 rounded-xl border border-[#C7D2FE]">
+                                <span className="font-semibold text-[var(--erp-indigo)] block mb-1">Top Subject Variance:</span>
+                                Mathematics shows the highest variance of <span className="font-bold text-[var(--erp-indigo)]">11.3%</span> between {primaryCohort} (82.5%) and {comparisonCohort} (71.2%).
                             </div>
 
                             <div className="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100">
@@ -829,7 +828,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                     <span className="font-semibold text-gray-800 block">{primaryCohort}</span>
                                     <span className="text-gray-500">{primaryData.classTeacher}</span>
                                 </div>
-                                <span className="px-2 py-1 bg-white border border-gray-200 rounded-lg text-gray-700 font-medium">
+                                <span className="px-2 py-1 bg-white border border-[var(--erp-line)] rounded-lg text-gray-700 font-medium">
                                     {primaryData.studentCount} Students
                                 </span>
                             </div>
@@ -838,7 +837,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                     <span className="font-semibold text-gray-800 block">{comparisonCohort}</span>
                                     <span className="text-gray-500">{secondaryData.classTeacher}</span>
                                 </div>
-                                <span className="px-2 py-1 bg-white border border-gray-200 rounded-lg text-gray-700 font-medium">
+                                <span className="px-2 py-1 bg-white border border-[var(--erp-line)] rounded-lg text-gray-700 font-medium">
                                     {secondaryData.studentCount} Students
                                 </span>
                             </div>
@@ -861,7 +860,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                     </div>
 
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm">
+                        <table className="w-full text-left text-sm tabular-nums">
                             <thead className="bg-gray-50 text-gray-500 text-xs uppercase font-medium">
                                 <tr>
                                     <th className="px-4 py-3">Subject</th>
@@ -886,7 +885,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                                 <div className="font-semibold text-gray-900">{subj.name}</div>
                                                 <div className="text-xs text-gray-400">Code: {subj.code} | Max: {subj.maxMarks}</div>
                                             </td>
-                                            <td className="px-4 py-3.5 font-bold text-indigo-600">
+                                            <td className="px-4 py-3.5 font-bold text-[var(--erp-indigo)]">
                                                 {pScore}%
                                             </td>
                                             <td className="px-4 py-3.5 font-bold text-gray-700">
@@ -908,7 +907,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                                         <CheckCircle2 className="w-3.5 h-3.5" /> Distinction Track
                                                     </span>
                                                 ) : pScore >= 70 ? (
-                                                    <span className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
+                                                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded-md">
                                                         Above Average
                                                     </span>
                                                 ) : (
@@ -920,7 +919,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                             <td className="px-4 py-3.5 text-right">
                                                 <button
                                                     onClick={() => toast.info(`Viewing question paper blueprint for ${subj.name}`)}
-                                                    className="text-xs font-medium text-indigo-600 hover:text-indigo-800 hover:underline"
+                                                    className="text-xs font-medium text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] hover:underline"
                                                 >
                                                     View Blueprint
                                                 </button>
@@ -946,14 +945,14 @@ export function EnterprisePerformanceAnalyticsPage() {
                         </div>
                         <button
                             onClick={() => toast.success('Remedial schedule notification sent to parents')}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl transition-colors shadow-2xs"
                         >
                             Schedule Remedial Batch
                         </button>
                     </div>
 
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm">
+                        <table className="w-full text-left text-sm tabular-nums">
                             <thead className="bg-gray-50 text-gray-500 text-xs uppercase font-medium">
                                 <tr>
                                     <th className="px-4 py-3">Student</th>
@@ -983,7 +982,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                         <td className="px-4 py-3.5 text-right">
                                             <button
                                                 onClick={() => toast.info(`Opened coaching plan for ${rem.name}`)}
-                                                className="text-xs font-medium text-indigo-600 hover:text-indigo-800 hover:underline"
+                                                className="text-xs font-medium text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] hover:underline"
                                             >
                                                 Coaching Plan
                                             </button>
@@ -1005,7 +1004,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                     <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-xs space-y-4">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-3">
                             <div className="flex items-center gap-2 text-sm font-semibold text-gray-800">
-                                <GraduationCap className="w-5 h-5 text-indigo-600" />
+                                <GraduationCap className="w-5 h-5 text-[var(--erp-indigo)]" />
                                 <span>Individual Student Diagnostics & Scorecard</span>
                             </div>
                             <span className="text-xs text-slate-500">
@@ -1021,7 +1020,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                 <select
                                     value={selectedStudentId}
                                     onChange={(e) => setSelectedStudentId(e.target.value)}
-                                    className="w-full px-3 py-2 text-sm font-semibold border border-indigo-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-indigo-50/20 text-indigo-900"
+                                    className="w-full px-3 py-2 text-sm font-semibold border border-[#C7D2FE] rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none bg-[#EEF2FF]/20 text-[var(--erp-indigo)]"
                                 >
                                     {MASTER_ANALYTICS_DATA.studentsBenchmark.map((stu) => (
                                         <option key={stu.id} value={stu.id}>
@@ -1038,7 +1037,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                 <select
                                     value={selectedClass}
                                     onChange={(e) => setSelectedClass(e.target.value)}
-                                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-slate-50 text-slate-700"
+                                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none bg-slate-50 text-slate-700"
                                 >
                                     {MASTER_ANALYTICS_DATA.classes.map((c) => (
                                         <option key={c} value={c}>{c}</option>
@@ -1053,7 +1052,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                 <select
                                     value={selectedTerm}
                                     onChange={(e) => setSelectedTerm(e.target.value)}
-                                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-slate-50 text-slate-700"
+                                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none bg-slate-50 text-slate-700"
                                 >
                                     {MASTER_ANALYTICS_DATA.terms.map((t) => (
                                         <option key={t.id} value={t.id}>{t.name}</option>
@@ -1068,8 +1067,8 @@ export function EnterprisePerformanceAnalyticsPage() {
                         <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-xs">
                             <span className="text-xs font-medium text-slate-500 block">Overall Assessment Score</span>
                             <div className="mt-2 flex items-baseline gap-2">
-                                <span className="text-3xl font-extrabold text-indigo-600">{selectedStudent.score}%</span>
-                                <span className="text-xs text-slate-400">Class Mean: {primaryData.overallAvg}%</span>
+                                <span className="text-3xl font-extrabold text-[var(--erp-indigo)]">{selectedStudent.score}%</span>
+                                <span className="text-xs text-slate-500">Class Mean: {primaryData.overallAvg}%</span>
                             </div>
                             <span className="text-xs font-semibold text-emerald-600 block mt-1">
                                 +{(selectedStudent.score - primaryData.overallAvg).toFixed(1)}% above class average
@@ -1080,7 +1079,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                             <span className="text-xs font-medium text-slate-500 block">Cohort Percentile Rank</span>
                             <div className="mt-2 flex items-baseline gap-2">
                                 <span className="text-3xl font-extrabold text-emerald-600">{selectedStudent.percentile}th</span>
-                                <span className="text-xs text-slate-400">Percentile</span>
+                                <span className="text-xs text-slate-500">Percentile</span>
                             </div>
                             <span className="text-xs font-semibold text-slate-700 block mt-1">
                                 Rank #{selectedStudent.rank} in {selectedStudent.section}
@@ -1091,12 +1090,12 @@ export function EnterprisePerformanceAnalyticsPage() {
                             <span className="text-xs font-medium text-slate-500 block">Identified Subject Strengths</span>
                             <div className="mt-2 flex flex-wrap gap-1.5">
                                 {selectedStudent.strengths?.map((str) => (
-                                    <span key={str} className="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                    <span key={str} className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]">
                                         {str}
                                     </span>
                                 ))}
                             </div>
-                            <span className="text-xs text-slate-400 block mt-2">Consistent high performance</span>
+                            <span className="text-xs text-slate-500 block mt-2">Consistent high performance</span>
                         </div>
 
                         <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-xs">
@@ -1112,7 +1111,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                     {selectedStudent.risk}
                                 </span>
                             </div>
-                            <span className="text-xs text-slate-400 block mt-2">Evaluation status up-to-date</span>
+                            <span className="text-xs text-slate-500 block mt-2">Evaluation status up-to-date</span>
                         </div>
                     </div>
 
@@ -1154,7 +1153,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                             </p>
                         </div>
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left text-sm">
+                            <table className="w-full text-left text-sm tabular-nums">
                                 <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-semibold">
                                     <tr>
                                         <th className="px-4 py-3">Subject</th>
@@ -1178,9 +1177,9 @@ export function EnterprisePerformanceAnalyticsPage() {
                                             <tr key={subj.code} className="hover:bg-slate-50/60">
                                                 <td className="px-4 py-3.5">
                                                     <span className="font-bold text-slate-900 block">{subj.name}</span>
-                                                    <span className="text-xs text-slate-400">Code: {subj.code} • Max: {subj.maxMarks}</span>
+                                                    <span className="text-xs text-slate-500">Code: {subj.code} • Max: {subj.maxMarks}</span>
                                                 </td>
-                                                <td className="px-4 py-3.5 font-extrabold text-indigo-600 text-base">
+                                                <td className="px-4 py-3.5 font-extrabold text-[var(--erp-indigo)] text-base">
                                                     {stuScore}%
                                                 </td>
                                                 <td className="px-4 py-3.5 font-medium text-slate-600">
@@ -1202,7 +1201,7 @@ export function EnterprisePerformanceAnalyticsPage() {
                                                     {stuScore >= 85 ? (
                                                         <span className="font-semibold text-emerald-700">Excellent / Distinction</span>
                                                     ) : stuScore >= 70 ? (
-                                                        <span className="font-semibold text-blue-700">Competent / On Track</span>
+                                                        <span className="font-semibold text-[var(--erp-indigo)]">Competent / On Track</span>
                                                     ) : (
                                                         <span className="font-semibold text-amber-700">Requires Focus</span>
                                                     )}

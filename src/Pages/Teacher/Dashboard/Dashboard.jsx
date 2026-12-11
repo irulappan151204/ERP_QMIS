@@ -83,7 +83,7 @@ const TeacherDashboard = () => {
                         <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                             Class Teacher Dashboard
                         </h1>
-                        <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                        <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                             Grade 10-A
                         </span>
                         <span className='rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-100'>
@@ -91,14 +91,14 @@ const TeacherDashboard = () => {
                         </span>
                     </div>
                     <p className='mt-1 text-xs text-slate-500'>
-                        Welcome back, <span className='font-semibold text-slate-700'>{teacherName}</span>. Managing Class Teacher operations, student roster, daily attendance, and recognition for <span className='font-medium text-blue-700'>{classData.room}</span>.
+                        Welcome back, <span className='font-semibold text-slate-700'>{teacherName}</span>. Managing Class Teacher operations, student roster, daily attendance, and recognition for <span className='font-medium text-[var(--erp-indigo)]'>{classData.room}</span>.
                     </p>
                 </div>
 
                 <div className='flex items-center gap-2'>
                     <NavLink
                         to='/teacher/star-ratings/som-matrix'
-                        className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition'
+                        className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition'
                     >
                         <Trophy size={14} /> Star of the Month Roster
                     </NavLink>
@@ -113,7 +113,7 @@ const TeacherDashboard = () => {
                     change='Roll 01-38'
                     isPositive={true}
                     context='100% allocated to Section A'
-                    to='/teacher/student/student-details'
+                    to='/teacher/user-management/students-list'
                 />
                 <EnterpriseKpiCard
                     title="Today's Class Attendance"
@@ -121,7 +121,7 @@ const TeacherDashboard = () => {
                     change='37 Present · 1 Absent'
                     isPositive={true}
                     context='1 Medical leave justified on file'
-                    to='/teacher/attendance-management/student-attendance'
+                    to='/teacher/attendance/class-attendance'
                 />
                 <EnterpriseKpiCard
                     title='Class Star of the Month'
@@ -137,7 +137,7 @@ const TeacherDashboard = () => {
                     change='36/38 Evaluated'
                     isPositive={true}
                     context='Vectors & Physics Lab reports'
-                    to='/teacher/examinations/enter-marks'
+                    to='/teacher/student-evaluation/mark-entry'
                 />
             </div>
 
@@ -149,46 +149,46 @@ const TeacherDashboard = () => {
                     <div className='rounded-[1.25rem] border border-slate-200/80 bg-white p-5 shadow-xs'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3 mb-3'>
                             <div className='flex items-center gap-2'>
-                                <Calendar size={16} className='text-blue-600' />
+                                <Calendar size={16} className='text-[var(--erp-indigo)]' />
                                 <h3 className='text-sm font-semibold text-slate-900'>Today's Teaching & Class Schedule</h3>
                             </div>
-                            <span className='rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600'>
+                            <span className='rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600'>
                                 4 Periods Scheduled
                             </span>
                         </div>
 
                         <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs'>
-                            <div className='rounded-xl border border-blue-100 bg-blue-50/40 p-3'>
+                            <div className='rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]/40 p-3'>
                                 <div className='flex items-center justify-between'>
-                                    <span className='font-bold text-blue-900'>Period 1 · 08:45 - 09:30 AM</span>
-                                    <span className='rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold text-blue-800'>In Progress</span>
+                                    <span className='font-bold text-[var(--erp-indigo)]'>Period 1 · 08:45 - 09:30 AM</span>
+                                    <span className='rounded bg-[#EEF2FF] px-1.5 py-0.5 text-xs font-bold text-[var(--erp-indigo)]'>In Progress</span>
                                 </div>
                                 <p className='font-semibold text-slate-800 mt-1'>Mathematics: Chapter 7 Vectors & Coordinate Geometry</p>
-                                <p className='text-slate-500 text-[11px] mt-0.5'>Grade 10-A · Room 304</p>
+                                <p className='text-slate-500 text-xs mt-0.5'>Grade 10-A · Room 304</p>
                             </div>
                             <div className='rounded-xl border border-slate-100 bg-slate-50/70 p-3'>
                                 <div className='flex items-center justify-between'>
                                     <span className='font-bold text-slate-800'>Period 3 · 10:30 - 11:15 AM</span>
-                                    <span className='rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700'>Upcoming</span>
+                                    <span className='rounded bg-slate-200 px-1.5 py-0.5 text-xs font-semibold text-slate-700'>Upcoming</span>
                                 </div>
                                 <p className='font-semibold text-slate-800 mt-1'>Physics Practical: Concave Mirror Focal Verification</p>
-                                <p className='text-slate-500 text-[11px] mt-0.5'>Senior Physics Lab 2</p>
+                                <p className='text-slate-500 text-xs mt-0.5'>Senior Physics Lab 2</p>
                             </div>
                             <div className='rounded-xl border border-slate-100 bg-slate-50/70 p-3'>
                                 <div className='flex items-center justify-between'>
                                     <span className='font-bold text-slate-800'>Period 5 · 01:15 - 02:00 PM</span>
-                                    <span className='rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700'>Upcoming</span>
+                                    <span className='rounded bg-slate-200 px-1.5 py-0.5 text-xs font-semibold text-slate-700'>Upcoming</span>
                                 </div>
                                 <p className='font-semibold text-slate-800 mt-1'>Remedial Mathematics: Quadratic Formula Problem Solving</p>
-                                <p className='text-slate-500 text-[11px] mt-0.5'>Target Group (6 Students)</p>
+                                <p className='text-slate-500 text-xs mt-0.5'>Target Group (6 Students)</p>
                             </div>
                             <div className='rounded-xl border border-slate-100 bg-slate-50/70 p-3'>
                                 <div className='flex items-center justify-between'>
                                     <span className='font-bold text-slate-800'>Period 7 · 03:00 - 03:45 PM</span>
-                                    <span className='rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700'>Class Hour</span>
+                                    <span className='rounded bg-slate-200 px-1.5 py-0.5 text-xs font-semibold text-slate-700'>Class Hour</span>
                                 </div>
                                 <p className='font-semibold text-slate-800 mt-1'>Grade 10-A Class Teacher Hour & Star Mentoring</p>
-                                <p className='text-slate-500 text-[11px] mt-0.5'>Room 304 · Monthly Recognition Spotlight</p>
+                                <p className='text-slate-500 text-xs mt-0.5'>Room 304 · Monthly Recognition Spotlight</p>
                             </div>
                         </div>
                     </div>
@@ -205,21 +205,21 @@ const TeacherDashboard = () => {
                                 </p>
                             </div>
                             <div className='relative w-full sm:w-64'>
-                                <Search className='absolute left-3 top-2.5 text-slate-400' size={14} />
+                                <Search className='absolute left-3 top-2.5 text-slate-500' size={14} />
                                 <input
                                     type='text'
                                     placeholder='Search by roll or name...'
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className='w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                         </div>
 
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-2.5 px-3'>Roll No</th>
                                         <th className='py-2.5 px-3'>Student Name</th>
                                         <th className='py-2.5 px-3'>Attendance</th>
@@ -240,7 +240,7 @@ const TeacherDashboard = () => {
                                                 <td className='py-2.5 px-3'>
                                                     <div className='flex items-center gap-2'>
                                                         <div
-                                                            className='w-6 h-6 rounded-full text-white text-[10px] font-bold flex items-center justify-center shrink-0'
+                                                            className='w-6 h-6 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0'
                                                             style={{ backgroundColor: stu.avatarColor || '#3B82F6' }}
                                                         >
                                                             {stu.name.split(' ').map((n) => n[0]).join('')}
@@ -255,27 +255,27 @@ const TeacherDashboard = () => {
                                                     {stu.gpa}
                                                 </td>
                                                 <td className='py-2.5 px-3'>
-                                                    <span className='rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-100'>
+                                                    <span className='rounded bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-100'>
                                                         {stu.conductScore}/100
                                                     </span>
                                                 </td>
                                                 <td className='py-2.5 px-3'>
                                                     {isWinner ? (
-                                                        <span className='inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-700 border border-amber-200'>
+                                                        <span className='inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-700 border border-amber-200'>
                                                             <Trophy size={10} className='text-amber-500' /> Star of Month
                                                         </span>
                                                     ) : stu.somWins > 0 ? (
-                                                        <span className='inline-flex items-center gap-1 text-[11px] text-slate-600'>
+                                                        <span className='inline-flex items-center gap-1 text-xs text-slate-600'>
                                                             <Star size={11} className='text-amber-400 fill-amber-400' /> {stu.somWins} Win{stu.somWins > 1 ? 's' : ''}
                                                         </span>
                                                     ) : (
-                                                        <span className='text-[11px] text-slate-400'>Candidate</span>
+                                                        <span className='text-xs text-slate-500'>Candidate</span>
                                                     )}
                                                 </td>
                                                 <td className='py-2.5 px-3 text-right'>
                                                     <NavLink
                                                         to='/teacher/star-ratings/som-matrix'
-                                                        className='inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100'
+                                                        className='inline-flex items-center gap-1 rounded-lg bg-[#EEF2FF] px-2 py-1 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF]'
                                                     >
                                                         Review <ArrowRight size={10} />
                                                     </NavLink>
@@ -291,7 +291,7 @@ const TeacherDashboard = () => {
                             <span>Showing top 10 of {classData.studentCount} students in Grade 10-A</span>
                             <NavLink
                                 to='/teacher/star-ratings/som-matrix'
-                                className='font-semibold text-blue-600 hover:underline'
+                                className='font-semibold text-[var(--erp-indigo)] hover:underline'
                             >
                                 View Complete 38-Student Matrix →
                             </NavLink>
@@ -302,19 +302,19 @@ const TeacherDashboard = () => {
                 {/* Right Column (1/3): Star Spotlight, Class Operations & Alerts */}
                 <div className='space-y-6'>
                     {/* Star of the Month Spotlight */}
-                    <div className='rounded-[1.25rem] border border-amber-200/80 bg-gradient-to-b from-amber-50/60 to-white p-5 shadow-xs'>
-                        <div className='flex items-center justify-between border-b border-amber-100 pb-3 mb-3'>
+                    <div className='rounded-[1.25rem] border border-[var(--erp-line)] border-t-4 border-t-[var(--erp-amber)] bg-[var(--erp-paper)] p-5 shadow-2xs'>
+                        <div className='flex items-center justify-between border-b border-[var(--erp-line)] pb-3 mb-3'>
                             <div className='flex items-center gap-2'>
                                 <Trophy size={16} className='text-amber-600' />
                                 <h3 className='text-sm font-bold text-slate-900'>Class 10-A Star of the Month</h3>
                             </div>
-                            <span className='rounded-full bg-amber-100/80 px-2 py-0.5 text-[10px] font-bold text-amber-800'>
+                            <span className='rounded-full bg-amber-100/80 px-2 py-0.5 text-xs font-bold text-amber-800'>
                                 Sep 2025
                             </span>
                         </div>
 
                         <div className='flex flex-col items-center text-center p-3'>
-                            <div className='w-16 h-16 rounded-full bg-blue-600 text-white font-bold text-xl flex items-center justify-center shadow-md border-2 border-white ring-2 ring-amber-300'>
+                            <div className='w-16 h-16 rounded-full bg-[var(--erp-indigo)] text-white font-bold text-xl flex items-center justify-center shadow-md border-2 border-white ring-2 ring-amber-300'>
                                 AS
                             </div>
                             <h4 className='font-bold text-slate-900 text-sm mt-3'>{classSomWinner.studentName}</h4>
@@ -322,20 +322,20 @@ const TeacherDashboard = () => {
 
                             <div className='grid grid-cols-3 gap-2 w-full mt-4 text-center'>
                                 <div className='rounded-xl bg-white p-2 border border-slate-100 shadow-2xs'>
-                                    <p className='text-[10px] text-slate-400 font-medium'>GPA</p>
+                                    <p className='text-xs text-slate-500 font-medium'>GPA</p>
                                     <p className='text-xs font-bold text-emerald-700'>{classSomWinner.gpa}</p>
                                 </div>
                                 <div className='rounded-xl bg-white p-2 border border-slate-100 shadow-2xs'>
-                                    <p className='text-[10px] text-slate-400 font-medium'>Attendance</p>
-                                    <p className='text-xs font-bold text-blue-700'>{classSomWinner.attendance}%</p>
+                                    <p className='text-xs text-slate-500 font-medium'>Attendance</p>
+                                    <p className='text-xs font-bold text-[var(--erp-indigo)]'>{classSomWinner.attendance}%</p>
                                 </div>
                                 <div className='rounded-xl bg-white p-2 border border-slate-100 shadow-2xs'>
-                                    <p className='text-[10px] text-slate-400 font-medium'>Conduct</p>
-                                    <p className='text-xs font-bold text-purple-700'>{classSomWinner.conductScore || 98}</p>
+                                    <p className='text-xs text-slate-500 font-medium'>Conduct</p>
+                                    <p className='text-xs font-bold text-[var(--erp-indigo)]'>{classSomWinner.conductScore || 98}</p>
                                 </div>
                             </div>
 
-                            <div className='mt-3 rounded-xl bg-amber-50/70 border border-amber-100 p-2.5 text-left text-[11px] text-slate-700 italic'>
+                            <div className='mt-3 rounded-xl bg-amber-50/70 border border-amber-100 p-2.5 text-left text-xs text-slate-700 italic'>
                                 "{classSomWinner.citation}"
                             </div>
 
@@ -355,45 +355,45 @@ const TeacherDashboard = () => {
                         </h3>
                         <div className='space-y-2.5 text-xs'>
                             <NavLink
-                                to='/teacher/attendance'
-                                className='flex items-center justify-between rounded-xl bg-slate-50 hover:bg-blue-50/60 p-3 transition border border-slate-100'
+                                to='/teacher/attendance/class-attendance'
+                                className='flex items-center justify-between rounded-xl bg-slate-50 hover:bg-[#EEF2FF]/60 p-3 transition border border-slate-100'
                             >
                                 <div className='flex items-center gap-2.5'>
-                                    <ClipboardCheck size={16} className='text-blue-600' />
+                                    <ClipboardCheck size={16} className='text-[var(--erp-indigo)]' />
                                     <div>
                                         <p className='font-semibold text-slate-800'>Class Daily Attendance</p>
-                                        <p className='text-[11px] text-slate-400'>37 of 38 students marked present</p>
+                                        <p className='text-xs text-slate-500'>37 of 38 students marked present</p>
                                     </div>
                                 </div>
-                                <ArrowRight size={14} className='text-slate-400' />
+                                <ArrowRight size={14} className='text-slate-500' />
                             </NavLink>
 
                             <NavLink
-                                to='/teacher/homework'
-                                className='flex items-center justify-between rounded-xl bg-slate-50 hover:bg-blue-50/60 p-3 transition border border-slate-100'
+                                to='/teacher/student-deliverables/home-fun'
+                                className='flex items-center justify-between rounded-xl bg-slate-50 hover:bg-[#EEF2FF]/60 p-3 transition border border-slate-100'
                             >
                                 <div className='flex items-center gap-2.5'>
                                     <BookOpen size={16} className='text-emerald-600' />
                                     <div>
                                         <p className='font-semibold text-slate-800'>Homework & Assignments</p>
-                                        <p className='text-[11px] text-slate-400'>4 batches active, 2 pending review</p>
+                                        <p className='text-xs text-slate-500'>4 batches active, 2 pending review</p>
                                     </div>
                                 </div>
-                                <ArrowRight size={14} className='text-slate-400' />
+                                <ArrowRight size={14} className='text-slate-500' />
                             </NavLink>
 
                             <NavLink
-                                to='/teacher/broadcast'
-                                className='flex items-center justify-between rounded-xl bg-slate-50 hover:bg-blue-50/60 p-3 transition border border-slate-100'
+                                to='/teacher/announcement'
+                                className='flex items-center justify-between rounded-xl bg-slate-50 hover:bg-[#EEF2FF]/60 p-3 transition border border-slate-100'
                             >
                                 <div className='flex items-center gap-2.5'>
-                                    <MessageSquare size={16} className='text-purple-600' />
+                                    <MessageSquare size={16} className='text-[var(--erp-indigo)]' />
                                     <div>
                                         <p className='font-semibold text-slate-800'>Send Parent Announcement</p>
-                                        <p className='text-[11px] text-slate-400'>Notify Grade 10-A parents</p>
+                                        <p className='text-xs text-slate-500'>Notify Grade 10-A parents</p>
                                     </div>
                                 </div>
-                                <ArrowRight size={14} className='text-slate-400' />
+                                <ArrowRight size={14} className='text-slate-500' />
                             </NavLink>
                         </div>
                     </div>
@@ -401,17 +401,17 @@ const TeacherDashboard = () => {
                     {/* Class Alerts & Notices */}
                     <div className='rounded-[1.25rem] border border-slate-200/80 bg-white p-5 shadow-xs'>
                         <div className='flex items-center gap-2 border-b border-slate-100 pb-3 mb-3'>
-                            <AlertCircle size={16} className='text-blue-600' />
+                            <AlertCircle size={16} className='text-[var(--erp-indigo)]' />
                             <h3 className='text-sm font-semibold text-slate-900'>Class Notices & Deadlines</h3>
                         </div>
                         <div className='space-y-3 text-xs'>
-                            <div className='rounded-xl border border-blue-100 bg-blue-50/40 p-3'>
+                            <div className='rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]/40 p-3'>
                                 <p className='font-semibold text-slate-800'>Science Olympiad Nominations</p>
-                                <p className='text-slate-500 text-[11px] mt-0.5'>Submit 5 eligible candidates from Grade 10-A by Friday 4:00 PM.</p>
+                                <p className='text-slate-500 text-xs mt-0.5'>Submit 5 eligible candidates from Grade 10-A by Friday 4:00 PM.</p>
                             </div>
                             <div className='rounded-xl border border-slate-100 bg-slate-50/60 p-3'>
                                 <p className='font-semibold text-slate-800'>Upcoming PTM Schedule</p>
-                                <p className='text-slate-500 text-[11px] mt-0.5'>Term 1 Parent-Teacher Meeting on Saturday 10:00 AM.</p>
+                                <p className='text-slate-500 text-xs mt-0.5'>Term 1 Parent-Teacher Meeting on Saturday 10:00 AM.</p>
                             </div>
                         </div>
                     </div>

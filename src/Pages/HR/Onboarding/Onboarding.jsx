@@ -78,9 +78,9 @@ const Onboarding = () => {
         return employee ? { ...employee, onboardingId: item.id } : null
     }).filter(Boolean)
     const joinerColumns = [
-        { key: 'name', label: 'Employee', required: true, render: (employee) => <span className='block'><span className='block font-medium text-[#1E1E1E]'>{employee.name}</span><span className='block text-xs text-[#667085]'>{employee.designation}</span></span> },
+        { key: 'name', label: 'Employee', required: true, render: (employee) => <span className='block'><span className='block font-medium text-[var(--erp-ink)]'>{employee.name}</span><span className='block text-xs text-[var(--erp-slate)]'>{employee.designation}</span></span> },
         { key: 'dateOfBirth', label: 'DOB' },
-        { key: 'contact', label: 'Contact', render: (employee) => <span className='block'><span className='block'>{employee.contact}</span><span className='block text-xs text-[#667085]'>{employee.email}</span></span> },
+        { key: 'contact', label: 'Contact', render: (employee) => <span className='block'><span className='block'>{employee.contact}</span><span className='block text-xs text-[var(--erp-slate)]'>{employee.email}</span></span> },
         { key: 'qualification', label: 'Qualification' },
         { key: 'emergencyContact', label: 'Emergency', render: (employee) => employee.emergencyContact || '—' },
     ]
@@ -106,13 +106,13 @@ const Onboarding = () => {
         <section>
             <PageIntro text='Onboarding, joiner details, observations, and shadow mentoring share the same employee.' />
             {mode === 'checklist' && current && (
-                <div className='bg-white rounded-2xl shadow-md p-4 mt-6'>
-                    <div className='flex flex-wrap gap-2 mb-4'>{records.map((item) => <button key={item.id} type='button' className={`text-sm px-3 py-1 rounded-md cursor-pointer ${current?.id === item.id ? 'bg-[#515DEF] text-white' : 'border border-[#515DEF] text-[#515DEF]'}`} onClick={() => setSelected(item.id)}>{employeeName(item.employeeId)} · {completionOf(item)}%</button>)}</div>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-6'>
+                    <div className='flex flex-wrap gap-2 mb-4'>{records.map((item) => <button key={item.id} type='button' className={`text-sm px-3 py-1 rounded-md cursor-pointer ${current?.id === item.id ? 'bg-[var(--erp-indigo)] text-white' : 'border border-[var(--erp-indigo)] text-[var(--erp-indigo)]'}`} onClick={() => setSelected(item.id)}>{employeeName(item.employeeId)} · {completionOf(item)}%</button>)}</div>
                     <p className='text-sm mb-3'><Badge value={current.overallStatus} /> Joining {current.joiningDate}</p>
                     <div className='space-y-2'>{(current.checklist || []).map((item) => (
-                        <div key={item.label} className='flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#f2f4f7] py-2'>
+                        <div key={item.label} className='flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--erp-line)] py-2'>
                             <span className='text-sm'>{item.label}</span>
-                            <select className='text-sm border border-[#D9D9D9] rounded-md px-2 py-1' value={item.status} onChange={(e) => updateItem(item.label, e.target.value)}>{STATUSES.map((status) => <option key={status}>{status}</option>)}</select>
+                            <select className='text-sm border border-[var(--erp-line-strong)] rounded-md px-2 py-1' value={item.status} onChange={(e) => updateItem(item.label, e.target.value)}>{STATUSES.map((status) => <option key={status}>{status}</option>)}</select>
                         </div>
                     ))}</div>
                 </div>
@@ -132,7 +132,7 @@ const Onboarding = () => {
                             <select className={inputClass} value={form.template} onChange={(e) => setForm({ ...form, template: e.target.value })}><option>Admin</option><option>Academics</option></select>
                             <select className={inputClass} value={form.employeeId} onChange={(e) => setForm({ ...form, employeeId: e.target.value })}>{employees.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
                             <input className={inputClass} value={form.reviewDate} onChange={(e) => setForm({ ...form, reviewDate: e.target.value })} />
-                            {(form.template === 'Admin' ? ADMIN_CRITERIA : ACADEMIC_CRITERIA).slice(0, 3).map((criterion) => <p key={criterion} className='text-xs text-[#667085]'>{criterion} uses 1–3 in reviewer columns after save. Default score is 2.</p>)}
+                            {(form.template === 'Admin' ? ADMIN_CRITERIA : ACADEMIC_CRITERIA).slice(0, 3).map((criterion) => <p key={criterion} className='text-xs text-[var(--erp-slate)]'>{criterion} uses 1–3 in reviewer columns after save. Default score is 2.</p>)}
                             {Array.from({ length: form.template === 'Admin' ? 2 : 4 }, (_, index) => <input key={index} className={inputClass} placeholder={`Reviewer ${index + 1}`} value={form[`reviewer${index}`] || ''} onChange={(e) => setForm({ ...form, [`reviewer${index}`]: e.target.value })} />)}
                             <input className={inputClass} placeholder='Appreciation' value={form.appreciation} onChange={(e) => setForm({ ...form, appreciation: e.target.value })} />
                             <input className={inputClass} placeholder='Area of improvement' value={form.improvement} onChange={(e) => setForm({ ...form, improvement: e.target.value })} />
@@ -145,7 +145,7 @@ const Onboarding = () => {
             {mode === 'shadow' && (
                 <>
                     <TableWrap title='Shadow Mentor' action={<PrimaryButton onClick={() => setForm({ employeeId: employees[0]?.id || '', mentorId: employees[1]?.id || employees[0]?.id || '', startDate: '2026-09-24', endDate: '2026-10-08', duration: '15 days', schoolEthos: 2, adaptability: 2, acceptance: 2, menteeResponse: '', practicalDifficulties: '', bestQualities: '', generalComments: '', mentorRemarks: '', reviewerRemarks: '', status: 'In Progress' })}>Add Record</PrimaryButton>}>
-                        <DataTable caption='Shadow mentor register' rows={shadows} columns={shadowColumns} rowKey='id' emptyTitle='No shadow mentor records found' emptyDescription='Assign a mentor to a new recruit to start this workflow.' renderActions={(item) => <button type='button' className='min-h-9 rounded-md border border-[#515DEF] px-3 text-xs font-semibold text-[#515DEF] hover:bg-[#F1F2FF]' onClick={() => setForm(item)}>Edit</button>} />
+                        <DataTable caption='Shadow mentor register' rows={shadows} columns={shadowColumns} rowKey='id' emptyTitle='No shadow mentor records found' emptyDescription='Assign a mentor to a new recruit to start this workflow.' renderActions={(item) => <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF]' onClick={() => setForm(item)}>Edit</button>} />
                     </TableWrap>
                     {form && <Modal title='Shadow mentor' onClose={() => setForm(null)} wide>
                         <form onSubmit={saveShadow} className='grid md:grid-cols-2 gap-3'>
@@ -154,7 +154,7 @@ const Onboarding = () => {
                             {['startDate', 'endDate', 'duration', 'menteeResponse', 'practicalDifficulties', 'bestQualities', 'generalComments', 'mentorRemarks', 'reviewerRemarks'].map((key) => <input key={key} className={inputClass} placeholder={key} value={form[key] || ''} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />)}
                             {['schoolEthos', 'adaptability', 'acceptance'].map((key) => <select key={key} className={inputClass} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })}>{[1, 2, 3].map((n) => <option key={n} value={n}>{key} {n}</option>)}</select>)}
                             <select className={inputClass} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}><option>In Progress</option><option>Completed</option><option>Closed</option></select>
-                            <p className='md:col-span-2 text-xs text-[#667085]'>Principal, Director Academics, JD Admin, and JD Audit can record a remark. Closing the record makes that remark visible on this HR screen.</p>
+                            <p className='md:col-span-2 text-xs text-[var(--erp-slate)]'>Principal, Director Academics, JD Admin, and JD Audit can record a remark. Closing the record makes that remark visible on this HR screen.</p>
                             {['Principal', 'Director Academics', 'JD Admin', 'JD Audit'].map((role) => <input key={role} className={inputClass} placeholder={`${role} remark`} value={form.reviewerComments?.[role] || ''} onChange={(e) => setForm({ ...form, reviewerComments: { ...(form.reviewerComments || {}), [role]: e.target.value } })} />)}
                             <PrimaryButton type='submit'>Save</PrimaryButton>
                         </form>

@@ -14,16 +14,16 @@ const StudentFeeSummary = ({ summary }) => {
     return (
         <div className='grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3'>
             {cards.map((card) => (
-                <div key={card.label} className='bg-white rounded-2xl shadow-md p-4'>
-                    <p className='text-xs text-[#808080]'>{card.label}</p>
+                <div key={card.label} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                    <p className='text-xs text-slate-600'>{card.label}</p>
                     <p className={`text-lg font-semibold mt-1 ${
                         card.tone === 'success'
-                            ? 'text-[#4CAF50]'
+                            ? 'text-[#047857]'
                             : card.tone === 'danger'
-                                ? 'text-[#FF5722]'
+                                ? 'text-[#DC2626]'
                                 : card.emphasize
-                                    ? 'text-[#515DEF]'
-                                    : 'text-[#1E1E1E]'
+                                    ? 'text-[var(--erp-indigo)]'
+                                    : 'text-[var(--erp-ink)]'
                     }`}>
                         {formatCurrency(card.value)}
                     </p>

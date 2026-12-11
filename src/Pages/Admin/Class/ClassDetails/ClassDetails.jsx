@@ -92,7 +92,7 @@ const ClassDetails = () => {
                                 isClearable={true}
                                 className={inputClass}
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
                     <div className='flex flex-col'>
@@ -104,7 +104,7 @@ const ClassDetails = () => {
                                 isClearable={true}
                                 className={inputClass}
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
                 </div>
@@ -151,8 +151,8 @@ const ClassDetails = () => {
                             <span className='text-xs font-medium text-slate-500'>Entries Per Page</span>
                         </div>
                         <div className='relative overflow-x-auto rounded-xl border border-slate-200/80'>
-                            <table className='w-full text-sm text-left rtl:text-right'>
-                                <thead className='text-[11px] bg-slate-50/90 text-slate-600 font-semibold uppercase tracking-wider whitespace-nowrap border-b border-slate-200/80'>
+                            <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                                <thead className='text-xs bg-slate-50/90 text-slate-600 font-semibold uppercase tracking-wider whitespace-nowrap border-b border-slate-200/80'>
                                     <tr>
                                         <th className='px-4 py-3'>Class</th>
                                         <th className='px-4 py-3'>Section</th>

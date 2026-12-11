@@ -29,7 +29,7 @@ const ROLE_LABEL = {
 
 const CATEGORIES = ['Hardware', 'Software', 'Network', 'Printer', 'Other']
 const PRIORITIES = ['Low', 'Medium', 'High', 'Critical']
-const inputClass = 'text-sm border border-[#D9D9D9] rounded-md px-2 py-2 w-full focus:border-[var(--erp-indigo)] focus:outline-none'
+const inputClass = 'text-sm border border-[var(--erp-line-strong)] rounded-xl px-2 py-2 w-full focus:border-[var(--erp-indigo)] focus:outline-none'
 
 export default function RaiseItTicketModal({ open, onClose }) {
     const { role, name, email } = useAuth()
@@ -179,11 +179,11 @@ export default function RaiseItTicketModal({ open, onClose }) {
                                 <Users size={14} className='text-[var(--erp-indigo)]' />
                                 <span>Tag / Involve Team Members ({selectedMembers.length})</span>
                             </span>
-                            <span className='text-[10px] text-slate-400 font-normal'>Multi-select supported</span>
+                            <span className='text-xs text-slate-500 font-normal'>Multi-select supported</span>
                         </label>
                         <div className='flex flex-wrap gap-1.5 p-2 bg-slate-50 border border-slate-200 rounded-xl min-h-10'>
                             {selectedMembers.map((m) => (
-                                <span key={m.id} className='inline-flex items-center gap-1 text-[11px] bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full font-medium'>
+                                <span key={m.id} className='inline-flex items-center gap-1 text-xs bg-[#EEF2FF] text-[var(--erp-indigo)] px-2 py-0.5 rounded-full font-medium'>
                                     {m.name} ({m.role})
                                     <button type='button' onClick={() => handleToggleMember(m)} className='hover:text-rose-600 cursor-pointer'>
                                         <X size={12} />
@@ -215,7 +215,7 @@ export default function RaiseItTicketModal({ open, onClose }) {
                                 <Paperclip size={14} className='text-[var(--erp-indigo)]' />
                                 <span>Screenshot or Document Attachment (.png, .jpg, .pdf)</span>
                             </span>
-                            <span className='text-[10px] text-slate-400 font-normal'>Ctrl+V paste screenshot anywhere</span>
+                            <span className='text-xs text-slate-500 font-normal'>Ctrl+V paste screenshot anywhere</span>
                         </label>
 
                         {!attachment ? (
@@ -227,7 +227,7 @@ export default function RaiseItTicketModal({ open, onClose }) {
                                     <Upload size={18} className='text-[var(--erp-indigo)]' />
                                     <span className='text-xs font-medium text-slate-700'>Click to upload or drag screenshot (.png, .jpg, .pdf)</span>
                                 </div>
-                                <p className='text-[10px] text-slate-400'>
+                                <p className='text-xs text-slate-500'>
                                     Or paste screenshot directly from your clipboard (Ctrl+V)
                                 </p>
                                 <input
@@ -244,19 +244,19 @@ export default function RaiseItTicketModal({ open, onClose }) {
                                     {attachment.previewUrl ? (
                                         <img src={attachment.previewUrl} alt='preview' className='w-9 h-9 object-cover rounded-lg border border-slate-200' />
                                     ) : (
-                                        <div className='w-9 h-9 bg-indigo-50 text-[var(--erp-indigo)] rounded-lg flex items-center justify-center font-bold text-xs'>
+                                        <div className='w-9 h-9 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg flex items-center justify-center font-bold text-xs'>
                                             PDF
                                         </div>
                                     )}
                                     <div className='truncate text-xs'>
                                         <span className='font-semibold text-slate-800 block truncate'>{attachment.name}</span>
-                                        <span className='text-[10px] text-slate-400'>{attachment.size}</span>
+                                        <span className='text-xs text-slate-500'>{attachment.size}</span>
                                     </div>
                                 </div>
                                 <button
                                     type='button'
                                     onClick={removeAttachment}
-                                    className='text-slate-400 hover:text-rose-600 p-1 rounded-lg transition'
+                                    className='text-slate-500 hover:text-rose-600 p-1 rounded-lg transition'
                                 >
                                     <X size={16} />
                                 </button>

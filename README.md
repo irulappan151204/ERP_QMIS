@@ -2,7 +2,7 @@
 
 Role-based school management platform for **Queen Mira International School** (Madurai, India): admissions, academics, HR and payroll, finance, transport, security and audit in one system. The production ERP serves **800+ users across 27 roles**.
 
-This repository is the **React frontend** of the project, running on demo data. The production backend (Python, PostgreSQL) and real school data are kept in private repositories.
+This repository is the **frontend of the production ERP** (React SPA running on demo data). The production backend (Python, PostgreSQL) and real school data are kept in private repositories.
 
 **Live demo:** https://erp-qmis.vercel.app  *(demo OTP login: pick a role, enter any 6 digits)*
 

@@ -9,16 +9,16 @@ import {
 } from '../../../Common/TcRequest/tcRequestData'
 
 const Section = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h2 className='text-xl font-semibold text-black mb-6'>{title}</h2>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-6'>{title}</h2>
         {children}
     </div>
 )
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] whitespace-pre-wrap wrap-break-word'>{value || '—'}</span>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] whitespace-pre-wrap wrap-break-word'>{value || '—'}</span>
     </div>
 )
 
@@ -40,23 +40,23 @@ const ViewTcRequest = () => {
 
     return (
         <section className='space-y-6'>
-            <button type='button' onClick={() => navigate('/front-office/tc-request')} className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+            <button type='button' onClick={() => navigate('/front-office/tc-request')} className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                 <ArrowLeft size={18} />
                 Back to list
             </button>
 
             {!request ? (
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>TC request not found.</div>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>TC request not found.</div>
             ) : (
                 <>
-                    <div className='bg-white rounded-2xl shadow-md p-4'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                         <div className='flex flex-wrap items-center gap-3'>
-                            <h1 className='text-2xl font-semibold text-black'>{request.requestId}</h1>
+                            <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{request.requestId}</h1>
                             <span className={`px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap ${statusBadgeColor[request.status]}`}>
                                 {request.status}
                             </span>
                         </div>
-                        <p className='text-sm text-[#667085] mt-2'>
+                        <p className='text-sm text-[var(--erp-slate)] mt-2'>
                             {request.studentName} · {request.classSection} · Requested by {request.requestedBy}
                         </p>
                     </div>
@@ -75,9 +75,9 @@ const ViewTcRequest = () => {
 
                     <Section title='Manager-Level NOC Clearance (Mandatory Departmental Sign-offs)'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-[#EDEEF5] text-[#0C1E5B] font-semibold uppercase'>
+                                    <tr className='border-b border-slate-100 bg-[var(--erp-canvas)] text-[var(--erp-ink)] font-semibold uppercase'>
                                         <th className='py-3 px-4 rounded-s-lg'>Department</th>
                                         <th className='py-3 px-4'>Approving Manager</th>
                                         <th className='py-3 px-4'>Clearance Status</th>
@@ -91,7 +91,7 @@ const ViewTcRequest = () => {
                                             <td className='py-3 px-4 font-bold text-slate-900'>{noc.department}</td>
                                             <td className='py-3 px-4 font-medium text-slate-700'>{noc.manager}</td>
                                             <td className='py-3 px-4'>
-                                                <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                                                <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                                                     noc.status === 'Cleared'
                                                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                         : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -113,21 +113,21 @@ const ViewTcRequest = () => {
                         <Section title='PRM Action'>
                             <div className='space-y-4'>
                                 <div className='flex flex-col gap-y-2'>
-                                    <label htmlFor='prm-remarks' className='text-base font-medium text-[#808080]'>PRM Remarks</label>
+                                    <label htmlFor='prm-remarks' className='text-sm font-medium text-slate-600'>PRM Remarks</label>
                                     <textarea
                                         id='prm-remarks'
                                         rows={3}
                                         value={prmRemarks}
                                         onChange={(e) => setPrmRemarks(e.target.value)}
                                         placeholder='Verification notes before forwarding to Super Admin'
-                                        className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                                        className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                                     />
                                 </div>
                                 <div className='flex sm:justify-end justify-center gap-x-4'>
-                                    <button type='button' onClick={handleReject} className='bg-white text-[#FF0000] text-sm px-8 py-2 rounded-md border border-[#FF0000] hover:bg-[#FF0000] hover:text-white transition-all duration-200 cursor-pointer md:w-auto w-full'>
+                                    <button type='button' onClick={handleReject} className='bg-white text-[#DC2626] text-sm px-8 py-2 rounded-md border border-[#DC2626] hover:bg-[#DC2626] hover:text-white transition-colors duration-200 cursor-pointer md:w-auto w-full'>
                                         Reject
                                     </button>
-                                    <button type='button' onClick={handleForward} className='bg-[#515DEF] text-white text-sm px-8 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full'>
+                                    <button type='button' onClick={handleForward} className='bg-[var(--erp-indigo)] text-white text-sm px-8 py-2 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer md:w-auto w-full'>
                                         Forward to Super Admin
                                     </button>
                                 </div>

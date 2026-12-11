@@ -5,10 +5,10 @@ import { Calendar, Plus, Trash2 } from 'lucide-react'
 import { CLASSES, SECTIONS, SUBJECTS, DAYS, formatDate } from '../createExamScheduleData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const createSubjectRow = () => ({
     key: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
@@ -66,11 +66,11 @@ const ExamScheduleForm = ({ onSubmit }) => {
         <form id='exam-schedule-form' onSubmit={handleSubmit}>
             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:mt-8 mt-2'>
                 <div className='flex flex-col gap-y-2 sm:col-span-2 lg:col-span-3'>
-                    <label htmlFor='exam-name' className='text-base font-medium text-[#1E1E1E]'>Exam Name:</label>
+                    <label htmlFor='exam-name' className='text-sm font-medium text-[var(--erp-ink)]'>Exam Name:</label>
                     <input type='text' id='exam-name' name='examName' required placeholder='e.g. Mid Term Examination' className={inputClass} />
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='class-name' className='text-base font-medium text-[#1E1E1E]'>Class:</label>
+                    <label htmlFor='class-name' className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
                     <select id='class-name' name='className' required className={selectClass}>
                         <option value=''>--Select--</option>
                         {CLASSES.map((item) => (
@@ -79,7 +79,7 @@ const ExamScheduleForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='section' className='text-base font-medium text-[#1E1E1E]'>Section:</label>
+                    <label htmlFor='section' className='text-sm font-medium text-[var(--erp-ink)]'>Section:</label>
                     <select id='section' name='section' required className={selectClass}>
                         <option value=''>--Select--</option>
                         {SECTIONS.map((item) => (
@@ -88,44 +88,44 @@ const ExamScheduleForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label className='text-base font-medium text-[#1E1E1E]'>Exam Date:</label>
+                    <label className='text-sm font-medium text-[var(--erp-ink)]'>Exam Date:</label>
                     <div className='relative'>
                         <DatePicker
                             selected={examDate}
                             onChange={(date) => setExamDate(date)}
                             dateFormat='dd/MM/yyyy'
                             isClearable
-                            className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                            className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                         />
-                        <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                        <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                     </div>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label className='text-base font-medium text-[#1E1E1E]'>End Date:</label>
+                    <label className='text-sm font-medium text-[var(--erp-ink)]'>End Date:</label>
                     <div className='relative'>
                         <DatePicker
                             selected={endDate}
                             onChange={(date) => setEndDate(date)}
                             dateFormat='dd/MM/yyyy'
                             isClearable
-                            className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                            className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                         />
-                        <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                        <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                     </div>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='teacher-name' className='text-base font-medium text-[#1E1E1E]'>Teacher Name:</label>
+                    <label htmlFor='teacher-name' className='text-sm font-medium text-[var(--erp-ink)]'>Teacher Name:</label>
                     <input type='text' id='teacher-name' name='teacherName' required placeholder='e.g. Mr. Anil Kumar' className={inputClass} />
                 </div>
             </div>
 
-            <div className='mt-10 pt-6 border-t border-[#EEF0F6]'>
+            <div className='mt-10 pt-6 border-t border-[var(--erp-line)]'>
                 <div className='flex flex-wrap items-center justify-between gap-3 mb-6'>
-                    <h3 className='text-lg font-semibold text-[#0C1E5B]'>Add Subjects</h3>
+                    <h3 className='text-lg font-semibold text-[var(--erp-ink)]'>Add Subjects</h3>
                     <button
                         type='button'
                         onClick={addSubjectRow}
-                        className='inline-flex items-center gap-2 bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='inline-flex items-center gap-2 bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer'
                     >
                         <Plus size={16} />
                         Add Subject
@@ -134,9 +134,9 @@ const ExamScheduleForm = ({ onSubmit }) => {
 
                 <div className='space-y-6'>
                     {subjects.map((row, index) => (
-                        <div key={row.key} className='p-4 rounded-xl border border-[#EEF0F6] bg-[#FAFBFD]'>
+                        <div key={row.key} className='p-4 rounded-xl border border-[var(--erp-line)] bg-[var(--erp-canvas)]'>
                             <div className='flex items-center justify-between gap-3 mb-4'>
-                                <p className='text-sm font-medium text-[#515DEF]'>Subject {index + 1}</p>
+                                <p className='text-sm font-medium text-[var(--erp-indigo)]'>Subject {index + 1}</p>
                                 {subjects.length > 1 && (
                                     <button
                                         type='button'
@@ -150,7 +150,7 @@ const ExamScheduleForm = ({ onSubmit }) => {
                             </div>
                             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
                                 <div className='flex flex-col gap-y-2'>
-                                    <label className='text-base font-medium text-[#1E1E1E]'>Subject:</label>
+                                    <label className='text-sm font-medium text-[var(--erp-ink)]'>Subject:</label>
                                     <select
                                         required
                                         value={row.subject}
@@ -164,20 +164,20 @@ const ExamScheduleForm = ({ onSubmit }) => {
                                     </select>
                                 </div>
                                 <div className='flex flex-col gap-y-2'>
-                                    <label className='text-base font-medium text-[#1E1E1E]'>Exam Date:</label>
+                                    <label className='text-sm font-medium text-[var(--erp-ink)]'>Exam Date:</label>
                                     <div className='relative'>
                                         <DatePicker
                                             selected={row.examDate}
                                             onChange={(date) => updateSubject(row.key, 'examDate', date)}
                                             dateFormat='dd/MM/yyyy'
                                             isClearable
-                                            className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                            className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                                         />
-                                        <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                                        <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                                     </div>
                                 </div>
                                 <div className='flex flex-col gap-y-2'>
-                                    <label className='text-base font-medium text-[#1E1E1E]'>Day:</label>
+                                    <label className='text-sm font-medium text-[var(--erp-ink)]'>Day:</label>
                                     <select
                                         required
                                         value={row.day}
@@ -191,7 +191,7 @@ const ExamScheduleForm = ({ onSubmit }) => {
                                     </select>
                                 </div>
                                 <div className='flex flex-col gap-y-2'>
-                                    <label className='text-base font-medium text-[#1E1E1E]'>Start Time:</label>
+                                    <label className='text-sm font-medium text-[var(--erp-ink)]'>Start Time:</label>
                                     <input
                                         type='text'
                                         required
@@ -202,7 +202,7 @@ const ExamScheduleForm = ({ onSubmit }) => {
                                     />
                                 </div>
                                 <div className='flex flex-col gap-y-2'>
-                                    <label className='text-base font-medium text-[#1E1E1E]'>End Time:</label>
+                                    <label className='text-sm font-medium text-[var(--erp-ink)]'>End Time:</label>
                                     <input
                                         type='text'
                                         required
@@ -213,7 +213,7 @@ const ExamScheduleForm = ({ onSubmit }) => {
                                     />
                                 </div>
                                 <div className='flex flex-col gap-y-2'>
-                                    <label className='text-base font-medium text-[#1E1E1E]'>Duration:</label>
+                                    <label className='text-sm font-medium text-[var(--erp-ink)]'>Duration:</label>
                                     <input
                                         type='text'
                                         required

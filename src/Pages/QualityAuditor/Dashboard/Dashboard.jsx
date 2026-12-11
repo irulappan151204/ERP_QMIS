@@ -50,7 +50,7 @@ const KPI_ROUTES = {
 
 const Panel = ({ title, children, className = '' }) => (
     <div className={`bg-white rounded-2xl shadow-md p-4 h-full ${className}`}>
-        <h3 className='text-lg font-semibold text-black mb-4'>{title}</h3>
+        <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>{title}</h3>
         {children}
     </div>
 )
@@ -231,14 +231,14 @@ const Dashboard = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex items-center gap-3'>
-                    <div className='p-2.5 rounded-xl bg-[#515DEF]/10 text-[#515DEF]'>
+                    <div className='p-2.5 rounded-xl bg-[var(--erp-indigo)]/10 text-[var(--erp-indigo)]'>
                         <LayoutDashboard size={22} />
                     </div>
                     <div>
-                        <h2 className='text-xl font-semibold text-black'>Quality Auditor Dashboard</h2>
-                        <p className='text-sm text-[#667085] mt-0.5'>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Quality Auditor Dashboard</h2>
+                        <p className='text-sm text-[var(--erp-slate)] mt-0.5'>
                             Provides an overview of all assigned audits and compliance statistics.
                         </p>
                     </div>
@@ -253,19 +253,19 @@ const Dashboard = () => {
                         <Link
                             key={card.label}
                             to={route}
-                            className='bg-white rounded-2xl shadow-md p-4 hover:shadow-lg hover:border-indigo-200 border border-transparent transition-all group'
+                            className='bg-white rounded-2xl shadow-xs p-4 hover:shadow-lg hover:border-[#C7D2FE] border border-transparent transition-colors group'
                         >
                             <div className='flex items-start justify-between gap-2'>
                                 <div className='min-w-0'>
-                                    <p className='text-xs text-[#808080] group-hover:text-indigo-600 transition-colors'>{card.label}</p>
-                                    <p className='text-xl font-semibold text-[#1E1E1E] mt-1'>{card.value}</p>
-                                    <p className='text-xs text-[#667085] mt-1'>{card.sub}</p>
+                                    <p className='text-xs text-slate-600 group-hover:text-[var(--erp-indigo)] transition-colors'>{card.label}</p>
+                                    <p className='text-xl font-semibold text-[var(--erp-ink)] mt-1'>{card.value}</p>
+                                    <p className='text-xs text-[var(--erp-slate)] mt-1'>{card.sub}</p>
                                 </div>
                                 <div className='flex flex-col items-end gap-2'>
-                                    <div className='p-2 rounded-xl bg-[#515DEF]/10 text-[#515DEF] shrink-0 group-hover:bg-[#515DEF] group-hover:text-white transition-colors'>
+                                    <div className='p-2 rounded-xl bg-[var(--erp-indigo)]/10 text-[var(--erp-indigo)] shrink-0 group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors'>
                                         <Icon size={18} />
                                     </div>
-                                    <ArrowUpRight size={14} className='text-slate-300 group-hover:text-indigo-500 transition-colors' />
+                                    <ArrowUpRight size={14} className='text-slate-300 group-hover:text-[var(--erp-indigo)] transition-colors' />
                                 </div>
                             </div>
                         </Link>
@@ -309,41 +309,41 @@ const Dashboard = () => {
             </div>
 
             <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-                <div className='bg-white rounded-2xl shadow-md p-4 h-full'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 h-full'>
                     <div className='flex items-center gap-2 mb-4'>
-                        <Calendar size={20} className='text-[#515DEF]' />
-                        <h3 className='text-lg font-semibold text-black'>Upcoming Audits Calendar</h3>
+                        <Calendar size={20} className='text-[var(--erp-indigo)]' />
+                        <h3 className='text-lg font-semibold text-[var(--erp-ink)]'>Upcoming Audits Calendar</h3>
                     </div>
                     <div className='space-y-3'>
                         {UPCOMING_AUDITS_CALENDAR.map((item) => (
                             <div
                                 key={item.auditId}
-                                className='flex gap-4 p-3 rounded-xl border border-[#f2f4f7] hover:bg-[#f9f9ff] transition-colors'
+                                className='flex gap-4 p-3 rounded-xl border border-[var(--erp-line)] hover:bg-[#f9f9ff] transition-colors'
                             >
-                                <div className='shrink-0 text-center min-w-[52px] px-2 py-1.5 rounded-lg bg-[#515DEF]/10'>
-                                    <p className='text-xs font-medium text-[#515DEF]'>{item.day}</p>
-                                    <p className='text-sm font-semibold text-[#1E1E1E] mt-0.5'>{item.date.split('-')[0]}</p>
-                                    <p className='text-[10px] text-[#667085]'>Jun</p>
+                                <div className='shrink-0 text-center min-w-[52px] px-2 py-1.5 rounded-lg bg-[var(--erp-indigo)]/10'>
+                                    <p className='text-xs font-medium text-[var(--erp-indigo)]'>{item.day}</p>
+                                    <p className='text-sm font-semibold text-[var(--erp-ink)] mt-0.5'>{item.date.split('-')[0]}</p>
+                                    <p className='text-xs text-[var(--erp-slate)]'>Jun</p>
                                 </div>
                                 <div className='min-w-0 flex-1'>
-                                    <p className='text-sm font-semibold text-[#1E1E1E]'>{item.auditType}</p>
-                                    <p className='text-xs text-[#667085] mt-0.5'>
+                                    <p className='text-sm font-semibold text-[var(--erp-ink)]'>{item.auditType}</p>
+                                    <p className='text-xs text-[var(--erp-slate)] mt-0.5'>
                                         {item.auditId} · {item.department}
                                     </p>
-                                    <p className='text-xs text-[#808080] mt-1'>{item.date}</p>
+                                    <p className='text-xs text-slate-600 mt-1'>{item.date}</p>
                                 </div>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                <div className='bg-white rounded-2xl shadow-md p-4 h-full'>
-                    <h3 className='text-lg font-semibold text-black mb-4'>Recent Activity</h3>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 h-full'>
+                    <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Recent Activity</h3>
                     <div className='space-y-4'>
                         {RECENT_ACTIVITY.map((item, index) => (
                             <div key={item.id} className='flex gap-3'>
                                 <div className='flex flex-col items-center shrink-0'>
-                                    <div className='size-2.5 rounded-full bg-[#515DEF] mt-1.5' />
+                                    <div className='size-2.5 rounded-full bg-[var(--erp-indigo)] mt-1.5' />
                                     {index < RECENT_ACTIVITY.length - 1 && (
                                         <div className='w-px flex-1 bg-[#E0E0E0] mt-1 min-h-[40px]' />
                                     )}
@@ -353,10 +353,10 @@ const Dashboard = () => {
                                         <span className={`px-2 py-0.5 rounded-lg text-xs font-semibold whitespace-nowrap ${activityTypeBadgeColor[item.type]}`}>
                                             {item.type}
                                         </span>
-                                        <span className='text-xs text-[#808080]'>{item.date} · {item.time}</span>
+                                        <span className='text-xs text-slate-600'>{item.date} · {item.time}</span>
                                     </div>
-                                    <p className='text-sm font-medium text-[#1E1E1E]'>{item.reference} — {item.department}</p>
-                                    <p className='text-xs text-[#667085] mt-0.5'>{item.description}</p>
+                                    <p className='text-sm font-medium text-[var(--erp-ink)]'>{item.reference} — {item.department}</p>
+                                    <p className='text-xs text-[var(--erp-slate)] mt-0.5'>{item.description}</p>
                                 </div>
                             </div>
                         ))}

@@ -33,7 +33,7 @@ function EventModal({ mode, event, onSave, onDelete, onClose }) {
     };
 
     const inputCls =
-        "w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400 placeholder:text-slate-400";
+        "w-full px-3 py-2 text-sm rounded-xl border border-[var(--erp-line)] bg-white text-[var(--erp-ink)] focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo-ring)] placeholder:text-[var(--erp-slate)] transition";
     return (
         <Dialog
             open
@@ -44,11 +44,11 @@ function EventModal({ mode, event, onSave, onDelete, onClose }) {
             footer={(
                 <div className='flex w-full items-center justify-between gap-3'>
                     {mode === 'edit' ? (
-                        <button type='button' onClick={onDelete} className='min-h-10 rounded-lg px-3 text-sm font-semibold text-[var(--erp-red)]'>Delete</button>
+                        <button type='button' onClick={onDelete} className='min-h-10 rounded-xl px-3.5 text-sm font-semibold text-[var(--erp-red)] hover:bg-red-50 transition cursor-pointer'>Delete</button>
                     ) : <span />}
                     <div className='flex gap-2'>
-                        <button type='button' onClick={onClose} className='min-h-10 rounded-lg border border-[var(--erp-line-strong)] px-4 text-sm font-semibold'>Cancel</button>
-                        <button type='button' onClick={handleSubmit} className='min-h-10 rounded-lg bg-[var(--erp-indigo)] px-4 text-sm font-semibold text-white'>{mode === 'create' ? 'Save meeting' : 'Update meeting'}</button>
+                        <button type='button' onClick={onClose} className='min-h-10 rounded-xl border border-[var(--erp-line-strong)] bg-white px-4 text-sm font-semibold text-[var(--erp-ink)] hover:bg-[var(--erp-canvas)] transition cursor-pointer'>Cancel</button>
+                        <button type='button' onClick={handleSubmit} className='min-h-10 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] px-4 text-sm font-semibold text-white transition cursor-pointer'>{mode === 'create' ? 'Save meeting' : 'Update meeting'}</button>
                     </div>
                 </div>
             )}

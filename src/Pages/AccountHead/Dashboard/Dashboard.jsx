@@ -11,7 +11,7 @@ const Panel = ({ title, subtitle, children }) => (
     <section className='h-full rounded-[1.25rem] border border-slate-200/80 bg-white p-5 shadow-xs'>
         <div className='mb-4 border-b border-slate-100 pb-2.5'>
             <h3 className='text-sm font-semibold tracking-tight text-slate-900'>{title}</h3>
-            {subtitle ? <p className='mt-0.5 text-xs text-slate-400'>{subtitle}</p> : null}
+            {subtitle ? <p className='mt-0.5 text-xs text-slate-500'>{subtitle}</p> : null}
         </div>
         {children}
     </section>
@@ -83,7 +83,7 @@ const Dashboard = () => {
             <PageHeader
                 title='Finance & Accounts Overview'
                 description='Fee collection status, annual fee projection, cheque bounce ledger, and immutable accounting vouchers.'
-                actions={<span className='text-xs text-slate-400'>Export unavailable</span>}
+                actions={<span className='text-xs text-slate-500'>Export unavailable</span>}
             />
             <IntegrationNotice
                 state='demo'
@@ -107,7 +107,7 @@ const Dashboard = () => {
                     change='+5.4%'
                     isPositive={true}
                     context='Cash and verified online receipts'
-                    to='/account-head/fees/collections'
+                    to='/account-head/collections'
                 />
                 <EnterpriseKpiCard
                     title='Collection Efficiency'
@@ -115,7 +115,7 @@ const Dashboard = () => {
                     change='+1.8%'
                     isPositive={true}
                     context='Term 1 & Term 2 realizing against target'
-                    to='/account-head/fees/master'
+                    to='/account-head/fees-management'
                 />
                 <EnterpriseKpiCard
                     title='Total Outstanding Fee Dues'
@@ -123,7 +123,7 @@ const Dashboard = () => {
                     change='-12.4%'
                     isPositive={true}
                     context='Defaulter parent notices dispatched'
-                    to='/account-head/fees/collections?status=overdue'
+                    to='/account-head/collections?status=overdue'
                 />
                 <EnterpriseKpiCard
                     title='Cheques Pending Clearance'
@@ -131,7 +131,7 @@ const Dashboard = () => {
                     change='3 instruments'
                     isPositive={false}
                     context='Under clearing or verification'
-                    to='/account-head/fees/cheques'
+                    to='/account-head/fees-management'
                 />
             </div>
 
@@ -180,7 +180,7 @@ const Dashboard = () => {
                 <div className='border-b border-slate-100 px-5 py-4 flex items-center justify-between'>
                     <div>
                         <h3 className='font-semibold text-slate-900 text-sm'>Recent Fee Collections</h3>
-                        <p className='mt-0.5 text-xs text-slate-400'>Recorded receipts awaiting bank deposit or automated WhatsApp confirmation.</p>
+                        <p className='mt-0.5 text-xs text-slate-500'>Recorded receipts awaiting bank deposit or automated WhatsApp confirmation.</p>
                     </div>
                 </div>
                 <DataTable caption='Browser-stored receipts' rows={recentCollectionRows} columns={collectionColumns} rowKey='id' emptyTitle='No fee receipts recorded' emptyDescription='A receipt will appear here after it is recorded in the fee collection workflow.' />
@@ -190,7 +190,7 @@ const Dashboard = () => {
             <section className='overflow-hidden rounded-[1.25rem] border border-slate-200/80 bg-white shadow-xs'>
                 <div className='border-b border-slate-100 px-5 py-4'>
                     <h3 className='font-semibold text-slate-900 text-sm'>Immutable Payment Vouchers</h3>
-                    <p className='mt-0.5 text-xs text-slate-400'>Audited payment vouchers compliant with the Immutable Record Principle.</p>
+                    <p className='mt-0.5 text-xs text-slate-500'>Audited payment vouchers compliant with the Immutable Record Principle.</p>
                 </div>
                 <DataTable caption='Sample finance expenses' rows={expenseRows} columns={expenseColumns} rowKey='id' />
             </section>

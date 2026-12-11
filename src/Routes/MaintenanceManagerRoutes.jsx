@@ -8,7 +8,7 @@ import ViewInventoryItem from '../Pages/MaintenanceManager/Inventory/ViewInvento
 import RequestsApprovalsList from '../Pages/MaintenanceManager/RequestsApprovals/RequestsApprovalsList'
 import AddRequest from '../Pages/MaintenanceManager/RequestsApprovals/AddRequest'
 import ViewRequest from '../Pages/MaintenanceManager/RequestsApprovals/ViewRequest'
-import UniversalReportsAnalyticsWorkspace from '../Common/ReportsAnalytics/UniversalReportsAnalyticsWorkspace'
+import { UniversalReportsAnalyticsWorkspace } from './LazySharedWorkspaces'
 import AnnouncementList from '../Pages/MaintenanceManager/Announcement/AnnouncementList'
 import ViewAnnouncement from '../Pages/MaintenanceManager/Announcement/ViewAnnouncement'
 import AddAnnouncement from '../Pages/MaintenanceManager/Announcement/AddAnnouncement'

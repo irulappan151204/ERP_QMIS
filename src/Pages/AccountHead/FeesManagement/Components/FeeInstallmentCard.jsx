@@ -5,8 +5,8 @@ import { formatCurrency } from '../../financeDomain/financeHelpers'
 
 const Row = ({ label, value, muted }) => (
     <div className='flex items-center justify-between text-sm py-1'>
-        <span className='text-[#667085]'>{label}</span>
-        <span className={muted ? 'text-[#667085]' : 'font-medium text-[#1E1E1E]'}>{value}</span>
+        <span className='text-[var(--erp-slate)]'>{label}</span>
+        <span className={muted ? 'text-[var(--erp-slate)]' : 'font-medium text-[var(--erp-ink)]'}>{value}</span>
     </div>
 )
 
@@ -28,8 +28,8 @@ const FeeInstallmentCard = ({
             isPaid
                 ? 'border-[#4CAF5033] bg-[#4CAF500A]'
                 : selected
-                    ? 'border-[#515DEF] bg-[#515DEF08]'
-                    : 'border-[#EDEEF5] bg-white'
+                    ? 'border-[var(--erp-indigo)] bg-[#515DEF08]'
+                    : 'border-[var(--erp-canvas)] bg-white'
         }`}>
             <div className='flex items-start justify-between gap-3 mb-3'>
                 <label className={`inline-flex items-center gap-2 ${disabled ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'}`}>
@@ -38,9 +38,9 @@ const FeeInstallmentCard = ({
                         checked={isPaid ? true : selected}
                         disabled={disabled}
                         onChange={() => onToggle(installment)}
-                        className='size-4 accent-[#515DEF]'
+                        className='size-4 accent-[var(--erp-indigo)]'
                     />
-                    <span className='font-semibold text-[#1E1E1E]'>{installment.feeHead}</span>
+                    <span className='font-semibold text-[var(--erp-ink)]'>{installment.feeHead}</span>
                 </label>
                 <span className={`px-2 py-1 rounded-lg text-xs font-semibold ${installmentStatusBadgeColor[installment.status]}`}>
                     {installment.status.replaceAll('_', ' ')}
@@ -66,16 +66,16 @@ const FeeInstallmentCard = ({
                     <Row label='Late Fee' value={formatCurrency(installment.fineAmount)} />
                     {allowPartial && selected && (
                         <div className='pt-2'>
-                            <label className='block text-xs text-[#667085] mb-1'>Collect amount</label>
+                            <label className='block text-xs text-[var(--erp-slate)] mb-1'>Collect amount</label>
                             <input
                                 type='number'
                                 min={1}
                                 max={installment.balanceAmount}
                                 value={partialAmount ?? installment.balanceAmount}
                                 onChange={(event) => onPartialAmountChange(installment.id, event.target.value)}
-                                className='w-full text-sm border border-[#D9D9D9] rounded-md px-3 py-2 focus:outline-none focus:border-[#515DEF]'
+                                className='w-full text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--erp-indigo)]'
                             />
-                            <p className='text-[11px] text-[#808080] mt-1'>
+                            <p className='text-xs text-slate-600 mt-1'>
                                 Pay full outstanding or enter a partial amount up to {formatCurrency(installment.balanceAmount)}.
                             </p>
                         </div>
@@ -84,7 +84,7 @@ const FeeInstallmentCard = ({
             )}
 
             {isPaid && (
-                <p className='mt-3 text-xs text-[#4CAF50] inline-flex items-center gap-1'>
+                <p className='mt-3 text-xs text-[#047857] inline-flex items-center gap-1'>
                     <Check size={12} /> Settled — not included in Pay Now
                 </p>
             )}

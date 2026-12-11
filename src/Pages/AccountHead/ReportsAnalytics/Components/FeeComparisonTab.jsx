@@ -31,30 +31,30 @@ const FeeComparisonTab = () => {
             <p className='text-sm text-[var(--erp-slate)]'>All-class, all-category reference comparison. Class and fee-category filters will be enabled only when the reporting API can recalculate these figures.</p>
 
             <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4'>
-                <div className='bg-white rounded-2xl shadow-md p-4'>
-                    <p className='text-xs text-[#808080]'>Collection % (current)</p>
-                    <p className='text-xl font-semibold text-[#4CAF50]'>{comparison.currentCollectionPct.toFixed(1)}%</p>
-                    <p className='text-xs text-[#667085] mt-1'>Collected / Net Demand × 100</p>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                    <p className='text-xs text-slate-600'>Collection % (current)</p>
+                    <p className='text-xl font-semibold text-[#047857]'>{comparison.currentCollectionPct.toFixed(1)}%</p>
+                    <p className='text-xs text-[var(--erp-slate)] mt-1'>Collected / Net Demand × 100</p>
                 </div>
-                <div className='bg-white rounded-2xl shadow-md p-4'>
-                    <p className='text-xs text-[#808080]'>Collection % (previous)</p>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                    <p className='text-xs text-slate-600'>Collection % (previous)</p>
                     <p className='text-xl font-semibold'>{comparison.previousCollectionPct.toFixed(1)}%</p>
                 </div>
-                <div className='bg-white rounded-2xl shadow-md p-4'>
-                    <p className='text-xs text-[#808080]'>YoY collection change</p>
-                    <p className={`text-xl font-semibold ${comparison.collectionDeltaPct >= 0 ? 'text-[#4CAF50]' : 'text-[#FF5722]'}`}>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                    <p className='text-xs text-slate-600'>YoY collection change</p>
+                    <p className={`text-xl font-semibold ${comparison.collectionDeltaPct >= 0 ? 'text-[#047857]' : 'text-[#DC2626]'}`}>
                         {comparison.collectionDeltaPct >= 0 ? '+' : ''}{comparison.collectionDeltaPct.toFixed(1)} pts
                     </p>
                 </div>
-                <div className='bg-white rounded-2xl shadow-md p-4'>
-                    <p className='text-xs text-[#808080]'>Defaulter % (current)</p>
-                    <p className='text-xl font-semibold text-[#FF5722]'>{comparison.currentDefaulterPct.toFixed(1)}%</p>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                    <p className='text-xs text-slate-600'>Defaulter % (current)</p>
+                    <p className='text-xl font-semibold text-[#DC2626]'>{comparison.currentDefaulterPct.toFixed(1)}%</p>
                 </div>
             </div>
 
             <TableCard title='Fee collection comparison · All classes'>
-                <table className='w-full text-sm mt-4'>
-                    <thead className='text-xs bg-[#EDEEF5]'>
+                <table className='w-full text-sm mt-4 tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)]'>
                         <tr>
                             <th className={`${thClass} rounded-s-lg`}>Metric</th>
                             <th className={thClass}>2025-2026</th>
@@ -64,11 +64,11 @@ const FeeComparisonTab = () => {
                     </thead>
                     <tbody>
                         {rows.map(([label, previous, current]) => (
-                            <tr key={label} className='border-b border-[#F2F4F7]'>
-                                <td className={`${tdClass} rounded-s-lg font-medium text-[#1E1E1E]`}>{label}</td>
+                            <tr key={label} className='border-b border-[var(--erp-line)]'>
+                                <td className={`${tdClass} rounded-s-lg font-medium text-[var(--erp-ink)]`}>{label}</td>
                                 <td className={tdClass}>{formatCurrency(previous)}</td>
                                 <td className={tdClass}>{formatCurrency(current)}</td>
-                                <td className={`${tdClass} rounded-e-lg ${current >= previous ? 'text-[#4CAF50]' : 'text-[#FF5722]'}`}>
+                                <td className={`${tdClass} rounded-e-lg ${current >= previous ? 'text-[#047857]' : 'text-[#DC2626]'}`}>
                                     {pctChange(current, previous)}
                                 </td>
                             </tr>

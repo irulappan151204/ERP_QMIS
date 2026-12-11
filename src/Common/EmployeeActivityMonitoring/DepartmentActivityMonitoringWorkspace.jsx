@@ -43,9 +43,7 @@ import {
 import { toast } from 'react-toastify'
 import { useAuth } from '../../context/AuthContext'
 import { getProfileLabel } from '../../Pages/Authentication/profileOptions'
-import { ROLES } from '../../constants/roles'
 import {
-    getAllEmployeeActivities,
     getHierarchicalActivityMonitoring,
     reviewEmployeeActivity,
     ACTIVITY_TYPES,
@@ -119,10 +117,12 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
     // Drawer / Modal States
     const [inspectingActivity, setInspectingActivity] = useState(null)
+    const [inspectingMember, setInspectingMember] = useState(null)
     const [selectedActivityForReview, setSelectedActivityForReview] = useState(null)
     const [reviewDecision, setReviewDecision] = useState('Approved')
     const [reviewRemarks, setReviewRemarks] = useState('')
     const [showExportMenu, setShowExportMenu] = useState(false)
+    const [scopeMode, setScopeMode] = useState('all')
 
     const handleResetFilters = () => {
         setSelectedDept('ALL')
@@ -137,6 +137,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
         setActivityTypeFilter('ALL')
         setStatusFilter('ALL')
         setReviewFilter('ALL')
+        setScopeMode('all')
         setSearchQuery('')
         setCurrentPage(1)
         toast.info('All activity filters have been reset to default view.')
@@ -171,7 +172,9 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
             activityTypeFilter,
             statusFilter,
             reviewStatusFilter: reviewFilter,
-            searchQuery
+            scopeMode,
+            searchQuery,
+            employeesDirectory: ENTERPRISE_EMPLOYEES
         })
     }, [
         activeRole,
@@ -190,6 +193,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
         activityTypeFilter,
         statusFilter,
         reviewFilter,
+        scopeMode,
         searchQuery,
         refreshKey
     ])
@@ -206,12 +210,12 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
         if (isSupervisoryRole) {
             tabs.push(
                 { id: 'pending-approvals', label: 'Pending HOD Approvals', icon: ShieldCheck, badge: pendingCount },
-                { id: 'hierarchical-drilldown', label: 'Hierarchical Drill-Down', icon: Layers },
+                { id: 'hierarchical-drilldown', label: 'Department Members & Dossier', icon: Layers, count: monitoringData.authorizedMembers?.length || 0 },
                 { id: 'delayed-activities', label: 'Bottlenecks & Delays', icon: AlertTriangle, badge: delayedCount }
             )
         }
         return tabs
-    }, [isSupervisoryRole, monitoringData.summary?.pendingReviewCount, monitoringData.summary?.delayedActivities, monitoringData.activities?.length])
+    }, [isSupervisoryRole, monitoringData.summary?.pendingReviewCount, monitoringData.summary?.delayedActivities, monitoringData.activities?.length, monitoringData.authorizedMembers?.length])
 
     useEffect(() => {
         const currentTarget = tab || defaultTab
@@ -245,82 +249,82 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
         }
     }
 
-    // Role-scoped available departments
-    const availableDepartments = useMemo(() => {
-        const set = new Set(ENTERPRISE_EMPLOYEES.map((e) => e.department))
-        const allDepts = Array.from(set).sort()
-        if (['superadmin', 'admin', 'director', 'md'].includes(cleanRole)) {
-            return allDepts
-        }
-        if (['principal', 'seniorprincipal'].includes(cleanRole)) {
-            return allDepts.filter((d) => d.includes('Academic') || d === 'Administration')
-        }
-        if (['coordinator', 'academichead'].includes(cleanRole)) {
-            return allDepts.filter((d) => d.includes('Academic'))
-        }
-        const deptHeadMap = {
-            'stationerystoremanager': 'Stores & Procurement',
-            'transportmanager': 'Transport & Fleet Logistics',
-            'itsupportmanager': 'IT Support & Systems',
-            'gatekeepermanager': 'Campus Security & Access Control',
-            'housekeepingmanager': 'Facilities & Campus Sanitation',
-            'maintenancemanager': ['Facilities & Campus Sanitation', 'Physical Plant Maintenance'],
-            'canteenmanager': 'Dining & Nutrition (Café)',
-            'accounthead': 'Finance & Accounts',
-            'hr': 'Human Resources (HR)',
-            'cctv': 'Campus Surveillance & CCTV',
-            'fileroom': 'File Room & Central Records',
-            'jointdirector': 'Campus Operations',
-            'jointdirectorassistant': 'Campus Operations',
-            'jointdirectoraudit': 'Internal Audit',
-            'qualityauditor': 'Internal Audit',
-            'processauditor': 'Internal Audit'
-        }
-        const userDept = deptHeadMap[cleanRole]
-        if (userDept) {
-            if (Array.isArray(userDept)) {
-                return allDepts.filter((d) => userDept.includes(d))
-            }
-            return allDepts.filter((d) => d === userDept)
-        }
-        return allDepts
-    }, [cleanRole])
+    // Role-scoped activity pool (strictly own + lower-grade operational records)
+    const scopedPool = useMemo(() => {
+        return monitoringData.scopedActivities || []
+    }, [monitoringData.scopedActivities])
 
-    // List of unique teams
+    const authorizedMembersPool = useMemo(() => {
+        return monitoringData.authorizedMembers || []
+    }, [monitoringData.authorizedMembers])
+
+    // Role-scoped available departments (never exposes unauthorized/irrelevant departments)
+    const availableDepartments = useMemo(() => {
+        const depts = new Set()
+        authorizedMembersPool.forEach((m) => {
+            if (m.department) depts.add(m.department)
+        })
+        scopedPool.forEach((a) => {
+            if (a.department) depts.add(a.department)
+        })
+        return Array.from(depts).sort()
+    }, [authorizedMembersPool, scopedPool])
+
+    // List of unique teams within authorized scope
     const availableTeams = useMemo(() => {
         const teams = new Set()
-        const acts = getAllEmployeeActivities()
-        acts.forEach((a) => {
+        authorizedMembersPool.forEach((m) => {
+            if (m.team && (selectedDept === 'ALL' || m.department === selectedDept)) {
+                teams.add(m.team)
+            }
+        })
+        scopedPool.forEach((a) => {
             if (a.team && (selectedDept === 'ALL' || a.department === selectedDept)) {
                 teams.add(a.team)
             }
         })
         return Array.from(teams).sort()
-    }, [selectedDept])
+    }, [authorizedMembersPool, scopedPool, selectedDept])
 
-    // List of unique modules
+    // List of unique operational modules within authorized scope (excludes co-curricular activities)
     const availableModules = useMemo(() => {
         const mods = new Set()
-        const acts = getAllEmployeeActivities()
-        acts.forEach((a) => {
+        scopedPool.forEach((a) => {
             if (a.moduleRef) mods.add(a.moduleRef)
         })
         return Array.from(mods).sort()
-    }, [])
+    }, [scopedPool])
 
-    // List of all 29 roles for multi-facet filtering
+    // List of roles visible within authorized hierarchical scope
     const allRolesList = useMemo(() => {
-        return Object.values(ROLES).map((r) => ({
-            key: r,
-            label: getProfileLabel(r)
-        }))
-    }, [])
+        const seen = new Map()
+        authorizedMembersPool.forEach((m) => {
+            const key = m.roleKey
+            if (key && !seen.has(key)) {
+                seen.set(key, {
+                    key,
+                    label: getProfileLabel(key) || m.roleLabel || key
+                })
+            }
+        })
+        scopedPool.forEach((a) => {
+            const key = a.roleKey || a.role
+            if (key && !seen.has(key)) {
+                seen.set(key, {
+                    key,
+                    label: getProfileLabel(key)
+                })
+            }
+        })
+        return Array.from(seen.values()).sort((a, b) => a.label.localeCompare(b.label))
+    }, [authorizedMembersPool, scopedPool])
 
-    // Employees in currently selected department
+    // Authorized team members in currently selected department (never hides members without recent logs)
     const departmentEmployees = useMemo(() => {
-        if (selectedDept === 'ALL') return ENTERPRISE_EMPLOYEES
-        return ENTERPRISE_EMPLOYEES.filter((e) => e.department === selectedDept)
-    }, [selectedDept])
+        return authorizedMembersPool.filter(
+            (m) => selectedDept === 'ALL' || m.department === selectedDept
+        )
+    }, [authorizedMembersPool, selectedDept])
 
     // Filtered Stream
     const filteredActivities = monitoringData.activities || []
@@ -468,7 +472,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                         <ShieldAlert size={30} />
                     </div>
                     <div>
-                        <span className='inline-block text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200'>
+                        <span className='inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200'>
                             Access Restricted
                         </span>
                         <h2 className='text-lg font-bold text-slate-900 mt-2'>Activity Monitoring Access Restricted</h2>
@@ -476,7 +480,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                             Department and team activity monitoring is restricted to supervisors, department heads, auditors, and executive administration. Your current user profile ({roleLabel}) does not have permission to inspect employee activity streams.
                         </p>
                     </div>
-                    <div className='pt-3 border-t border-slate-100 text-[11px] text-slate-400'>
+                    <div className='pt-3 border-t border-slate-100 text-xs text-slate-500'>
                         If you require access to operational activity streams, contact your Department Head or System Administrator.
                     </div>
                 </div>
@@ -485,11 +489,11 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
     }
 
     return (
-        <div className='space-y-6 p-4 md:p-6 bg-slate-50/50 min-h-screen'>
+        <div className='space-y-6 p-4 md:p-6'>
             {/* Header: Title, Role Badge, Actions */}
             <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
                 <div className='flex items-center gap-3'>
-                    <div className='p-2.5 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 shadow-2xs'>
+                    <div className='p-2.5 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs'>
                         <Activity size={22} />
                     </div>
                     <div>
@@ -497,17 +501,49 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                             <h1 className='text-xl sm:text-2xl font-bold tracking-tight text-slate-900'>
                                 Hierarchical Employee Activity Monitoring
                             </h1>
-                            <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
-                                {roleLabel} • Transparency & Audit Portal
+                            <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
+                                {roleLabel} • Operational Telemetry
                             </span>
                         </div>
                         <p className='text-xs text-slate-500 mt-0.5'>
-                            Complete upward managerial accountability: cross-department operational telemetry, before/after diffs, and workflow reviews.
+                            Role-scoped upward accountability: monitors authorized lower-grade staff actions, workflows, and department audit logs.
                         </p>
                     </div>
                 </div>
 
                 <div className='flex items-center gap-2.5 flex-wrap'>
+                    {/* Hierarchical Scope Switcher: All Authorized vs Lower-Grade Roles */}
+                    <div className='inline-flex items-center rounded-xl border border-slate-200 bg-white p-1 shadow-2xs'>
+                        <button
+                            type='button'
+                            onClick={() => {
+                                setScopeMode('all')
+                                setCurrentPage(1)
+                            }}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                                scopeMode === 'all'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-2xs'
+                                    : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                        >
+                            All Activity ({monitoringData.allScopeCount ?? 0})
+                        </button>
+                        <button
+                            type='button'
+                            onClick={() => {
+                                setScopeMode('lower-grade')
+                                setCurrentPage(1)
+                            }}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                                scopeMode === 'lower-grade'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-2xs'
+                                    : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                        >
+                            Lower-Grade Roles ({monitoringData.lowerGradeCount ?? 0})
+                        </button>
+                    </div>
+
                     {/* Export Menu Dropdown */}
                     <div className='relative'>
                         <button
@@ -516,7 +552,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                         >
                             <Download size={14} className='text-emerald-600' />
                             <span>Export Data</span>
-                            <ChevronDown size={13} className='text-slate-400' />
+                            <ChevronDown size={13} className='text-slate-500' />
                         </button>
 
                         {showExportMenu && (
@@ -532,7 +568,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                     onClick={() => handleExport('csv')}
                                     className='w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-700 hover:bg-slate-50 transition text-left'
                                 >
-                                    <FileText size={14} className='text-blue-600' />
+                                    <FileText size={14} className='text-[var(--erp-indigo)]' />
                                     <span>CSV Spreadsheet (.csv)</span>
                                 </button>
                                 <button
@@ -553,7 +589,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                         }}
                         className='inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-xs transition'
                     >
-                        <RefreshCw size={14} className='text-blue-600' />
+                        <RefreshCw size={14} className='text-[var(--erp-indigo)]' />
                         <span>Sync Telemetry</span>
                     </button>
                 </div>
@@ -571,19 +607,19 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                 onClick={() => setActiveTab(t.id)}
                                 className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition whitespace-nowrap ${
                                     isActive
-                                        ? 'border-blue-600 text-blue-600'
+                                        ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                         : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
                                 }`}
                             >
-                                <Icon size={14} className={isActive ? 'text-blue-600' : 'text-slate-400'} />
+                                <Icon size={14} className={isActive ? 'text-[var(--erp-indigo)]' : 'text-slate-500'} />
                                 <span>{t.label}</span>
                                 {typeof t.count === 'number' && (
-                                    <span className='rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold px-1.5 py-0.2'>
+                                    <span className='rounded-full bg-slate-100 text-slate-600 text-xs font-bold px-1.5 py-0.2'>
                                         {t.count}
                                     </span>
                                 )}
                                 {typeof t.badge === 'number' && t.badge > 0 && (
-                                    <span className={`rounded-full text-[10px] font-bold px-1.5 py-0.2 ${
+                                    <span className={`rounded-full text-xs font-bold px-1.5 py-0.2 ${
                                         t.id === 'delayed-activities'
                                             ? 'bg-rose-100 text-rose-800'
                                             : 'bg-amber-100 text-amber-800'
@@ -609,17 +645,17 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                 handleResetFilters()
                                 setActiveTab('activity-stream')
                             }}
-                            className='rounded-[1.25rem] border border-blue-100 bg-[#E8F1FD]/70 p-4 shadow-2xs hover:border-blue-300 transition cursor-pointer'
+                            className='rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/70 p-4 shadow-2xs hover:border-[var(--erp-indigo)] transition cursor-pointer'
                         >
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-600'>Logged Activities</span>
-                                <Activity size={16} className='text-blue-600' />
+                                <Activity size={16} className='text-[var(--erp-indigo)]' />
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-slate-900'>{monitoringData?.summary?.totalActivities ?? 0}</span>
-                                <span className='text-[11px] font-medium text-blue-700'>Total Events</span>
+                                <span className='text-xs font-medium text-[var(--erp-indigo)]'>Total Events</span>
                             </div>
-                            <div className='mt-1 text-[10px] text-slate-500'>Across authorized scope</div>
+                            <div className='mt-1 text-xs text-slate-500'>Across authorized scope</div>
                         </div>
 
                         <div
@@ -635,9 +671,9 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-emerald-700'>{monitoringData?.summary?.completedTasks ?? monitoringData?.summary?.completedActivities ?? 0}</span>
-                                <span className='text-[11px] font-medium text-emerald-800'>Verified Deliverables</span>
+                                <span className='text-xs font-medium text-emerald-800'>Verified Deliverables</span>
                             </div>
-                            <div className='mt-1 text-[10px] text-emerald-700'>Ready for sign-off</div>
+                            <div className='mt-1 text-xs text-emerald-700'>Ready for sign-off</div>
                         </div>
 
                         <div
@@ -653,9 +689,9 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-amber-700'>{monitoringData?.summary?.pendingTasks ?? monitoringData?.summary?.inProgressActivities ?? 0}</span>
-                                <span className='text-[11px] font-medium text-amber-800'>In Progress</span>
+                                <span className='text-xs font-medium text-amber-800'>In Progress</span>
                             </div>
-                            <div className='mt-1 text-[10px] text-amber-700'>Under active work</div>
+                            <div className='mt-1 text-xs text-amber-700'>Under active work</div>
                         </div>
 
                         <div
@@ -663,17 +699,17 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                 setReviewFilter('Pending Approval')
                                 setActiveTab('pending-approvals')
                             }}
-                            className='rounded-[1.25rem] border border-indigo-100 bg-indigo-50/50 p-4 shadow-2xs hover:border-indigo-300 transition cursor-pointer'
+                            className='rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/50 p-4 shadow-2xs hover:border-[var(--erp-indigo)] transition cursor-pointer'
                         >
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-600'>Pending HOD Reviews</span>
-                                <ShieldCheck size={16} className='text-indigo-600' />
+                                <ShieldCheck size={16} className='text-[var(--erp-indigo)]' />
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
-                                <span className='text-2xl font-bold text-indigo-700'>{monitoringData?.summary?.pendingReviewCount ?? 0}</span>
-                                <span className='text-[11px] font-medium text-indigo-800'>Needs Review</span>
+                                <span className='text-2xl font-bold text-[var(--erp-indigo)]'>{monitoringData?.summary?.pendingReviewCount ?? 0}</span>
+                                <span className='text-xs font-medium text-[var(--erp-indigo)]'>Needs Review</span>
                             </div>
-                            <div className='mt-1 text-[10px] text-indigo-700'>Awaiting managerial sign-off</div>
+                            <div className='mt-1 text-xs text-[var(--erp-indigo)]'>Awaiting managerial sign-off</div>
                         </div>
 
                         <div
@@ -688,9 +724,9 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-rose-600'>{monitoringData?.summary?.delayedActivities ?? 0}</span>
-                                <span className='text-[11px] font-medium text-rose-700'>Overdue Actions</span>
+                                <span className='text-xs font-medium text-rose-700'>Overdue Actions</span>
                             </div>
-                            <div className='mt-1 text-[10px] text-rose-700'>Requires intervention</div>
+                            <div className='mt-1 text-xs text-rose-700'>Requires intervention</div>
                         </div>
                     </div>
 
@@ -722,7 +758,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                     <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs space-y-2'>
                         <div className='flex items-center justify-between'>
                             <h3 className='text-xs font-bold uppercase tracking-wider text-slate-700'>Quick Filter by Action Protocol</h3>
-                            <span className='text-[11px] text-slate-400'>Click any chip to drill down</span>
+                            <span className='text-xs text-slate-500'>Click any chip to drill down</span>
                         </div>
                         <div className='flex items-center gap-2 flex-wrap'>
                             {ACTIVITY_ACTIONS.map((act) => {
@@ -737,13 +773,13 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                         }}
                                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold border transition ${
                                             isSelected
-                                                ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                                                ? 'bg-[var(--erp-indigo)] text-white border-[var(--erp-indigo)] shadow-xs'
                                                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                                         }`}
                                     >
                                         <span>{act}</span>
-                                        <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
-                                            isSelected ? 'bg-blue-700 text-white' : 'bg-slate-200 text-slate-700'
+                                        <span className={`text-xs font-mono px-1.5 py-0.2 rounded-full ${
+                                            isSelected ? 'bg-[var(--erp-indigo)] text-white' : 'bg-slate-200 text-slate-700'
                                         }`}>
                                             {count}
                                         </span>
@@ -764,18 +800,18 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                     <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs space-y-3'>
                         <div className='flex flex-col md:flex-row md:items-center justify-between gap-3'>
                             <div className='relative flex-1 min-w-[260px]'>
-                                <Search className='absolute left-3 top-2.5 text-slate-400' size={14} />
+                                <Search className='absolute left-3 top-2.5 text-slate-500' size={14} />
                                 <input
                                     type='text'
                                     placeholder='Search employee name, ID, role, task title, action details, IP address, reference...'
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className='w-full rounded-xl border border-slate-200 pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-slate-200 pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
                             <div className='flex items-center gap-2 flex-wrap text-xs text-slate-600'>
-                                <span className='font-semibold text-slate-500 text-[11px] uppercase tracking-wider'>
+                                <span className='font-semibold text-slate-500 text-xs uppercase tracking-wider'>
                                     Showing {filteredActivities.length} activities
                                 </span>
                                 {(selectedDept !== 'ALL' ||
@@ -807,7 +843,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                         <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 pt-2 border-t border-slate-100'>
                             {/* Department */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>Department</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>Department</label>
                                 <select
                                     value={selectedDept}
                                     onChange={(e) => {
@@ -815,7 +851,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                         setSelectedTeam('ALL')
                                         setSelectedEmployeeId('ALL')
                                     }}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 >
                                     <option value='ALL'>All Departments</option>
                                     {availableDepartments.map((dept) => (
@@ -826,11 +862,11 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                             {/* Team */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>Team / Unit</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>Team / Unit</label>
                                 <select
                                     value={selectedTeam}
                                     onChange={(e) => setSelectedTeam(e.target.value)}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 >
                                     <option value='ALL'>All Teams</option>
                                     {availableTeams.map((team) => (
@@ -841,11 +877,11 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                             {/* Action Type */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>Action (Protocol)</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>Action (Protocol)</label>
                                 <select
                                     value={actionFilter}
                                     onChange={(e) => setActionFilter(e.target.value)}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 >
                                     <option value='ALL'>All Actions</option>
                                     {ACTIVITY_ACTIONS.map((act) => (
@@ -856,11 +892,11 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                             {/* Module */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>Module Scope</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>Module Scope</label>
                                 <select
                                     value={moduleFilter}
                                     onChange={(e) => setModuleFilter(e.target.value)}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 >
                                     <option value='ALL'>All Modules</option>
                                     {availableModules.map((mod) => (
@@ -871,11 +907,11 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                             {/* Role (All 29 roles) */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>User Role</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>User Role</label>
                                 <select
                                     value={roleFilter}
                                     onChange={(e) => setRoleFilter(e.target.value)}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 >
                                     <option value='ALL'>All Roles</option>
                                     {allRolesList.map((r) => (
@@ -886,11 +922,11 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                             {/* Employee */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>Staff Member</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>Staff Member</label>
                                 <select
                                     value={selectedEmployeeId}
                                     onChange={(e) => setSelectedEmployeeId(e.target.value)}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 >
                                     <option value='ALL'>All Staff Members</option>
                                     {departmentEmployees.map((emp) => (
@@ -903,7 +939,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                             {/* Date From */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>Date From</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>Date From</label>
                                 <input
                                     type='date'
                                     value={dateFrom}
@@ -911,13 +947,13 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                         setDateFrom(e.target.value)
                                         setDateFilter('ALL')
                                     }}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 />
                             </div>
 
                             {/* Date To */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>Date To</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>Date To</label>
                                 <input
                                     type='date'
                                     value={dateTo}
@@ -925,17 +961,17 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                         setDateTo(e.target.value)
                                         setDateFilter('ALL')
                                     }}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 />
                             </div>
 
                             {/* Task Status */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>Task Status</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>Task Status</label>
                                 <select
                                     value={statusFilter}
                                     onChange={(e) => setStatusFilter(e.target.value)}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 >
                                     <option value='ALL'>All Task Statuses</option>
                                     <option value='Completed'>Completed</option>
@@ -948,11 +984,11 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                             {/* HOD Review Status */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>HOD Review Stage</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>HOD Review Stage</label>
                                 <select
                                     value={reviewFilter}
                                     onChange={(e) => setReviewFilter(e.target.value)}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 >
                                     <option value='ALL'>All Review Stages</option>
                                     <option value='Pending Approval'>Pending Approval</option>
@@ -963,11 +999,11 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                             {/* Rows Per Page */}
                             <div>
-                                <label className='block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1'>Rows Per Page</label>
+                                <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1'>Rows Per Page</label>
                                 <select
                                     value={pageSize}
                                     onChange={(e) => setPageSize(Number(e.target.value))}
-                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs bg-white text-slate-800 focus:border-[var(--erp-indigo)]'
                                 >
                                     <option value={10}>10 records</option>
                                     <option value={25}>25 records</option>
@@ -980,9 +1016,9 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                     {/* Table of Activities */}
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/70 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3.5 px-4'>Date & Time</th>
                                         <th className='py-3.5 px-4'>Employee & Team</th>
                                         <th className='py-3.5 px-4'>Department</th>
@@ -997,11 +1033,11 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                 <tbody className='divide-y divide-slate-100 text-slate-700'>
                                     {paginatedActivities.length === 0 ? (
                                         <tr>
-                                            <td colSpan={9} className='py-12 text-center text-slate-400'>
+                                            <td colSpan={9} className='py-12 text-center text-slate-500'>
                                                 <div className='max-w-xs mx-auto space-y-2'>
                                                     <Activity size={28} className='mx-auto text-slate-300' />
                                                     <p className='font-semibold text-slate-600'>No activities match the filters</p>
-                                                    <p className='text-[11px] text-slate-400'>Try adjusting your search criteria, date ranges, or department selections.</p>
+                                                    <p className='text-xs text-slate-500'>Try adjusting your search criteria, date ranges, or department selections.</p>
                                                     <button
                                                         onClick={handleResetFilters}
                                                         className='inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition'
@@ -1015,10 +1051,10 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                         paginatedActivities.map((act) => {
                                             const actionColors = {
                                                 CREATE: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-                                                UPDATE: 'bg-blue-50 text-blue-700 border-blue-200',
-                                                APPROVE: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-                                                VIEW: 'bg-sky-50 text-sky-700 border-sky-200',
-                                                EXPORT: 'bg-purple-50 text-purple-700 border-purple-200',
+                                                UPDATE: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
+                                                APPROVE: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
+                                                VIEW: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
+                                                EXPORT: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
                                                 DELETE: 'bg-rose-50 text-rose-700 border-rose-200',
                                                 LOGIN: 'bg-slate-100 text-slate-700 border-slate-200',
                                                 LOGOUT: 'bg-slate-100 text-slate-600 border-slate-200',
@@ -1028,40 +1064,58 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                                             return (
                                                 <tr key={act.id} className='hover:bg-slate-50/80 transition'>
-                                                    <td className='py-3.5 px-4 font-mono text-[11px] text-slate-500 whitespace-nowrap'>
+                                                    <td className='py-3.5 px-4 font-mono text-xs text-slate-500 whitespace-nowrap'>
                                                         <div>{act.timestamp}</div>
-                                                        <div className='text-[10px] text-slate-400 flex items-center gap-1 mt-0.5'>
+                                                        <div className='text-xs text-slate-500 flex items-center gap-1 mt-0.5'>
                                                             <span>IP: {act.ipAddress}</span>
                                                         </div>
                                                     </td>
                                                     <td className='py-3.5 px-4'>
-                                                        <div className='font-semibold text-slate-900'>{act.employeeName}</div>
-                                                        <div className='text-[11px] text-slate-500'>{act.employeeId} • {act.role}</div>
-                                                        <div className='text-[10px] text-blue-600 font-medium'>{act.team}</div>
+                                                        <button
+                                                            type='button'
+                                                            onClick={() => {
+                                                                const matchedMember = authorizedMembersPool.find((m) => m.employeeId === act.employeeId)
+                                                                setInspectingMember(matchedMember || {
+                                                                    employeeId: act.employeeId,
+                                                                    name: act.employeeName,
+                                                                    roleKey: act.roleKey || act.role,
+                                                                    roleLabel: getProfileLabel(act.roleKey || act.role || 'staff'),
+                                                                    department: act.department,
+                                                                    team: act.team,
+                                                                    designation: getProfileLabel(act.roleKey || act.role || 'staff'),
+                                                                    activities: scopedPool.filter((item) => item.employeeId === act.employeeId)
+                                                                })
+                                                            }}
+                                                            className='font-semibold text-slate-900 hover:text-[var(--erp-indigo)] transition text-left cursor-pointer'
+                                                        >
+                                                            {act.employeeName}
+                                                        </button>
+                                                        <div className='text-xs text-slate-500'>{act.employeeId} • {getProfileLabel(act.roleKey || act.role || 'staff')}</div>
+                                                        <div className='text-xs text-[var(--erp-indigo)] font-medium'>{act.team}</div>
                                                     </td>
                                                     <td className='py-3.5 px-4 text-slate-600'>{act.department}</td>
                                                     <td className='py-3.5 px-4'>
-                                                        <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold border ${chipStyle}`}>
+                                                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold border ${chipStyle}`}>
                                                             {act.action}
                                                         </span>
                                                     </td>
                                                     <td className='py-3.5 px-4'>
                                                         <div className='font-medium text-slate-800'>{act.moduleRef}</div>
                                                         {act.referenceId && (
-                                                            <div className='text-[10px] font-mono text-slate-400'>{act.referenceId}</div>
+                                                            <div className='text-xs font-mono text-slate-500'>{act.referenceId}</div>
                                                         )}
                                                     </td>
                                                     <td className='py-3.5 px-4 max-w-xs'>
                                                         <div className='font-semibold text-slate-900 truncate'>{act.activityTitle}</div>
-                                                        <div className='text-[11px] text-slate-500 truncate'>{act.details}</div>
+                                                        <div className='text-xs text-slate-500 truncate'>{act.details}</div>
                                                         {act.previousValues && act.updatedValues && (
-                                                            <span className='inline-flex items-center gap-0.5 text-[10px] font-semibold text-indigo-600 mt-0.5'>
+                                                            <span className='inline-flex items-center gap-0.5 text-xs font-semibold text-[var(--erp-indigo)] mt-0.5'>
                                                                 <GitCommit size={11} /> Diff captured
                                                             </span>
                                                         )}
                                                     </td>
                                                     <td className='py-3.5 px-4 text-center'>
-                                                        <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                                                             act.status === 'Completed' || act.status === 'Approved'
                                                                 ? 'bg-emerald-50 text-emerald-700'
                                                                 : act.status === 'Delayed'
@@ -1072,7 +1126,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                                         </span>
                                                     </td>
                                                     <td className='py-3.5 px-4 text-center'>
-                                                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                                        <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                                                             act.reviewStatus === 'Approved'
                                                                 ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                                                                 : act.reviewStatus === 'Needs Revision'
@@ -1082,7 +1136,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                                             {act.reviewStatus || 'Pending Approval'}
                                                         </span>
                                                         {act.reviewedBy && (
-                                                            <div className='text-[10px] text-slate-400 mt-0.5 truncate max-w-[120px] mx-auto'>
+                                                            <div className='text-xs text-slate-500 mt-0.5 truncate max-w-[120px] mx-auto'>
                                                                 {act.reviewedBy}
                                                             </div>
                                                         )}
@@ -1093,7 +1147,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                                             className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition'
                                                             title='Inspect complete activity metadata & diff'
                                                         >
-                                                            <Eye size={12} className='text-blue-600' /> Diff / Info
+                                                            <Eye size={12} className='text-[var(--erp-indigo)]' /> Diff / Info
                                                         </button>
                                                         {isSupervisoryRole && (
                                                             <button
@@ -1102,7 +1156,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                                                     setReviewDecision(act.reviewStatus === 'Needs Revision' ? 'Needs Revision' : 'Approved')
                                                                     setReviewRemarks(act.reviewRemarks || '')
                                                                 }}
-                                                                className='inline-flex items-center gap-1 rounded-lg bg-blue-50 border border-blue-200 px-2 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100 transition'
+                                                                className='inline-flex items-center gap-1 rounded-lg bg-[#EEF2FF] border border-[#C7D2FE] px-2 py-1 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition'
                                                                 title='HOD Review Sign-Off'
                                                             >
                                                                 <ShieldCheck size={12} /> Sign-Off
@@ -1226,9 +1280,9 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>Date & Time</th>
                                         <th className='py-3 px-4'>Employee & Team</th>
                                         <th className='py-3 px-4'>Action</th>
@@ -1240,8 +1294,8 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                 <tbody className='divide-y divide-slate-100 text-slate-700'>
                                     {filteredActivities.filter((a) => a.reviewStatus === 'Pending Approval').length === 0 ? (
                                         <tr>
-                                            <td colSpan={6} className='py-8 text-center text-xs text-slate-400'>
-                                                ✓ All logged activities in this scope have been reviewed and approved!
+                                            <td colSpan={6} className='py-8 text-center text-xs text-slate-500'>
+                                                All logged activities in this scope have been reviewed and approved!
                                             </td>
                                         </tr>
                                     ) : (
@@ -1249,27 +1303,27 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                             .filter((a) => a.reviewStatus === 'Pending Approval')
                                             .map((act) => (
                                                 <tr key={act.id} className='hover:bg-amber-50/40 transition'>
-                                                    <td className='py-3 px-4 font-mono text-[11px] text-slate-600'>{act.timestamp}</td>
+                                                    <td className='py-3 px-4 font-mono text-xs text-slate-600'>{act.timestamp}</td>
                                                     <td className='py-3 px-4'>
                                                         <div className='font-semibold text-slate-900'>{act.employeeName}</div>
-                                                        <div className='text-[11px] text-slate-500'>{act.employeeId} · {act.department}</div>
-                                                        <div className='text-[10px] text-blue-600'>{act.team}</div>
+                                                        <div className='text-xs text-slate-500'>{act.employeeId} · {act.department}</div>
+                                                        <div className='text-xs text-[var(--erp-indigo)]'>{act.team}</div>
                                                     </td>
                                                     <td className='py-3 px-4'>
-                                                        <span className='rounded bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 text-[10px] font-bold'>
+                                                        <span className='rounded bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] px-2 py-0.5 text-xs font-bold'>
                                                             {act.action}
                                                         </span>
                                                     </td>
                                                     <td className='py-3 px-4'>
                                                         <div className='font-semibold text-slate-900'>{act.activityTitle}</div>
-                                                        <div className='text-[11px] text-slate-500'>{act.details}</div>
+                                                        <div className='text-xs text-slate-500'>{act.details}</div>
                                                     </td>
                                                     <td className='py-3 px-4'>
-                                                        <span className='rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700'>
+                                                        <span className='rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700'>
                                                             {act.category}
                                                         </span>
                                                         {act.evidence && (
-                                                            <div className='text-[10px] text-blue-600 mt-0.5'>📎 {act.evidence}</div>
+                                                            <div className='text-xs text-[var(--erp-indigo)] mt-0.5'>{act.evidence}</div>
                                                         )}
                                                     </td>
                                                     <td className='py-3 px-4 text-right space-x-1.5'>
@@ -1285,9 +1339,9 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                                                 setReviewDecision('Approved')
                                                                 setReviewRemarks('Reviewed and endorsed.')
                                                             }}
-                                                            className='rounded-xl bg-blue-600 px-3 py-1 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition'
+                                                            className='rounded-xl bg-[var(--erp-indigo)] px-3 py-1 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition'
                                                         >
-                                                            Sign-Off ✍️
+                                                            Sign-Off
                                                         </button>
                                                     </td>
                                                 </tr>
@@ -1301,74 +1355,130 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
             )}
 
             {/* ========================================================================= */}
-            {/* TAB 5: HIERARCHICAL DRILL-DOWN                                            */}
+            {/* TAB 5: DEPARTMENT MEMBERS & INDIVIDUAL ACTIVITY DOSSIER                   */}
             {/* ========================================================================= */}
             {activeTab === 'hierarchical-drilldown' && (
                 <div className='space-y-4'>
-                    <div className='rounded-2xl border border-blue-100 bg-[#E8F1FD]/40 p-4 shadow-xs flex items-center justify-between'>
+                    <div className='rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF]/40 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
                         <div>
-                            <h3 className='text-sm font-bold text-blue-950'>Organizational Transparency Dossier</h3>
-                            <p className='text-xs text-blue-800'>
-                                Hierarchical drill-down from School Board executive oversight down to individual team member operational output.
+                            <h3 className='text-sm font-bold text-[var(--erp-ink)]'>Authorized Department Members & Activity Dossier</h3>
+                            <p className='text-xs text-[var(--erp-indigo)]'>
+                                Complete roster of {departmentEmployees.length} authorized member(s) in your reporting scope with live metrics and individual histories.
                             </p>
+                        </div>
+                        <div className='flex items-center gap-2 flex-wrap'>
+                            <select
+                                value={selectedDept}
+                                onChange={(e) => setSelectedDept(e.target.value)}
+                                className='rounded-xl border border-[var(--erp-line)] px-3 py-1.5 text-xs bg-white text-[var(--erp-ink)] focus:outline-none focus:border-[var(--erp-indigo)]'
+                            >
+                                <option value='ALL'>All Authorized Departments ({availableDepartments.length})</option>
+                                {availableDepartments.map((d) => (
+                                    <option key={d} value={d}>{d}</option>
+                                ))}
+                            </select>
+                            <select
+                                value={roleFilter}
+                                onChange={(e) => setRoleFilter(e.target.value)}
+                                className='rounded-xl border border-[var(--erp-line)] px-3 py-1.5 text-xs bg-white text-[var(--erp-ink)] focus:outline-none focus:border-[var(--erp-indigo)]'
+                            >
+                                <option value='ALL'>All Authorized Roles ({allRolesList.length})</option>
+                                {allRolesList.map((r) => (
+                                    <option key={r.key} value={r.key}>{r.label}</option>
+                                ))}
+                            </select>
                         </div>
                     </div>
 
-                    <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
-                        {departmentEmployees.slice(0, 9).map((emp) => {
-                            const empActivities = (monitoringData?.activities || []).filter((a) => a.employeeId === emp.employeeId)
-                            const completedCount = empActivities.filter((a) => a.status === 'Completed' || a.status === 'Approved').length
-                            return (
-                                <div key={emp.employeeId} className='rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs space-y-3'>
-                                    <div className='flex items-center justify-between'>
-                                        <div>
-                                            <span className='font-mono text-xs font-bold text-blue-600'>{emp.employeeId}</span>
-                                            <h4 className='text-sm font-bold text-slate-900'>{emp.name}</h4>
-                                            <p className='text-xs text-slate-500'>{emp.designation}</p>
-                                        </div>
-                                        <span className='rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600'>
-                                            {emp.department}
-                                        </span>
-                                    </div>
-
-                                    <div className='rounded-xl border border-slate-100 bg-slate-50/50 p-3 text-xs space-y-1.5'>
-                                        <div className='flex items-center justify-between'>
-                                            <span className='text-slate-500'>Active Deliverables:</span>
-                                            <span className='font-bold text-slate-900'>{empActivities.length} Actions</span>
-                                        </div>
-                                        <div className='flex items-center justify-between'>
-                                            <span className='text-slate-500'>Completion Rate:</span>
-                                            <span className='font-bold text-emerald-700'>
-                                                {empActivities.length > 0 ? Math.round((completedCount / empActivities.length) * 100) : 100}%
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div className='space-y-1 text-xs'>
-                                        <div className='font-semibold text-slate-700 text-[11px]'>Recent Action Items:</div>
-                                        {empActivities.length === 0 ? (
-                                            <div className='text-[11px] text-slate-400'>Standard daily operational cadence.</div>
-                                        ) : (
-                                            empActivities.slice(0, 2).map((a) => (
-                                                <div key={a.id} className='text-[11px] text-slate-600 truncate'>
-                                                    • [{a.action}] {a.activityTitle}
+                    <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>
+                        {departmentEmployees
+                            .filter((emp) => {
+                                if (roleFilter !== 'ALL') {
+                                    const empClean = (emp.roleKey || '').toLowerCase().replace(/[-_\s]/g, '')
+                                    const targetClean = roleFilter.toLowerCase().replace(/[-_\s]/g, '')
+                                    if (empClean !== targetClean) return false
+                                }
+                                if (searchQuery.trim()) {
+                                    const q = searchQuery.toLowerCase().trim()
+                                    const hay = `${emp.name} ${emp.employeeId} ${emp.roleLabel} ${emp.department} ${emp.designation}`.toLowerCase()
+                                    if (!hay.includes(q)) return false
+                                }
+                                return true
+                            })
+                            .map((emp) => {
+                                const empActivities = emp.activities || scopedPool.filter((a) => a.employeeId === emp.employeeId)
+                                const completedCount = emp.completedCount ?? empActivities.filter((a) => a.statusAfter === 'Completed' || a.statusAfter === 'Approved').length
+                                const completionPct = emp.completionRate ?? (empActivities.length > 0 ? Math.round((completedCount / empActivities.length) * 100) : 100)
+                                return (
+                                    <div key={emp.employeeId} className='rounded-2xl border border-[var(--erp-line)] bg-white p-5 shadow-2xs space-y-3 flex flex-col justify-between'>
+                                        <div className='space-y-3'>
+                                            <div className='flex items-start justify-between gap-2'>
+                                                <div className='min-w-0'>
+                                                    <div className='flex items-center gap-1.5 flex-wrap'>
+                                                        <span className='font-mono text-xs font-bold text-[var(--erp-indigo)]'>{emp.employeeId}</span>
+                                                        <span className='rounded-full bg-[#EEF2FF] border border-[#C7D2FE] px-2 py-0.5 text-[11px] font-semibold text-[var(--erp-indigo)]'>
+                                                            {emp.roleLabel || getProfileLabel(emp.roleKey)}
+                                                        </span>
+                                                    </div>
+                                                    <h4 className='text-sm font-bold text-[var(--erp-ink)] mt-1 truncate'>{emp.name}</h4>
+                                                    <p className='text-xs text-slate-500 truncate'>{emp.designation}</p>
                                                 </div>
-                                            ))
-                                        )}
-                                    </div>
+                                                <span className='rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 shrink-0 max-w-[140px] truncate'>
+                                                    {emp.department}
+                                                </span>
+                                            </div>
 
-                                    <button
-                                        onClick={() => {
-                                            setSelectedEmployeeId(emp.employeeId)
-                                            setActiveTab('activity-stream')
-                                        }}
-                                        className='w-full text-center text-xs font-semibold text-blue-600 hover:text-blue-800 py-1.5 border border-blue-100 rounded-xl bg-blue-50/50 hover:bg-blue-50 transition'
-                                    >
-                                        Filter Staff Activity Stream →
-                                    </button>
-                                </div>
-                            )
-                        })}
+                                            <div className='rounded-xl border border-slate-100 bg-slate-50/70 p-3 text-xs space-y-1.5'>
+                                                <div className='flex items-center justify-between'>
+                                                    <span className='text-slate-500'>Logged Activities</span>
+                                                    <span className='font-bold text-[var(--erp-ink)]'>{empActivities.length} Actions</span>
+                                                </div>
+                                                <div className='flex items-center justify-between'>
+                                                    <span className='text-slate-500'>Completion Rate</span>
+                                                    <span className='font-bold text-emerald-700'>{completionPct}%</span>
+                                                </div>
+                                                <div className='flex items-center justify-between'>
+                                                    <span className='text-slate-500'>Last Activity</span>
+                                                    <span className='font-mono text-[11px] text-slate-600'>{emp.lastActivity || 'Scheduled Routine'}</span>
+                                                </div>
+                                            </div>
+
+                                            <div className='space-y-1 text-xs'>
+                                                <div className='font-semibold text-slate-700 text-xs'>Recent Action Items</div>
+                                                {empActivities.length === 0 ? (
+                                                    <div className='text-xs text-slate-500'>Standard daily operational cadence.</div>
+                                                ) : (
+                                                    empActivities.slice(0, 2).map((a) => (
+                                                        <div key={a.id} className='text-xs text-slate-600 truncate'>
+                                                            • [{a.action}] {a.title || a.activityTitle}
+                                                        </div>
+                                                    ))
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        <div className='grid grid-cols-2 gap-2 pt-1'>
+                                            <button
+                                                type='button'
+                                                onClick={() => setInspectingMember(emp)}
+                                                className='w-full text-center text-xs font-semibold text-white py-2 px-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
+                                            >
+                                                Full History
+                                            </button>
+                                            <button
+                                                type='button'
+                                                onClick={() => {
+                                                    setSelectedEmployeeId(emp.employeeId)
+                                                    setActiveTab('activity-stream')
+                                                }}
+                                                className='w-full text-center text-xs font-semibold text-[var(--erp-indigo)] py-2 px-2 border border-[#C7D2FE] rounded-xl bg-[#EEF2FF]/60 hover:bg-[#EEF2FF] transition cursor-pointer'
+                                            >
+                                                Filter Stream
+                                            </button>
+                                        </div>
+                                    </div>
+                                )
+                            })}
                     </div>
                 </div>
             )}
@@ -1399,7 +1509,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                 <div key={act.id} className='rounded-2xl border border-rose-200 bg-white p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
                                     <div className='space-y-1'>
                                         <div className='flex items-center gap-2'>
-                                            <span className='rounded bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5'>
+                                            <span className='rounded bg-rose-100 text-rose-800 text-xs font-bold px-2 py-0.5'>
                                                 Delayed / Overdue
                                             </span>
                                             <span className='font-bold text-sm text-slate-900'>{act.activityTitle}</span>
@@ -1407,7 +1517,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                         <div className='text-xs text-slate-600'>
                                             <b>Owner:</b> {act.employeeName} ({act.department} · {act.team}) • <b>Module:</b> {act.moduleRef}
                                         </div>
-                                        <div className='text-[11px] text-slate-500'>{act.details}</div>
+                                        <div className='text-xs text-slate-500'>{act.details}</div>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <button
@@ -1418,9 +1528,9 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                         </button>
                                         <button
                                             onClick={() => toast.success(`Supervisory escalation reminder dispatched to ${act.employeeName}.`)}
-                                            className='rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 whitespace-nowrap'
+                                            className='rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] whitespace-nowrap'
                                         >
-                                            Escalate Reminder ⚡
+                                            Escalate Reminder
                                         </button>
                                     </div>
                                 </div>
@@ -1434,22 +1544,22 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
             {/* ACTIVITY DETAILS & STRUCTURED DIFF DRAWER / MODAL                         */}
             {/* ========================================================================= */}
             {inspectingActivity && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div className='flex items-center gap-2.5'>
-                                <div className='p-2 rounded-xl bg-blue-50 text-blue-600 border border-blue-100'>
+                                <div className='p-2 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                     <GitCommit size={18} />
                                 </div>
                                 <div>
                                     <h3 className='text-sm font-bold text-slate-900'>Activity Audit & Diff Inspector</h3>
-                                    <p className='text-[11px] text-slate-400 font-mono'>{inspectingActivity.id} • {inspectingActivity.timestamp}</p>
+                                    <p className='text-xs text-slate-500 font-mono'>{inspectingActivity.id} • {inspectingActivity.timestamp}</p>
                                 </div>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setInspectingActivity(null)}
-                                className='p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition'
+                                className='p-1.5 text-slate-500 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition'
                             >
                                 <XCircle size={18} />
                             </button>
@@ -1458,44 +1568,44 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                         {/* Metadata Grid */}
                         <div className='grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-100'>
                             <div>
-                                <span className='text-[10px] uppercase font-bold text-slate-400 block'>Actor</span>
+                                <span className='text-xs uppercase font-bold text-slate-500 block'>Actor</span>
                                 <span className='font-semibold text-slate-900'>{inspectingActivity.employeeName}</span>
-                                <span className='text-[10px] text-slate-500 block'>{inspectingActivity.employeeId}</span>
+                                <span className='text-xs text-slate-500 block'>{inspectingActivity.employeeId}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-bold text-slate-400 block'>Role & Scope</span>
+                                <span className='text-xs uppercase font-bold text-slate-500 block'>Role & Scope</span>
                                 <span className='font-semibold text-slate-900'>{inspectingActivity.role}</span>
-                                <span className='text-[10px] text-slate-500 block'>{inspectingActivity.department}</span>
+                                <span className='text-xs text-slate-500 block'>{inspectingActivity.department}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-bold text-slate-400 block'>Team</span>
-                                <span className='font-semibold text-blue-600'>{inspectingActivity.team}</span>
+                                <span className='text-xs uppercase font-bold text-slate-500 block'>Team</span>
+                                <span className='font-semibold text-[var(--erp-indigo)]'>{inspectingActivity.team}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-bold text-slate-400 block'>Action Protocol</span>
-                                <span className='font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full inline-block border border-indigo-200 mt-0.5'>
+                                <span className='text-xs uppercase font-bold text-slate-500 block'>Action Protocol</span>
+                                <span className='font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded-full inline-block border border-[#C7D2FE] mt-0.5'>
                                     {inspectingActivity.action}
                                 </span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-bold text-slate-400 block'>Duration</span>
+                                <span className='text-xs uppercase font-bold text-slate-500 block'>Duration</span>
                                 <span className='font-mono text-slate-700'>{inspectingActivity.duration}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-bold text-slate-400 block'>Task Status</span>
+                                <span className='text-xs uppercase font-bold text-slate-500 block'>Task Status</span>
                                 <span className='font-semibold text-emerald-700'>{inspectingActivity.status}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-bold text-slate-400 block'>Page Accessed</span>
-                                <span className='font-mono text-[11px] text-slate-600 truncate block'>{inspectingActivity.pageAccessed}</span>
+                                <span className='text-xs uppercase font-bold text-slate-500 block'>Page Accessed</span>
+                                <span className='font-mono text-xs text-slate-600 truncate block'>{inspectingActivity.pageAccessed}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-bold text-slate-400 block'>Network IP</span>
-                                <span className='font-mono text-[11px] text-slate-600'>{inspectingActivity.ipAddress}</span>
+                                <span className='text-xs uppercase font-bold text-slate-500 block'>Network IP</span>
+                                <span className='font-mono text-xs text-slate-600'>{inspectingActivity.ipAddress}</span>
                             </div>
                             <div>
-                                <span className='text-[10px] uppercase font-bold text-slate-400 block'>Session ID</span>
-                                <span className='font-mono text-[11px] text-slate-600'>{inspectingActivity.sessionId}</span>
+                                <span className='text-xs uppercase font-bold text-slate-500 block'>Session ID</span>
+                                <span className='font-mono text-xs text-slate-600'>{inspectingActivity.sessionId}</span>
                             </div>
                         </div>
 
@@ -1509,39 +1619,39 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                         <div className='space-y-2 pt-2 border-t border-slate-100'>
                             <div className='flex items-center justify-between'>
                                 <h4 className='text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5'>
-                                    <Code2 size={14} className='text-blue-600' />
+                                    <Code2 size={14} className='text-[var(--erp-indigo)]' />
                                     <span>Before & After State Diff</span>
                                 </h4>
-                                <span className='text-[10px] text-slate-400'>Audit Trail Verification</span>
+                                <span className='text-xs text-slate-500'>Audit Trail Verification</span>
                             </div>
 
                             {inspectingActivity.previousValues || inspectingActivity.updatedValues ? (
                                 <div className='grid grid-cols-1 md:grid-cols-2 gap-3 text-xs'>
                                     {/* Previous State */}
                                     <div className='rounded-xl border border-rose-200 bg-rose-50/40 p-3 space-y-1.5'>
-                                        <div className='text-[11px] font-bold text-rose-800 flex items-center gap-1'>
+                                        <div className='text-xs font-bold text-rose-800 flex items-center gap-1'>
                                             <span>Previous Values (Before)</span>
                                         </div>
                                         {inspectingActivity.previousValues ? (
-                                            <pre className='text-[11px] font-mono bg-white p-2.5 rounded-lg border border-rose-100 text-slate-700 overflow-x-auto whitespace-pre-wrap'>
+                                            <pre className='text-xs font-mono bg-white p-2.5 rounded-lg border border-rose-100 text-slate-700 overflow-x-auto whitespace-pre-wrap'>
                                                 {JSON.stringify(inspectingActivity.previousValues, null, 2)}
                                             </pre>
                                         ) : (
-                                            <div className='text-[11px] text-slate-400 italic p-2'>None (Initial Record Creation)</div>
+                                            <div className='text-xs text-slate-500 italic p-2'>None (Initial Record Creation)</div>
                                         )}
                                     </div>
 
                                     {/* Updated State */}
                                     <div className='rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 space-y-1.5'>
-                                        <div className='text-[11px] font-bold text-emerald-800 flex items-center gap-1'>
+                                        <div className='text-xs font-bold text-emerald-800 flex items-center gap-1'>
                                             <span>Updated Values (After)</span>
                                         </div>
                                         {inspectingActivity.updatedValues ? (
-                                            <pre className='text-[11px] font-mono bg-white p-2.5 rounded-lg border border-emerald-100 text-slate-700 overflow-x-auto whitespace-pre-wrap'>
+                                            <pre className='text-xs font-mono bg-white p-2.5 rounded-lg border border-emerald-100 text-slate-700 overflow-x-auto whitespace-pre-wrap'>
                                                 {JSON.stringify(inspectingActivity.updatedValues, null, 2)}
                                             </pre>
                                         ) : (
-                                            <div className='text-[11px] text-slate-400 italic p-2'>No mutated state payload</div>
+                                            <div className='text-xs text-slate-500 italic p-2'>No mutated state payload</div>
                                         )}
                                     </div>
                                 </div>
@@ -1554,9 +1664,9 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
                         {/* Evidence attachment link */}
                         {inspectingActivity.evidence && (
-                            <div className='flex items-center justify-between text-xs p-3 rounded-xl bg-blue-50/50 border border-blue-100'>
+                            <div className='flex items-center justify-between text-xs p-3 rounded-xl bg-[#EEF2FF]/50 border border-[#C7D2FE]'>
                                 <span className='text-slate-600'>Attached Verification Evidence:</span>
-                                <span className='font-mono font-semibold text-blue-700'>📎 {inspectingActivity.evidence}</span>
+                                <span className='font-mono font-semibold text-[var(--erp-indigo)]'>{inspectingActivity.evidence}</span>
                             </div>
                         )}
 
@@ -1575,17 +1685,17 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
 
             {/* HOD REVIEW MODAL */}
             {selectedActivityForReview && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <div className='flex items-center gap-2'>
-                                <ShieldCheck className='text-blue-600' size={20} />
+                                <ShieldCheck className='text-[var(--erp-indigo)]' size={20} />
                                 <h3 className='text-sm font-bold text-slate-800'>Supervisory Activity Sign-Off</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setSelectedActivityForReview(null)}
-                                className='p-1 text-slate-400 hover:text-slate-600 rounded-lg'
+                                className='p-1 text-slate-500 hover:text-slate-600 rounded-lg'
                             >
                                 <XCircle size={18} />
                             </button>
@@ -1604,7 +1714,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                 <select
                                     value={reviewDecision}
                                     onChange={(e) => setReviewDecision(e.target.value)}
-                                    className='w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-blue-600'
+                                    className='w-full px-3 py-2 border border-[var(--erp-line)] rounded-xl bg-white focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                                 >
                                     <option value='Approved'>Approved (Endorse & Sign Off)</option>
                                     <option value='Needs Revision'>Needs Revision (Request Subordinate Rework)</option>
@@ -1621,7 +1731,7 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                     value={reviewRemarks}
                                     onChange={(e) => setReviewRemarks(e.target.value)}
                                     placeholder='Provide feedback, directives, or approval comments...'
-                                    className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-blue-600'
+                                    className='w-full px-3 py-2 border border-[var(--erp-line)] rounded-xl bg-white focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                                 />
                             </div>
 
@@ -1629,18 +1739,164 @@ export default function DepartmentActivityMonitoringWorkspace({ defaultTab = 'ov
                                 <button
                                     type='button'
                                     onClick={() => setSelectedActivityForReview(null)}
-                                    className='px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium'
+                                    className='px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium cursor-pointer'
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold shadow-xs'
+                                    className='px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl font-semibold shadow-xs cursor-pointer'
                                 >
                                     Submit Decision
                                 </button>
                             </div>
                         </form>
+                    </div>
+                </div>
+            )}
+
+            {/* INDIVIDUAL MEMBER PROFILE & FULL ACTIVITY HISTORY MODAL */}
+            {inspectingMember && (
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto'>
+                    <div className='bg-white rounded-3xl border border-[var(--erp-line)] max-w-3xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto'>
+                        <div className='flex items-start justify-between gap-3 border-b border-[var(--erp-line)] pb-4'>
+                            <div>
+                                <div className='flex items-center gap-2 flex-wrap'>
+                                    <span className='font-mono text-xs font-bold text-[var(--erp-indigo)]'>{inspectingMember.employeeId}</span>
+                                    <span className='rounded-full bg-[#EEF2FF] border border-[#C7D2FE] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)]'>
+                                        {inspectingMember.roleLabel || getProfileLabel(inspectingMember.roleKey)}
+                                    </span>
+                                    <span className='rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600'>
+                                        {inspectingMember.department}
+                                    </span>
+                                </div>
+                                <h3 className='text-lg font-bold text-[var(--erp-ink)] mt-1'>{inspectingMember.name}</h3>
+                                <p className='text-xs text-slate-500'>
+                                    {inspectingMember.designation} • Team: {inspectingMember.team || 'General'}
+                                    {inspectingMember.email ? ` • ${inspectingMember.email}` : ''}
+                                </p>
+                            </div>
+                            <button
+                                type='button'
+                                onClick={() => setInspectingMember(null)}
+                                className='p-1.5 text-slate-500 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition cursor-pointer'
+                            >
+                                <XCircle size={18} />
+                            </button>
+                        </div>
+
+                        {(() => {
+                            const memberLogs = scopedPool.filter((a) => a.employeeId === inspectingMember.employeeId)
+                            const completedLogs = memberLogs.filter((a) =>
+                                ['Completed', 'Resolved', 'Fully Received', 'Security Cleared Out', 'Approved'].includes(a.statusAfter || a.status)
+                            ).length
+                            const pendingLogs = memberLogs.filter((a) => (a.reviewStatus || 'Pending Approval') === 'Pending Approval').length
+                            const completionPct = memberLogs.length > 0 ? Math.round((completedLogs / memberLogs.length) * 100) : 100
+
+                            return (
+                                <>
+                                    <div className='grid grid-cols-2 sm:grid-cols-4 gap-3'>
+                                        <div className='rounded-xl border border-[var(--erp-line)] bg-[var(--erp-canvas)] p-3'>
+                                            <span className='text-[11px] font-semibold text-slate-500 block'>Total Logs</span>
+                                            <span className='text-lg font-bold text-[var(--erp-ink)]'>{memberLogs.length}</span>
+                                        </div>
+                                        <div className='rounded-xl border border-emerald-200 bg-emerald-50/50 p-3'>
+                                            <span className='text-[11px] font-semibold text-emerald-700 block'>Completed</span>
+                                            <span className='text-lg font-bold text-emerald-800'>{completedLogs}</span>
+                                        </div>
+                                        <div className='rounded-xl border border-amber-200 bg-amber-50/50 p-3'>
+                                            <span className='text-[11px] font-semibold text-amber-800 block'>Pending HOD Sign-Off</span>
+                                            <span className='text-lg font-bold text-amber-900'>{pendingLogs}</span>
+                                        </div>
+                                        <div className='rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]/60 p-3'>
+                                            <span className='text-[11px] font-semibold text-[var(--erp-indigo)] block'>Completion Rate</span>
+                                            <span className='text-lg font-bold text-[var(--erp-indigo)]'>{completionPct}%</span>
+                                        </div>
+                                    </div>
+
+                                    <div className='space-y-2.5'>
+                                        <h4 className='text-xs font-bold uppercase tracking-wider text-slate-600'>Detailed Individual Activity History</h4>
+                                        {memberLogs.length === 0 ? (
+                                            <div className='rounded-xl border border-[var(--erp-line)] bg-[var(--erp-canvas)] p-6 text-center text-xs text-slate-500'>
+                                                No activity events captured for this team member yet. Actions logged across ERP workflows will appear here automatically.
+                                            </div>
+                                        ) : (
+                                            <div className='space-y-2.5 max-h-80 overflow-y-auto pr-1'>
+                                                {memberLogs.map((act) => (
+                                                    <div key={act.id} className='rounded-xl border border-[var(--erp-line)] bg-white p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
+                                                        <div className='space-y-1 min-w-0'>
+                                                            <div className='flex items-center gap-2 flex-wrap'>
+                                                                <span className='font-mono text-[11px] text-slate-500'>{act.timestamp}</span>
+                                                                <span className='rounded-full bg-[#EEF2FF] border border-[#C7D2FE] px-2 py-0.5 text-[11px] font-bold text-[var(--erp-indigo)]'>
+                                                                    {act.action}
+                                                                </span>
+                                                                <span className='rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700'>
+                                                                    {act.moduleRef || act.category}
+                                                                </span>
+                                                                <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                                                                    act.reviewStatus === 'Approved'
+                                                                        ? 'bg-emerald-100 text-emerald-800'
+                                                                        : act.reviewStatus === 'Needs Revision'
+                                                                        ? 'bg-rose-100 text-rose-800'
+                                                                        : 'bg-amber-50 text-amber-800'
+                                                                }`}>
+                                                                    {act.reviewStatus || 'Pending Approval'}
+                                                                </span>
+                                                            </div>
+                                                            <div className='font-semibold text-xs text-[var(--erp-ink)]'>{act.title || act.activityTitle}</div>
+                                                            <div className='text-xs text-slate-500'>{act.description || act.details}</div>
+                                                        </div>
+                                                        <div className='flex items-center gap-1.5 shrink-0'>
+                                                            <button
+                                                                type='button'
+                                                                onClick={() => setInspectingActivity(act)}
+                                                                className='rounded-xl border border-[var(--erp-line)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--erp-ink)] hover:bg-slate-50 transition cursor-pointer'
+                                                            >
+                                                                Inspect Diff
+                                                            </button>
+                                                            {isSupervisoryRole && (
+                                                                <button
+                                                                    type='button'
+                                                                    onClick={() => {
+                                                                        setSelectedActivityForReview(act)
+                                                                        setReviewDecision(act.reviewStatus === 'Needs Revision' ? 'Needs Revision' : 'Approved')
+                                                                        setReviewRemarks(act.reviewRemarks || '')
+                                                                    }}
+                                                                    className='rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] px-2.5 py-1.5 text-xs font-semibold text-white transition cursor-pointer'
+                                                                >
+                                                                    Sign-Off
+                                                                </button>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                </>
+                            )
+                        })()}
+
+                        <div className='flex items-center justify-between pt-3 border-t border-[var(--erp-line)]'>
+                            <button
+                                type='button'
+                                onClick={() => {
+                                    setSelectedEmployeeId(inspectingMember.employeeId)
+                                    setActiveTab('activity-stream')
+                                    setInspectingMember(null)
+                                }}
+                                className='px-4 py-2 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-semibold hover:bg-[#E0E7FF] transition cursor-pointer'
+                            >
+                                Open in Full Activity Stream
+                            </button>
+                            <button
+                                type='button'
+                                onClick={() => setInspectingMember(null)}
+                                className='px-4 py-2 rounded-xl border border-[var(--erp-line)] bg-white hover:bg-slate-50 text-[var(--erp-ink)] text-xs font-semibold transition cursor-pointer'
+                            >
+                                Close Profile
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}

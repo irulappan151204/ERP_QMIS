@@ -8,7 +8,7 @@ import {
     User,
     CheckCircle2,
     BookOpen,
-    Sparkles,
+    Bell,
     ChevronLeft,
     ChevronRight,
     FileText,
@@ -210,6 +210,14 @@ const ReportCardGenerator = () => {
 
     const activeStudentId = activeStudentProfile?.id || null
 
+    // Available students filtered by selected class and section (must initialize before trackingReport)
+    const classFilteredStudents = useMemo(() => {
+        const filtered = systemStudents.filter(
+            (s) => s.className === selectedClass && s.section === selectedSection
+        )
+        return filtered.length > 0 ? filtered : systemStudents
+    }, [systemStudents, selectedClass, selectedSection])
+
     // Load approved marks for this student if available
     const approvedMarks = useMemo(() => {
         if (!activeStudentId) return []
@@ -361,22 +369,14 @@ const ReportCardGenerator = () => {
         setTimeout(() => setGeneratedNotice(''), 4000)
     }
 
-    // Available students filtered by selected class and section
-    const classFilteredStudents = useMemo(() => {
-        const filtered = systemStudents.filter(
-            (s) => s.className === selectedClass && s.section === selectedSection
-        )
-        return filtered.length > 0 ? filtered : systemStudents
-    }, [systemStudents, selectedClass, selectedSection])
-
     return (
         <section className="space-y-6">
             {/* Screen Action & Filter Bar */}
             <div className="print:hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-1">
-                            <Sparkles size={14} />
+                        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-semibold mb-1">
+                            <Award size={14} />
                             <span>Official CBSE Assessment Matrix</span>
                         </div>
                         <h2 className="text-xl font-bold text-slate-900">
@@ -425,7 +425,7 @@ const ReportCardGenerator = () => {
                         <button
                             type="button"
                             onClick={handlePrint}
-                            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
                         >
                             <Printer size={15} />
                             <span>Print / Download PDF</span>
@@ -446,9 +446,9 @@ const ReportCardGenerator = () => {
                         <button
                             type="button"
                             onClick={() => setViewMode('card')}
-                            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                                 viewMode === 'card'
-                                    ? 'bg-blue-600 text-white shadow-xs'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                     : 'bg-slate-100 text-slate-600 hover:text-slate-900'
                             }`}
                         >
@@ -457,9 +457,9 @@ const ReportCardGenerator = () => {
                         <button
                             type="button"
                             onClick={() => setViewMode('tracking')}
-                            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                                 viewMode === 'tracking'
-                                    ? 'bg-blue-600 text-white shadow-xs'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                     : 'bg-slate-100 text-slate-600 hover:text-slate-900'
                             }`}
                         >
@@ -484,14 +484,14 @@ const ReportCardGenerator = () => {
                                         <strong>Report Card Acknowledged:</strong> Confirmed by {currentAcknowledgement.parentName} on {currentAcknowledgement.acknowledgedAt}.
                                     </span>
                                 </div>
-                                <span className="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
+                                <span className="text-xs font-bold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
                                     Verified
                                 </span>
                             </div>
                         ) : (
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-blue-900 bg-blue-50/80 p-2.5 rounded-lg border border-blue-200">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[var(--erp-indigo)] bg-[#EEF2FF]/80 p-2.5 rounded-lg border border-[#C7D2FE]">
                                 <div className="flex items-center gap-2">
-                                    <Sparkles size={16} className="text-blue-600 shrink-0" />
+                                    <Bell size={16} className="text-[var(--erp-indigo)] shrink-0" />
                                     <span>
                                         <strong>Parent Action Requested:</strong> Please review this term report card and submit digital acknowledgement below.
                                     </span>
@@ -499,7 +499,7 @@ const ReportCardGenerator = () => {
                                 <button
                                     type="button"
                                     onClick={handleOpenAckModal}
-                                    className="px-3 py-1 bg-blue-700 hover:bg-blue-800 text-white rounded-lg text-xs font-bold shrink-0 cursor-pointer"
+                                    className="px-3 py-1 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg text-xs font-bold shrink-0 cursor-pointer"
                                 >
                                     Acknowledge Now
                                 </button>
@@ -512,13 +512,13 @@ const ReportCardGenerator = () => {
                 {!isRestrictedToSingleStudent ? (
                     <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                         <div>
-                            <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                            <label className="block text-xs font-bold text-slate-600 uppercase mb-1">
                                 Grade / Class:
                             </label>
                             <select
                                 value={selectedClass}
                                 onChange={(e) => setSelectedClass(e.target.value)}
-                                className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600"
+                                className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]"
                             >
                                 {CLASSES.map((c) => (
                                     <option key={c} value={c}>
@@ -529,13 +529,13 @@ const ReportCardGenerator = () => {
                         </div>
 
                         <div>
-                            <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                            <label className="block text-xs font-bold text-slate-600 uppercase mb-1">
                                 Section:
                             </label>
                             <select
                                 value={selectedSection}
                                 onChange={(e) => setSelectedSection(e.target.value)}
-                                className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600"
+                                className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]"
                             >
                                 {SECTIONS.map((sec) => (
                                     <option key={sec} value={sec}>
@@ -546,13 +546,13 @@ const ReportCardGenerator = () => {
                         </div>
 
                         <div>
-                            <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                            <label className="block text-xs font-bold text-slate-600 uppercase mb-1">
                                 Student:
                             </label>
                             <select
                                 value={selectedStudentId}
                                 onChange={(e) => setSelectedStudentId(e.target.value)}
-                                className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600"
+                                className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]"
                             >
                                 {classFilteredStudents.map((s) => (
                                     <option key={s.id} value={s.id}>
@@ -563,13 +563,13 @@ const ReportCardGenerator = () => {
                         </div>
 
                         <div>
-                            <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                            <label className="block text-xs font-bold text-slate-600 uppercase mb-1">
                                 Evaluation Term:
                             </label>
                             <select
                                 value={selectedTerm}
                                 onChange={(e) => setSelectedTerm(e.target.value)}
-                                className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600"
+                                className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]"
                             >
                                 <option value="TERM 1">TERM 1</option>
                                 <option value="TERM 2">TERM 2</option>
@@ -582,7 +582,7 @@ const ReportCardGenerator = () => {
                     <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div className="flex items-center gap-2">
                             <span className="font-bold text-slate-700">Active Student:</span>
-                            <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 font-bold">
+                            <span className="px-2.5 py-1 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] font-bold">
                                 {activeStudentProfile.name} • {activeStudentProfile.rollNo} ({activeStudentProfile.gradeSec})
                             </span>
                         </div>
@@ -592,7 +592,7 @@ const ReportCardGenerator = () => {
                             <select
                                 value={selectedTerm}
                                 onChange={(e) => setSelectedTerm(e.target.value)}
-                                className="px-3 py-1.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="px-3 py-1.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]"
                             >
                                 <option value="TERM 1">TERM 1</option>
                                 <option value="TERM 2">TERM 2</option>
@@ -619,42 +619,42 @@ const ReportCardGenerator = () => {
                             type="button"
                             onClick={handleSendReminders}
                             disabled={trackingReport.pendingCount === 0}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition-colors cursor-pointer"
                         >
-                            <Sparkles size={14} /> Send Reminders ({trackingReport.pendingCount} Pending)
+                            <Bell size={14} /> Send Reminders ({trackingReport.pendingCount} Pending)
                         </button>
                     </div>
 
                     {/* KPI Metrics */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                         <div className="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                            <span className="text-[10px] uppercase font-bold text-slate-500 block">Total Students</span>
+                            <span className="text-xs uppercase font-bold text-slate-500 block">Total Students</span>
                             <span className="text-2xl font-black text-slate-900">{trackingReport.totalStudents}</span>
                         </div>
                         <div className="p-4 rounded-xl border border-slate-200 bg-emerald-50/50">
-                            <span className="text-[10px] uppercase font-bold text-emerald-700 block">Acknowledged</span>
+                            <span className="text-xs uppercase font-bold text-emerald-700 block">Acknowledged</span>
                             <span className="text-2xl font-black text-emerald-800">{trackingReport.acknowledgedCount}</span>
                         </div>
                         <div className="p-4 rounded-xl border border-slate-200 bg-amber-50/50">
-                            <span className="text-[10px] uppercase font-bold text-amber-700 block">Pending Acknowledgement</span>
+                            <span className="text-xs uppercase font-bold text-amber-700 block">Pending Acknowledgement</span>
                             <span className="text-2xl font-black text-amber-800">{trackingReport.pendingCount}</span>
                         </div>
-                        <div className="p-4 rounded-xl border border-slate-200 bg-purple-50/50">
-                            <span className="text-[10px] uppercase font-bold text-purple-700 block">Compliance Rate</span>
-                            <span className="text-2xl font-black text-purple-800">{trackingReport.acknowledgementRate}</span>
+                        <div className="p-4 rounded-xl border border-slate-200 bg-[#EEF2FF]/50">
+                            <span className="text-xs uppercase font-bold text-[var(--erp-indigo)] block">Compliance Rate</span>
+                            <span className="text-2xl font-black text-[var(--erp-indigo)]">{trackingReport.acknowledgementRate}</span>
                         </div>
                     </div>
 
                     {/* Filter and Search */}
                     <div className="flex items-center justify-between gap-3 flex-wrap">
                         <div className="relative max-w-xs w-full">
-                            <Filter size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                            <Filter size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                             <input
                                 type="text"
                                 placeholder="Search student name or roll..."
                                 value={trackingSearch}
                                 onChange={(e) => setTrackingSearch(e.target.value)}
-                                className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500"
+                                className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[var(--erp-indigo)]"
                             />
                         </div>
                         <select
@@ -670,8 +670,8 @@ const ReportCardGenerator = () => {
 
                     {/* Table */}
                     <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                        <table className="w-full text-xs text-left divide-y divide-slate-200">
-                            <thead className="bg-slate-50 font-bold text-slate-700 uppercase text-[10px]">
+                        <table className="w-full text-xs text-left divide-y divide-slate-200 tabular-nums">
+                            <thead className="bg-slate-50 font-bold text-slate-700 uppercase text-xs">
                                 <tr>
                                     <th className="py-2.5 px-3">Roll No</th>
                                     <th className="py-2.5 px-3">Student Name</th>
@@ -699,7 +699,7 @@ const ReportCardGenerator = () => {
                                             <td className="py-2.5 px-3 font-bold text-slate-900">{r.studentName}</td>
                                             <td className="py-2.5 px-3 text-center">
                                                 <span
-                                                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                                                    className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                                                         r.isAcknowledged
                                                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                                             : 'bg-amber-50 text-amber-700 border-amber-200'
@@ -722,14 +722,14 @@ const ReportCardGenerator = () => {
 
             {/* MODAL: Parent Digital Acknowledgement */}
             {showAckModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4 animate-in fade-in duration-200">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                             <h3 className="font-bold text-slate-900 text-base">Parent Digital Acknowledgement</h3>
                             <button
                                 type="button"
                                 onClick={() => setShowAckModal(false)}
-                                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                                className="text-slate-500 hover:text-slate-600 p-1 rounded-lg"
                             >
                                 <Check size={18} />
                             </button>
@@ -748,7 +748,7 @@ const ReportCardGenerator = () => {
                                     value={ackForm.parentName}
                                     onChange={(e) => setAckForm({ ...ackForm, parentName: e.target.value })}
                                     placeholder="e.g., Rajesh Sharma (Father)"
-                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500"
+                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]"
                                     required
                                 />
                             </div>
@@ -760,7 +760,7 @@ const ReportCardGenerator = () => {
                                     value={ackForm.contactNumber}
                                     onChange={(e) => setAckForm({ ...ackForm, contactNumber: e.target.value })}
                                     placeholder="+91 98401 22334"
-                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500"
+                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]"
                                     required
                                 />
                             </div>
@@ -772,7 +772,7 @@ const ReportCardGenerator = () => {
                                     value={ackForm.comments}
                                     onChange={(e) => setAckForm({ ...ackForm, comments: e.target.value })}
                                     placeholder="Enter any feedback or notes for class mentor..."
-                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500"
+                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]"
                                 />
                             </div>
 
@@ -812,7 +812,7 @@ const ReportCardGenerator = () => {
                             <h1 className="text-xl sm:text-2xl font-black uppercase tracking-wide text-slate-900">
                                 QUEEN MIRA INTERNATIONAL SCHOOL
                             </h1>
-                            <p className="text-[11px] font-bold text-slate-600 tracking-wider uppercase">
+                            <p className="text-xs font-bold text-slate-600 tracking-wider uppercase">
                                 Affiliated to CBSE • Kochadai, Madurai • Academic Year 2025 - 2026
                             </p>
                         </div>
@@ -825,19 +825,19 @@ const ReportCardGenerator = () => {
                 {/* Student Info Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs mb-6 font-semibold">
                     <div>
-                        <span className="block text-[10px] text-slate-500 uppercase">Student Roll No</span>
+                        <span className="block text-xs text-slate-500 uppercase">Student Roll No</span>
                         <span className="font-mono text-slate-900 text-sm font-bold">{activeStudentProfile.rollNo}</span>
                     </div>
                     <div>
-                        <span className="block text-[10px] text-slate-500 uppercase">Student Name</span>
+                        <span className="block text-xs text-slate-500 uppercase">Student Name</span>
                         <span className="text-slate-900 text-sm font-bold">{activeStudentProfile.name}</span>
                     </div>
                     <div>
-                        <span className="block text-[10px] text-slate-500 uppercase">Grade &amp; Section</span>
+                        <span className="block text-xs text-slate-500 uppercase">Grade &amp; Section</span>
                         <span className="text-slate-900 text-sm font-bold">{activeStudentProfile.gradeSec}</span>
                     </div>
                     <div>
-                        <span className="block text-[10px] text-slate-500 uppercase">Term Attendance</span>
+                        <span className="block text-xs text-slate-500 uppercase">Term Attendance</span>
                         <span className="text-emerald-700 text-sm font-bold">
                             {activeStudentProfile.attendance} ({activeStudentProfile.attendancePercent})
                         </span>
@@ -848,17 +848,17 @@ const ReportCardGenerator = () => {
                 <div className="mb-6">
                     <div className="flex items-center justify-between border-b-2 border-blue-900 pb-1.5 mb-3">
                         <h3 className="text-sm font-black text-blue-950 uppercase tracking-wide flex items-center gap-2">
-                            <BookOpen size={16} className="text-blue-700" />
+                            <BookOpen size={16} className="text-[var(--erp-indigo)]" />
                             1. Scholastics — Academics &amp; Core Disciplines ({selectedTerm})
                         </h3>
-                        <span className="text-[11px] font-bold text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded">
+                        <span className="text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2.5 py-0.5 rounded">
                             Marks &amp; Credit System • Overall Grade: {overallGrade} ({overallPercentage}%)
                         </span>
                     </div>
 
                     <div className="overflow-x-auto border border-slate-300 rounded-lg">
-                        <table className="w-full text-xs text-left divide-y divide-slate-200">
-                            <thead className="bg-slate-100 font-bold text-slate-800 uppercase text-[10px]">
+                        <table className="w-full text-xs text-left divide-y divide-slate-200 tabular-nums">
+                            <thead className="bg-slate-100 font-bold text-slate-800 uppercase text-xs">
                                 <tr>
                                     <th className="py-2.5 px-3">Particulars / Subject</th>
                                     <th className="py-2.5 px-3 text-center">Marks Earned</th>
@@ -878,7 +878,7 @@ const ReportCardGenerator = () => {
                                             <td className="py-2.5 px-3 font-bold text-slate-900">
                                                 1a{i + 1}. {sub.subject}
                                             </td>
-                                            <td className="py-2.5 px-3 text-center font-bold text-blue-900">
+                                            <td className="py-2.5 px-3 text-center font-bold text-[var(--erp-indigo)]">
                                                 {sub.marks}
                                             </td>
                                             <td className="py-2.5 px-3 text-center text-slate-500">
@@ -887,13 +887,13 @@ const ReportCardGenerator = () => {
                                             <td className="py-2.5 px-3 text-center font-bold text-emerald-700">
                                                 {grade}
                                             </td>
-                                            <td className="py-2.5 px-3 text-center font-bold text-purple-900">
+                                            <td className="py-2.5 px-3 text-center font-bold text-[var(--erp-indigo)]">
                                                 {sub.points}
                                             </td>
                                             <td className="py-2.5 px-3 text-center font-bold text-emerald-800">
                                                 {sub.credits}
                                             </td>
-                                            <td className="py-2.5 px-3 text-slate-600 text-[11px]">
+                                            <td className="py-2.5 px-3 text-slate-600 text-xs">
                                                 {sub.teacher}
                                             </td>
                                         </tr>
@@ -910,7 +910,7 @@ const ReportCardGenerator = () => {
                                     </td>
                                     <td className="py-2.5 px-3 text-center font-bold">{bfitData.points}</td>
                                     <td className="py-2.5 px-3 text-center font-bold">{bfitData.credits}</td>
-                                    <td className="py-2.5 px-3 text-slate-600 text-[11px]">{bfitData.faculty || 'Coach Sundaram'}</td>
+                                    <td className="py-2.5 px-3 text-slate-600 text-xs">{bfitData.faculty || 'Coach Sundaram'}</td>
                                 </tr>
                                 <tr className="bg-slate-50/70">
                                     <td className="py-2.5 px-3 font-semibold text-slate-800">
@@ -923,16 +923,16 @@ const ReportCardGenerator = () => {
                                     </td>
                                     <td className="py-2.5 px-3 text-center font-bold">{ccaData.points}</td>
                                     <td className="py-2.5 px-3 text-center font-bold">{ccaData.credits}</td>
-                                    <td className="py-2.5 px-3 text-slate-600 text-[11px]">{ccaData.faculty || 'Arts Faculty'}</td>
+                                    <td className="py-2.5 px-3 text-slate-600 text-xs">{ccaData.faculty || 'Arts Faculty'}</td>
                                 </tr>
-                                <tr className="bg-blue-50/90 font-bold text-blue-950 border-t-2 border-slate-300">
+                                <tr className="bg-[#EEF2FF]/90 font-bold text-blue-950 border-t-2 border-slate-300">
                                     <td className="py-3 px-3 font-black">
                                         1. Scholastics Consolidated [1a + 1b + 1c]
                                     </td>
                                     <td colSpan={3} className="py-3 px-3 text-center text-xs font-black">
                                         Total Marks: {totalMarks} / {maxTotalMarks} ({overallPercentage}%)
                                     </td>
-                                    <td className="py-3 px-3 text-center text-xs font-black text-purple-900">
+                                    <td className="py-3 px-3 text-center text-xs font-black text-[var(--erp-indigo)]">
                                         {totalEarnedPoints} / 208 Pts
                                     </td>
                                     <td className="py-3 px-3 text-center text-xs font-black text-emerald-800">
@@ -949,37 +949,37 @@ const ReportCardGenerator = () => {
 
                 {/* Section 2: Subject Faculty & Class Mentor Feedback */}
                 <div className="mb-6 p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-2.5">
-                    <h4 className="font-bold text-slate-900 uppercase text-[11px] tracking-wider border-b border-slate-200 pb-1">
+                    <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider border-b border-slate-200 pb-1">
                         Scholastics — Faculty Remarks &amp; Development Appraisal
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                         <div>
-                            <span className="font-bold text-blue-900 block">English &amp; Humanities:</span>
+                            <span className="font-bold text-[var(--erp-indigo)] block">English &amp; Humanities:</span>
                             <p className="text-slate-700 italic">
                                 Strong analytical articulation and reading comprehension demonstrated in both written essays and oral evaluations.
                             </p>
                         </div>
                         <div>
-                            <span className="font-bold text-blue-900 block">Mathematics &amp; Logic:</span>
+                            <span className="font-bold text-[var(--erp-indigo)] block">Mathematics &amp; Logic:</span>
                             <p className="text-slate-700 italic">
                                 Demonstrates outstanding conceptual clarity, numerical problem-solving speed, and structured geometry proofs.
                             </p>
                         </div>
                         <div>
-                            <span className="font-bold text-blue-900 block">Sciences &amp; Practical Lab:</span>
+                            <span className="font-bold text-[var(--erp-indigo)] block">Sciences &amp; Practical Lab:</span>
                             <p className="text-slate-700 italic">
                                 Shows keen observational curiosity in visual demonstrations and methodical precision during laboratory experiments.
                             </p>
                         </div>
                         <div>
-                            <span className="font-bold text-blue-900 block">Information Technology &amp; Computing:</span>
+                            <span className="font-bold text-[var(--erp-indigo)] block">Information Technology &amp; Computing:</span>
                             <p className="text-slate-700 italic">
                                 Confident algorithm design and digital literacy during media interactions and practical coding sessions.
                             </p>
                         </div>
                     </div>
                     <div className="border-t border-slate-200 pt-2">
-                        <span className="font-bold text-purple-900 block">Holistic Mentor Appraisal:</span>
+                        <span className="font-bold text-[var(--erp-indigo)] block">Holistic Mentor Appraisal:</span>
                         <p className="text-slate-800 font-medium">
                             An exemplary and disciplined learner who consistently exhibits leadership, empathy, and active participation across school activities.
                         </p>
@@ -990,17 +990,17 @@ const ReportCardGenerator = () => {
                 <div className="mb-8">
                     <div className="flex items-center justify-between border-b-2 border-purple-900 pb-1.5 mb-3">
                         <h3 className="text-sm font-black text-purple-950 uppercase tracking-wide flex items-center gap-2">
-                            <Sparkles size={16} className="text-purple-700" />
+                            <Award size={16} className="text-[var(--erp-indigo)]" />
                             2. Co-Scholastics &amp; Student Enrichment Activities
                         </h3>
-                        <span className="text-[11px] font-bold text-purple-800 bg-purple-50 px-2.5 py-0.5 rounded">
+                        <span className="text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2.5 py-0.5 rounded">
                             Enrichment Framework
                         </span>
                     </div>
 
                     <div className="overflow-x-auto border border-slate-300 rounded-lg">
-                        <table className="w-full text-xs text-left divide-y divide-slate-200">
-                            <thead className="bg-slate-100 font-bold text-slate-800 uppercase text-[10px]">
+                        <table className="w-full text-xs text-left divide-y divide-slate-200 tabular-nums">
+                            <thead className="bg-slate-100 font-bold text-slate-800 uppercase text-xs">
                                 <tr>
                                     <th className="py-2.5 px-3">Particulars</th>
                                     <th className="py-2.5 px-3">Activity / Achievement Details</th>
@@ -1014,31 +1014,31 @@ const ReportCardGenerator = () => {
                                     <td className="py-2 px-3 font-bold text-slate-900">2a. Skill Course</td>
                                     <td className="py-2 px-3 text-slate-800">Python Programming &amp; Digital Literacy</td>
                                     <td className="py-2 px-3 text-center font-semibold text-emerald-700">Excellent</td>
-                                    <td className="py-2 px-3 text-center font-bold text-purple-900">10</td>
+                                    <td className="py-2 px-3 text-center font-bold text-[var(--erp-indigo)]">10</td>
                                     <td className="py-2 px-3 text-center font-bold text-emerald-800">2</td>
                                 </tr>
                                 <tr className="hover:bg-slate-50">
                                     <td className="py-2 px-3 font-bold text-slate-900">2b. Social Outreach</td>
                                     <td className="py-2 px-3 text-slate-800">Campus Green Brigade &amp; Community Literacy Drive</td>
                                     <td className="py-2 px-3 text-center font-semibold text-slate-600">20 Hours Verified</td>
-                                    <td className="py-2 px-3 text-center font-bold text-purple-900">10</td>
+                                    <td className="py-2 px-3 text-center font-bold text-[var(--erp-indigo)]">10</td>
                                     <td className="py-2 px-3 text-center font-bold text-emerald-800">2</td>
                                 </tr>
                                 <tr className="hover:bg-slate-50">
                                     <td className="py-2 px-3 font-bold text-slate-900">2c. Competitions</td>
                                     <td className="py-2 px-3 text-slate-800">Interhouse Science Exhibition &amp; Debate Forum</td>
                                     <td className="py-2 px-3 text-center font-semibold text-amber-700">1st Place</td>
-                                    <td className="py-2 px-3 text-center font-bold text-purple-900">10</td>
+                                    <td className="py-2 px-3 text-center font-bold text-[var(--erp-indigo)]">10</td>
                                     <td className="py-2 px-3 text-center font-bold text-emerald-800">2</td>
                                 </tr>
                                 <tr className="hover:bg-slate-50">
                                     <td className="py-2 px-3 font-bold text-slate-900">2d. Competitive Exams</td>
                                     <td className="py-2 px-3 text-slate-800">National Olympiad &amp; NTSE Scholar Selection</td>
-                                    <td className="py-2 px-3 text-center font-semibold text-blue-700">Zonal Rank 14</td>
-                                    <td className="py-2 px-3 text-center font-bold text-purple-900">10</td>
+                                    <td className="py-2 px-3 text-center font-semibold text-[var(--erp-indigo)]">Zonal Rank 14</td>
+                                    <td className="py-2 px-3 text-center font-bold text-[var(--erp-indigo)]">10</td>
                                     <td className="py-2 px-3 text-center font-bold text-emerald-800">2</td>
                                 </tr>
-                                <tr className="bg-purple-50/90 font-bold text-purple-950 border-t-2 border-slate-300">
+                                <tr className="bg-[#EEF2FF]/90 font-bold text-purple-950 border-t-2 border-slate-300">
                                     <td colSpan={3} className="py-2.5 px-3">
                                         2. Co-Scholastics Total [2a + 2b + 2c + 2d]
                                     </td>
@@ -1062,7 +1062,7 @@ const ReportCardGenerator = () => {
                         </div>
                         <div className="border-t border-slate-400 pt-1">
                             <span className="font-bold text-xs text-slate-900 block">Class Mentor</span>
-                            <span className="text-[10px] text-slate-500">Verified Assessment Entry</span>
+                            <span className="text-xs text-slate-500">Verified Assessment Entry</span>
                         </div>
                     </div>
                     <div>
@@ -1071,7 +1071,7 @@ const ReportCardGenerator = () => {
                         </div>
                         <div className="border-t border-slate-400 pt-1">
                             <span className="font-bold text-xs text-slate-900 block">Principal</span>
-                            <span className="text-[10px] text-slate-500">Authorized School Signatory</span>
+                            <span className="text-xs text-slate-500">Authorized School Signatory</span>
                         </div>
                     </div>
                 </div>
@@ -1090,12 +1090,12 @@ const ReportCardGenerator = () => {
                                 Acknowledged by: <strong className="text-emerald-950">{currentAcknowledgement.parentName}</strong> ({currentAcknowledgement.contactNumber}) on {currentAcknowledgement.acknowledgedAt}
                             </p>
                             {currentAcknowledgement.comments && (
-                                <p className="text-[11px] text-emerald-800 italic">
+                                <p className="text-xs text-emerald-800 italic">
                                     &ldquo;{currentAcknowledgement.comments}&rdquo;
                                 </p>
                             )}
                         </div>
-                        <div className="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-mono text-[11px] font-bold tracking-wider uppercase text-center shrink-0">
+                        <div className="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-mono text-xs font-bold tracking-wider uppercase text-center shrink-0">
                             DIGITALLY VERIFIED
                         </div>
                     </div>

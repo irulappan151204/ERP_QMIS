@@ -44,7 +44,7 @@ const requestColumns = [
 ]
 
 const QueuePanel = ({ title, description, action, children }) => (
-    <article className='overflow-hidden rounded-2xl bg-white shadow-md'>
+    <article className='overflow-hidden rounded-2xl bg-white shadow-2xs'>
         <div className='flex flex-col gap-3 border-b border-[var(--erp-line)] p-4 sm:flex-row sm:items-start sm:justify-between'>
             <div><h3 className='font-semibold text-[var(--erp-ink)]'>{title}</h3><p className='mt-0.5 text-xs text-[var(--erp-muted)]'>{description}</p></div>
             {action}
@@ -72,7 +72,7 @@ const Dashboard = () => {
             {/* Header Banner */}
             <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs'>
                 <div className='flex items-center gap-3.5'>
-                    <div className='p-3 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 shadow-2xs'>
+                    <div className='p-3 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs'>
                         <UtensilsCrossed size={26} />
                     </div>
                     <div>
@@ -93,7 +93,7 @@ const Dashboard = () => {
                 <div className='flex items-center gap-2'>
                     <NavLink
                         to='/canteen-manager/orders'
-                        className='inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 shadow-xs transition'
+                        className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] shadow-xs transition'
                     >
                         <ShoppingCart size={14} />
                         <span>View Orders</span>
@@ -128,7 +128,7 @@ const Dashboard = () => {
                             <h3 className='text-sm font-bold text-slate-900'>Daily Meal Volume by Menu Type</h3>
                             <p className='text-xs text-slate-500'>Student and staff meal fulfillment volume</p>
                         </div>
-                        <span className='text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg'>
+                        <span className='text-xs font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2.5 py-1 rounded-lg'>
                             Today's Distribution
                         </span>
                     </div>
@@ -164,22 +164,22 @@ const Dashboard = () => {
 
             {/* Operational Tables */}
             <div className='grid grid-cols-1 gap-5 xl:grid-cols-2'>
-                <QueuePanel title='Recent order queue' description='Payment and fulfilment states remain separate.' action={<NavLink to='/canteen-manager/orders' className='text-sm font-semibold text-indigo-600 hover:text-indigo-700'>Open orders →</NavLink>}>
+                <QueuePanel title='Recent order queue' description='Payment and fulfilment states remain separate.' action={<NavLink to='/canteen-manager/orders' className='text-sm font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'>Open orders →</NavLink>}>
                     <DataTable caption='Recent order queue' rows={RECENT_ORDERS} columns={orderColumns} rowKey='orderId' />
                 </QueuePanel>
-                <QueuePanel title='Low-stock watchlist' description='Create a governed request before stock reaches the reorder threshold.' action={<NavLink to='/canteen-manager/requests-approvals/add-request' className='text-sm font-semibold text-indigo-600 hover:text-indigo-700'>Create request →</NavLink>}>
+                <QueuePanel title='Low-stock watchlist' description='Create a governed request before stock reaches the reorder threshold.' action={<NavLink to='/canteen-manager/requests-approvals/add-request' className='text-sm font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'>Create request →</NavLink>}>
                     <DataTable caption='Low-stock watchlist' rows={LOW_STOCK_ALERTS} columns={stockColumns} rowKey='item' />
                 </QueuePanel>
-                <QueuePanel title='Pending request queue' description='Awaiting an accountable approval decision.' action={<NavLink to='/canteen-manager/requests-approvals' className='text-sm font-semibold text-indigo-600 hover:text-indigo-700'>Open requests →</NavLink>}>
+                <QueuePanel title='Pending request queue' description='Awaiting an accountable approval decision.' action={<NavLink to='/canteen-manager/requests-approvals' className='text-sm font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'>Open requests →</NavLink>}>
                     <DataTable caption='Pending request queue' rows={PENDING_REQUESTS} columns={requestColumns} rowKey='requestId' />
                 </QueuePanel>
                 <QueuePanel title='Reference operating context' description='Sample inventory, demand and communications context.'>
                     <div className='grid gap-4 p-4 sm:grid-cols-3'>
-                        {INVENTORY_SUMMARY.map((item) => <div key={item.label} className='rounded-xl border border-slate-200 p-3'><p className='text-xs text-slate-400'>{item.label}</p><p className='mt-1 font-semibold text-slate-900'>{item.value}</p></div>)}
+                        {INVENTORY_SUMMARY.map((item) => <div key={item.label} className='rounded-xl border border-slate-200 p-3'><p className='text-xs text-slate-500'>{item.label}</p><p className='mt-1 font-semibold text-slate-900'>{item.value}</p></div>)}
                     </div>
                     <div className='grid gap-4 border-t border-slate-100 p-4 sm:grid-cols-2'>
                         <div><h4 className='text-sm font-semibold text-slate-900'>Top-selling samples</h4><ol className='mt-2 space-y-2'>{TOP_SELLING_ITEMS.slice(0, 3).map((item) => <li key={item.item} className='flex justify-between gap-3 text-sm text-slate-600'><span>{item.item}</span><span className='font-bold text-slate-900'>{item.quantity}</span></li>)}</ol></div>
-                        <div><h4 className='text-sm font-semibold text-slate-900'>Recent announcements</h4><ul className='mt-2 space-y-2'>{RECENT_ANNOUNCEMENTS.map((item) => <li key={item.title} className='text-sm text-slate-600'><span className='font-medium text-slate-900'>{item.title}</span><br /><span className='text-xs text-slate-400'>{item.audience} · {item.date}</span></li>)}</ul></div>
+                        <div><h4 className='text-sm font-semibold text-slate-900'>Recent announcements</h4><ul className='mt-2 space-y-2'>{RECENT_ANNOUNCEMENTS.map((item) => <li key={item.title} className='text-sm text-slate-600'><span className='font-medium text-slate-900'>{item.title}</span><br /><span className='text-xs text-slate-500'>{item.audience} · {item.date}</span></li>)}</ul></div>
                     </div>
                 </QueuePanel>
             </div>
@@ -188,7 +188,7 @@ const Dashboard = () => {
                 <h3 className='font-bold text-slate-900 text-sm'>Operational Quick Actions</h3>
                 <div className='mt-3 flex flex-wrap gap-2.5'>
                     {QUICK_ACTIONS.map((action) => (
-                        <NavLink key={action.label} to={action.to} className='inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-4 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 hover:border-indigo-200 transition'>
+                        <NavLink key={action.label} to={action.to} className='inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-4 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] hover:border-[#C7D2FE] transition'>
                             <Plus aria-hidden='true' size={14} /> {action.label}
                         </NavLink>
                     ))}

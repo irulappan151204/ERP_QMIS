@@ -28,11 +28,15 @@
     --erp-ink: #172033;
     --erp-indigo: #3F46C7;
     --erp-indigo-strong: #3038A8;
+    --erp-indigo-soft: #EEF2FF;
+    --erp-indigo-light: #E0E7FF;
+    --erp-indigo-ring: rgba(63, 70, 199, 0.18);
     --erp-teal: #087E8B;
+    --erp-green: #047857;
     --erp-canvas: #F8FAFC;
     --erp-paper: #FFFFFF;
     --erp-slate: #5B6475;
-    --erp-muted: #778195;
+    --erp-muted: #5B6475;
     --erp-line: #E2E8F0;
     --erp-line-strong: #CBD5E1;
     --erp-amber: #C56A16;
@@ -74,6 +78,18 @@ body {
     color: var(--erp-ink);
     font-size: 0.875rem;
     line-height: 1.5;
+}
+
+table {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 639px) {
+    input:not([type='checkbox']):not([type='radio']),
+    select,
+    textarea {
+        font-size: 1rem;
+    }
 }
 
 button,
@@ -228,6 +244,32 @@ textarea:disabled,
     }
 }
 
+@keyframes erp-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes erp-progress-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+    50% {
+        transform: translateX(90%);
+    }
+    100% {
+        transform: translateX(260%);
+    }
+}
+
+.erp-orbit-ring {
+    animation: erp-spin 0.9s linear infinite;
+}
+
+.erp-progress-bar {
+    animation: erp-progress-sweep 1.35s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -268,12 +310,18 @@ textarea:disabled,
 button[class~="bg-[#515DEF]"],
 button[class*="bg-[#3F46C7]"],
 button[class*="bg-[#515DEF]"],
+button[class*="bg-[#2563EB]"],
 button[class*="bg-indigo-600"],
+button[class*="bg-blue-600"],
+button[class*="bg-blue-700"],
 button.erp-btn-primary,
 a[class~="bg-[#515DEF]"],
 a[class*="bg-[#3F46C7]"],
 a[class*="bg-[#515DEF]"],
+a[class*="bg-[#2563EB]"],
 a[class*="bg-indigo-600"],
+a[class*="bg-blue-600"],
+a[class*="bg-blue-700"],
 a.erp-btn-primary {
     background-color: var(--erp-indigo) !important;
     border-color: var(--erp-indigo) !important;
@@ -283,12 +331,18 @@ a.erp-btn-primary {
 button[class~="bg-[#515DEF]"] *,
 button[class*="bg-[#3F46C7]"] *,
 button[class*="bg-[#515DEF]"] *,
+button[class*="bg-[#2563EB]"] *,
 button[class*="bg-indigo-600"] *,
+button[class*="bg-blue-600"] *,
+button[class*="bg-blue-700"] *,
 button.erp-btn-primary *,
 a[class~="bg-[#515DEF]"] *,
 a[class*="bg-[#3F46C7]"] *,
 a[class*="bg-[#515DEF]"] *,
+a[class*="bg-[#2563EB]"] *,
 a[class*="bg-indigo-600"] *,
+a[class*="bg-blue-600"] *,
+a[class*="bg-blue-700"] *,
 a.erp-btn-primary * {
     color: #ffffff !important;
     fill: currentColor !important;
@@ -299,15 +353,19 @@ button[class*="hover:bg-[#515DEF]"]:hover,
 button[class*="hover:bg-[#3F46C7]"]:hover,
 button[class*="hover:bg-indigo-600"]:hover,
 button[class*="hover:bg-blue-600"]:hover,
+button[class*="hover:bg-blue-700"]:hover,
 button[class~="bg-[#515DEF]"]:hover,
 button[class*="bg-[#3F46C7]"]:hover,
+button[class*="bg-blue-600"]:hover,
 button.erp-btn-primary:hover,
 a[class*="hover:bg-[#515DEF]"]:hover,
 a[class*="hover:bg-[#3F46C7]"]:hover,
 a[class*="hover:bg-indigo-600"]:hover,
 a[class*="hover:bg-blue-600"]:hover,
+a[class*="hover:bg-blue-700"]:hover,
 a[class~="bg-[#515DEF]"]:hover,
 a[class*="bg-[#3F46C7]"]:hover,
+a[class*="bg-blue-600"]:hover,
 a.erp-btn-primary:hover {
     background-color: var(--erp-indigo-strong) !important;
     border-color: var(--erp-indigo-strong) !important;
@@ -318,15 +376,19 @@ button[class*="hover:bg-[#515DEF]"]:hover *,
 button[class*="hover:bg-[#3F46C7]"]:hover *,
 button[class*="hover:bg-indigo-600"]:hover *,
 button[class*="hover:bg-blue-600"]:hover *,
+button[class*="hover:bg-blue-700"]:hover *,
 button[class~="bg-[#515DEF]"]:hover *,
 button[class*="bg-[#3F46C7]"]:hover *,
+button[class*="bg-blue-600"]:hover *,
 button.erp-btn-primary:hover *,
 a[class*="hover:bg-[#515DEF]"]:hover *,
 a[class*="hover:bg-[#3F46C7]"]:hover *,
 a[class*="hover:bg-indigo-600"]:hover *,
 a[class*="hover:bg-blue-600"]:hover *,
+a[class*="hover:bg-blue-700"]:hover *,
 a[class~="bg-[#515DEF]"]:hover *,
 a[class*="bg-[#3F46C7]"]:hover *,
+a[class*="bg-blue-600"]:hover *,
 a.erp-btn-primary:hover * {
     color: #ffffff !important;
     fill: currentColor !important;
@@ -359,49 +421,59 @@ a[class*="border-[#3F46C7]"]:not(:hover):not(:active):not([class*="bg-[#515DEF]"
     fill: currentColor !important;
 }
 
-/* High-Contrast Accessible Green Buttons (Approve / Resolve / Success) - Minimum 4.56:1 Contrast */
+/* High-Contrast Accessible Green Buttons (Approve / Resolve / Success) - Minimum 5.4:1 Contrast */
 button[class~="bg-[#4CAF50]"],
 a[class~="bg-[#4CAF50]"],
 button[class~="bg-[#34C759]"],
-a[class~="bg-[#34C759]"] {
-    background-color: #059669 !important; /* Emerald 600 */
-    border-color: #059669 !important;
+a[class~="bg-[#34C759]"],
+button[class~="bg-[#047857]"],
+a[class~="bg-[#047857]"] {
+    background-color: #047857 !important; /* Emerald 700 */
+    border-color: #047857 !important;
     color: #ffffff !important;
 }
 
 button[class~="bg-[#4CAF50]"]:hover,
 a[class~="bg-[#4CAF50]"]:hover,
 button[class~="bg-[#34C759]"]:hover,
-a[class~="bg-[#34C759]"]:hover {
-    background-color: #047857 !important; /* Emerald 700 */
-    border-color: #047857 !important;
+a[class~="bg-[#34C759]"]:hover,
+button[class~="bg-[#047857]"]:hover,
+a[class~="bg-[#047857]"]:hover {
+    background-color: #065F46 !important; /* Emerald 800 */
+    border-color: #065F46 !important;
     color: #ffffff !important;
 }
 
 button[class*="hover:bg-[#4CAF50]"]:hover,
 a[class*="hover:bg-[#4CAF50]"]:hover {
-    background-color: #047857 !important;
-    border-color: #047857 !important;
+    background-color: #065F46 !important;
+    border-color: #065F46 !important;
     color: #ffffff !important;
 }
 
 /* High-Contrast Accessible Danger Buttons (Reject / Delete) - Minimum 4.56:1 Contrast */
 button[class~="bg-[#FF0000]"],
-a[class~="bg-[#FF0000]"] {
+a[class~="bg-[#FF0000]"],
+button[class~="bg-[#DC2626]"],
+a[class~="bg-[#DC2626]"] {
     background-color: #E11D48 !important; /* Rose 600 */
     border-color: #E11D48 !important;
     color: #ffffff !important;
 }
 
 button[class~="bg-[#FF0000]"]:hover,
-a[class~="bg-[#FF0000]"]:hover {
+a[class~="bg-[#FF0000]"]:hover,
+button[class~="bg-[#DC2626]"]:hover,
+a[class~="bg-[#DC2626]"]:hover {
     background-color: #BE123C !important; /* Rose 700 */
     border-color: #BE123C !important;
     color: #ffffff !important;
 }
 
 button[class*="hover:bg-[#FF0000]"]:hover,
-a[class*="hover:bg-[#FF0000]"]:hover {
+a[class*="hover:bg-[#FF0000]"]:hover,
+button[class*="hover:bg-[#DC2626]"]:hover,
+a[class*="hover:bg-[#DC2626]"]:hover {
     background-color: #BE123C !important;
     border-color: #BE123C !important;
     color: #ffffff !important;
@@ -409,7 +481,9 @@ a[class*="hover:bg-[#FF0000]"]:hover {
 
 /* Outline Danger Buttons */
 button[class*="text-[#FF0000]"]:not(:hover),
-a[class*="text-[#FF0000]"]:not(:hover) {
+a[class*="text-[#FF0000]"]:not(:hover),
+button[class*="text-[#DC2626]"]:not(:hover):not([class*="bg-"]),
+a[class*="text-[#DC2626]"]:not(:hover):not([class*="bg-"]) {
     color: #E11D48 !important;
     border-color: #E11D48 !important;
 }

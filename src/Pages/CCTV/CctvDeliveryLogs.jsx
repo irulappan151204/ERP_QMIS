@@ -105,7 +105,7 @@ const CctvDeliveryLogs = () => {
             render: (row) => (
                 <div>
                     <span className='font-mono font-bold text-xs text-slate-900'>{row.id}</span>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>{row.incidentDate}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>{row.incidentDate}</div>
                 </div>
             ),
         },
@@ -116,7 +116,7 @@ const CctvDeliveryLogs = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.requesterName}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>{row.department}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>{row.department}</div>
                 </div>
             ),
         },
@@ -131,22 +131,22 @@ const CctvDeliveryLogs = () => {
                         <button
                             type='button'
                             onClick={() => setDeliverModal(row)}
-                            className='text-xs px-2.5 py-1 rounded-lg bg-teal-600 text-white hover:bg-teal-700 font-semibold transition-colors shadow-xs'
+                            className='text-xs px-2.5 py-1 rounded-lg bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] font-semibold transition-colors shadow-xs'
                         >
                             Generate Watermarked Clip
                         </button>
                     ) : (
-                        <span className='text-xs text-slate-400'>Pending Approval</span>
+                        <span className='text-xs text-slate-500'>Pending Approval</span>
                     )
                 }
 
                 return (
                     <div className='text-xs'>
-                        <div className='font-mono font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-100 flex items-center gap-1 w-fit'>
-                            <Video className='w-3 h-3 text-teal-600' />
+                        <div className='font-mono font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded border border-[#C7D2FE] flex items-center gap-1 w-fit'>
+                            <Video className='w-3 h-3 text-[var(--erp-indigo)]' />
                             {clip.watermarkText}
                         </div>
-                        <div className='text-[10px] text-slate-400 mt-1'>
+                        <div className='text-xs text-slate-500 mt-1'>
                             Expiry: {clip.downloadExpiryDate?.split('T')[0]} (48h link)
                         </div>
                     </div>
@@ -162,7 +162,7 @@ const CctvDeliveryLogs = () => {
                     <button
                         type='button'
                         onClick={() => setSelectedAuditLog(row)}
-                        className='text-xs font-mono font-semibold text-indigo-700 hover:text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded'
+                        className='text-xs font-mono font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded'
                     >
                         {row.auditLog?.length || 0} Access Events &rarr;
                     </button>
@@ -180,7 +180,7 @@ const CctvDeliveryLogs = () => {
                         <button
                             type='button'
                             onClick={() => handleLogDownload(row.id, 'DOWNLOAD')}
-                            className='inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100 font-semibold transition-colors'
+                            className='inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] font-semibold transition-colors'
                             title='Download & log access'
                         >
                             <Download className='w-3.5 h-3.5' /> Download Package
@@ -197,7 +197,7 @@ const CctvDeliveryLogs = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <History className='w-4 h-4' />
                             Forensic Evidence Tracking
                         </div>
@@ -219,8 +219,8 @@ const CctvDeliveryLogs = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -230,13 +230,13 @@ const CctvDeliveryLogs = () => {
             <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-center justify-between gap-4'>
                 <span className='text-xs font-semibold text-slate-600'>Delivered Footage Packages: {filtered.length}</span>
                 <div className='relative w-full md:w-72'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search request, requester or dept...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>
@@ -259,7 +259,7 @@ const CctvDeliveryLogs = () => {
 
             {/* Generate & Deliver Clip Modal */}
             {deliverModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
@@ -269,7 +269,7 @@ const CctvDeliveryLogs = () => {
                             <button
                                 type='button'
                                 onClick={() => setDeliverModal(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -278,7 +278,7 @@ const CctvDeliveryLogs = () => {
                         <form onSubmit={handleDeliverClip} className='mt-4 space-y-4'>
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs'>
                                 <div className='font-bold text-slate-900'>Watermark Payload:</div>
-                                <div className='font-mono text-teal-800 text-[11px] mt-1 bg-teal-50 p-1.5 rounded'>
+                                <div className='font-mono text-[var(--erp-indigo)] text-xs mt-1 bg-[#EEF2FF] p-1.5 rounded'>
                                     {deliverModal.requesterId} / {deliverModal.id} / CONFIDENTIAL
                                 </div>
                                 <div className='text-slate-500 mt-1'>
@@ -293,7 +293,7 @@ const CctvDeliveryLogs = () => {
                                     required
                                     value={deliveryParams.clipPreparedBy}
                                     onChange={(e) => setDeliveryParams({ ...deliveryParams, clipPreparedBy: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -304,7 +304,7 @@ const CctvDeliveryLogs = () => {
                                         type='number'
                                         value={deliveryParams.clipDurationSeconds}
                                         onChange={(e) => setDeliveryParams({ ...deliveryParams, clipDurationSeconds: Number(e.target.value) })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -328,7 +328,7 @@ const CctvDeliveryLogs = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Encode &amp; Deliver Clip
                                 </button>
@@ -340,7 +340,7 @@ const CctvDeliveryLogs = () => {
 
             {/* Audit Log Timeline Modal */}
             {selectedAuditLog && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
@@ -350,7 +350,7 @@ const CctvDeliveryLogs = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedAuditLog(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -360,13 +360,13 @@ const CctvDeliveryLogs = () => {
                             {(selectedAuditLog.auditLog || []).map((log, index) => (
                                 <div key={index} className='p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs'>
                                     <div className='flex items-center justify-between'>
-                                        <span className='font-mono font-bold text-teal-800'>{log.action}</span>
-                                        <span className='text-[10px] text-slate-400 font-mono'>{log.timestamp.replace('T', ' ').slice(0, 19)}</span>
+                                        <span className='font-mono font-bold text-[var(--erp-indigo)]'>{log.action}</span>
+                                        <span className='text-xs text-slate-500 font-mono'>{log.timestamp.replace('T', ' ').slice(0, 19)}</span>
                                     </div>
                                     <div className='text-slate-700 mt-1'>
                                         Actor: <span className='font-semibold'>{log.actorName}</span> ({log.actorId})
                                     </div>
-                                    <div className='text-slate-400 text-[10px] mt-0.5'>
+                                    <div className='text-slate-500 text-xs mt-0.5'>
                                         IP: {log.ipAddress || '192.168.1.1'} {log.notes && `· Notes: ${log.notes}`}
                                     </div>
                                 </div>

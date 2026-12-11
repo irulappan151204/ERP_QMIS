@@ -48,22 +48,22 @@ const ViewGatePass = () => {
                 <button
                     type='button'
                     onClick={() => window.print()}
-                    className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition cursor-pointer'
+                    className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                 >
                     <Printer size={14} /> Print Pass
                 </button>
             </div>
 
-            <div className='rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden'>
+            <div className='rounded-2xl border border-[var(--erp-line)] bg-white shadow-xs overflow-hidden'>
                 {/* Header Banner */}
-                <div className='bg-slate-900 p-6 text-white flex items-center justify-between'>
+                <div className='bg-[#EEF2FF]/70 border-b border-[#C7D2FE] p-6 text-[var(--erp-ink)] flex items-center justify-between'>
                     <div>
                         <div className='flex items-center gap-2'>
-                            <Shield size={20} className='text-blue-400' />
-                            <h2 className='text-base font-bold uppercase tracking-wider'>{CAMPUS_NAME}</h2>
+                            <Shield size={20} className='text-[var(--erp-indigo)]' />
+                            <h2 className='text-base font-bold uppercase tracking-wider text-[var(--erp-ink)]'>{CAMPUS_NAME}</h2>
                         </div>
-                        <p className='text-xs text-slate-400 mt-1'>
-                            Student Security Gate Pass • Pass ID: <span className='font-mono font-bold text-white'>{record.gatePassId || record.id}</span>
+                        <p className='text-xs text-slate-600 mt-1'>
+                            Student Security Gate Pass • Pass ID: <span className='font-mono font-bold text-[var(--erp-indigo)]'>{record.gatePassId || record.id}</span>
                         </p>
                     </div>
                     <span className={`rounded-full border px-3 py-1 text-xs font-bold ${badgeClass}`}>

@@ -18,7 +18,7 @@ const EditVehicle = () => {
     if (!vehicle) {
         return (
             <section>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Vehicle not found or could not be loaded.
                 </div>
                 <div className='flex sm:justify-end justify-center gap-x-4 mt-6'>
@@ -35,9 +35,9 @@ const EditVehicle = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>Vehicle Details Information</h2>
-                <p className='text-sm text-[#667085] mt-1'>Editing {vehicle.id} — {vehicle.vehicleNumber}</p>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Vehicle Details Information</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>Editing {vehicle.id} — {vehicle.vehicleNumber}</p>
                 <VehicleDetailsForm vehicle={vehicle} />
             </div>
 

@@ -19,7 +19,7 @@ import {
 } from 'lucide-react'
 import { toast } from 'react-toastify'
 import { useAuth } from '../../context/AuthContext'
-import { Button } from '../ui'
+import { Button, ConfirmAction } from '../ui'
 import { openPrintDocument } from '../printDocument'
 import {
     SOM_MONTHS,
@@ -98,7 +98,7 @@ const GraphicalStarPicker = ({ value, onChange, disabled = false, size = 'md' })
                 disabled={disabled}
                 title="Not Applicable"
                 onClick={() => onChange(value === 'NA' ? '' : 'NA')}
-                className={`px-1.5 py-1 rounded text-[10px] font-bold transition-colors cursor-pointer ${
+                className={`px-1.5 py-1 rounded text-xs font-bold transition-colors cursor-pointer ${
                     value === 'NA'
                         ? 'bg-slate-700 text-white shadow-xs'
                         : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
@@ -112,7 +112,7 @@ const GraphicalStarPicker = ({ value, onChange, disabled = false, size = 'md' })
                 disabled={disabled}
                 title="Absent"
                 onClick={() => onChange(value === 'AB' ? '' : 'AB')}
-                className={`px-1.5 py-1 rounded text-[10px] font-bold transition-colors cursor-pointer ${
+                className={`px-1.5 py-1 rounded text-xs font-bold transition-colors cursor-pointer ${
                     value === 'AB'
                         ? 'bg-rose-600 text-white shadow-xs'
                         : 'bg-rose-50 text-rose-500 hover:bg-rose-100'
@@ -132,6 +132,7 @@ const GraphicalStarPicker = ({ value, onChange, disabled = false, size = 'md' })
 const StarOfTheMonthWorkspace = ({ onPublished }) => {
     const { role: userRole, email: userEmail, name: authName } = useAuth()
     const teacherName = authName || 'Priya Menon'
+    const [confirmClearOpen, setConfirmClearOpen] = useState(false)
 
     // 1. Hierarchical Class Authorization
     const authorizedClasses = useMemo(() => {
@@ -220,7 +221,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
         }
         const next = bulkInitializeClass(context, ratingVal)
         setRatings([...next])
-        toast.success(`✓ Class initialized: All ${students.length} students set to ${ratingVal} Stars baseline!`)
+        toast.success(`Class initialized: All ${students.length} students set to ${ratingVal} Stars baseline!`)
     }
 
     // Set empty cells to NA
@@ -242,11 +243,14 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
 
     // Clear class ratings
     const handleClearClass = () => {
-        if (window.confirm(`Are you sure you want to clear ratings for ${selectedClassKey} (${month} ${year})?`)) {
-            const next = clearClassRatings(context)
-            setRatings([...next])
-            toast.info('Ratings reset for this class evaluation cycle.')
-        }
+        setConfirmClearOpen(true)
+    }
+
+    const confirmClearClass = () => {
+        const next = clearClassRatings(context)
+        setRatings([...next])
+        setConfirmClearOpen(false)
+        toast.info('Ratings reset for this class evaluation cycle.')
     }
 
     // Official Publishing Workflow with Multi-Channel Notifications
@@ -299,13 +303,13 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                     <h4 style="margin: 0 0 8px; color: #3F46C7; font-size: 13px;">Official Top Recognition Honors</h4>
                     <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
                         <tr>
-                            <td style="padding: 4px 8px; font-weight: bold;">🥇 Star of the Month (Overall):</td>
+                            <td style="padding: 4px 8px; font-weight: bold;">Star of the Month (Overall):</td>
                             <td style="padding: 4px 8px;">${overallWinner ? `${overallWinner.name} (${overallWinner.score} ⭐)` : 'None'}</td>
-                            <td style="padding: 4px 8px; font-weight: bold;">🥈 Academic Accolades:</td>
+                            <td style="padding: 4px 8px; font-weight: bold;">Academic Accolades:</td>
                             <td style="padding: 4px 8px;">${academicLead ? `${academicLead.name} (${academicLead.score} ⭐)` : 'None'}</td>
                         </tr>
                         <tr>
-                            <td style="padding: 4px 8px; font-weight: bold;">🏅 Sports Star:</td>
+                            <td style="padding: 4px 8px; font-weight: bold;">Sports Star:</td>
                             <td style="padding: 4px 8px;">${sportsLead ? `${sportsLead.name} (${sportsLead.score} ⭐)` : 'None'}</td>
                             <td style="padding: 4px 8px; font-weight: bold;">Official Status:</td>
                             <td style="padding: 4px 8px; color: #059669; font-weight: bold;">Verified & Approved</td>
@@ -377,7 +381,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                         <h1 className="text-xl font-bold tracking-tight text-slate-900">
                             Star of the Month
                         </h1>
-                        <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[var(--erp-indigo)] text-xs font-semibold">
                             Monthly Evaluation Matrix
                         </span>
                         {isTeacher && (
@@ -421,13 +425,13 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                         {/* Class Selector based on user hierarchy */}
                         {isTeacher ? (
                             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
-                                <Users size={14} className="text-indigo-600" />
+                                <Users size={14} className="text-[var(--erp-indigo)]" />
                                 <span>Class: <strong>{selectedClassKey}</strong></span>
                             </div>
                         ) : (
                             <div className="flex items-center gap-2">
                                 <label className="text-xs font-semibold text-slate-600 flex items-center gap-1">
-                                    <Users size={14} className="text-indigo-600" />
+                                    <Users size={14} className="text-[var(--erp-indigo)]" />
                                     <span>Select Class:</span>
                                 </label>
                                 <select
@@ -475,7 +479,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
 
                     {/* Quick-Fill Bulk Marks Actions */}
                     <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1 mr-1">
+                        <span className="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1 mr-1">
                             <Zap size={13} className="fill-amber-500" /> Bulk Marks:
                         </span>
                         <button
@@ -488,7 +492,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                         <button
                             type="button"
                             onClick={() => handleBulkClassBaseline('2')}
-                            className="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] active:bg-blue-800 text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer"
                         >
                             Quick-Fill All 2 ⭐
                         </button>
@@ -503,7 +507,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                             type="button"
                             onClick={handleClearClass}
                             title="Reset ratings for class"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                         >
                             <RotateCcw size={15} />
                         </button>
@@ -522,7 +526,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                         <button
                             type="button"
                             onClick={() => setPodiumExpanded(!podiumExpanded)}
-                            className="text-[11px] font-semibold text-indigo-600 hover:underline flex items-center gap-0.5 cursor-pointer"
+                            className="text-xs font-semibold text-[var(--erp-indigo)] hover:underline flex items-center gap-0.5 cursor-pointer"
                         >
                             <span>{podiumExpanded ? 'Hide Accolades' : 'Show Accolades'}</span>
                             {podiumExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
@@ -536,7 +540,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                                 return (
                                     <div
                                         key={placement.id}
-                                        className={`rounded-xl p-2.5 border transition-all ${
+                                        className={`rounded-xl p-2.5 border transition-colors ${
                                             isOverall
                                                 ? 'bg-amber-50/70 border-amber-300 shadow-2xs'
                                                 : 'bg-slate-50/70 border-slate-200'
@@ -552,15 +556,15 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                                         </div>
                                         <div className="text-xs font-bold text-slate-900 truncate flex items-center justify-between">
                                             <span className="text-amber-700 truncate">
-                                                🥇 {placement.winner ? placement.winner.name : 'TBD'}
+                                                {placement.winner ? placement.winner.name : 'TBD'}
                                             </span>
-                                            <span className="text-[11px] text-amber-900 font-extrabold ml-1">
+                                            <span className="text-xs text-amber-900 font-extrabold ml-1">
                                                 {placement.winner ? `${placement.winner.score} ⭐` : '-'}
                                             </span>
                                         </div>
-                                        <div className="text-[10px] text-slate-500 mt-1 flex items-center justify-between truncate">
-                                            <span>🥈 {placement.runnerUp1 ? placement.runnerUp1.name : '-'}</span>
-                                            <span>🥉 {placement.runnerUp2 ? placement.runnerUp2.name : '-'}</span>
+                                        <div className="text-xs text-slate-500 mt-1 flex items-center justify-between truncate">
+                                            <span>{placement.runnerUp1 ? placement.runnerUp1.name : '-'}</span>
+                                            <span>{placement.runnerUp2 ? placement.runnerUp2.name : '-'}</span>
                                         </div>
                                     </div>
                                 )
@@ -588,7 +592,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                             <span className="size-2.5 rounded-full bg-amber-500" /> 3 ⭐ (Outstanding)
                         </span>
                         <span className="flex items-center gap-1 text-slate-600 font-medium">
-                            <span className="size-2.5 rounded-full bg-blue-500" /> 2 ⭐ (Good)
+                            <span className="size-2.5 rounded-full bg-[var(--erp-indigo)]" /> 2 ⭐ (Good)
                         </span>
                         <span className="flex items-center gap-1 text-slate-600 font-medium">
                             <span className="size-2.5 rounded-full bg-emerald-500" /> 1 ⭐ (Developing)
@@ -598,10 +602,10 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
 
                 {/* Full-width Responsive Table Wrapper */}
                 <div className="overflow-x-auto w-full">
-                    <table className="w-full text-left border-collapse min-w-[900px]">
-                        <thead className="bg-slate-900 text-white sticky top-0 z-20 shadow-xs">
+                    <table className="w-full text-left border-collapse min-w-[900px] tabular-nums">
+                        <thead className="bg-[var(--erp-canvas)] text-[var(--erp-ink)] border-b border-[var(--erp-line)] sticky top-0 z-20 shadow-2xs">
                             <tr>
-                                <th className="p-3 text-xs font-bold uppercase tracking-wider w-[280px] min-w-[280px] sticky left-0 z-30 bg-slate-900 border-r border-slate-800">
+                                <th className="p-3 text-xs font-bold uppercase tracking-wider w-[280px] min-w-[280px] sticky left-0 z-30 bg-[var(--erp-canvas)] border-r border-[var(--erp-line)] text-slate-600">
                                     Evaluation Criteria (12 Categories)
                                 </th>
                                 {students.map((stu) => {
@@ -610,17 +614,17 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                                     return (
                                         <th
                                             key={stu.id}
-                                            className="p-3 text-center border-r border-slate-800 min-w-[140px] max-w-[160px]"
+                                            className="p-3 text-center border-r border-[var(--erp-line)] min-w-[140px] max-w-[160px]"
                                         >
-                                            <div className="font-bold text-xs text-white truncate" title={stu.name}>
+                                            <div className="font-bold text-xs text-[var(--erp-ink)] truncate" title={stu.name}>
                                                 {stu.name}
                                             </div>
-                                            <div className="text-[10px] text-slate-400 mt-0.5">
+                                            <div className="text-xs text-slate-500 mt-0.5">
                                                 Roll #{stu.rollNumber || '—'}
                                             </div>
                                             <div className="mt-1.5 flex items-center justify-center gap-1">
-                                                <span className={`px-2 py-0.5 rounded text-[11px] font-extrabold ${
-                                                    avg !== null ? 'bg-amber-500 text-white' : 'bg-slate-800 text-slate-400'
+                                                <span className={`px-2 py-0.5 rounded text-xs font-extrabold ${
+                                                    avg !== null ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-600'
                                                 }`}>
                                                     {avg !== null ? `${avg} ⭐` : '—'}
                                                 </span>
@@ -632,7 +636,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                                                     type="button"
                                                     title="Assign 3 Stars across all parameters for this student"
                                                     onClick={() => handleBulkStudent(stu.id, '3')}
-                                                    className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-amber-300 font-bold cursor-pointer"
+                                                    className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-xs text-amber-300 font-bold cursor-pointer"
                                                 >
                                                     All 3⭐
                                                 </button>
@@ -640,7 +644,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                                                     type="button"
                                                     title="Assign 2 Stars across all parameters for this student"
                                                     onClick={() => handleBulkStudent(stu.id, '2')}
-                                                    className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-blue-300 font-bold cursor-pointer"
+                                                    className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-xs text-blue-300 font-bold cursor-pointer"
                                                 >
                                                     All 2⭐
                                                 </button>
@@ -669,11 +673,11 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                                                     <span className="flex items-center gap-1.5 text-xs text-slate-900">
                                                         {isCollapsed ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
                                                         <span>{category.name}</span>
-                                                        <span className="text-[11px] font-normal text-slate-500">
+                                                        <span className="text-xs font-normal text-slate-500">
                                                             ({catSubs.length} subparameters)
                                                         </span>
                                                     </span>
-                                                    <span className="text-[10px] font-semibold text-indigo-700">
+                                                    <span className="text-xs font-semibold text-[var(--erp-indigo)]">
                                                         {isCollapsed ? 'Click to Expand' : 'Click to Collapse'}
                                                     </span>
                                                 </div>
@@ -694,7 +698,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                                                                 type="button"
                                                                 title={`Set all students to 3 ⭐ for ${subItem.name}`}
                                                                 onClick={() => handleBulkColumn(subItem.id, '3')}
-                                                                className="px-1 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 cursor-pointer"
+                                                                className="px-1 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 cursor-pointer"
                                                             >
                                                                 3⭐
                                                             </button>
@@ -702,7 +706,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                                                                 type="button"
                                                                 title={`Set all students to 2 ⭐ for ${subItem.name}`}
                                                                 onClick={() => handleBulkColumn(subItem.id, '2')}
-                                                                className="px-1 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer"
+                                                                className="px-1 py-0.5 rounded text-xs font-bold bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] cursor-pointer"
                                                             >
                                                                 2⭐
                                                             </button>
@@ -710,7 +714,7 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                                                                 type="button"
                                                                 title={`Set all students to NA for ${subItem.name}`}
                                                                 onClick={() => handleBulkColumn(subItem.id, 'NA')}
-                                                                className="px-1 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
+                                                                className="px-1 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
                                                             >
                                                                 NA
                                                             </button>
@@ -743,20 +747,20 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                         </tbody>
 
                         {/* Bottom Total / Summary Row */}
-                        <tfoot className="bg-slate-900 text-white font-bold sticky bottom-0 z-20 shadow-xs">
+                        <tfoot className="bg-[#EEF2FF] text-[var(--erp-ink)] border-t border-[var(--erp-line)] font-bold sticky bottom-0 z-20 shadow-2xs">
                             <tr>
-                                <td className="p-3 uppercase tracking-wider text-xs sticky left-0 z-30 bg-slate-900 border-r border-slate-800">
+                                <td className="p-3 uppercase tracking-wider text-xs sticky left-0 z-30 bg-[#EEF2FF] border-r border-[var(--erp-line)] text-[var(--erp-indigo)]">
                                     Overall Average Rating (3-Point Scale)
                                 </td>
                                 {students.map((stu) => {
                                     const avg = studentScore(subs, ratings, context, stu.id)
                                     const pct = avg !== null ? Math.round((avg / 3) * 100) : 0
                                     return (
-                                        <td key={stu.id} className="p-3 text-center border-r border-slate-800">
-                                            <div className="text-sm font-extrabold text-amber-400">
+                                        <td key={stu.id} className="p-3 text-center border-r border-[var(--erp-line)]">
+                                            <div className="text-sm font-extrabold text-amber-600">
                                                 {avg !== null ? `${avg} ⭐` : '—'}
                                             </div>
-                                            <div className="text-[10px] text-slate-300 font-semibold mt-0.5">
+                                            <div className="text-xs text-slate-600 font-semibold mt-0.5">
                                                 {pct}% Aggregate
                                             </div>
                                         </td>
@@ -793,6 +797,18 @@ const StarOfTheMonthWorkspace = ({ onPublished }) => {
                     </div>
                 </div>
             </div>
+
+            <ConfirmAction
+                open={confirmClearOpen}
+                onClose={() => setConfirmClearOpen(false)}
+                onConfirm={confirmClearClass}
+                title='Clear class ratings'
+                description='All unsaved and saved parameter ratings for this class cycle will be reset.'
+                confirmLabel='Clear ratings'
+                tone='danger'
+            >
+                Clear ratings for <strong>{selectedClassKey}</strong> ({month} {year})?
+            </ConfirmAction>
         </section>
     )
 }

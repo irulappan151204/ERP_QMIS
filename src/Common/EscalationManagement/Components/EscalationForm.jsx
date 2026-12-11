@@ -72,13 +72,13 @@ const EscalationForm = ({ form, onChange, roleConfig, readOnly = false }) => {
     }
 
     const inputClass =
-        'text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full disabled:bg-[#f9fafb] disabled:cursor-not-allowed'
-    const labelClass = 'text-base font-medium text-[#808080]'
+        'text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full disabled:bg-[var(--erp-canvas)] disabled:cursor-not-allowed'
+    const labelClass = 'text-base font-medium text-slate-600'
 
     return (
         <div className='grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6'>
             {!readOnly && roleConfig?.hierarchyLabel && (
-                <div className='sm:col-span-2 rounded-lg border border-[#515DEF33] bg-[#F8F9FF] px-4 py-3 text-sm text-[#667085]'>
+                <div className='sm:col-span-2 rounded-lg border border-[#515DEF33] bg-[#EEF2FF] px-4 py-3 text-sm text-[var(--erp-slate)]'>
                     Escalations are routed automatically: {roleConfig.hierarchyLabel}
                 </div>
             )}
@@ -164,8 +164,8 @@ const EscalationForm = ({ form, onChange, roleConfig, readOnly = false }) => {
                 <div className='flex items-center justify-between'>
                     <label className={labelClass}>Evidence / Attachment (Screenshot, PNG, JPG, PDF)</label>
                     {!readOnly && (
-                        <span className='text-[11px] text-slate-400 font-normal'>
-                            Tip: Press <kbd className='px-1 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-[10px]'>Ctrl+V</kbd> to paste a screenshot
+                        <span className='text-xs text-slate-500 font-normal'>
+                            Tip: Press <kbd className='px-1 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-xs'>Ctrl+V</kbd> to paste a screenshot
                         </span>
                     )}
                 </div>
@@ -174,37 +174,37 @@ const EscalationForm = ({ form, onChange, roleConfig, readOnly = false }) => {
                     form.attachment || form.screenshot ? (
                         <div className='flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-lg'>
                             {form.attachmentType?.startsWith('image/') || form.attachment?.match(/\.(png|jpg|jpeg)$/i) ? (
-                                <ImageIcon className='w-5 h-5 text-indigo-600' />
+                                <ImageIcon className='w-5 h-5 text-[var(--erp-indigo)]' />
                             ) : (
-                                <FileText className='w-5 h-5 text-blue-600' />
+                                <FileText className='w-5 h-5 text-[var(--erp-indigo)]' />
                             )}
                             <div className='flex-1 min-w-0'>
                                 <p className='text-sm font-semibold text-slate-800 truncate'>{form.attachment || form.screenshot}</p>
-                                {form.attachmentSize && <p className='text-xs text-slate-400'>{form.attachmentSize}</p>}
+                                {form.attachmentSize && <p className='text-xs text-slate-500'>{form.attachmentSize}</p>}
                             </div>
                         </div>
                     ) : (
-                        <p className='text-xs text-slate-400 italic'>No attachment provided.</p>
+                        <p className='text-xs text-slate-500 italic'>No attachment provided.</p>
                     )
                 ) : form.attachment ? (
-                    <div className='flex items-center justify-between p-3 bg-indigo-50/50 border border-indigo-200 rounded-xl'>
+                    <div className='flex items-center justify-between p-3 bg-[#EEF2FF]/50 border border-[#C7D2FE] rounded-xl'>
                         <div className='flex items-center gap-3 min-w-0'>
                             {form.attachmentPreview ? (
-                                <img src={form.attachmentPreview} alt='Preview' className='w-12 h-12 object-cover rounded-lg border border-indigo-200' />
+                                <img src={form.attachmentPreview} alt='Preview' className='w-12 h-12 object-cover rounded-lg border border-[#C7D2FE]' />
                             ) : (
-                                <div className='w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600'>
+                                <div className='w-10 h-10 rounded-lg bg-[#EEF2FF] flex items-center justify-center text-[var(--erp-indigo)]'>
                                     <Paperclip size={18} />
                                 </div>
                             )}
                             <div className='min-w-0'>
                                 <p className='text-xs font-semibold text-slate-800 truncate'>{form.attachment}</p>
-                                <p className='text-[10px] text-slate-400'>{form.attachmentSize || 'Uploaded file'}</p>
+                                <p className='text-xs text-slate-500'>{form.attachmentSize || 'Uploaded file'}</p>
                             </div>
                         </div>
                         <button
                             type='button'
                             onClick={handleRemoveAttachment}
-                            className='p-1.5 text-slate-400 hover:text-red-500 rounded-lg hover:bg-white transition'
+                            className='p-1.5 text-slate-500 hover:text-red-500 rounded-lg hover:bg-white transition'
                             title='Remove file'
                         >
                             <X size={16} />
@@ -213,7 +213,7 @@ const EscalationForm = ({ form, onChange, roleConfig, readOnly = false }) => {
                 ) : (
                     <div
                         onClick={() => fileInputRef.current?.click()}
-                        className='border-2 border-dashed border-slate-200 hover:border-indigo-400 rounded-xl p-4 text-center cursor-pointer bg-slate-50/50 hover:bg-indigo-50/20 transition flex flex-col items-center justify-center gap-1.5'
+                        className='border-2 border-dashed border-slate-200 hover:border-[var(--erp-indigo)] rounded-xl p-4 text-center cursor-pointer bg-slate-50/50 hover:bg-[#EEF2FF]/20 transition flex flex-col items-center justify-center gap-1.5'
                     >
                         <input
                             ref={fileInputRef}
@@ -224,7 +224,7 @@ const EscalationForm = ({ form, onChange, roleConfig, readOnly = false }) => {
                         />
                         <UploadCloud className='w-6 h-6 text-indigo-500 mb-0.5' />
                         <span className='text-xs font-medium text-slate-700'>Click to upload file (.png, .jpg, .pdf)</span>
-                        <span className='text-[11px] text-slate-400'>or paste a copied screenshot directly (Ctrl+V)</span>
+                        <span className='text-xs text-slate-500'>or paste a copied screenshot directly (Ctrl+V)</span>
                     </div>
                 )}
             </div>

@@ -71,7 +71,7 @@ const MarkEntryReview = () => {
                 actions={(
                     <NavLink
                         to='/director/student-evaluation/report-cards'
-                        className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-blue-600 bg-blue-50 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-100 transition-colors'
+                        className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--erp-indigo)] bg-[#EEF2FF] px-4 text-sm font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition-colors'
                     >
                         <FileText size={16} /> Progress Report Cards
                     </NavLink>
@@ -84,15 +84,15 @@ const MarkEntryReview = () => {
                 description='This demonstration records reviewer identity, decision time and remarks locally. The assessment API must enforce immutable server-side history and atomic publication.'
             />
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <div className='rounded-xl border border-[#EEF0F6] bg-[#FAFBFD] p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <div className='rounded-xl border border-[var(--erp-line)] bg-[var(--erp-canvas)] p-4'>
                     <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 text-sm'>
-                        <p><span className='text-[#808080]'>Academic Year :</span> <span className='text-[#1E1E1E]'>{session.academicYear}</span></p>
-                        <p><span className='text-[#808080]'>Term :</span> <span className='text-[#1E1E1E]'>{session.term}</span></p>
-                        <p><span className='text-[#808080]'>Exam Date :</span> <span className='text-[#1E1E1E]'>{session.examDate}</span></p>
-                        <p><span className='text-[#808080]'>Class :</span> <span className='text-[#1E1E1E]'>{formatClassLabel(session.className)} Section {session.section}</span></p>
-                        <p><span className='text-[#808080]'>Maximum Marks :</span> <span className='text-[#1E1E1E]'>{session.maxMarks}</span></p>
-                        <p className='flex items-center gap-2'><span className='text-[#808080]'>Approval Status :</span> <StatusBadge status={session.approvalStatus} /></p>
+                        <p><span className='text-slate-600'>Academic Year :</span> <span className='text-[var(--erp-ink)]'>{session.academicYear}</span></p>
+                        <p><span className='text-slate-600'>Term :</span> <span className='text-[var(--erp-ink)]'>{session.term}</span></p>
+                        <p><span className='text-slate-600'>Exam Date :</span> <span className='text-[var(--erp-ink)]'>{session.examDate}</span></p>
+                        <p><span className='text-slate-600'>Class :</span> <span className='text-[var(--erp-ink)]'>{formatClassLabel(session.className)} Section {session.section}</span></p>
+                        <p><span className='text-slate-600'>Maximum Marks :</span> <span className='text-[var(--erp-ink)]'>{session.maxMarks}</span></p>
+                        <p className='flex items-center gap-2'><span className='text-slate-600'>Approval Status :</span> <StatusBadge status={session.approvalStatus} /></p>
                     </div>
                 </div>
 
@@ -106,9 +106,9 @@ const MarkEntryReview = () => {
                             { label: 'Average Mark', value: stats.averageMark },
                             { label: 'Highest Mark', value: stats.highestMark },
                         ].map((item) => (
-                            <div key={item.label} className='rounded-xl border border-[#EEF0F6] bg-[#FAFBFD] p-4 text-center'>
-                                <span className='text-sm text-[#808080]'>{item.label}</span>
-                                <p className='text-2xl font-semibold text-[#0C1E5B] mt-2'>{item.value}</p>
+                            <div key={item.label} className='rounded-xl border border-[var(--erp-line)] bg-[var(--erp-canvas)] p-4 text-center'>
+                                <span className='text-sm text-slate-600'>{item.label}</span>
+                                <p className='text-2xl font-semibold text-[var(--erp-ink)] mt-2'>{item.value}</p>
                             </div>
                         ))}
                     </div>
@@ -123,14 +123,14 @@ const MarkEntryReview = () => {
 
             <ApprovalHistoryTimeline history={getMarkApprovalHistory(session)} />
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex items-center justify-between border-b border-slate-100 pb-3 mb-4'>
                     <div className='flex items-center gap-2'>
                         <button
                             type='button'
                             onClick={() => setViewTab('marks')}
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                                viewTab === 'marks' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                viewTab === 'marks' ? 'bg-[var(--erp-indigo)] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                             }`}
                         >
                             <Users size={14} /> Student Marks Table ({session.students.length})
@@ -139,29 +139,29 @@ const MarkEntryReview = () => {
                             type='button'
                             onClick={() => setViewTab('ranks')}
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                                viewTab === 'ranks' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                viewTab === 'ranks' ? 'bg-[var(--erp-indigo)] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                             }`}
                         >
                             <Trophy size={14} /> Class Rank List
                         </button>
                     </div>
-                    <span className='text-xs text-slate-400'>
+                    <span className='text-xs text-slate-500'>
                         Subject: <strong>{session.subject}</strong> · Maximum Marks: {session.maxMarks}
                     </span>
                 </div>
 
                 {viewTab === 'marks' ? (
                     <div className='relative overflow-x-auto'>
-                        <table className='w-full text-sm text-left'>
-                            <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                        <table className='w-full text-sm text-left tabular-nums'>
+                            <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                                 <tr>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Roll No.</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Student Name</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Obtained</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Grade</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Percentage</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Result</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg'>Remarks</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Roll No.</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Student Name</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Obtained</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Grade</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Percentage</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Result</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg'>Remarks</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -174,10 +174,10 @@ const MarkEntryReview = () => {
                                         || String(index + 1).padStart(2, '0')
 
                                     return (
-                                        <tr key={student.id} className='border-b text-[#667085] border-[#f2f4f7]'>
+                                        <tr key={student.id} className='border-b text-[var(--erp-slate)] border-[var(--erp-line)]'>
                                             <td className='px-2 py-3 rounded-s-lg'>{rollDisplay}</td>
-                                            <td className='px-2 py-3 font-medium text-[#1E1E1E]'>{student.name}</td>
-                                            <td className='px-2 py-3 font-bold text-blue-700'>{entry.absent ? 'Absent' : (entry.obtainedMarks ?? '—')}</td>
+                                            <td className='px-2 py-3 font-medium text-[var(--erp-ink)]'>{student.name}</td>
+                                            <td className='px-2 py-3 font-bold text-[var(--erp-indigo)]'>{entry.absent ? 'Absent' : (entry.obtainedMarks ?? '—')}</td>
                                             <td className='px-2 py-3'>{entry.grade}</td>
                                             <td className='px-2 py-3'>{entry.displayPercent}</td>
                                             <td className='px-2 py-3'>
@@ -194,30 +194,30 @@ const MarkEntryReview = () => {
                     </div>
                 ) : (
                     <div className='relative overflow-x-auto'>
-                        <table className='w-full text-sm text-left'>
-                            <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                        <table className='w-full text-sm text-left tabular-nums'>
+                            <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                                 <tr>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Class Rank</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Roll No.</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Student Name</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Score Obtained</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Percentage</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Grade</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg'>Result</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Class Rank</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Roll No.</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Student Name</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Score Obtained</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Percentage</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Grade</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg'>Result</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {rankList.map((item) => (
-                                    <tr key={item.studentId} className='border-b text-[#667085] border-[#f2f4f7]'>
-                                        <td className='px-2 py-3 rounded-s-lg font-bold text-indigo-700 flex items-center gap-1.5'>
+                                    <tr key={item.studentId} className='border-b text-[var(--erp-slate)] border-[var(--erp-line)]'>
+                                        <td className='px-2 py-3 rounded-s-lg font-bold text-[var(--erp-indigo)] flex items-center gap-1.5'>
                                             {item.classRank.includes('Rank 1') && <Trophy size={14} className='text-amber-500' />}
                                             {item.classRank}
                                         </td>
                                         <td className='px-2 py-3 font-semibold text-slate-800'>{item.rollNumber}</td>
-                                        <td className='px-2 py-3 font-medium text-[#1E1E1E]'>{item.name}</td>
+                                        <td className='px-2 py-3 font-medium text-[var(--erp-ink)]'>{item.name}</td>
                                         <td className='px-2 py-3 font-bold text-slate-800'>{item.obtainedMarks} / {item.maxMarks}</td>
                                         <td className='px-2 py-3 font-semibold text-slate-700'>{item.displayPercent}</td>
-                                        <td className='px-2 py-3 font-bold text-blue-600'>{item.grade}</td>
+                                        <td className='px-2 py-3 font-bold text-[var(--erp-indigo)]'>{item.grade}</td>
                                         <td className='px-2 py-3 rounded-e-lg'>
                                             <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${resultBadgeColor[item.result] ?? resultBadgeColor['—']}`}>
                                                 {item.result}
@@ -242,7 +242,7 @@ const MarkEntryReview = () => {
                     <button
                         type='button'
                         onClick={() => navigate('/director/mark-entry-approval')}
-                        className='bg-[#515DEF] text-white text-sm px-6 py-2.5 rounded-md border border-[#515DEF] hover:opacity-90 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white text-sm px-6 py-2.5 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                     >
                         Back to List
                     </button>

@@ -13,12 +13,12 @@ export default function ViewRecordModal({ isOpen, onClose, title = 'Record Detai
         }))
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 animate-in fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 animate-in fade-in overflow-y-auto">
             <div className="w-full max-w-xl rounded-2xl bg-white shadow-2xl overflow-hidden border border-slate-200 animate-in zoom-in-95">
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 bg-slate-50/50">
                     <div className="flex items-center gap-2.5">
-                        <div className="size-9 rounded-xl bg-indigo-50 text-[var(--erp-indigo)] flex items-center justify-center">
+                        <div className="size-9 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center">
                             <Eye size={18} />
                         </div>
                         <div>
@@ -29,7 +29,7 @@ export default function ViewRecordModal({ isOpen, onClose, title = 'Record Detai
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition cursor-pointer"
+                        className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-600 transition cursor-pointer"
                     >
                         <X size={18} />
                     </button>
@@ -40,7 +40,7 @@ export default function ViewRecordModal({ isOpen, onClose, title = 'Record Detai
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {entries.map((item, idx) => (
                             <div key={idx} className="rounded-xl border border-slate-100 bg-slate-50/50 p-3">
-                                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
+                                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
                                     {item.label}
                                 </span>
                                 <span className="text-sm font-bold text-slate-800 mt-1 block break-words">

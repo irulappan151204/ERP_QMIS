@@ -93,62 +93,62 @@ const ViewTeacherLMS = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/principal/lms/teacher-lms')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
                     <img
                         src={teacher.profileImage || mo_user}
                         alt=""
-                        className='w-20 h-20 rounded-full object-cover ring-2 ring-indigo-100'
+                        className='w-20 h-20 rounded-full object-cover ring-2 ring-[#C7D2FE]'
                     />
                     <div>
-                        <h1 className='text-2xl font-semibold text-black'>{teacher.teacherName}</h1>
-                        <p className='text-sm text-[#667085] mt-1'>
-                            <span className='font-medium text-[#1E1E1E]'>Staff ID: {teacher.staffId}</span>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{teacher.teacherName}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>
+                            <span className='font-medium text-[var(--erp-ink)]'>Staff ID: {teacher.staffId}</span>
                             {' · '}
-                            <span className='text-[#808080]'>Subject: {teacher.subject}</span>
+                            <span className='text-slate-600'>Subject: {teacher.subject}</span>
                         </p>
-                        <p className='text-sm text-[#808080] mt-1'>Assigned Classes: {teacher.assignedClass}</p>
+                        <p className='text-sm text-slate-600 mt-1'>Assigned Classes: {teacher.assignedClass}</p>
                     </div>
                 </div>
             </div>
 
             {CLASS_SECTION_TASKS.map((block) => (
-                <div key={`${block.className}-${block.section}`} className='bg-white rounded-2xl shadow-md p-4'>
-                    <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6 pb-4 border-b border-[#EEF0F6]'>
-                        <h2 className='text-xl font-semibold text-[#0C1E5B]'>
+                <div key={`${block.className}-${block.section}`} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                    <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6 pb-4 border-b border-[var(--erp-line)]'>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>
                             {block.className} · {block.section}
                         </h2>
-                        <p className='text-sm text-[#808080]'>
-                            Given to <span className='font-medium text-[#1E1E1E]'>{block.studentsCount} students</span>
+                        <p className='text-sm text-slate-600'>
+                            Given to <span className='font-medium text-[var(--erp-ink)]'>{block.studentsCount} students</span>
                         </p>
                     </div>
 
                     <div className="relative overflow-x-auto">
-                        <table className="w-full text-sm text-left rtl:text-right">
-                            <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                        <table className="w-full text-sm text-left rtl:text-right tabular-nums">
+                            <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                                 <tr>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg">Task Type</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Subject</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Homework / Assignment Name</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Assigned Date</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Due Date</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Reviewed Date</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase">Submissions</th>
-                                    <th className="px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg">Remarks</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg">Task Type</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Subject</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Homework / Assignment Name</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Assigned Date</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Due Date</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Reviewed Date</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Submissions</th>
+                                    <th className="px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg">Remarks</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {block.tasks.map((task) => (
                                     <tr
                                         key={task.homeworkName}
-                                        className="border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7]"
+                                        className="border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50"
                                     >
                                         <td className="px-2 py-4 rounded-s-lg">
                                             <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${taskTypeBadge[task.taskType]}`}>
@@ -156,7 +156,7 @@ const ViewTeacherLMS = () => {
                                             </span>
                                         </td>
                                         <td className="px-2 py-4">{task.subject}</td>
-                                        <td className="px-2 py-4 font-medium text-[#1E1E1E]">{task.homeworkName}</td>
+                                        <td className="px-2 py-4 font-medium text-[var(--erp-ink)]">{task.homeworkName}</td>
                                         <td className="px-2 py-4">{task.assignedDate}</td>
                                         <td className="px-2 py-4">{task.dueDate}</td>
                                         <td className="px-2 py-4">{task.reviewedDate}</td>

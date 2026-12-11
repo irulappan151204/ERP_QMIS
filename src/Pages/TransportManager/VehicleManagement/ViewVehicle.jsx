@@ -5,7 +5,7 @@ import { ArrowLeft, Wrench, Plus, X, Clock, CheckCircle2 } from 'lucide-react'
 import { getVehicleById } from './vehicleManagementData'
 
 const Section = ({ title, children, action = null }) => (
-    <div className='bg-white rounded-2xl shadow-md p-5 border border-slate-100'>
+    <div className='bg-white rounded-2xl shadow-xs p-5 border border-slate-100'>
         <div className='flex items-center justify-between mb-4 pb-2 border-b border-slate-100'>
             <h2 className='text-lg font-bold text-slate-900'>{title}</h2>
             {action}
@@ -104,7 +104,7 @@ const ViewVehicle = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/transport-manager/vehicle-management')}
-                    className='inline-flex items-center gap-2 text-xs font-bold text-blue-600 border border-blue-200 bg-blue-50/50 rounded-xl px-4 py-2 hover:bg-blue-100 transition cursor-pointer'
+                    className='inline-flex items-center gap-2 text-xs font-bold text-[var(--erp-indigo)] border border-[#C7D2FE] bg-[#EEF2FF]/50 rounded-xl px-4 py-2 hover:bg-[#EEF2FF] transition cursor-pointer'
                 >
                     <ArrowLeft size={16} />
                     Back to Vehicle List
@@ -112,17 +112,17 @@ const ViewVehicle = () => {
             </div>
 
             {!vehicle ? (
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-slate-500'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-slate-500'>
                     Vehicle record not found or could not be loaded.
                 </div>
             ) : (
                 <>
                     {/* Header Banner */}
-                    <div className='bg-white rounded-2xl shadow-md p-5 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
+                    <div className='bg-white rounded-2xl shadow-xs p-5 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
                         <div>
                             <div className='flex items-center gap-3'>
                                 <h1 className='text-2xl font-bold text-slate-900'>{vehicle.vehicleNumber}</h1>
-                                <span className='px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200'>
+                                <span className='px-3 py-1 rounded-full text-xs font-bold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                     {vehicle.category || 'Bus'}
                                 </span>
                                 <span className='px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'>
@@ -170,16 +170,16 @@ const ViewVehicle = () => {
                             <button
                                 type='button'
                                 onClick={() => setIsAddServiceOpen(true)}
-                                className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition cursor-pointer'
+                                className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-bold shadow-xs transition cursor-pointer'
                             >
                                 <Plus size={14} /> Log Service Entry
                             </button>
                         }
                     >
                         <div className='overflow-x-auto rounded-xl border border-slate-200 mt-2'>
-                            <table className='w-full text-left border-collapse text-xs'>
+                            <table className='w-full text-left border-collapse text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='bg-slate-50 border-b border-slate-200 text-slate-700 font-bold uppercase tracking-wider text-[11px]'>
+                                    <tr className='bg-slate-50 border-b border-slate-200 text-slate-700 font-bold uppercase tracking-wider text-xs'>
                                         <th className='p-3'>Service ID</th>
                                         <th className='p-3'>Service Date</th>
                                         <th className='p-3'>Service Type & Description</th>
@@ -192,18 +192,18 @@ const ViewVehicle = () => {
                                 <tbody className='divide-y divide-slate-100'>
                                     {serviceHistory.map((srv) => (
                                         <tr key={srv.id} className='hover:bg-slate-50/60 transition'>
-                                            <td className='p-3 font-mono font-bold text-blue-600'>{srv.id}</td>
+                                            <td className='p-3 font-mono font-bold text-[var(--erp-indigo)]'>{srv.id}</td>
                                             <td className='p-3 font-medium text-slate-700 whitespace-nowrap'>{srv.serviceDate}</td>
                                             <td className='p-3'>
                                                 <p className='font-bold text-slate-900'>{srv.serviceType}</p>
-                                                <p className='text-[11px] text-slate-500 mt-0.5'>{srv.description}</p>
+                                                <p className='text-xs text-slate-500 mt-0.5'>{srv.description}</p>
                                             </td>
                                             <td className='p-3 text-slate-700 font-medium'>{srv.serviceCenter}</td>
                                             <td className='p-3 font-bold text-slate-900 whitespace-nowrap'>{srv.cost}</td>
                                             <td className='p-3 font-medium text-slate-600 whitespace-nowrap'>{srv.nextServiceDue || '—'}</td>
                                             <td className='p-3'>
                                                 <span
-                                                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                                                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                                                         srv.status === 'Completed'
                                                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                                             : 'bg-amber-50 text-amber-700 border-amber-200'
@@ -224,27 +224,27 @@ const ViewVehicle = () => {
                     <Section title='Statutory Compliance & Certifications'>
                         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs'>
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-200'>
-                                <span className='text-[10px] font-bold uppercase text-slate-500 block mb-1'>Fitness Certificate (FC)</span>
+                                <span className='text-xs font-bold uppercase text-slate-500 block mb-1'>Fitness Certificate (FC)</span>
                                 <strong className='text-slate-900 block'>{vehicle.fcExpiryDate ? `Valid until ${vehicle.fcExpiryDate}` : 'Certified & Active'}</strong>
                             </div>
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-200'>
-                                <span className='text-[10px] font-bold uppercase text-slate-500 block mb-1'>Registration (RC)</span>
+                                <span className='text-xs font-bold uppercase text-slate-500 block mb-1'>Registration (RC)</span>
                                 <strong className='text-slate-900 block'>{vehicle.rcNumber || vehicle.vehicleNumber}</strong>
                             </div>
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-200'>
-                                <span className='text-[10px] font-bold uppercase text-slate-500 block mb-1'>Commercial Road Permit</span>
+                                <span className='text-xs font-bold uppercase text-slate-500 block mb-1'>Commercial Road Permit</span>
                                 <strong className='text-slate-900 block'>{vehicle.permitNumber ? `${vehicle.permitNumber} (Exp: ${vehicle.permitExpiryDate || 'Active'})` : 'Institutional Permit Active'}</strong>
                             </div>
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-200'>
-                                <span className='text-[10px] font-bold uppercase text-slate-500 block mb-1'>Insurance Policy</span>
+                                <span className='text-xs font-bold uppercase text-slate-500 block mb-1'>Insurance Policy</span>
                                 <strong className='text-slate-900 block'>Expires {vehicle.insuranceExpiryDate || '15-03-2027'}</strong>
                             </div>
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-200'>
-                                <span className='text-[10px] font-bold uppercase text-slate-500 block mb-1'>Pollution Under Control (PUCC)</span>
+                                <span className='text-xs font-bold uppercase text-slate-500 block mb-1'>Pollution Under Control (PUCC)</span>
                                 <strong className='text-slate-900 block'>{vehicle.puccExpiryDate ? `Valid until ${vehicle.puccExpiryDate}` : 'Certified & Current'}</strong>
                             </div>
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-200'>
-                                <span className='text-[10px] font-bold uppercase text-slate-500 block mb-1'>FASTag Account Identifier</span>
+                                <span className='text-xs font-bold uppercase text-slate-500 block mb-1'>FASTag Account Identifier</span>
                                 <strong className='text-slate-900 block'>{vehicle.fastagId || 'FTAG-IND-883411'}</strong>
                             </div>
                         </div>
@@ -252,17 +252,17 @@ const ViewVehicle = () => {
 
                     {/* MODAL: LOG SERVICE ENTRY */}
                     {isAddServiceOpen && (
-                        <div className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-fade-in'>
+                        <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-fade-in overflow-y-auto'>
                             <div className='bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col'>
                                 <div className='flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70'>
                                     <div className='flex items-center gap-2'>
-                                        <Wrench size={18} className='text-blue-600' />
+                                        <Wrench size={18} className='text-[var(--erp-indigo)]' />
                                         <h3 className='text-base font-bold text-slate-900'>Log Service & Maintenance Record</h3>
                                     </div>
                                     <button
                                         type='button'
                                         onClick={() => setIsAddServiceOpen(false)}
-                                        className='p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition'
+                                        className='p-1.5 text-slate-500 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition'
                                     >
                                         <X size={18} />
                                     </button>
@@ -277,7 +277,7 @@ const ViewVehicle = () => {
                                                 required
                                                 value={newService.serviceDate}
                                                 onChange={(e) => setNewService({ ...newService, serviceDate: e.target.value })}
-                                                className='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-500 text-slate-800'
+                                                className='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800'
                                             />
                                         </div>
                                         <div>
@@ -286,7 +286,7 @@ const ViewVehicle = () => {
                                                 type='date'
                                                 value={newService.nextServiceDue}
                                                 onChange={(e) => setNewService({ ...newService, nextServiceDue: e.target.value })}
-                                                className='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-500 text-slate-800'
+                                                className='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800'
                                             />
                                         </div>
                                     </div>
@@ -299,7 +299,7 @@ const ViewVehicle = () => {
                                             placeholder='e.g. Periodic Maintenance, Brake Pad Replacement, AC Service'
                                             value={newService.serviceType}
                                             onChange={(e) => setNewService({ ...newService, serviceType: e.target.value })}
-                                            className='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-500 text-slate-800'
+                                            className='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800'
                                         />
                                     </div>
 
@@ -311,7 +311,7 @@ const ViewVehicle = () => {
                                             placeholder='Describe the work carried out, replaced components, and inspection outcomes...'
                                             value={newService.description}
                                             onChange={(e) => setNewService({ ...newService, description: e.target.value })}
-                                            className='w-full p-3 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-500 text-slate-800'
+                                            className='w-full p-3 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800'
                                         />
                                     </div>
 
@@ -323,7 +323,7 @@ const ViewVehicle = () => {
                                                 placeholder='e.g. 8500'
                                                 value={newService.cost}
                                                 onChange={(e) => setNewService({ ...newService, cost: e.target.value })}
-                                                className='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-500 text-slate-800'
+                                                className='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800'
                                             />
                                         </div>
                                         <div>
@@ -332,7 +332,7 @@ const ViewVehicle = () => {
                                                 type='text'
                                                 value={newService.serviceCenter}
                                                 onChange={(e) => setNewService({ ...newService, serviceCenter: e.target.value })}
-                                                className='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-500 text-slate-800'
+                                                className='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800'
                                             />
                                         </div>
                                     </div>
@@ -347,7 +347,7 @@ const ViewVehicle = () => {
                                         </button>
                                         <button
                                             type='submit'
-                                            className='px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition'
+                                            className='px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-xs transition'
                                         >
                                             Save Service Record
                                         </button>

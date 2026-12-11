@@ -91,7 +91,7 @@ const ViewRatings = () => {
                     <img
                         src={mo_user}
                         alt=''
-                        className='w-16 h-16 rounded-full object-cover ring-2 ring-indigo-100 shadow-2xs'
+                        className='w-16 h-16 rounded-full object-cover ring-2 ring-[#C7D2FE] shadow-2xs'
                     />
                     <div>
                         <h1 className='text-2xl font-bold text-slate-900'>{student.name}</h1>
@@ -124,7 +124,7 @@ const ViewRatings = () => {
                     )}
                 </div>
 
-                <div className='border border-slate-200 rounded-xl p-5 max-w-2xl bg-gradient-to-br from-white via-slate-50/50 to-white shadow-2xs'>
+                <div className='border border-[var(--erp-line)] rounded-xl p-5 max-w-2xl bg-[var(--erp-paper)] shadow-2xs'>
                     <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5'>
                         <InfoField label='Evaluation Month' value={rating.month} />
                         <InfoField label='Academic Session' value={rating.academicYear} />
@@ -161,7 +161,7 @@ const ViewRatings = () => {
                             <span>Monthly Star Recognition Archive ({somHistory.length} Records)</span>
                         </h3>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-xs text-left border-collapse'>
+                            <table className='w-full text-xs text-left border-collapse tabular-nums'>
                                 <thead className='bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider'>
                                     <tr>
                                         <th className='px-4 py-2.5'>Month & Year</th>
@@ -177,18 +177,18 @@ const ViewRatings = () => {
                                     {somHistory.map((rec, i) => (
                                         <tr key={rec.id || i} className='hover:bg-slate-50/50'>
                                             <td className='px-4 py-2.5 font-bold text-slate-900'>{rec.month}</td>
-                                            <td className='px-4 py-2.5 font-medium text-indigo-700'>{rec.classSection}</td>
+                                            <td className='px-4 py-2.5 font-medium text-[var(--erp-indigo)]'>{rec.classSection}</td>
                                             <td className='px-4 py-2.5 text-center font-bold text-amber-600'>
                                                 {'⭐'.repeat(rec.ratingStars || 3)}
                                             </td>
                                             <td className='px-4 py-2.5 text-center font-bold text-slate-800'>{rec.score}%</td>
                                             <td className='px-4 py-2.5 font-semibold text-slate-800'>
-                                                <span className='px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-900'>
+                                                <span className='px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900'>
                                                     {rec.awardTitle}
                                                 </span>
                                             </td>
                                             <td className='px-4 py-2.5 text-slate-600 max-w-[260px] truncate' title={rec.citation}>{rec.citation}</td>
-                                            <td className='px-4 py-2.5 text-slate-500 text-[11px]'>{rec.nominatedBy}</td>
+                                            <td className='px-4 py-2.5 text-slate-500 text-xs'>{rec.nominatedBy}</td>
                                         </tr>
                                     ))}
                                 </tbody>

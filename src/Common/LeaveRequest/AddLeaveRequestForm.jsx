@@ -102,14 +102,14 @@ export default function AddLeaveRequestForm({ roleKey: roleKeyProp }) {
                         <label htmlFor='leave-request-from' className='text-xs font-semibold text-slate-700'>From Date:</label>
                         <div className='relative'>
                             <DatePicker id='leave-request-from' selected={fromDate} onChange={(date) => setFromDate(date || new Date())} dateFormat='dd/MM/yyyy' isClearable className={inputClass} />
-                            <Calendar size={14} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Calendar size={14} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
                     <div className='flex flex-col gap-1'>
                         <label htmlFor='leave-request-to' className='text-xs font-semibold text-slate-700'>To Date:</label>
                         <div className='relative'>
                             <DatePicker id='leave-request-to' selected={toDate} onChange={(date) => setToDate(date || new Date())} dateFormat='dd/MM/yyyy' isClearable className={inputClass} />
-                            <Calendar size={14} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Calendar size={14} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
                     <div className='flex flex-col gap-1'>

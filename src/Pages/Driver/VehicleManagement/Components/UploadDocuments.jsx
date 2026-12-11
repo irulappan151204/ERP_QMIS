@@ -20,11 +20,11 @@ const UploadDocuments = () => {
             {VEHICLE_DOCUMENT_SLOTS.map((slot) => (
                 <div key={slot.id} className='flex flex-col gap-y-2'>
                     <div className='flex items-center gap-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>
                             {slot.label}
                         </label>
                         {uploadedMap[slot.id] && (
-                            <CheckCircle2 size={18} className='text-[#4CAF50] shrink-0' aria-label='Document uploaded' />
+                            <CheckCircle2 size={18} className='text-[#047857] shrink-0' aria-label='Document uploaded' />
                         )}
                     </div>
                     <ProofUpload

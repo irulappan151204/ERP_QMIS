@@ -78,7 +78,7 @@ const EmployeesList = () => {
                                 isClearable
                                 className={inputClass}
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
                     <div className='flex flex-col'>
@@ -110,8 +110,8 @@ const EmployeesList = () => {
                     </Button>
                 </div>
                 <div className='relative overflow-x-auto rounded-xl border border-slate-200/80'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-[11px] bg-slate-50/90 text-slate-600 font-semibold uppercase tracking-wider whitespace-nowrap border-b border-slate-200/80'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs bg-slate-50/90 text-slate-600 font-semibold uppercase tracking-wider whitespace-nowrap border-b border-slate-200/80'>
                             <tr>
                                 <th className='px-4 py-3'>Employee ID</th>
                                 <th className='px-4 py-3'>Employee Name</th>

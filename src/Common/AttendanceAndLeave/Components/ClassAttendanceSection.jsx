@@ -29,9 +29,9 @@ export const ATTENDANCE_STATUS_OPTIONS = [
     { value: 'Absent', label: 'Absent', color: 'bg-rose-50 text-rose-700 border-rose-200' },
     { value: 'Late', label: 'Late', color: 'bg-amber-50 text-amber-700 border-amber-200' },
     { value: 'Half Day', label: 'Half Day', color: 'bg-orange-50 text-orange-700 border-orange-200' },
-    { value: 'OD', label: 'OD (On Duty)', color: 'bg-purple-50 text-purple-700 border-purple-200' },
-    { value: 'Permission', label: 'Permission', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-    { value: 'Leave', label: 'Leave', color: 'bg-blue-50 text-blue-700 border-blue-200' },
+    { value: 'OD', label: 'OD (On Duty)', color: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' },
+    { value: 'Permission', label: 'Permission', color: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' },
+    { value: 'Leave', label: 'Leave', color: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' },
 ]
 
 export default function ClassAttendanceSection({ roleKey = 'teacher', currentUserName = 'Teacher' }) {
@@ -52,6 +52,36 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
 
     // Load records for active selection
     const [records, setRecords] = useState(() => getStudentAttendanceRecords(defaultClass, defaultSection))
+
+    const showNotification = (msg) => {
+        setNotification(msg)
+        setTimeout(() => setNotification(null), 4000)
+    }
+
+    // Filtered Records based on Search and Status Filter
+    const filteredRecords = useMemo(() => {
+        let result = records
+
+        if (statusFilter !== 'ALL') {
+            result = result.filter((r) => {
+                if (statusFilter === 'OD') return r.status === 'OD' || r.status.toLowerCase().includes('duty')
+                if (statusFilter === 'Leave') return r.status === 'Leave' || r.status === 'Excused'
+                return r.status.toLowerCase() === statusFilter.toLowerCase()
+            })
+        }
+
+        if (searchQuery.trim()) {
+            const q = searchQuery.toLowerCase()
+            result = result.filter(
+                (r) =>
+                    r.studentName.toLowerCase().includes(q) ||
+                    r.rollNo.toLowerCase().includes(q) ||
+                    r.studentId.toLowerCase().includes(q)
+            )
+        }
+
+        return result
+    }, [records, statusFilter, searchQuery])
 
     const handleClassChange = (newClass) => {
         setSelectedClass(newClass)
@@ -164,36 +194,6 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
         }
     }, [selectedClass, selectedSection])
 
-    const showNotification = (msg) => {
-        setNotification(msg)
-        setTimeout(() => setNotification(null), 4000)
-    }
-
-    // Filtered Records based on Search and Status Filter
-    const filteredRecords = useMemo(() => {
-        let result = records
-
-        if (statusFilter !== 'ALL') {
-            result = result.filter((r) => {
-                if (statusFilter === 'OD') return r.status === 'OD' || r.status.toLowerCase().includes('duty')
-                if (statusFilter === 'Leave') return r.status === 'Leave' || r.status === 'Excused'
-                return r.status.toLowerCase() === statusFilter.toLowerCase()
-            })
-        }
-
-        if (searchQuery.trim()) {
-            const q = searchQuery.toLowerCase()
-            result = result.filter(
-                (r) =>
-                    r.studentName.toLowerCase().includes(q) ||
-                    r.rollNo.toLowerCase().includes(q) ||
-                    r.studentId.toLowerCase().includes(q)
-            )
-        }
-
-        return result
-    }, [records, statusFilter, searchQuery])
-
     // KPI Metrics
     const totalStudents = records.length
     const presentCount = records.filter((r) => r.status === 'Present').length
@@ -208,7 +208,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
             (o) => o.value.toLowerCase() === (status || '').toLowerCase()
         )
         if (found) return found.color
-        if (status === 'Excused') return 'bg-blue-50 text-blue-700 border-blue-200'
+        if (status === 'Excused') return 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
         return 'bg-slate-50 text-slate-700 border-slate-200'
     }
 
@@ -237,7 +237,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                     </button>
                     <button
                         onClick={handleSaveRoster}
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg text-sm font-semibold shadow-sm transition-colors cursor-pointer"
                     >
                         <Save className="w-4 h-4" />
                         Save Roster
@@ -258,41 +258,41 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
             {/* KPI Cards Row */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 <div className="bg-white border border-slate-200 rounded-xl p-3 shadow-2xs">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Enrolled</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Total Enrolled</span>
                     <div className="mt-1 text-xl font-bold text-slate-900">{totalStudents}</div>
-                    <span className="text-[11px] text-slate-400">Class {selectedClass}-{selectedSection}</span>
+                    <span className="text-xs text-slate-500">Class {selectedClass}-{selectedSection}</span>
                 </div>
 
                 <div className="bg-white border border-emerald-100 bg-emerald-50/30 rounded-xl p-3 shadow-2xs">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Present</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Present</span>
                     <div className="mt-1 text-xl font-bold text-emerald-800">{presentCount}</div>
-                    <span className="text-[11px] text-emerald-600 font-medium">
+                    <span className="text-xs text-emerald-600 font-medium">
                         {totalStudents > 0 ? Math.round((presentCount / totalStudents) * 100) : 0}% Turnout
                     </span>
                 </div>
 
                 <div className="bg-white border border-rose-100 bg-rose-50/30 rounded-xl p-3 shadow-2xs">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600">Absent</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-rose-600">Absent</span>
                     <div className="mt-1 text-xl font-bold text-rose-800">{absentCount}</div>
-                    <span className="text-[11px] text-rose-500">Unexcused</span>
+                    <span className="text-xs text-rose-500">Unexcused</span>
                 </div>
 
                 <div className="bg-white border border-amber-100 bg-amber-50/30 rounded-xl p-3 shadow-2xs">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-600">Late / Half Day</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Late / Half Day</span>
                     <div className="mt-1 text-xl font-bold text-amber-800">{lateCount}</div>
-                    <span className="text-[11px] text-amber-600">Late Entry</span>
+                    <span className="text-xs text-amber-600">Late Entry</span>
                 </div>
 
-                <div className="bg-white border border-purple-100 bg-purple-50/30 rounded-xl p-3 shadow-2xs">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-purple-600">On Duty (OD)</span>
-                    <div className="mt-1 text-xl font-bold text-purple-800">{odCount}</div>
-                    <span className="text-[11px] text-purple-600">Authorized OD</span>
+                <div className="bg-white border border-[#C7D2FE] bg-[#EEF2FF]/30 rounded-xl p-3 shadow-2xs">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--erp-indigo)]">On Duty (OD)</span>
+                    <div className="mt-1 text-xl font-bold text-[var(--erp-indigo)]">{odCount}</div>
+                    <span className="text-xs text-[var(--erp-indigo)]">Authorized OD</span>
                 </div>
 
-                <div className="bg-white border border-blue-100 bg-blue-50/30 rounded-xl p-3 shadow-2xs">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">Permission / Leave</span>
-                    <div className="mt-1 text-xl font-bold text-blue-800">{permissionCount + leaveCount}</div>
-                    <span className="text-[11px] text-blue-600">Excused</span>
+                <div className="bg-white border border-[#C7D2FE] bg-[#EEF2FF]/30 rounded-xl p-3 shadow-2xs">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--erp-indigo)]">Permission / Leave</span>
+                    <div className="mt-1 text-xl font-bold text-[var(--erp-indigo)]">{permissionCount + leaveCount}</div>
+                    <span className="text-xs text-[var(--erp-indigo)]">Excused</span>
                 </div>
             </div>
 
@@ -307,7 +307,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                                 value={selectedClass}
                                 onChange={(e) => handleClassChange(e.target.value)}
                                 disabled={isClassTeacher}
-                                className="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                                className="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] disabled:opacity-60"
                             >
                                 <option value="9">Class 9</option>
                                 <option value="10">Class 10</option>
@@ -322,7 +322,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                                 value={selectedSection}
                                 onChange={(e) => handleSectionChange(e.target.value)}
                                 disabled={isClassTeacher}
-                                className="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                                className="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] disabled:opacity-60"
                             >
                                 <option value="A">Section A</option>
                                 <option value="B">Section B</option>
@@ -335,7 +335,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                                 type="date"
                                 value={selectedDate}
                                 onChange={(e) => setSelectedDate(e.target.value)}
-                                className="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]"
                             />
                         </div>
 
@@ -344,7 +344,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                             <select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value)}
-                                className="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]"
                             >
                                 <option value="ALL">All Statuses</option>
                                 <option value="Present">Present</option>
@@ -360,13 +360,13 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
 
                     {/* Search Field */}
                     <div className="relative w-full sm:w-64">
-                        <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                             type="text"
                             placeholder="Search by student name or roll..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]"
                         />
                     </div>
                 </div>
@@ -377,18 +377,18 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                         <button
                             type="button"
                             onClick={handleToggleSelectAll}
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-blue-600"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[var(--erp-indigo)]"
                         >
                             {isAllSelected ? (
-                                <CheckSquare className="w-4 h-4 text-blue-600" />
+                                <CheckSquare className="w-4 h-4 text-[var(--erp-indigo)]" />
                             ) : (
-                                <Square className="w-4 h-4 text-slate-400" />
+                                <Square className="w-4 h-4 text-slate-500" />
                             )}
                             Select All ({filteredRecords.length})
                         </button>
 
                         {selectedIds.length > 0 && (
-                            <span className="font-semibold text-blue-700 bg-blue-100/70 px-2.5 py-0.5 rounded-full text-xs">
+                            <span className="font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF]/70 px-2.5 py-0.5 rounded-full text-xs">
                                 {selectedIds.length} student(s) selected
                             </span>
                         )}
@@ -400,7 +400,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                         <select
                             value={bulkStatusToApply}
                             onChange={(e) => setBulkStatusToApply(e.target.value)}
-                            className="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
+                            className="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] shadow-2xs"
                         >
                             <option value="Present">Present</option>
                             <option value="Absent">Absent</option>
@@ -413,7 +413,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                         <button
                             type="button"
                             onClick={handleApplyBulkStatus}
-                            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow-xs transition-colors"
+                            className="px-3 py-1.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg text-xs font-bold shadow-xs transition-colors"
                         >
                             Apply to Selected
                         </button>
@@ -424,7 +424,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
             {/* Students Attendance Table */}
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
                 <div className="overflow-x-auto">
-                    <table className="w-full text-left text-sm text-slate-600">
+                    <table className="w-full text-left text-sm text-slate-600 tabular-nums">
                         <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 font-bold">
                             <tr>
                                 <th className="px-4 py-3 w-10 text-center">
@@ -432,7 +432,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                                         type="checkbox"
                                         checked={isAllSelected}
                                         onChange={handleToggleSelectAll}
-                                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                        className="rounded border-slate-300 text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)]"
                                     />
                                 </th>
                                 <th className="px-4 py-3">Roll No</th>
@@ -447,7 +447,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                         <tbody className="divide-y divide-slate-100">
                             {filteredRecords.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className="px-4 py-8 text-center text-slate-400">
+                                    <td colSpan={8} className="px-4 py-8 text-center text-slate-500">
                                         No students found matching your filters.
                                     </td>
                                 </tr>
@@ -459,7 +459,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                                         <tr
                                             key={id}
                                             className={`hover:bg-slate-50/70 transition-colors ${
-                                                isSelected ? 'bg-blue-50/30' : ''
+                                                isSelected ? 'bg-[#EEF2FF]/30' : ''
                                             }`}
                                         >
                                             <td className="px-4 py-3 text-center">
@@ -467,13 +467,13 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                                                     type="checkbox"
                                                     checked={isSelected}
                                                     onChange={() => handleToggleSelect(id)}
-                                                    className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                                    className="rounded border-slate-300 text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)]"
                                                 />
                                             </td>
                                             <td className="px-4 py-3 font-semibold text-slate-800">{s.rollNo}</td>
                                             <td className="px-4 py-3">
                                                 <div className="flex items-center gap-2.5">
-                                                    <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-xs">
+                                                    <div className="w-8 h-8 rounded-full bg-[#EEF2FF] text-[var(--erp-indigo)] font-bold flex items-center justify-center text-xs">
                                                         {s.studentName.slice(0, 2).toUpperCase()}
                                                     </div>
                                                     <span className="font-semibold text-slate-900">{s.studentName}</span>
@@ -486,7 +486,7 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                                                 <select
                                                     value={s.status}
                                                     onChange={(e) => handleStatusChange(s.id, e.target.value)}
-                                                    className={`px-2.5 py-1 text-xs font-bold rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500 ${getStatusBadge(
+                                                    className={`px-2.5 py-1 text-xs font-bold rounded-lg border focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] ${getStatusBadge(
                                                         s.status
                                                     )}`}
                                                 >
@@ -505,10 +505,10 @@ export default function ClassAttendanceSection({ roleKey = 'teacher', currentUse
                                                     placeholder="Add notes..."
                                                     value={s.remarks || ''}
                                                     onChange={(e) => handleRemarksChange(s.id, e.target.value)}
-                                                    className="w-full px-2 py-1 text-xs border border-slate-200 rounded focus:outline-none focus:border-blue-500 bg-transparent"
+                                                    className="w-full px-2 py-1 text-xs border border-slate-200 rounded focus:outline-none focus:border-[var(--erp-indigo)] bg-transparent"
                                                 />
                                             </td>
-                                            <td className="px-4 py-3 text-right font-mono text-xs text-slate-400">
+                                            <td className="px-4 py-3 text-right font-mono text-xs text-slate-500">
                                                 {s.markedTimestamp || '08:30 AM'}
                                             </td>
                                         </tr>

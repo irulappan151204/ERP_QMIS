@@ -606,11 +606,11 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
     const completionRate = filteredRows.length > 0 ? Math.round((completedCount / filteredRows.length) * 100) : 100
 
     return (
-        <div className="space-y-6 font-inter pb-8 p-4 md:p-6 bg-slate-50/50 min-h-screen">
+        <div className="space-y-6 font-inter pb-8 p-4 md:p-6">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 md:p-6 rounded-3xl border border-slate-200/90 shadow-xs">
                 <div className="flex items-center gap-3.5">
-                    <div className="p-3 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 shadow-2xs">
+                    <div className="p-3 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs">
                         <BarChart3 size={24} />
                     </div>
                     <div>
@@ -618,7 +618,7 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                             <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
                                 Institutional Reports & Analytics
                             </h1>
-                            <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 border border-indigo-100">
+                            <span className="rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]">
                                 {roleLabel} • Executive Intelligence
                             </span>
                         </div>
@@ -638,7 +638,7 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                         >
                             <Download size={14} className="text-emerald-600" />
                             <span>Export Dossier</span>
-                            <ChevronDown size={13} className="text-slate-400" />
+                            <ChevronDown size={13} className="text-slate-500" />
                         </button>
 
                         {showExportMenu && (
@@ -656,7 +656,7 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                                     onClick={() => handleExport('csv')}
                                     className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-50 transition text-left"
                                 >
-                                    <FileText size={15} className="text-blue-600" />
+                                    <FileText size={15} className="text-[var(--erp-indigo)]" />
                                     <span>CSV Spreadsheet (.csv)</span>
                                 </button>
                                 <button
@@ -676,7 +676,7 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                         onClick={() => toast.info('Refreshed real-time analytics data cache.')}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-xs transition"
                     >
-                        <RefreshCw size={14} className="text-blue-600" />
+                        <RefreshCw size={14} className="text-[var(--erp-indigo)]" />
                         <span>Sync Live Data</span>
                     </button>
                 </div>
@@ -684,16 +684,16 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
 
             {/* Role-Governed KPI Cards */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-[1.25rem] border border-blue-100 bg-[#E8F1FD]/70 p-4 shadow-2xs">
+                <div className="rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/70 p-4 shadow-2xs">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-slate-600">Tracked Records</span>
-                        <Database size={16} className="text-blue-600" />
+                        <Database size={16} className="text-[var(--erp-indigo)]" />
                     </div>
                     <div className="mt-2 flex items-baseline gap-2">
                         <span className="text-2xl font-bold text-slate-900">{filteredRows.length}</span>
-                        <span className="text-[11px] font-medium text-blue-700">Audited Items</span>
+                        <span className="text-xs font-medium text-[var(--erp-indigo)]">Audited Items</span>
                     </div>
-                    <div className="mt-1 text-[10px] text-slate-500">Filtered within date window</div>
+                    <div className="mt-1 text-xs text-slate-500">Filtered within date window</div>
                 </div>
 
                 <div className="rounded-[1.25rem] border border-emerald-100 bg-emerald-50/50 p-4 shadow-2xs">
@@ -703,9 +703,9 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                     </div>
                     <div className="mt-2 flex items-baseline gap-2">
                         <span className="text-2xl font-bold text-emerald-700">{completedCount}</span>
-                        <span className="text-[11px] font-medium text-emerald-800">Verified Units</span>
+                        <span className="text-xs font-medium text-emerald-800">Verified Units</span>
                     </div>
-                    <div className="mt-1 text-[10px] text-emerald-700">{completionRate}% Completion Rate</div>
+                    <div className="mt-1 text-xs text-emerald-700">{completionRate}% Completion Rate</div>
                 </div>
 
                 <div className="rounded-[1.25rem] border border-amber-100 bg-amber-50/50 p-4 shadow-2xs">
@@ -715,23 +715,23 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                     </div>
                     <div className="mt-2 flex items-baseline gap-2">
                         <span className="text-2xl font-bold text-amber-700">{activeCount}</span>
-                        <span className="text-[11px] font-medium text-amber-800">In Execution</span>
+                        <span className="text-xs font-medium text-amber-800">In Execution</span>
                     </div>
-                    <div className="mt-1 text-[10px] text-amber-700">Awaiting closing reconciliation</div>
+                    <div className="mt-1 text-xs text-amber-700">Awaiting closing reconciliation</div>
                 </div>
 
-                <div className="rounded-[1.25rem] border border-indigo-100 bg-indigo-50/50 p-4 shadow-2xs">
+                <div className="rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/50 p-4 shadow-2xs">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-slate-600">Live Data Pipeline</span>
-                        <Activity size={16} className="text-indigo-600" />
+                        <Activity size={16} className="text-[var(--erp-indigo)]" />
                     </div>
                     <div className="mt-2 flex items-baseline gap-2">
-                        <span className="text-2xl font-bold text-indigo-700">Connected</span>
+                        <span className="text-2xl font-bold text-[var(--erp-indigo)]">Connected</span>
                         {isLiveDataActive && (
                             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                         )}
                     </div>
-                    <div className="mt-1 text-[10px] text-indigo-700">
+                    <div className="mt-1 text-xs text-[var(--erp-indigo)]">
                         {isLiveDataActive ? 'Live Operational Records Active' : 'Statutory Standard Roster'}
                     </div>
                 </div>
@@ -754,7 +754,7 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                                 }}
                                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
                                     isSelected
-                                        ? 'bg-indigo-600 text-white shadow-xs'
+                                        ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                         : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                                 }`}
                             >
@@ -780,11 +780,11 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
             ) : (
                 <div className="flex items-center justify-between bg-white px-5 py-3 rounded-2xl border border-slate-200/80 shadow-2xs">
                     <div className="flex items-center gap-2.5">
-                        <span className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                        <span className="p-2 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)]">
                             <Layers size={16} />
                         </span>
                         <div>
-                            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Authorized Department Dossier</span>
+                            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Authorized Department Dossier</span>
                             <h2 className="text-sm font-bold text-slate-900">{currentSuite.category}</h2>
                         </div>
                     </div>
@@ -805,15 +805,15 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                             onClick={() => setSelectedReportId(rep.id)}
                             className={`p-4 rounded-2xl border text-left transition ${
                                 isSelected
-                                    ? 'bg-indigo-50/70 border-indigo-300 ring-2 ring-indigo-500/20 shadow-xs'
+                                    ? 'bg-[#EEF2FF]/70 border-[#C7D2FE] ring-2 ring-[#C7D2FE]/20 shadow-xs'
                                     : 'bg-white border-slate-200/80 hover:bg-slate-50/80 shadow-2xs'
                             }`}
                         >
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Report Module</span>
-                            <h3 className={`text-xs font-bold mt-1 ${isSelected ? 'text-indigo-900' : 'text-slate-900'}`}>
+                            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Report Module</span>
+                            <h3 className={`text-xs font-bold mt-1 ${isSelected ? 'text-[var(--erp-indigo)]' : 'text-slate-900'}`}>
                                 {rep.name}
                             </h3>
-                            <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">
+                            <p className="text-xs text-slate-500 mt-1 line-clamp-2">
                                 {rep.desc}
                             </p>
                         </button>
@@ -856,18 +856,18 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
             <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div className="relative flex-1 min-w-[240px]">
-                        <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
+                        <Search size={14} className="absolute left-3 top-2.5 text-slate-500" />
                         <input
                             type="text"
                             placeholder="Search within report records (item, batch, status, auditor)..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-indigo-500"
+                            className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-[var(--erp-indigo)]"
                         />
                     </div>
 
                     <div className="flex items-center gap-2 flex-wrap text-xs text-slate-600">
-                        <span className="font-semibold text-slate-500 text-[11px] uppercase tracking-wider">
+                        <span className="font-semibold text-slate-500 text-xs uppercase tracking-wider">
                             Showing {filteredRows.length} records
                         </span>
                         {(searchQuery || dateFrom || dateTo || statusFilter !== 'All') && (
@@ -884,31 +884,31 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100 text-xs">
                     <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Date From</label>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Date From</label>
                         <input
                             type="date"
                             value={dateFrom}
                             onChange={(e) => setDateFrom(e.target.value)}
-                            className="w-full rounded-xl border border-slate-200 px-2.5 py-1 text-xs text-slate-800 focus:border-indigo-500"
+                            className="w-full rounded-xl border border-slate-200 px-2.5 py-1 text-xs text-slate-800 focus:border-[var(--erp-indigo)]"
                         />
                     </div>
 
                     <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Date To</label>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Date To</label>
                         <input
                             type="date"
                             value={dateTo}
                             onChange={(e) => setDateTo(e.target.value)}
-                            className="w-full rounded-xl border border-slate-200 px-2.5 py-1 text-xs text-slate-800 focus:border-indigo-500"
+                            className="w-full rounded-xl border border-slate-200 px-2.5 py-1 text-xs text-slate-800 focus:border-[var(--erp-indigo)]"
                         />
                     </div>
 
                     <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Status Filter</label>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Status Filter</label>
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="w-full rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-indigo-500 bg-white"
+                            className="w-full rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-[var(--erp-indigo)] bg-white"
                         >
                             <option value="All">All Statuses</option>
                             <option value="Completed">Completed / Reconciled</option>
@@ -917,11 +917,11 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                     </div>
 
                     <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Rows Per Page</label>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Rows Per Page</label>
                         <select
                             value={pageSize}
                             onChange={(e) => setPageSize(Number(e.target.value))}
-                            className="w-full rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-indigo-500 bg-white"
+                            className="w-full rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-[var(--erp-indigo)] bg-white"
                         >
                             <option value={10}>10 records</option>
                             <option value={25}>25 records</option>
@@ -939,21 +939,21 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                         <p className="text-xs text-slate-500 mt-0.5">{activeReport.desc}</p>
                     </div>
                     {isLiveDataActive ? (
-                        <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                        <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             Live Operational Records ({filteredRows.length})
                         </span>
                     ) : (
-                        <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
+                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
                             Institutional Standard Roster
                         </span>
                     )}
                 </div>
 
                 <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full text-left text-xs tabular-nums">
                         <thead>
-                            <tr className="border-b border-slate-200/80 bg-slate-50 text-slate-700 font-semibold uppercase tracking-wider text-[11px]">
+                            <tr className="border-b border-slate-200/80 bg-slate-50 text-slate-700 font-semibold uppercase tracking-wider text-xs">
                                 {currentSuite.columns.map((col, idx) => (
                                     <th key={idx} className="py-3 px-4">{col}</th>
                                 ))}
@@ -962,11 +962,11 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                         <tbody className="divide-y divide-slate-100">
                             {paginatedRows.length === 0 ? (
                                 <tr>
-                                    <td colSpan={currentSuite.columns.length} className="py-10 text-center text-slate-400">
+                                    <td colSpan={currentSuite.columns.length} className="py-10 text-center text-slate-500">
                                         <div className="max-w-xs mx-auto space-y-2">
                                             <FileText size={28} className="mx-auto text-slate-300" />
                                             <p className="font-semibold text-slate-600">No records found matching filters</p>
-                                            <p className="text-[11px] text-slate-400">Try broadening your search query or clearing the date window.</p>
+                                            <p className="text-xs text-slate-500">Try broadening your search query or clearing the date window.</p>
                                             <button
                                                 type="button"
                                                 onClick={handleResetFilters}
@@ -982,20 +982,20 @@ export default function UniversalReportsAnalyticsWorkspace({ roleOverride = null
                                     <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
                                         <td className="py-3 px-4 font-bold text-slate-900">{row.col1}</td>
                                         <td className="py-3 px-4 font-medium text-slate-700">{row.col2}</td>
-                                        <td className="py-3 px-4 font-semibold text-indigo-700">{row.col3}</td>
+                                        <td className="py-3 px-4 font-semibold text-[var(--erp-indigo)]">{row.col3}</td>
                                         <td className="py-3 px-4 font-semibold text-slate-800">{row.col4}</td>
                                         <td className="py-3 px-4 text-slate-600">{row.col5}</td>
                                         <td className="py-3 px-4 text-slate-700 font-medium">{row.col6}</td>
                                         <td className="py-3 px-4">
-                                            <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                                            <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                                                 row.status === 'Completed'
                                                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                                    : 'bg-blue-50 text-blue-700 border-blue-200'
+                                                    : 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
                                             }`}>
                                                 {row.status}
                                             </span>
                                         </td>
-                                        <td className="py-3 px-4 font-mono text-slate-400 text-[11px] whitespace-nowrap">{row.date}</td>
+                                        <td className="py-3 px-4 font-mono text-slate-500 text-xs whitespace-nowrap">{row.date}</td>
                                     </tr>
                                 ))
                             )}

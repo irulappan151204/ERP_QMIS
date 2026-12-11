@@ -15,12 +15,12 @@ const LessonPlanTemplateView = ({ plan }) => {
     return (
         <div className='space-y-3'>
             <div className='flex flex-wrap gap-2'>
-                <button type='button' className='text-sm bg-[#515DEF] text-white px-3 py-2 rounded-md cursor-pointer' onClick={print}>Print</button>
-                <button type='button' className='text-sm border border-[#515DEF] text-[#515DEF] px-3 py-2 rounded-md cursor-pointer' onClick={() => downloadHtml(`lesson-plan-${plan.id}.html`, documentHtml)}>Export</button>
+                <button type='button' className='text-sm bg-[var(--erp-indigo)] text-white px-3 py-2 rounded-xl cursor-pointer' onClick={print}>Print</button>
+                <button type='button' className='text-sm border border-[var(--erp-indigo)] text-[var(--erp-indigo)] px-3 py-2 rounded-xl cursor-pointer' onClick={() => downloadHtml(`lesson-plan-${plan.id}.html`, documentHtml)}>Export</button>
             </div>
             <div className='overflow-x-auto border border-[#1E1E1E] text-sm'>
                 <p className='px-3 py-2 font-medium'>MONTH: {show(plan.month)} &nbsp; WEEK NO: {show(plan.weekNo)} &nbsp; ACADEMIC YEAR: {show(plan.academicYear)}</p>
-                <table className='w-full border-collapse min-w-[720px]'>
+                <table className='w-full border-collapse min-w-[720px] tabular-nums'>
                     <thead className='bg-[#F3F4F6]'>
                         <tr>
                             {['Grade & Section', 'Teacher', 'Subject', 'Planning Period (From - To dates)', 'Number of Sessions', 'Chapter No. and Name'].map((label) => (
@@ -39,7 +39,7 @@ const LessonPlanTemplateView = ({ plan }) => {
                         </tr>
                     </tbody>
                 </table>
-                <table className='w-full border-collapse min-w-[1100px]'>
+                <table className='w-full border-collapse min-w-[1100px] tabular-nums'>
                     <thead className='bg-[#F3F4F6]'>
                         <tr>{PLANNING_COLUMNS.map((column) => <th key={column.key} className='border border-[#1E1E1E] px-2 py-2 text-left font-medium'>{column.label}</th>)}</tr>
                     </thead>
@@ -59,7 +59,7 @@ const LessonPlanTemplateView = ({ plan }) => {
                     <p><strong>Teacher notes influencing learners or sessions:</strong> {show(plan.teacherNotes)}</p>
                     <p><strong>Reflection:</strong> {show(plan.reflection)}</p>
                 </div>
-                <table className='w-full border-collapse'>
+                <table className='w-full border-collapse tabular-nums'>
                     <thead className='bg-[#F3F4F6]'>
                         <tr>{['Subject Mentor', 'Evaluator', 'Coordinator', 'Total No. of SDG Planned', 'Total No. of SDC Planned', 'Total No. of Worksheets Planned'].map((label) => <th key={label} className='border border-[#1E1E1E] px-2 py-2 text-left font-medium'>{label}</th>)}</tr>
                     </thead>

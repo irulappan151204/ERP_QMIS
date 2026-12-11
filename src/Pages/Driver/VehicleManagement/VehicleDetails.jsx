@@ -8,10 +8,10 @@ import {
 
 const VehicleDetails = () => (
     <section className='space-y-6'>
-        <div className='bg-white rounded-2xl shadow-md p-4 md:p-6'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 md:p-6'>
             <div className='mb-6'>
-                <h2 className='text-xl font-semibold text-[#515DEF]'>Vehicle Details</h2>
-                <p className='text-sm text-[#667085] mt-1'>
+                <h2 className='text-xl font-semibold text-[var(--erp-indigo)]'>Vehicle Details</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>
                     Assigned vehicle information and specifications
                 </p>
             </div>

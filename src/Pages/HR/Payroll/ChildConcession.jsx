@@ -42,7 +42,7 @@ const ChildConcession = () => {
     return (
         <section>
             <PageIntro text={students.length ? 'Students are chosen from the existing student database. This page does not create a second student list.' : 'No enrolled students are available. Complete an admission and enrolment before creating a staff-child concession.'} />
-            <TableWrap title='Employee Child Concession' action={students.length ? <PrimaryButton onClick={() => setForm({ employeeId: employees[0]?.id || '', studentId: students[0]?.id || '', relationship: 'Son', className: students[0]?.className || '', type: 'Staff Child Tuition', percent: 25, amount: 10000, from: '2026-04-01', to: '2027-03-31' })}>Add concession</PrimaryButton> : <button type='button' disabled className='rounded-md bg-[#E4E7EC] px-4 py-2 text-sm text-[#667085]'>Add unavailable</button>}>
+            <TableWrap title='Employee Child Concession' action={students.length ? <PrimaryButton onClick={() => setForm({ employeeId: employees[0]?.id || '', studentId: students[0]?.id || '', relationship: 'Son', className: students[0]?.className || '', type: 'Staff Child Tuition', percent: 25, amount: 10000, from: '2026-04-01', to: '2027-03-31' })}>Add concession</PrimaryButton> : <button type='button' disabled className='rounded-md bg-[#E4E7EC] px-4 py-2 text-sm text-[var(--erp-slate)]'>Add unavailable</button>}>
                 <DataTable caption='Employee child concession register' rows={rows} columns={columns} rowKey='id' emptyTitle='No child concessions found' emptyDescription='Eligible concessions appear here after an enrolled student is selected.' />
             </TableWrap>
             {form && <Modal title='Concession' onClose={() => setForm(null)}><form onSubmit={save} className='grid gap-3'>

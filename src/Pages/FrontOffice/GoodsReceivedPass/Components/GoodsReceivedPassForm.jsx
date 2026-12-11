@@ -14,7 +14,7 @@ import {
 } from '../goodsReceivedPassData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const parseDate = (value) => {
     if (!value) return new Date()
@@ -39,62 +39,62 @@ const GoodsReceivedPassForm = ({ formData, onChange, errors = {}, isEdit = false
 
     return (
         <div className='space-y-6'>
-            <div className='rounded-xl border border-[#515DEF33] bg-[#F8F9FF] p-4 sm:p-5'>
+            <div className='rounded-xl border border-[#515DEF33] bg-[#EEF2FF] p-4 sm:p-5'>
                 <div className='text-center space-y-1 mb-4'>
-                    <p className='text-lg sm:text-xl font-bold tracking-wide text-[#0C1E5B] uppercase'>
+                    <p className='text-lg sm:text-xl font-bold tracking-wide text-[var(--erp-ink)] uppercase'>
                         Queen Mira International School
                     </p>
-                    <p className='text-xs sm:text-sm text-[#667085]'>
+                    <p className='text-xs sm:text-sm text-[var(--erp-slate)]'>
                         Melakkal Main Road, Kochadai, Madurai - 625016
                     </p>
-                    <p className='text-sm sm:text-base font-semibold text-[#0C1E5B] pt-1'>
+                    <p className='text-sm sm:text-base font-semibold text-[var(--erp-ink)] pt-1'>
                         Goods Received Note
                     </p>
                 </div>
 
                 <div className='grid grid-cols-1 lg:grid-cols-12 gap-4'>
                     <div className='lg:col-span-3 flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>G.R. No.</label>
-                        <input type='text' readOnly value={grPreview} className={`${inputClass} bg-[#F9FAFB] font-semibold`} />
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>G.R. No.</label>
+                        <input type='text' readOnly value={grPreview} className={`${inputClass} bg-[var(--erp-canvas)] font-semibold`} />
                     </div>
 
                     <div className='lg:col-span-3 flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Payment Type</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Payment Type</label>
                         <div className='flex gap-4 mt-1'>
                             {PAYMENT_TYPES.map((type) => (
-                                <label key={type} className='inline-flex items-center gap-2 text-sm text-[#1E1E1E] cursor-pointer'>
+                                <label key={type} className='inline-flex items-center gap-2 text-sm text-[var(--erp-ink)] cursor-pointer'>
                                     <input
                                         type='radio'
                                         name='paymentType'
                                         value={type}
                                         checked={formData.paymentType === type}
                                         onChange={(e) => setField('paymentType', e.target.value)}
-                                        className='w-4 h-4 text-[#515DEF] border-[#D9D9D9]'
+                                        className='w-4 h-4 text-[var(--erp-indigo)] border-[var(--erp-line-strong)]'
                                     />
                                     {type}
                                 </label>
                             ))}
                         </div>
-                        {errors.paymentType && <p className='text-xs text-[#FF0000]'>{errors.paymentType}</p>}
+                        {errors.paymentType && <p className='text-xs text-[#DC2626]'>{errors.paymentType}</p>}
                     </div>
 
                     <div className='lg:col-span-3 flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Date</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Date</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={parseDate(formData.date)}
                                 onChange={(date) => setField('date', formatDate(date))}
                                 dateFormat='dd/MM/yyyy'
                                 isClearable
-                                className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
-                        {errors.date && <p className='text-xs text-[#FF0000]'>{errors.date}</p>}
+                        {errors.date && <p className='text-xs text-[#DC2626]'>{errors.date}</p>}
                     </div>
 
                     <div className='lg:col-span-3 flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Time In</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Time In</label>
                         <div className='grid grid-cols-[1fr_auto] gap-2'>
                             <input
                                 type='time'
@@ -111,13 +111,13 @@ const GoodsReceivedPassForm = ({ formData, onChange, errors = {}, isEdit = false
                                 <option value='PM'>PM</option>
                             </select>
                         </div>
-                        {errors.time && <p className='text-xs text-[#FF0000]'>{errors.time}</p>}
+                        {errors.time && <p className='text-xs text-[#DC2626]'>{errors.time}</p>}
                     </div>
                 </div>
 
-                <div className='grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-[#E4E7EC]'>
+                <div className='grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-[var(--erp-line)]'>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Supplier Name</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Supplier Name</label>
                         <input
                             type='text'
                             value={formData.supplierName}
@@ -125,10 +125,10 @@ const GoodsReceivedPassForm = ({ formData, onChange, errors = {}, isEdit = false
                             placeholder='Enter supplier name'
                             className={inputClass}
                         />
-                        {errors.supplierName && <p className='text-xs text-[#FF0000]'>{errors.supplierName}</p>}
+                        {errors.supplierName && <p className='text-xs text-[#DC2626]'>{errors.supplierName}</p>}
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Bill No.</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Bill No.</label>
                         <input
                             type='text'
                             value={formData.billNo}
@@ -136,26 +136,26 @@ const GoodsReceivedPassForm = ({ formData, onChange, errors = {}, isEdit = false
                             placeholder='Enter bill number'
                             className={inputClass}
                         />
-                        {errors.billNo && <p className='text-xs text-[#FF0000]'>{errors.billNo}</p>}
+                        {errors.billNo && <p className='text-xs text-[#DC2626]'>{errors.billNo}</p>}
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Bill Date</label>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Bill Date</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={parseDate(formData.billDate)}
                                 onChange={(date) => setField('billDate', formatDate(date))}
                                 dateFormat='dd/MM/yyyy'
                                 isClearable
-                                className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
-                        {errors.billDate && <p className='text-xs text-[#FF0000]'>{errors.billDate}</p>}
+                        {errors.billDate && <p className='text-xs text-[#DC2626]'>{errors.billDate}</p>}
                     </div>
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 sm:p-5 border border-[#E4E7EC]'>
+            <div className='bg-white rounded-2xl shadow-xs p-4 sm:p-5 border border-[var(--erp-line)]'>
                 <GoodsItemsTable
                     materials={formData.materials}
                     onChange={(materials) => setField('materials', materials)}
@@ -163,16 +163,16 @@ const GoodsReceivedPassForm = ({ formData, onChange, errors = {}, isEdit = false
                 />
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 sm:p-5 border border-[#E4E7EC]'>
+            <div className='bg-white rounded-2xl shadow-xs p-4 sm:p-5 border border-[var(--erp-line)]'>
                 <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                     <div className='flex flex-col gap-y-2 md:col-span-1'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>Total No. of Items</label>
-                        <input type='text' readOnly value={totalItems} className={`${inputClass} bg-[#F9FAFB] font-semibold`} />
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>Total No. of Items</label>
+                        <input type='text' readOnly value={totalItems} className={`${inputClass} bg-[var(--erp-canvas)] font-semibold`} />
                     </div>
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 sm:p-5 border border-[#E4E7EC]'>
+            <div className='bg-white rounded-2xl shadow-xs p-4 sm:p-5 border border-[var(--erp-line)]'>
                 <SignatorySection
                     signatories={formData.signatories}
                     onChange={(signatories) => setField('signatories', signatories)}

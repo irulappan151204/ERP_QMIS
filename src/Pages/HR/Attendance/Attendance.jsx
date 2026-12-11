@@ -95,7 +95,7 @@ const Attendance = () => {
                                 : row.status === 'Late'
                                 ? 'bg-amber-50 text-amber-800'
                                 : row.status === 'Leave'
-                                ? 'bg-blue-50 text-blue-800'
+                                ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                 : 'bg-rose-50 text-rose-800'
                         }`}
                         value={row.status}
@@ -121,7 +121,7 @@ const Attendance = () => {
                 <div className='bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs'>
                     <div className='flex items-center justify-between text-slate-500'>
                         <span className='text-xs font-semibold uppercase tracking-wider'>Total Staff</span>
-                        <Users className='w-4 h-4 text-slate-400' />
+                        <Users className='w-4 h-4 text-slate-500' />
                     </div>
                     <div className='mt-1.5 text-2xl font-bold text-slate-900'>{kpis.total}</div>
                 </div>
@@ -142,12 +142,12 @@ const Attendance = () => {
                     <div className='mt-1.5 text-2xl font-bold text-amber-800'>{kpis.late}</div>
                 </div>
 
-                <div className='bg-blue-50/60 p-3.5 rounded-xl border border-blue-200 shadow-2xs'>
-                    <div className='flex items-center justify-between text-blue-700'>
+                <div className='bg-[#EEF2FF]/60 p-3.5 rounded-xl border border-[#C7D2FE] shadow-2xs'>
+                    <div className='flex items-center justify-between text-[var(--erp-indigo)]'>
                         <span className='text-xs font-semibold uppercase tracking-wider'>On Leave</span>
-                        <FileText className='w-4 h-4 text-blue-500' />
+                        <FileText className='w-4 h-4 text-[var(--erp-indigo)]' />
                     </div>
-                    <div className='mt-1.5 text-2xl font-bold text-blue-800'>{kpis.leave}</div>
+                    <div className='mt-1.5 text-2xl font-bold text-[var(--erp-indigo)]'>{kpis.leave}</div>
                 </div>
 
                 <div className='bg-rose-50/60 p-3.5 rounded-xl border border-rose-200 shadow-2xs'>

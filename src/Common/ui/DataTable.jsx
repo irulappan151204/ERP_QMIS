@@ -43,7 +43,7 @@ const DataTable = ({
             <p className='border-b border-[var(--erp-line)] px-4 py-2 text-xs text-[var(--erp-muted)] md:hidden'>Records are shown as mobile-friendly cards.</p>
             <ResponsiveRecordList rows={safeRows} columns={visibleColumns} getRowKey={getRowKey} renderActions={renderActions} />
             <div className='ui-scrollbar hidden overflow-x-auto md:block' tabIndex={0} aria-label={`${caption}. Scroll horizontally when needed.`}>
-                <table className='w-full min-w-[44rem] border-collapse text-left text-sm'>
+                <table className='w-full min-w-[44rem] border-collapse text-left text-sm tabular-nums'>
                     <caption className='sr-only'>{caption}</caption>
                     <thead className='bg-[var(--erp-canvas)] text-xs uppercase tracking-wide text-[var(--erp-slate)]'>
                         <tr>
@@ -72,7 +72,7 @@ const DataTable = ({
                         {safeRows.map((row, index) => {
                             const key = getRowKey(row, index)
                             return (
-                                <tr key={key} className='bg-white hover:bg-[#FAFBFD]'>
+                                <tr key={key} className='bg-white hover:bg-[#E0E7FF]'>
                                     {selectable && <td className='px-4 py-3'><input type='checkbox' checked={selectedRowKeys.includes(key)} onChange={() => onSelectionChange?.(toggleRowSelection(selectedRowKeys, key))} aria-label={`Select row ${index + 1}`} /></td>}
                                     {visibleColumns.map((column) => <td key={column.key} className='px-4 py-3 text-[var(--erp-slate)]'>{column.render ? column.render(row, index) : (row?.[column.key] ?? '—')}</td>)}
                                     {renderActions && <td className='px-4 py-3'><div className='flex justify-end gap-2'>{renderActions(row, index)}</div></td>}

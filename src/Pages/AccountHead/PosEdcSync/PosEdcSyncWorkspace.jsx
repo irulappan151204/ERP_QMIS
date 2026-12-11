@@ -211,9 +211,9 @@ export default function PosEdcSyncWorkspace() {
             case 'Discrepancy':
                 return <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200'><AlertTriangle size={12} /> Discrepancy</span>
             case 'Unlinked POS Transaction':
-                return <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200'><ArrowRightLeft size={12} /> Unlinked Fee</span>
+                return <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'><ArrowRightLeft size={12} /> Unlinked Fee</span>
             case 'Duplicate Transaction':
-                return <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200'><AlertTriangle size={12} /> Duplicate Swipe</span>
+                return <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'><AlertTriangle size={12} /> Duplicate Swipe</span>
             case 'Failed Transaction':
                 return <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200'><X size={12} /> Failed Swipe</span>
             default:
@@ -233,7 +233,7 @@ export default function PosEdcSyncWorkspace() {
                             type='button'
                             onClick={handleManualSync}
                             disabled={isSyncing}
-                            className='inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 transition disabled:opacity-60 cursor-pointer'
+                            className='inline-flex items-center gap-2 rounded-xl bg-[var(--erp-indigo)] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[var(--erp-indigo-strong)] transition disabled:opacity-60 cursor-pointer'
                         >
                             <RefreshCw size={14} className={isSyncing ? 'animate-spin' : ''} />
                             {isSyncing ? 'Syncing POS Devices…' : 'Sync Now with POS Devices'}
@@ -243,7 +243,7 @@ export default function PosEdcSyncWorkspace() {
                             onClick={() => setIsAddDeviceOpen(true)}
                             className='inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 transition cursor-pointer'
                         >
-                            <Plus size={14} className='text-blue-600' /> Register POS Device
+                            <Plus size={14} className='text-[var(--erp-indigo)]' /> Register POS Device
                         </button>
                     </div>
                 )}
@@ -295,7 +295,7 @@ export default function PosEdcSyncWorkspace() {
                             onClick={() => setActiveTab(tab.id)}
                             className={`inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-xs font-semibold transition cursor-pointer ${
                                 isActive
-                                    ? 'border-blue-600 text-blue-600 bg-blue-50/50'
+                                    ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] bg-[#EEF2FF]/50'
                                     : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
                             }`}
                         >
@@ -318,7 +318,7 @@ export default function PosEdcSyncWorkspace() {
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     placeholder='Search RRN, Student, Terminal ID, Card...'
-                                    className='w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs focus:bg-white focus:outline-blue-500'
+                                    className='w-full rounded-xl border border-[var(--erp-line)] bg-slate-50/50 px-3.5 py-2 text-xs focus:bg-white focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                                 />
                             </div>
                             <select
@@ -354,7 +354,7 @@ export default function PosEdcSyncWorkspace() {
                                     setSettings(next)
                                     toast.success(`Automated POS sync interval set to ${e.target.value}.`)
                                 }}
-                                className='rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700'
+                                className='rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[var(--erp-indigo)]'
                             >
                                 <option value='15m'>Every 15 Minutes</option>
                                 <option value='30m'>Every 30 Minutes</option>
@@ -374,7 +374,7 @@ export default function PosEdcSyncWorkspace() {
                         </div>
 
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-xs text-left'>
+                            <table className='w-full text-xs text-left tabular-nums'>
                                 <thead className='bg-slate-50 text-slate-600 font-semibold border-b border-slate-200'>
                                     <tr>
                                         <th className='px-4 py-3'>Timestamp / RRN</th>
@@ -390,7 +390,7 @@ export default function PosEdcSyncWorkspace() {
                                 <tbody className='divide-y divide-slate-100'>
                                     {filteredTransactions.length === 0 ? (
                                         <tr>
-                                            <td colSpan={8} className='py-8 text-center text-slate-400'>
+                                            <td colSpan={8} className='py-8 text-center text-slate-500'>
                                                 No transactions found matching the selected filter criteria.
                                             </td>
                                         </tr>
@@ -399,25 +399,25 @@ export default function PosEdcSyncWorkspace() {
                                             <tr key={row.id} className='hover:bg-slate-50/80 transition-colors'>
                                                 <td className='px-4 py-3'>
                                                     <span className='font-mono font-bold text-slate-900'>{row.transactionRef}</span>
-                                                    <span className='block text-[11px] text-slate-400'>{new Date(row.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · {new Date(row.timestamp).toLocaleDateString()}</span>
+                                                    <span className='block text-xs text-slate-500'>{new Date(row.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · {new Date(row.timestamp).toLocaleDateString()}</span>
                                                 </td>
                                                 <td className='px-4 py-3'>
                                                     <span className='font-semibold text-slate-800'>{row.terminalId}</span>
-                                                    <span className='block text-[11px] text-slate-500'>Counter Desk</span>
+                                                    <span className='block text-xs text-slate-500'>Counter Desk</span>
                                                 </td>
                                                 <td className='px-4 py-3'>
                                                     <span className='font-semibold text-slate-900'>{row.studentName || 'Counter Walk-in'}</span>
-                                                    <span className='block text-[11px] text-blue-600'>{row.feeInvoiceId || 'Pending Voucher Link'}</span>
+                                                    <span className='block text-xs text-[var(--erp-indigo)]'>{row.feeInvoiceId || 'Pending Voucher Link'}</span>
                                                 </td>
                                                 <td className='px-4 py-3 font-bold text-slate-900'>
                                                     ₹{Number(row.amount).toLocaleString('en-IN')}
                                                 </td>
                                                 <td className='px-4 py-3'>
                                                     <span className='text-slate-700'>{row.paymentMethod}</span>
-                                                    <span className='block text-[11px] text-slate-400 font-mono'>{row.paymentMode}</span>
+                                                    <span className='block text-xs text-slate-500 font-mono'>{row.paymentMode}</span>
                                                 </td>
                                                 <td className='px-4 py-3'>
-                                                    <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold ${row.status === 'SUCCESS' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+                                                    <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold ${row.status === 'SUCCESS' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
                                                         {row.status}
                                                     </span>
                                                 </td>
@@ -429,12 +429,12 @@ export default function PosEdcSyncWorkspace() {
                                                         <button
                                                             type='button'
                                                             onClick={() => handleOpenReconcileModal(row)}
-                                                            className='px-2.5 py-1 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 font-semibold hover:bg-blue-100 transition cursor-pointer'
+                                                            className='px-2.5 py-1 rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] text-[var(--erp-indigo)] font-semibold hover:bg-[#EEF2FF] transition cursor-pointer'
                                                         >
                                                             Reconcile
                                                         </button>
                                                     ) : (
-                                                        <span className='text-emerald-600 font-semibold text-[11px] flex items-center justify-end gap-1'>
+                                                        <span className='text-emerald-600 font-semibold text-xs flex items-center justify-end gap-1'>
                                                             <Check size={13} /> Verified
                                                         </span>
                                                     )}
@@ -452,12 +452,12 @@ export default function PosEdcSyncWorkspace() {
             {/* TAB 2: RECONCILIATION & MATCHING */}
             {activeTab === 'reconciliation' && (
                 <div className='space-y-4'>
-                    <div className='rounded-2xl border border-blue-200/80 bg-blue-50/50 p-4 space-y-2'>
+                    <div className='rounded-2xl border border-[#C7D2FE]/80 bg-[#EEF2FF]/50 p-4 space-y-2'>
                         <div className='flex items-center gap-2'>
-                            <ShieldCheck className='text-blue-600' size={18} />
-                            <h3 className='text-sm font-bold text-blue-900'>Automated Two-Way Settlement Reconciliation</h3>
+                            <ShieldCheck className='text-[var(--erp-indigo)]' size={18} />
+                            <h3 className='text-sm font-bold text-[var(--erp-indigo)]'>Automated Two-Way Settlement Reconciliation</h3>
                         </div>
-                        <p className='text-xs text-blue-800 leading-relaxed'>
+                        <p className='text-xs text-[var(--erp-indigo)] leading-relaxed'>
                             This engine validates incoming POS credit charges against active student fee demand bills. Matches with exact amount and bank reference are marked <strong>Matched</strong> automatically. Unlinked counter swipes and fee variances require Account Head review.
                         </p>
                     </div>
@@ -468,21 +468,21 @@ export default function PosEdcSyncWorkspace() {
                             <div className='text-xl font-bold text-emerald-700'>
                                 {transactions.filter(t => t.reconciliationStatus === 'Matched').length} Records
                             </div>
-                            <span className='text-[11px] text-slate-400'>100% receipt and bank ledger agreement</span>
+                            <span className='text-xs text-slate-500'>100% receipt and bank ledger agreement</span>
                         </div>
                         <div className='p-4 rounded-xl border border-amber-200 bg-white shadow-2xs space-y-1'>
                             <span className='text-xs font-semibold text-slate-500'>Unlinked Swipes</span>
                             <div className='text-xl font-bold text-amber-700'>
                                 {transactions.filter(t => t.reconciliationStatus === 'Unlinked POS Transaction').length} Records
                             </div>
-                            <span className='text-[11px] text-slate-400'>Swiped on POS; awaiting invoice link</span>
+                            <span className='text-xs text-slate-500'>Swiped on POS; awaiting invoice link</span>
                         </div>
                         <div className='p-4 rounded-xl border border-rose-200 bg-white shadow-2xs space-y-1'>
                             <span className='text-xs font-semibold text-slate-500'>Variances & Duplicates</span>
                             <div className='text-xl font-bold text-rose-700'>
                                 {transactions.filter(t => t.reconciliationStatus === 'Discrepancy' || t.reconciliationStatus === 'Duplicate Transaction').length} Records
                             </div>
-                            <span className='text-[11px] text-slate-400'>Amount drift or rapid duplicate swipes</span>
+                            <span className='text-xs text-slate-500'>Amount drift or rapid duplicate swipes</span>
                         </div>
                     </div>
 
@@ -498,14 +498,14 @@ export default function PosEdcSyncWorkspace() {
                                     refreshData()
                                     toast.success('Auto-reconciled all pending unlinked counter transactions!')
                                 }}
-                                className='px-3 py-1.5 rounded-xl bg-blue-600 text-white font-semibold text-xs hover:bg-blue-700 transition cursor-pointer'
+                                className='px-3 py-1.5 rounded-xl bg-[var(--erp-indigo)] text-white font-semibold text-xs hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                             >
                                 Auto-Reconcile All Unlinked
                             </button>
                         </div>
 
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-xs text-left'>
+                            <table className='w-full text-xs text-left tabular-nums'>
                                 <thead className='bg-slate-50 text-slate-600 font-semibold border-b border-slate-200'>
                                     <tr>
                                         <th className='px-4 py-3'>Ref / Date</th>
@@ -521,7 +521,7 @@ export default function PosEdcSyncWorkspace() {
                                         <tr key={row.id} className='hover:bg-slate-50/80 transition-colors'>
                                             <td className='px-4 py-3 font-mono font-bold text-slate-900'>
                                                 {row.transactionRef}
-                                                <span className='block text-[11px] text-slate-400 font-normal'>{new Date(row.timestamp).toLocaleDateString()}</span>
+                                                <span className='block text-xs text-slate-500 font-normal'>{new Date(row.timestamp).toLocaleDateString()}</span>
                                             </td>
                                             <td className='px-4 py-3'>{row.terminalId}</td>
                                             <td className='px-4 py-3 font-semibold text-slate-800'>{row.studentName || 'Counter Walk-in'}</td>
@@ -559,7 +559,7 @@ export default function PosEdcSyncWorkspace() {
                         <button
                             type='button'
                             onClick={() => setIsAddDeviceOpen(true)}
-                            className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 text-white px-3.5 py-2 text-xs font-semibold hover:bg-blue-700 transition cursor-pointer shadow-sm'
+                            className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] text-white px-3.5 py-2 text-xs font-semibold hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer shadow-sm'
                         >
                             <Plus size={14} /> Add New Payment Device
                         </button>
@@ -570,7 +570,7 @@ export default function PosEdcSyncWorkspace() {
                             <div key={terminal.id} className='rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs space-y-4'>
                                 <div className='flex items-start justify-between gap-3'>
                                     <div className='flex items-center gap-3'>
-                                        <div className='p-2.5 rounded-xl bg-blue-50 text-blue-600 border border-blue-100'>
+                                        <div className='p-2.5 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                             <Smartphone size={20} />
                                         </div>
                                         <div>
@@ -578,34 +578,34 @@ export default function PosEdcSyncWorkspace() {
                                             <span className='font-mono text-xs text-slate-500'>TID: {terminal.terminalId}</span>
                                         </div>
                                     </div>
-                                    <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${terminal.status === 'Active' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'}`}>
+                                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${terminal.status === 'Active' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'}`}>
                                         {terminal.status}
                                     </span>
                                 </div>
 
                                 <div className='grid grid-cols-2 gap-3 text-xs text-slate-600 pt-2 border-t border-slate-100'>
                                     <div>
-                                        <span className='text-slate-400 block text-[11px]'>Provider:</span>
+                                        <span className='text-slate-500 block text-xs'>Provider:</span>
                                         <span className='font-semibold text-slate-800'>{terminal.provider}</span>
                                     </div>
                                     <div>
-                                        <span className='text-slate-400 block text-[11px]'>Hardware Model:</span>
+                                        <span className='text-slate-500 block text-xs'>Hardware Model:</span>
                                         <span className='font-semibold text-slate-800'>{terminal.model}</span>
                                     </div>
                                     <div>
-                                        <span className='text-slate-400 block text-[11px]'>Location:</span>
+                                        <span className='text-slate-500 block text-xs'>Location:</span>
                                         <span className='font-semibold text-slate-800'>{terminal.counterLocation}</span>
                                     </div>
                                     <div>
-                                        <span className='text-slate-400 block text-[11px]'>Assigned Cashier:</span>
+                                        <span className='text-slate-500 block text-xs'>Assigned Cashier:</span>
                                         <span className='font-semibold text-slate-800'>{terminal.assignedOperator}</span>
                                     </div>
                                     <div>
-                                        <span className='text-slate-400 block text-[11px]'>Connection:</span>
+                                        <span className='text-slate-500 block text-xs'>Connection:</span>
                                         <span className='font-semibold text-slate-800'>{terminal.connectionType}</span>
                                     </div>
                                     <div>
-                                        <span className='text-slate-400 block text-[11px]'>Last Synchronized:</span>
+                                        <span className='text-slate-500 block text-xs'>Last Synchronized:</span>
                                         <span className='font-semibold text-slate-800'>{new Date(terminal.lastSyncAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                                     </div>
                                 </div>
@@ -643,7 +643,7 @@ export default function PosEdcSyncWorkspace() {
                     </div>
 
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-xs text-left'>
+                        <table className='w-full text-xs text-left tabular-nums'>
                             <thead className='bg-slate-50 text-slate-600 font-semibold border-b border-slate-200'>
                                 <tr>
                                     <th className='px-4 py-3'>Execution ID / Time</th>
@@ -659,7 +659,7 @@ export default function PosEdcSyncWorkspace() {
                                     <tr key={log.id} className='hover:bg-slate-50/80 transition-colors'>
                                         <td className='px-4 py-3'>
                                             <span className='font-mono font-bold text-slate-900'>{log.id}</span>
-                                            <span className='block text-[11px] text-slate-400'>{new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · {new Date(log.timestamp).toLocaleDateString()}</span>
+                                            <span className='block text-xs text-slate-500'>{new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · {new Date(log.timestamp).toLocaleDateString()}</span>
                                         </td>
                                         <td className='px-4 py-3 font-semibold text-slate-800 max-w-[200px] truncate'>
                                             {log.terminalName}
@@ -669,13 +669,13 @@ export default function PosEdcSyncWorkspace() {
                                             {log.syncedCount} / {log.polledCount}
                                         </td>
                                         <td className='px-4 py-3'>
-                                            <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold ${log.status === 'Completed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
+                                            <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold ${log.status === 'Completed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
                                                 {log.status}
                                             </span>
                                         </td>
                                         <td className='px-4 py-3 text-slate-600 max-w-sm'>
                                             {log.details}
-                                            <span className='block text-[10px] text-slate-400'>Response time: {log.durationMs}ms</span>
+                                            <span className='block text-xs text-slate-500'>Response time: {log.durationMs}ms</span>
                                         </td>
                                     </tr>
                                 ))}
@@ -687,16 +687,16 @@ export default function PosEdcSyncWorkspace() {
 
             {/* ADD DEVICE MODAL */}
             {isAddDeviceOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900 flex items-center gap-2'>
-                                <Smartphone className='text-blue-600' size={18} /> Register POS / EDC Terminal
+                                <Smartphone className='text-[var(--erp-indigo)]' size={18} /> Register POS / EDC Terminal
                             </h3>
                             <button
                                 type='button'
                                 onClick={() => setIsAddDeviceOpen(false)}
-                                className='text-slate-400 hover:text-slate-600 cursor-pointer'
+                                className='text-slate-500 hover:text-slate-600 cursor-pointer'
                             >
                                 <X size={18} />
                             </button>
@@ -711,7 +711,7 @@ export default function PosEdcSyncWorkspace() {
                                     value={newDevice.terminalId}
                                     onChange={(e) => setNewDevice({ ...newDevice, terminalId: e.target.value })}
                                     placeholder='e.g. PTM-TID-8823'
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-blue-600'
+                                    className='w-full rounded-xl border border-[var(--erp-line)] px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                                 />
                             </div>
 
@@ -723,7 +723,7 @@ export default function PosEdcSyncWorkspace() {
                                     value={newDevice.name}
                                     onChange={(e) => setNewDevice({ ...newDevice, name: e.target.value })}
                                     placeholder='e.g. Fee Counter 3 — Paytm All-in-One'
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-blue-600'
+                                    className='w-full rounded-xl border border-[var(--erp-line)] px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                                 />
                             </div>
 
@@ -797,7 +797,7 @@ export default function PosEdcSyncWorkspace() {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition shadow-sm'
+                                    className='px-4 py-2 rounded-xl bg-[var(--erp-indigo)] text-white font-semibold hover:bg-[var(--erp-indigo-strong)] transition shadow-sm'
                                 >
                                     Register Terminal
                                 </button>
@@ -809,16 +809,16 @@ export default function PosEdcSyncWorkspace() {
 
             {/* RECONCILE MODAL */}
             {isReconcileModalOpen && selectedTxnForRecon && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900 flex items-center gap-2'>
-                                <ArrowRightLeft className='text-blue-600' size={18} /> Reconcile POS Swipe
+                                <ArrowRightLeft className='text-[var(--erp-indigo)]' size={18} /> Reconcile POS Swipe
                             </h3>
                             <button
                                 type='button'
                                 onClick={() => setIsReconcileModalOpen(false)}
-                                className='text-slate-400 hover:text-slate-600 cursor-pointer'
+                                className='text-slate-500 hover:text-slate-600 cursor-pointer'
                             >
                                 <X size={18} />
                             </button>
@@ -852,7 +852,7 @@ export default function PosEdcSyncWorkspace() {
                                     value={manualInvoiceId}
                                     onChange={(e) => setManualInvoiceId(e.target.value)}
                                     placeholder='e.g. INV-2025-Q1-1042'
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-blue-600'
+                                    className='w-full rounded-xl border border-[var(--erp-line)] px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                                 />
                             </div>
 
@@ -863,7 +863,7 @@ export default function PosEdcSyncWorkspace() {
                                     value={manualReconNotes}
                                     onChange={(e) => setManualReconNotes(e.target.value)}
                                     placeholder='Verified against student ledger and cleared by Account Head'
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-blue-600'
+                                    className='w-full rounded-xl border border-[var(--erp-line)] px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                                 />
                             </div>
 

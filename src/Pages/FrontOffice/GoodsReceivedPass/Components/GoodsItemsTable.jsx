@@ -3,7 +3,7 @@ import { Plus, Trash2 } from 'lucide-react'
 import { createEmptyGoodsRow } from '../goodsReceivedPassData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-2 w-full min-w-0'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full min-w-0'
 
 const GoodsItemsTable = ({ materials, onChange, errors = {} }) => {
     const updateRow = (index, field, value) => {
@@ -23,20 +23,20 @@ const GoodsItemsTable = ({ materials, onChange, errors = {} }) => {
     return (
         <div className='space-y-3'>
             <div className='flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between'>
-                <h3 className='text-base font-semibold text-[#0C1E5B]'>Goods Details</h3>
+                <h3 className='text-base font-semibold text-[var(--erp-ink)]'>Goods Details</h3>
                 <button
                     type='button'
                     onClick={addRow}
-                    className='inline-flex items-center gap-2 self-start rounded-md border border-[#515DEF] px-3 py-2 text-sm font-medium text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 self-start rounded-xl border border-[var(--erp-indigo)] px-3 py-2 text-sm font-medium text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <Plus size={16} />
                     Add More
                 </button>
             </div>
 
-            <div className='overflow-x-auto rounded-xl border border-[#D9D9D9]'>
-                <table className='w-full min-w-[860px] text-sm'>
-                    <thead className='bg-[#EDEEF5] text-xs uppercase text-[#0C1E5B]'>
+            <div className='overflow-x-auto rounded-xl border border-[var(--erp-line-strong)]'>
+                <table className='w-full min-w-[860px] text-sm tabular-nums'>
+                    <thead className='bg-[var(--erp-canvas)] text-xs uppercase text-[var(--erp-ink)]'>
                         <tr>
                             <th className='px-3 py-3 w-16 text-left font-medium'>S.No.</th>
                             <th className='px-3 py-3 text-left font-medium'>Name of the Description</th>
@@ -48,8 +48,8 @@ const GoodsItemsTable = ({ materials, onChange, errors = {} }) => {
                     </thead>
                     <tbody>
                         {materials.map((row, index) => (
-                            <tr key={row.id} className='border-t border-[#E4E7EC] align-top'>
-                                <td className='px-3 py-3 font-medium text-[#1E1E1E]'>{index + 1}</td>
+                            <tr key={row.id} className='border-t border-[var(--erp-line)] align-top'>
+                                <td className='px-3 py-3 font-medium text-[var(--erp-ink)]'>{index + 1}</td>
                                 <td className='px-3 py-3'>
                                     <input
                                         type='text'
@@ -59,7 +59,7 @@ const GoodsItemsTable = ({ materials, onChange, errors = {} }) => {
                                         className={inputClass}
                                     />
                                     {errors[`materials.${index}.description`] && (
-                                        <p className='mt-1 text-xs text-[#FF0000]'>{errors[`materials.${index}.description`]}</p>
+                                        <p className='mt-1 text-xs text-[#DC2626]'>{errors[`materials.${index}.description`]}</p>
                                     )}
                                 </td>
                                 <td className='px-3 py-3'>
@@ -94,7 +94,7 @@ const GoodsItemsTable = ({ materials, onChange, errors = {} }) => {
                                         type='button'
                                         onClick={() => removeRow(index)}
                                         disabled={materials.length === 1}
-                                        className='inline-flex items-center justify-center rounded-md p-2 text-[#FF0000] hover:bg-[#FF000015] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer'
+                                        className='inline-flex items-center justify-center rounded-md p-2 text-[#DC2626] hover:bg-[#FF000015] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer'
                                         aria-label='Remove row'
                                     >
                                         <Trash2 size={16} />

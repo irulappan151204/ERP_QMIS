@@ -30,6 +30,12 @@ export const getMonthCells = (currentDate) => {
     return eachDayOfInterval({ start, end })
 }
 
+export const getWeekCells = (currentDate) => {
+    const start = startOfWeek(currentDate, { weekStartsOn: 0 })
+    const end = endOfWeek(currentDate, { weekStartsOn: 0 })
+    return eachDayOfInterval({ start, end })
+}
+
 export const itemCoversDate = (item, date) => {
     const day = typeof date === 'string' ? parseDateKey(date) : date
     const start = parseDateKey(item.startDate)

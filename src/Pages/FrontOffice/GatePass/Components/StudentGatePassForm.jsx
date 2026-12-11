@@ -12,7 +12,7 @@ import {
 } from '../gatePassData'
 
 const inputClass =
-    'text-sm font-normal text-slate-800 border border-slate-300 rounded-lg px-3 py-2.5 w-full focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-white'
+    'text-sm font-normal text-slate-800 border border-slate-300 rounded-lg px-3 py-2.5 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)] bg-white'
 
 const readOnlyClass =
     'text-sm font-normal text-slate-700 border border-slate-200 rounded-lg px-3 py-2.5 w-full bg-slate-50 cursor-not-allowed select-none'
@@ -98,8 +98,8 @@ const StudentGatePassForm = ({ formData, onChange, errors = {} }) => {
     return (
         <div className='space-y-6'>
             {/* Notice Banner */}
-            <div className='rounded-xl border border-blue-100 bg-blue-50/60 p-3.5 flex items-start gap-3 text-xs text-blue-900'>
-                <Info size={18} className='text-blue-600 shrink-0 mt-0.5' />
+            <div className='rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]/60 p-3.5 flex items-start gap-3 text-xs text-[var(--erp-indigo)]'>
+                <Info size={18} className='text-[var(--erp-indigo)] shrink-0 mt-0.5' />
                 <div>
                     <span className='font-semibold'>Simplified OR-Based Workflow:</span> Requests submitted by PRM / Front Office are automatically routed to both the <strong>Principal</strong> and <strong>Director of Academics</strong>. Either executive can sanction the pass, instantly generating the official security Gate Pass ID &amp; QR Code for Gatekeeper verification.
                 </div>
@@ -108,7 +108,7 @@ const StudentGatePassForm = ({ formData, onChange, errors = {} }) => {
             {/* Section 1: Student Information (Auto-populated) */}
             <div>
                 <h4 className='text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5'>
-                    <User size={14} className='text-slate-400' /> 1. Student Identification (Auto-populated from SIS)
+                    <User size={14} className='text-slate-500' /> 1. Student Identification (Auto-populated from SIS)
                 </h4>
                 <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                     <div className='flex flex-col gap-1.5 md:col-span-2 lg:col-span-1'>
@@ -188,7 +188,7 @@ const StudentGatePassForm = ({ formData, onChange, errors = {} }) => {
             {/* Section 2: Exit Logistics & Timings */}
             <div>
                 <h4 className='text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5'>
-                    <Clock size={14} className='text-slate-400' /> 2. Departure Details &amp; Timings
+                    <Clock size={14} className='text-slate-500' /> 2. Departure Details &amp; Timings
                 </h4>
                 <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                     <div className='flex flex-col gap-1.5'>
@@ -202,11 +202,11 @@ const StudentGatePassForm = ({ formData, onChange, errors = {} }) => {
                                 onChange={(date) => updateField('date', formatGatePassDate(date))}
                                 showMonthYearDropdown
                                 dateFormat='dd-MM-yyyy'
-                                className='w-full text-sm text-slate-800 border border-slate-300 rounded-lg px-3 py-2.5 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500/20'
+                                className='w-full text-sm text-slate-800 border border-slate-300 rounded-lg px-3 py-2.5 pr-10 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20'
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none'
                             />
                         </div>
                         {errors.date && <p className='text-xs text-rose-500'>{errors.date}</p>}

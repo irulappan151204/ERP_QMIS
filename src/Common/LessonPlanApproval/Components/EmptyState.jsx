@@ -12,11 +12,11 @@ const EmptyState = ({ title, message, icon = 'inbox' }) => {
 
     return (
         <div className='flex flex-col items-center justify-center py-12 px-4 text-center'>
-            <div className='flex size-14 items-center justify-center rounded-full bg-[#EDEEF5] text-[#515DEF] mb-4'>
+            <div className='flex size-14 items-center justify-center rounded-full bg-[var(--erp-canvas)] text-[var(--erp-indigo)] mb-4'>
                 <Icon size={28} strokeWidth={1.5} />
             </div>
-            <h3 className='text-lg font-semibold text-[#1E1E1E]'>{title}</h3>
-            <p className='text-sm text-[#667085] mt-2 max-w-md'>{message}</p>
+            <h3 className='text-lg font-semibold text-[var(--erp-ink)]'>{title}</h3>
+            <p className='text-sm text-[var(--erp-slate)] mt-2 max-w-md'>{message}</p>
         </div>
     )
 }

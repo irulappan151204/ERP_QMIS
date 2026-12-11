@@ -1,7 +1,7 @@
 import React from 'react'
 import { approvalStatusColor, trackStatusColor } from '../lessonPlanApprovalData'
 
-const doneBadgeClass = 'bg-[#4CAF5033] text-[#4CAF50]'
+const doneBadgeClass = 'bg-[#4CAF5033] text-[#047857]'
 
 const StatusBadge = ({ status, type = 'approval' }) => {
     if (!status) return null
@@ -13,7 +13,7 @@ const StatusBadge = ({ status, type = 'approval' }) => {
               ? trackStatusColor[status]
               : type === 'done'
                 ? doneBadgeClass
-                : 'bg-[#66708533] text-[#667085]'
+                : 'bg-[#66708533] text-[var(--erp-slate)]'
 
     if (!className) return null
 

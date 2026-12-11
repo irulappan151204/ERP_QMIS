@@ -146,7 +146,7 @@ const CctvCameraInventory = () => {
             render: (row) => (
                 <div>
                     <span className='font-mono text-xs font-bold text-slate-900'>{row.id}</span>
-                    <div className='text-[10px] text-slate-400 font-medium mt-0.5'>{row.cameraType || 'IP Camera'}</div>
+                    <div className='text-xs text-slate-500 font-medium mt-0.5'>{row.cameraType || 'IP Camera'}</div>
                 </div>
             ),
         },
@@ -157,7 +157,7 @@ const CctvCameraInventory = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.name}</div>
-                    <div className='text-[11px] text-teal-700 font-medium mt-0.5'>{row.zone}</div>
+                    <div className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5'>{row.zone}</div>
                 </div>
             ),
         },
@@ -168,7 +168,7 @@ const CctvCameraInventory = () => {
             render: (row) => (
                 <div className='font-mono text-xs text-slate-700'>
                     <div>{row.ipAddress}</div>
-                    <div className='text-[10px] text-slate-400'>{row.nvrChannel}</div>
+                    <div className='text-xs text-slate-500'>{row.nvrChannel}</div>
                 </div>
             ),
         },
@@ -179,7 +179,7 @@ const CctvCameraInventory = () => {
             render: (row) => (
                 <div className='text-xs'>
                     <span className='font-medium text-slate-800'>{row.resolutionSpecs}</span>
-                    <div className='text-[10px] text-slate-400 font-mono mt-0.5'>{row.storageRetentionDays || 45} Days Buffer</div>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>{row.storageRetentionDays || 45} Days Buffer</div>
                 </div>
             ),
         },
@@ -195,7 +195,7 @@ const CctvCameraInventory = () => {
                     title='Click to cycle status: Online -> Offline -> Maintenance'
                 >
                     <span
-                        className={`px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-all hover:opacity-80 ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors hover:opacity-80 ${
                             row.currentStatus === CCTV_CAMERA_STATUS.ONLINE
                                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                 : row.currentStatus === CCTV_CAMERA_STATUS.OFFLINE
@@ -216,7 +216,7 @@ const CctvCameraInventory = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Camera className='w-4 h-4' />
                             Surveillance Infrastructure
                         </div>
@@ -239,7 +239,7 @@ const CctvCameraInventory = () => {
                         <button
                             type='button'
                             onClick={() => setShowAddModal(true)}
-                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Add Camera Asset
@@ -248,8 +248,8 @@ const CctvCameraInventory = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -263,7 +263,7 @@ const CctvCameraInventory = () => {
                         <select
                             value={zoneFilter}
                             onChange={(e) => setZoneFilter(e.target.value)}
-                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             {ZONES.map((z) => (
                                 <option key={z} value={z}>{z === 'ALL' ? 'All Campus Zones' : z}</option>
@@ -276,7 +276,7 @@ const CctvCameraInventory = () => {
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             <option value='ALL'>All Statuses</option>
                             <option value={CCTV_CAMERA_STATUS.ONLINE}>Online / Active</option>
@@ -287,13 +287,13 @@ const CctvCameraInventory = () => {
                 </div>
 
                 <div className='relative w-full md:w-64'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search ID, name, IP or zone...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>
@@ -316,14 +316,14 @@ const CctvCameraInventory = () => {
 
             {/* Add Camera Modal */}
             {showAddModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <h3 className='text-base font-bold text-slate-900'>Register New Camera Asset</h3>
                             <button
                                 type='button'
                                 onClick={() => setShowAddModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -338,7 +338,7 @@ const CctvCameraInventory = () => {
                                     value={form.name}
                                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                                     placeholder='e.g. Science Wing Corridor - 2nd Floor'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -348,7 +348,7 @@ const CctvCameraInventory = () => {
                                     <select
                                         value={form.zone}
                                         onChange={(e) => setForm({ ...form, zone: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {ZONES.filter((z) => z !== 'ALL').map((z) => (
                                             <option key={z} value={z}>{z}</option>
@@ -360,7 +360,7 @@ const CctvCameraInventory = () => {
                                     <select
                                         value={form.cameraType}
                                         onChange={(e) => setForm({ ...form, cameraType: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Fixed Dome'>Fixed Dome</option>
                                         <option value='Outdoor Bullet'>Outdoor Bullet</option>
@@ -380,7 +380,7 @@ const CctvCameraInventory = () => {
                                         value={form.ipAddress}
                                         onChange={(e) => setForm({ ...form, ipAddress: e.target.value })}
                                         placeholder='192.168.10.120'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                                 <div>
@@ -391,7 +391,7 @@ const CctvCameraInventory = () => {
                                         value={form.nvrChannel}
                                         onChange={(e) => setForm({ ...form, nvrChannel: e.target.value })}
                                         placeholder='NVR-2 / CH-08'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -402,7 +402,7 @@ const CctvCameraInventory = () => {
                                     <select
                                         value={form.resolutionSpecs}
                                         onChange={(e) => setForm({ ...form, resolutionSpecs: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='4K Ultra HD (30 FPS)'>4K Ultra HD (30 FPS)</option>
                                         <option value='1080p Full HD (25 FPS)'>1080p Full HD (25 FPS)</option>
@@ -415,7 +415,7 @@ const CctvCameraInventory = () => {
                                         type='number'
                                         value={form.storageRetentionDays}
                                         onChange={(e) => setForm({ ...form, storageRetentionDays: Number(e.target.value) })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -430,7 +430,7 @@ const CctvCameraInventory = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Save Camera Asset
                                 </button>

@@ -3,15 +3,15 @@ import { FileText } from 'lucide-react'
 
 const AttachmentChip = ({ filename }) => {
     if (!filename) {
-        return <span className='text-[#667085]'>—</span>
+        return <span className='text-[var(--erp-slate)]'>—</span>
     }
 
     return (
         <span
-            className='inline-flex items-center gap-1.5 max-w-full rounded-md border border-[#E4E7EC] bg-[#F9FAFB] px-2.5 py-1 text-xs text-[#667085] cursor-default'
+            className='inline-flex items-center gap-1.5 max-w-full rounded-md border border-[var(--erp-line)] bg-[var(--erp-canvas)] px-2.5 py-1 text-xs text-[var(--erp-slate)] cursor-default'
             title={filename}
         >
-            <FileText size={14} className='shrink-0 text-[#808080]' />
+            <FileText size={14} className='shrink-0 text-slate-600' />
             <span className='truncate'>{filename}</span>
         </span>
     )

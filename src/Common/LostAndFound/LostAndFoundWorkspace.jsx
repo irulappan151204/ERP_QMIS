@@ -354,7 +354,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
     }
 
     return (
-        <div className='space-y-6 p-4 md:p-6 bg-slate-50/50 min-h-screen'>
+        <div className='space-y-6 p-4 md:p-6'>
             {/* Action Feedback Notification */}
             {actionMessage && (
                 <div className='flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-semibold text-emerald-800 shadow-2xs'>
@@ -366,7 +366,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
             {/* Header */}
             <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
                 <div className='flex items-center gap-3'>
-                    <div className='p-2.5 rounded-2xl bg-teal-50 text-teal-600 border border-teal-100 shadow-2xs'>
+                    <div className='p-2.5 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs'>
                         <PackageSearch size={22} />
                     </div>
                     <div>
@@ -374,7 +374,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                             <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                                 Lost &amp; Found Asset Recovery
                             </h1>
-                            <span className='rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-700 border border-teal-100'>
+                            <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                 {roleLabel}
                             </span>
                         </div>
@@ -401,7 +401,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                             setReportType('FOUND')
                             setIsReportModalOpen(true)
                         }}
-                        className='inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-teal-700 transition'
+                        className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition'
                     >
                         <Plus size={14} /> Deposit Found Item
                     </button>
@@ -417,18 +417,18 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                     </div>
                     <div className='mt-2 flex items-baseline gap-2'>
                         <span className='text-2xl font-black text-slate-900'>{kpis.totalReportedLost}</span>
-                        <span className='text-[11px] font-semibold text-rose-600'>Active Inquiries</span>
+                        <span className='text-xs font-semibold text-rose-600'>Active Inquiries</span>
                     </div>
                 </div>
 
                 <div className='rounded-2xl border border-slate-200 bg-white p-4 shadow-xs'>
                     <div className='flex items-center justify-between'>
                         <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>In Custodial Lockers</span>
-                        <ShieldCheck size={16} className='text-teal-600' />
+                        <ShieldCheck size={16} className='text-[var(--erp-indigo)]' />
                     </div>
                     <div className='mt-2 flex items-baseline gap-2'>
-                        <span className='text-2xl font-black text-teal-700'>{kpis.totalFoundInCustody}</span>
-                        <span className='text-[11px] font-semibold text-teal-700'>Awaiting Claimants</span>
+                        <span className='text-2xl font-black text-[var(--erp-indigo)]'>{kpis.totalFoundInCustody}</span>
+                        <span className='text-xs font-semibold text-[var(--erp-indigo)]'>Awaiting Claimants</span>
                     </div>
                 </div>
 
@@ -439,7 +439,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                     </div>
                     <div className='mt-2 flex items-baseline gap-2'>
                         <span className='text-2xl font-black text-amber-700'>{kpis.activeClaims}</span>
-                        <span className='text-[11px] font-semibold text-amber-700'>Verification Required</span>
+                        <span className='text-xs font-semibold text-amber-700'>Verification Required</span>
                     </div>
                 </div>
 
@@ -450,7 +450,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                     </div>
                     <div className='mt-2 flex items-baseline gap-2'>
                         <span className='text-2xl font-black text-emerald-700'>{kpis.returnedToOwners}</span>
-                        <span className='text-[11px] font-semibold text-emerald-700'>Handed Over</span>
+                        <span className='text-xs font-semibold text-emerald-700'>Handed Over</span>
                     </div>
                 </div>
             </div>
@@ -468,14 +468,14 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition whitespace-nowrap ${
                                     isActive
-                                        ? 'border-teal-600 text-teal-600'
+                                        ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                         : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
                                 }`}
                             >
-                                <Icon size={14} className={isActive ? 'text-teal-600' : 'text-slate-400'} />
+                                <Icon size={14} className={isActive ? 'text-[var(--erp-indigo)]' : 'text-slate-500'} />
                                 <span>{tab.label}</span>
                                 {tab.id === 'claims-handover' && kpis.activeClaims > 0 && (
-                                    <span className='rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.2'>
+                                    <span className='rounded-full bg-amber-100 text-amber-800 text-xs font-bold px-1.5 py-0.2'>
                                         {kpis.activeClaims}
                                     </span>
                                 )}
@@ -539,13 +539,13 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                         </div>
 
                         <div className='relative w-full md:w-64'>
-                            <Search className='absolute left-3 top-2.5 text-slate-400' size={14} />
+                            <Search className='absolute left-3 top-2.5 text-slate-500' size={14} />
                             <input
                                 type='text'
                                 placeholder='Search title, location, description...'
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className='w-full rounded-xl border border-slate-200 pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:border-teal-500 focus:outline-hidden'
+                                className='w-full rounded-xl border border-slate-200 pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                             />
                         </div>
                     </div>
@@ -555,17 +555,17 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                         {filteredDirectoryItems.map((item) => {
                             const isLost = item.type === 'LOST'
                             return (
-                                <div key={item.id} className='rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs flex flex-col justify-between space-y-3 hover:border-slate-300 transition-all'>
+                                <div key={item.id} className='rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs flex flex-col justify-between space-y-3 hover:border-slate-300 transition-colors'>
                                     <div className='space-y-3'>
                                         <div className='flex items-start justify-between gap-2'>
                                             <div>
                                                 <div className='flex items-center gap-1.5'>
-                                                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                                        isLost ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-teal-50 text-teal-700 border border-teal-200'
+                                                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
+                                                        isLost ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                     }`}>
                                                         {item.type}
                                                     </span>
-                                                    <span className='font-mono text-xs font-semibold text-slate-400'>{item.id}</span>
+                                                    <span className='font-mono text-xs font-semibold text-slate-500'>{item.id}</span>
                                                 </div>
                                                 <h4 className='text-sm font-bold text-slate-900 mt-1 line-clamp-1'>
                                                     {item.title || item.itemName}
@@ -573,16 +573,16 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                                 <p className='text-xs text-slate-500'>{item.category}</p>
                                             </div>
 
-                                            <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap ${
+                                            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap ${
                                                 item.status.includes('Handed Over')
                                                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                     : item.status.includes('Review')
                                                     ? 'bg-amber-50 text-amber-700 border border-amber-200'
                                                     : item.status.includes('Approved')
-                                                    ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                     : isLost
                                                     ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                                                    : 'bg-teal-50 text-teal-700 border border-teal-200'
+                                                    : 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                             }`}>
                                                 {item.status}
                                             </span>
@@ -606,11 +606,11 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
 
                                         <div className='text-xs text-slate-500 space-y-1 pt-1 border-t border-slate-100'>
                                             <div className='flex items-center gap-1.5'>
-                                                <MapPin size={12} className='text-slate-400' />
+                                                <MapPin size={12} className='text-slate-500' />
                                                 <span className='truncate'>{item.location || item.foundLocation || item.lastSeenLocation}</span>
                                             </div>
-                                            <div className='flex items-center gap-1.5 font-mono text-[11px] text-slate-400'>
-                                                <Calendar size={12} className='text-slate-400' />
+                                            <div className='flex items-center gap-1.5 font-mono text-xs text-slate-500'>
+                                                <Calendar size={12} className='text-slate-500' />
                                                 <span>{item.dateReported || item.foundDate || item.lastSeenDate}</span>
                                             </div>
                                         </div>
@@ -633,7 +633,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                                     setSelectedItemForClaim(item)
                                                     setIsClaimModalOpen(true)
                                                 }}
-                                                className='text-xs px-3 py-1 rounded-xl bg-teal-600 text-white font-semibold hover:bg-teal-700 transition shadow-xs'
+                                                className='text-xs px-3 py-1 rounded-xl bg-[var(--erp-indigo)] text-white font-semibold hover:bg-[var(--erp-indigo-strong)] transition shadow-xs'
                                             >
                                                 Claim Item
                                             </button>
@@ -716,13 +716,13 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                                 <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1.5'>
                                                     <div className='font-semibold text-slate-800 flex items-center justify-between'>
                                                         <span>Claimant: {claim.claimantName} ({claim.claimantId || 'ID Verified'})</span>
-                                                        <span className='text-[10px] text-slate-400 font-mono'>Claim Date: {claim.claimDate}</span>
+                                                        <span className='text-xs text-slate-500 font-mono'>Claim Date: {claim.claimDate}</span>
                                                     </div>
                                                     <div className='text-slate-600'>
                                                         <b>Proof Description:</b> {claim.proofDescription}
                                                     </div>
                                                     {claim.reviewerNotes && (
-                                                        <div className='text-[11px] text-teal-700'>
+                                                        <div className='text-xs text-[var(--erp-indigo)]'>
                                                             <b>Custodian Review:</b> {claim.reviewerNotes} (by {claim.verifiedBy})
                                                         </div>
                                                     )}
@@ -732,10 +732,10 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                             {handover.handoverDate && (
                                                 <div className='p-3 bg-emerald-50 rounded-xl border border-emerald-100 text-emerald-900'>
                                                     <div className='font-bold'>Formal Handover Confirmed</div>
-                                                    <div className='text-[11px] mt-0.5'>
+                                                    <div className='text-xs mt-0.5'>
                                                         Handed over to <b>{handover.receivedBy}</b> by <b>{handover.handedOverBy}</b> on {handover.handoverDate.split('T')[0]}.
                                                     </div>
-                                                    <div className='text-[11px] text-emerald-700 mt-0.5'>{handover.remarks}</div>
+                                                    <div className='text-xs text-emerald-700 mt-0.5'>{handover.remarks}</div>
                                                 </div>
                                             )}
 
@@ -754,7 +754,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                                                     })
                                                                     setIsVerifyClaimModalOpen(true)
                                                                 }}
-                                                                className='px-3 py-1.5 rounded-lg bg-teal-600 text-white font-semibold text-xs hover:bg-teal-700'
+                                                                className='px-3 py-1.5 rounded-lg bg-[var(--erp-indigo)] text-white font-semibold text-xs hover:bg-[var(--erp-indigo-strong)]'
                                                             >
                                                                 Approve Claim
                                                             </button>
@@ -861,12 +861,12 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
             {/* MODAL: REPORT ITEM (LOST OR FOUND) WITH FILE PICKER                      */}
             {/* ========================================================================= */}
             {isReportModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                    reportType === 'LOST' ? 'bg-rose-100 text-rose-800' : 'bg-teal-100 text-teal-800'
+                                <span className={`px-2 py-0.5 rounded text-xs font-bold ${
+                                    reportType === 'LOST' ? 'bg-rose-100 text-rose-800' : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                 }`}>
                                     {reportType === 'LOST' ? 'REPORT MISSING ITEM' : 'DEPOSIT FOUND PROPERTY'}
                                 </span>
@@ -877,7 +877,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                             <button
                                 type='button'
                                 onClick={() => setIsReportModalOpen(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600'
                             >
                                 <X size={18} />
                             </button>
@@ -892,7 +892,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                     placeholder={reportType === 'LOST' ? 'e.g. Casio fx-991CW Calculator' : 'e.g. Titan Fastrack Digital Watch'}
                                     value={postForm.title}
                                     onChange={(e) => setPostForm({ ...postForm, title: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 p-2 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-slate-200 p-2 text-xs focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -934,7 +934,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                     placeholder='e.g. Senior Secondary Chemistry Lab, Bench 4'
                                     value={postForm.location}
                                     onChange={(e) => setPostForm({ ...postForm, location: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 p-2 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-slate-200 p-2 text-xs focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -946,7 +946,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                         type='file'
                                         accept='image/*'
                                         onChange={handleImageChange}
-                                        className='text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100 cursor-pointer'
+                                        className='text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#EEF2FF] file:text-[var(--erp-indigo)] hover:file:bg-[#EEF2FF] cursor-pointer'
                                     />
                                 </div>
 
@@ -964,7 +964,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                 )}
 
                                 <div>
-                                    <span className='text-[10px] text-slate-400 block'>Or provide direct Image URL:</span>
+                                    <span className='text-xs text-slate-500 block'>Or provide direct Image URL:</span>
                                     <input
                                         type='url'
                                         placeholder='https://images.unsplash.com/...'
@@ -983,7 +983,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                     placeholder='Specify color, brand, condition, and any accessories...'
                                     value={postForm.description}
                                     onChange={(e) => setPostForm({ ...postForm, description: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 p-2 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-slate-200 p-2 text-xs focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -1013,7 +1013,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                 <button
                                     type='submit'
                                     className={`rounded-xl px-4 py-2 font-semibold text-white transition shadow-xs ${
-                                        reportType === 'LOST' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-teal-600 hover:bg-teal-700'
+                                        reportType === 'LOST' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)]'
                                     }`}
                                 >
                                     {reportType === 'LOST' ? 'Publish Lost Report' : 'Deposit in Custody'}
@@ -1028,11 +1028,11 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
             {/* MODAL: SUBMIT CLAIM                                                       */}
             {/* ========================================================================= */}
             {isClaimModalOpen && selectedItemForClaim && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-sm font-bold text-slate-900'>Stake Ownership Claim</h3>
-                            <button onClick={() => setIsClaimModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsClaimModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={16} />
                             </button>
                         </div>
@@ -1041,7 +1041,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1'>
                                 <div className='font-mono font-bold text-slate-900'>{selectedItemForClaim.id}</div>
                                 <div className='font-semibold text-slate-800'>{selectedItemForClaim.title || selectedItemForClaim.itemName}</div>
-                                <div className='text-slate-500 text-[11px]'>{selectedItemForClaim.location || selectedItemForClaim.foundLocation}</div>
+                                <div className='text-slate-500 text-xs'>{selectedItemForClaim.location || selectedItemForClaim.foundLocation}</div>
                             </div>
 
                             <div className='grid grid-cols-2 gap-3'>
@@ -1074,7 +1074,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                     placeholder='Describe unique marks, serial numbers, sticker placements, purchase date, or contents...'
                                     value={claimForm.proofDescription}
                                     onChange={(e) => setClaimForm({ ...claimForm, proofDescription: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 p-2 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-slate-200 p-2 text-xs focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -1088,7 +1088,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-teal-600 px-4 py-2 font-semibold text-white hover:bg-teal-700 shadow-xs'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)] shadow-xs'
                                 >
                                     Submit Claim for Verification
                                 </button>
@@ -1102,11 +1102,11 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
             {/* MODAL: VERIFY CLAIM (CUSTODIAN APPROVE / REJECT)                          */}
             {/* ========================================================================= */}
             {isVerifyClaimModalOpen && selectedItemForVerify && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-sm font-bold text-slate-900'>Verify Ownership Claim</h3>
-                            <button onClick={() => setIsVerifyClaimModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsVerifyClaimModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={16} />
                             </button>
                         </div>
@@ -1155,7 +1155,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                                 <button
                                     type='submit'
                                     className={`rounded-xl px-4 py-2 font-semibold text-white shadow-xs ${
-                                        verifyForm.status === 'Approved' ? 'bg-teal-600 hover:bg-teal-700' : 'bg-rose-600 hover:bg-rose-700'
+                                        verifyForm.status === 'Approved' ? 'bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)]' : 'bg-rose-600 hover:bg-rose-700'
                                     }`}
                                 >
                                     Confirm Decision
@@ -1170,11 +1170,11 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
             {/* MODAL: EXECUTE FORMAL HANDOVER                                            */}
             {/* ========================================================================= */}
             {isHandoverModalOpen && selectedItemForHandover && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-sm font-bold text-slate-900'>Execute Physical Property Handover</h3>
-                            <button onClick={() => setIsHandoverModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsHandoverModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={16} />
                             </button>
                         </div>
@@ -1241,12 +1241,12 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
             {/* MODAL: ITEM DETAIL DOSSIER                                                */}
             {/* ========================================================================= */}
             {selectedDetailItem && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                    selectedDetailItem.type === 'LOST' ? 'bg-rose-100 text-rose-800' : 'bg-teal-100 text-teal-800'
+                                <span className={`px-2 py-0.5 rounded text-xs font-bold ${
+                                    selectedDetailItem.type === 'LOST' ? 'bg-rose-100 text-rose-800' : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                 }`}>
                                     {selectedDetailItem.type} PROPERTY · {selectedDetailItem.id}
                                 </span>
@@ -1257,7 +1257,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                             <button
                                 type='button'
                                 onClick={() => setSelectedDetailItem(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600'
                             >
                                 <X size={16} />
                             </button>
@@ -1308,7 +1308,7 @@ export default function LostAndFoundWorkspace({ defaultTab = 'directory', roleOv
                             {selectedDetailItem.custodialLocker && (
                                 <div>
                                     <span className='text-slate-500 font-semibold block'>Custodial Locker:</span>
-                                    <span className='text-teal-800 font-semibold'>{selectedDetailItem.custodialLocker}</span>
+                                    <span className='text-[var(--erp-indigo)] font-semibold'>{selectedDetailItem.custodialLocker}</span>
                                 </div>
                             )}
                         </div>

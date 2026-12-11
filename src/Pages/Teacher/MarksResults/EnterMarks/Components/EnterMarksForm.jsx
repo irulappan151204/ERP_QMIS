@@ -10,13 +10,13 @@ import {
 } from '../enterMarksData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const textareaClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full min-h-[100px] resize-y'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full min-h-[100px] resize-y'
 
 const EnterMarksForm = ({ onSubmit }) => {
     const [rollNumber, setRollNumber] = useState('')
@@ -71,7 +71,7 @@ const EnterMarksForm = ({ onSubmit }) => {
         <form id='enter-marks-form' onSubmit={handleSubmit}>
             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:mt-8 mt-2'>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='roll-number' className='text-base font-medium text-[#1E1E1E]'>Roll Number:</label>
+                    <label htmlFor='roll-number' className='text-sm font-medium text-[var(--erp-ink)]'>Roll Number:</label>
                     <select
                         id='roll-number'
                         required
@@ -86,7 +86,7 @@ const EnterMarksForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='subject' className='text-base font-medium text-[#1E1E1E]'>Subject:</label>
+                    <label htmlFor='subject' className='text-sm font-medium text-[var(--erp-ink)]'>Subject:</label>
                     <select
                         id='subject'
                         required
@@ -101,7 +101,7 @@ const EnterMarksForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='class-name' className='text-base font-medium text-[#1E1E1E]'>Class:</label>
+                    <label htmlFor='class-name' className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
                     <select
                         id='class-name'
                         required
@@ -116,7 +116,7 @@ const EnterMarksForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='section' className='text-base font-medium text-[#1E1E1E]'>Section:</label>
+                    <label htmlFor='section' className='text-sm font-medium text-[var(--erp-ink)]'>Section:</label>
                     <select
                         id='section'
                         required
@@ -131,7 +131,7 @@ const EnterMarksForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='exam-name' className='text-base font-medium text-[#1E1E1E]'>Exam Name:</label>
+                    <label htmlFor='exam-name' className='text-sm font-medium text-[var(--erp-ink)]'>Exam Name:</label>
                     <select
                         id='exam-name'
                         required
@@ -146,7 +146,7 @@ const EnterMarksForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='student-name' className='text-base font-medium text-[#1E1E1E]'>Student Name:</label>
+                    <label htmlFor='student-name' className='text-sm font-medium text-[var(--erp-ink)]'>Student Name:</label>
                     <input
                         type='text'
                         id='student-name'
@@ -154,11 +154,11 @@ const EnterMarksForm = ({ onSubmit }) => {
                         readOnly
                         value={studentName}
                         placeholder='Select roll number'
-                        className={`${inputClass} bg-[#F9FAFB]`}
+                        className={`${inputClass} bg-[var(--erp-canvas)]`}
                     />
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='total-marks' className='text-base font-medium text-[#1E1E1E]'>Total Marks:</label>
+                    <label htmlFor='total-marks' className='text-sm font-medium text-[var(--erp-ink)]'>Total Marks:</label>
                     <input
                         type='number'
                         id='total-marks'
@@ -172,7 +172,7 @@ const EnterMarksForm = ({ onSubmit }) => {
                 </div>
                 <div className='flex flex-col gap-y-2'>
                     <div className='flex items-center justify-between'>
-                        <label htmlFor='obtained-marks' className='text-base font-medium text-[#1E1E1E]'>Obtained Marks:</label>
+                        <label htmlFor='obtained-marks' className='text-sm font-medium text-[var(--erp-ink)]'>Obtained Marks:</label>
                         <div className='flex items-center gap-1.5'>
                             <button
                                 type='button'
@@ -180,7 +180,7 @@ const EnterMarksForm = ({ onSubmit }) => {
                                     setObtainedMarks('AB')
                                     setGrade('AB')
                                 }}
-                                className={`px-2 py-0.5 rounded text-xs font-semibold cursor-pointer border ${obtainedMarks === 'AB' ? 'bg-[#FF0000] text-white border-[#FF0000]' : 'border-[#D9D9D9] text-[#666] hover:bg-gray-100'}`}
+                                className={`px-2 py-0.5 rounded text-xs font-semibold cursor-pointer border ${obtainedMarks === 'AB' ? 'bg-[#DC2626] text-white border-[#DC2626]' : 'border-[var(--erp-line-strong)] text-[#666] hover:bg-gray-100'}`}
                             >
                                 Absent (AB)
                             </button>
@@ -190,7 +190,7 @@ const EnterMarksForm = ({ onSubmit }) => {
                                     setObtainedMarks('ML')
                                     setGrade('ML')
                                 }}
-                                className={`px-2 py-0.5 rounded text-xs font-semibold cursor-pointer border ${obtainedMarks === 'ML' ? 'bg-[#FF9800] text-white border-[#FF9800]' : 'border-[#D9D9D9] text-[#666] hover:bg-gray-100'}`}
+                                className={`px-2 py-0.5 rounded text-xs font-semibold cursor-pointer border ${obtainedMarks === 'ML' ? 'bg-[#FF9800] text-white border-[#FF9800]' : 'border-[var(--erp-line-strong)] text-[#666] hover:bg-gray-100'}`}
                             >
                                 Medical (ML)
                             </button>
@@ -209,7 +209,7 @@ const EnterMarksForm = ({ onSubmit }) => {
                     />
                 </div>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='grade' className='text-base font-medium text-[#1E1E1E]'>Grade:</label>
+                    <label htmlFor='grade' className='text-sm font-medium text-[var(--erp-ink)]'>Grade:</label>
                     <select
                         id='grade'
                         required
@@ -224,7 +224,7 @@ const EnterMarksForm = ({ onSubmit }) => {
                     </select>
                 </div>
                 <div className='flex flex-col gap-y-2 lg:col-span-3'>
-                    <label htmlFor='remarks' className='text-base font-medium text-[#1E1E1E]'>Remarks:</label>
+                    <label htmlFor='remarks' className='text-sm font-medium text-[var(--erp-ink)]'>Remarks:</label>
                     <textarea
                         id='remarks'
                         required

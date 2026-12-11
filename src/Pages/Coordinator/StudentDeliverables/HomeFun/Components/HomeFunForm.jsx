@@ -5,13 +5,13 @@ import { Calendar, Upload } from 'lucide-react'
 import { CLASSES, SECTIONS, SUBJECTS } from '../../../AssignedClass/assignedClassData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const textareaClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full min-h-[100px] resize-y'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full min-h-[100px] resize-y'
 
 const formatDate = (date) => {
     if (!date) return ''
@@ -53,7 +53,7 @@ const HomeFunForm = ({ onSubmit, formId = 'home-fun-form' }) => {
         <form id={formId} onSubmit={handleSubmit}>
             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 lg:mt-8 mt-2'>
                 <div className='flex flex-col gap-y-2 sm:col-span-2 lg:col-span-3'>
-                    <label htmlFor='assessment-type' className='text-base font-medium text-[#1E1E1E]'>Assessment Type:</label>
+                    <label htmlFor='assessment-type' className='text-sm font-medium text-[var(--erp-ink)]'>Assessment Type:</label>
                     <select
                         id='assessment-type'
                         name='assessmentType'
@@ -71,7 +71,7 @@ const HomeFunForm = ({ onSubmit, formId = 'home-fun-form' }) => {
                 {assessmentType && (
                     <>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='class-name' className='text-base font-medium text-[#1E1E1E]'>Class:</label>
+                            <label htmlFor='class-name' className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
                             <select id='class-name' name='className' required className={selectClass}>
                                 <option value=''>--Select--</option>
                                 {CLASSES.map((item) => (
@@ -80,7 +80,7 @@ const HomeFunForm = ({ onSubmit, formId = 'home-fun-form' }) => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='section' className='text-base font-medium text-[#1E1E1E]'>Section:</label>
+                            <label htmlFor='section' className='text-sm font-medium text-[var(--erp-ink)]'>Section:</label>
                             <select id='section' name='section' required className={selectClass}>
                                 <option value=''>--Select--</option>
                                 {SECTIONS.map((item) => (
@@ -89,7 +89,7 @@ const HomeFunForm = ({ onSubmit, formId = 'home-fun-form' }) => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='subject' className='text-base font-medium text-[#1E1E1E]'>Subject:</label>
+                            <label htmlFor='subject' className='text-sm font-medium text-[var(--erp-ink)]'>Subject:</label>
                             <select id='subject' name='subject' required className={selectClass}>
                                 <option value=''>--Select--</option>
                                 {SUBJECTS.map((subject) => (
@@ -98,7 +98,7 @@ const HomeFunForm = ({ onSubmit, formId = 'home-fun-form' }) => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2 sm:col-span-2 lg:col-span-3'>
-                            <label htmlFor='title' className='text-base font-medium text-[#1E1E1E]'>
+                            <label htmlFor='title' className='text-sm font-medium text-[var(--erp-ink)]'>
                                 {isHomework ? 'Homework Title:' : 'Assignment Title:'}
                             </label>
                             <input
@@ -111,7 +111,7 @@ const HomeFunForm = ({ onSubmit, formId = 'home-fun-form' }) => {
                             />
                         </div>
                         <div className='flex flex-col gap-y-2 sm:col-span-2 lg:col-span-3'>
-                            <label htmlFor='description' className='text-base font-medium text-[#1E1E1E]'>
+                            <label htmlFor='description' className='text-sm font-medium text-[var(--erp-ink)]'>
                                 {isHomework ? 'Homework Description:' : 'Assignment Description:'}
                             </label>
                             <textarea
@@ -128,7 +128,7 @@ const HomeFunForm = ({ onSubmit, formId = 'home-fun-form' }) => {
                         </div>
                         {isAssignment && (
                             <div className='flex flex-col gap-y-2'>
-                                <label htmlFor='total-marks' className='text-base font-medium text-[#1E1E1E]'>Total Marks:</label>
+                                <label htmlFor='total-marks' className='text-sm font-medium text-[var(--erp-ink)]'>Total Marks:</label>
                                 <input
                                     type='number'
                                     id='total-marks'
@@ -141,39 +141,39 @@ const HomeFunForm = ({ onSubmit, formId = 'home-fun-form' }) => {
                             </div>
                         )}
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-base font-medium text-[#1E1E1E]'>Assigned Date:</label>
+                            <label className='text-sm font-medium text-[var(--erp-ink)]'>Assigned Date:</label>
                             <div className='relative'>
                                 <DatePicker
                                     selected={assignedDate}
                                     onChange={(date) => setAssignedDate(date)}
                                     dateFormat='dd/MM/yyyy'
                                     isClearable
-                                    className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                    className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                                 />
-                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                             </div>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-base font-medium text-[#1E1E1E]'>Due Date:</label>
+                            <label className='text-sm font-medium text-[var(--erp-ink)]'>Due Date:</label>
                             <div className='relative'>
                                 <DatePicker
                                     selected={dueDate}
                                     onChange={(date) => setDueDate(date)}
                                     dateFormat='dd/MM/yyyy'
                                     isClearable
-                                    className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                                    className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                                 />
-                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                             </div>
                         </div>
                         <div className='flex flex-col gap-y-2 sm:col-span-2 lg:col-span-3'>
-                            <label htmlFor='upload-document' className='text-base font-medium text-[#1E1E1E]'>Upload Document:</label>
+                            <label htmlFor='upload-document' className='text-sm font-medium text-[var(--erp-ink)]'>Upload Document:</label>
                             <label
                                 htmlFor='upload-document'
-                                className='flex items-center justify-center gap-2 border border-dashed border-[#D9D9D9] rounded-md px-4 py-6 cursor-pointer hover:border-[#515DEF] transition-colors'
+                                className='flex items-center justify-center gap-2 border border-dashed border-[var(--erp-line-strong)] rounded-xl px-4 py-6 cursor-pointer hover:border-[var(--erp-indigo)] transition-colors'
                             >
-                                <Upload size={20} className='text-[#808080]' />
-                                <span className='text-sm text-[#808080]'>
+                                <Upload size={20} className='text-slate-600' />
+                                <span className='text-sm text-slate-600'>
                                     {attachmentName || 'Choose file (PDF, DOC, PPT, images)'}
                                 </span>
                                 <input

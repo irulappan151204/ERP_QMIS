@@ -1,12 +1,12 @@
 import React from 'react'
 import { PAYMENT_MODES } from '../../financeDomain/financeConstants'
 
-const fieldClass = 'text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 w-full focus:outline-none focus:border-[#515DEF]'
+const fieldClass = 'text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 w-full focus:outline-none focus:border-[var(--erp-indigo)]'
 
 const Field = ({ label, required, children }) => (
     <div className='flex flex-col gap-y-1.5'>
-        <label className='text-sm font-medium text-[#808080]'>
-            {label}{required && <span className='text-[#FF5722]'> *</span>}
+        <label className='text-sm font-medium text-slate-600'>
+            {label}{required && <span className='text-[#DC2626]'> *</span>}
         </label>
         {children}
     </div>

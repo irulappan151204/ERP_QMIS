@@ -75,20 +75,20 @@ const DEPT_ROUTES = {
 
 const Panel = ({ title, children, className = '' }) => (
     <div className={`bg-white rounded-2xl shadow-md p-4 h-full ${className}`}>
-        <h3 className='text-lg font-semibold text-black mb-4'>{title}</h3>
+        <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>{title}</h3>
         {children}
     </div>
 )
 
 const Widget = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4 h-full'>
-        <h3 className='text-lg font-semibold text-black mb-4'>{title}</h3>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 h-full'>
+        <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>{title}</h3>
         <div className="relative overflow-x-auto">{children}</div>
     </div>
 )
 
-const thClass = 'px-2 py-3 text-[#0C1E5B] font-medium uppercase text-xs'
-const tdClass = 'px-2 py-3 text-[#667085] text-sm'
+const thClass = 'px-2 py-3 text-[var(--erp-ink)] font-medium uppercase text-xs'
+const tdClass = 'px-2 py-3 text-[var(--erp-slate)] text-sm'
 
 const Dashboard = () => {
     const navigate = useNavigate()
@@ -305,14 +305,14 @@ const Dashboard = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex items-center gap-3'>
-                    <div className='p-2.5 rounded-xl bg-[#515DEF]/10 text-[#515DEF]'>
+                    <div className='p-2.5 rounded-xl bg-[var(--erp-indigo)]/10 text-[var(--erp-indigo)]'>
                         <LayoutDashboard size={22} />
                     </div>
                     <div>
-                        <h2 className='text-xl font-semibold text-black'>Joint Director Assistant Dashboard</h2>
-                        <p className='text-sm text-[#667085] mt-0.5'>Office overview of department operations, pending requests, and alerts for coordination support.</p>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Joint Director Assistant Dashboard</h2>
+                        <p className='text-sm text-[var(--erp-slate)] mt-0.5'>Office overview of department operations, pending requests, and alerts for coordination support.</p>
                     </div>
                 </div>
             </div>
@@ -325,19 +325,19 @@ const Dashboard = () => {
                         <Link
                             key={card.label}
                             to={route}
-                            className='bg-white rounded-2xl shadow-md p-4 hover:shadow-lg hover:border-indigo-200 border border-transparent transition-all group'
+                            className='bg-white rounded-2xl shadow-xs p-4 hover:shadow-lg hover:border-[#C7D2FE] border border-transparent transition-colors group'
                         >
                             <div className='flex items-start justify-between gap-2'>
                                 <div className='min-w-0'>
-                                    <p className='text-xs text-[#808080] group-hover:text-indigo-600 transition-colors'>{card.label}</p>
-                                    <p className='text-xl font-semibold text-[#1E1E1E] mt-1'>{card.value}</p>
-                                    <p className='text-xs text-[#667085] mt-1'>{card.sub}</p>
+                                    <p className='text-xs text-slate-600 group-hover:text-[var(--erp-indigo)] transition-colors'>{card.label}</p>
+                                    <p className='text-xl font-semibold text-[var(--erp-ink)] mt-1'>{card.value}</p>
+                                    <p className='text-xs text-[var(--erp-slate)] mt-1'>{card.sub}</p>
                                 </div>
                                 <div className='flex flex-col items-end gap-2'>
-                                    <div className='p-2 rounded-xl bg-[#515DEF]/10 text-[#515DEF] shrink-0 group-hover:bg-[#515DEF] group-hover:text-white transition-colors'>
+                                    <div className='p-2 rounded-xl bg-[var(--erp-indigo)]/10 text-[var(--erp-indigo)] shrink-0 group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors'>
                                         <Icon size={18} />
                                     </div>
-                                    <ArrowUpRight size={14} className='text-slate-300 group-hover:text-indigo-500 transition-colors' />
+                                    <ArrowUpRight size={14} className='text-slate-300 group-hover:text-[var(--erp-indigo)] transition-colors' />
                                 </div>
                             </div>
                         </Link>
@@ -365,7 +365,7 @@ const Dashboard = () => {
             </div>
 
             <div>
-                <h3 className='text-base font-semibold text-[#1E1E1E] mb-4'>Department Summary</h3>
+                <h3 className='text-base font-semibold text-[var(--erp-ink)] mb-4'>Department Summary</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4'>
                     {DEPARTMENT_SUMMARIES.map((dept) => {
                         const Icon = DEPT_ICONS[dept.department] ?? Building2
@@ -374,22 +374,22 @@ const Dashboard = () => {
                             <Link
                                 key={dept.department}
                                 to={deptRoute}
-                                className='bg-white rounded-2xl shadow-md p-4 hover:shadow-lg hover:border-indigo-200 border border-transparent transition-all group'
+                                className='bg-white rounded-2xl shadow-xs p-4 hover:shadow-lg hover:border-[#C7D2FE] border border-transparent transition-colors group'
                             >
                                 <div className='flex items-center justify-between mb-4'>
                                     <div className='flex items-center gap-2'>
-                                        <div className='p-2 rounded-lg bg-[#515DEF]/10 text-[#515DEF] group-hover:bg-[#515DEF] group-hover:text-white transition-colors'>
+                                        <div className='p-2 rounded-lg bg-[var(--erp-indigo)]/10 text-[var(--erp-indigo)] group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors'>
                                             <Icon size={16} />
                                         </div>
-                                        <h4 className='text-sm font-semibold text-[#1E1E1E] group-hover:text-indigo-600 transition-colors'>{dept.department}</h4>
+                                        <h4 className='text-sm font-semibold text-[var(--erp-ink)] group-hover:text-[var(--erp-indigo)] transition-colors'>{dept.department}</h4>
                                     </div>
-                                    <ArrowUpRight size={14} className='text-slate-300 group-hover:text-indigo-500 transition-colors' />
+                                    <ArrowUpRight size={14} className='text-slate-300 group-hover:text-[var(--erp-indigo)] transition-colors' />
                                 </div>
                                 <div className='space-y-3'>
                                     {dept.metrics.map((metric) => (
                                         <div key={metric.label} className='flex justify-between items-center gap-2'>
-                                            <span className='text-xs text-[#808080]'>{metric.label}</span>
-                                            <span className='text-sm font-semibold text-[#1E1E1E]'>{metric.value}</span>
+                                            <span className='text-xs text-slate-600'>{metric.label}</span>
+                                            <span className='text-sm font-semibold text-[var(--erp-ink)]'>{metric.value}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -429,8 +429,8 @@ const Dashboard = () => {
                 </Panel>
 
                 <Widget title="Pending Approvals">
-                    <table className="w-full text-sm text-left">
-                        <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                    <table className="w-full text-sm text-left tabular-nums">
+                        <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Request ID</th>
                                 <th className={thClass}>Department</th>
@@ -440,8 +440,8 @@ const Dashboard = () => {
                         </thead>
                         <tbody>
                             {PENDING_APPROVALS.map((row) => (
-                                <tr key={row.requestId} className="border-b border-[#f2f4f7] hover:bg-[#f2f4f7]">
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E]`}>{row.requestId}</td>
+                                <tr key={row.requestId} className="border-b border-[var(--erp-line)] hover:bg-slate-50">
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)]`}>{row.requestId}</td>
                                     <td className={tdClass}>{row.department}</td>
                                     <td className={tdClass}>{row.type}</td>
                                     <td className={`${tdClass} whitespace-nowrap`}>{row.amount}</td>
@@ -452,8 +452,8 @@ const Dashboard = () => {
                 </Widget>
 
                 <Widget title="Recent Escalations">
-                    <table className="w-full text-sm text-left">
-                        <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                    <table className="w-full text-sm text-left tabular-nums">
+                        <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Escalation ID</th>
                                 <th className={thClass}>Department</th>
@@ -462,8 +462,8 @@ const Dashboard = () => {
                         </thead>
                         <tbody>
                             {RECENT_ESCALATIONS.map((row) => (
-                                <tr key={row.escalationId} className="border-b border-[#f2f4f7] hover:bg-[#f2f4f7]">
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E]`}>{row.escalationId}</td>
+                                <tr key={row.escalationId} className="border-b border-[var(--erp-line)] hover:bg-slate-50">
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)]`}>{row.escalationId}</td>
                                     <td className={tdClass}>{row.department}</td>
                                     <td className={tdClass}>
                                         <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${priorityBadgeColor[row.priority]}`}>
@@ -478,8 +478,8 @@ const Dashboard = () => {
             </div>
 
             <Widget title="Critical Alerts">
-                <table className="w-full text-sm text-left">
-                    <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                <table className="w-full text-sm text-left tabular-nums">
+                    <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                         <tr>
                             <th className={`${thClass} rounded-s-lg`}>Department</th>
                             <th className={`${thClass} rounded-e-lg`}>Alert</th>
@@ -487,9 +487,9 @@ const Dashboard = () => {
                     </thead>
                     <tbody>
                         {CRITICAL_ALERTS.map((row) => (
-                            <tr key={`${row.department}-${row.alert}`} className="border-b border-[#f2f4f7] hover:bg-[#f2f4f7]">
-                                <td className={`${tdClass} font-medium text-[#1E1E1E] whitespace-nowrap`}>{row.department}</td>
-                                <td className={`${tdClass} text-[#FF5722]`}>{row.alert}</td>
+                            <tr key={`${row.department}-${row.alert}`} className="border-b border-[var(--erp-line)] hover:bg-slate-50">
+                                <td className={`${tdClass} font-medium text-[var(--erp-ink)] whitespace-nowrap`}>{row.department}</td>
+                                <td className={`${tdClass} text-[#DC2626]`}>{row.alert}</td>
                             </tr>
                         ))}
                     </tbody>

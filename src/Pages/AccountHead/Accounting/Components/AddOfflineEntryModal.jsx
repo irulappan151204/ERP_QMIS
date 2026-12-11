@@ -12,10 +12,10 @@ import EntryClosureGate from '../../../../Common/demoDomain/EntryClosureGate'
 import { entryBlocked } from '../../../../Common/demoDomain/governance'
 
 const inputClass =
-    'text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 w-full focus:outline-none focus:border-[#515DEF]'
+    'text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 w-full focus:outline-none focus:border-[var(--erp-indigo)]'
 
 const selectClass =
-    'text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 w-full bg-white focus:outline-none focus:border-[#515DEF]'
+    'text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 w-full bg-white focus:outline-none focus:border-[var(--erp-indigo)]'
 
 const formatDisplayDate = (value) => {
     if (!value) return ''
@@ -69,16 +69,16 @@ const AddOfflineEntryModal = ({ isOpen, onClose, onSubmit }) => {
     if (!isOpen) return null
 
     return (
-        <div className='fixed inset-0 z-50 flex items-center justify-center p-4'>
+        <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto'>
             <div className='absolute inset-0 bg-black/40' onClick={onClose} aria-hidden='true' />
 
             <div className='relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-xl'>
-                <div className='flex items-center justify-between px-6 py-4 border-b border-[#F2F4F7]'>
-                    <h2 className='text-lg font-semibold text-[#1E1E1E]'>Add Offline Entry</h2>
+                <div className='flex items-center justify-between px-6 py-4 border-b border-[var(--erp-line)]'>
+                    <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>Add Offline Entry</h2>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='text-[#667085] hover:text-[#FF5722] transition-colors cursor-pointer'
+                        className='text-[var(--erp-slate)] hover:text-[#DC2626] transition-colors cursor-pointer'
                         aria-label='Close modal'
                     >
                         <X size={20} />
@@ -89,7 +89,7 @@ const AddOfflineEntryModal = ({ isOpen, onClose, onSubmit }) => {
                     <EntryClosureGate moduleName='Finance' actor='Account Head' />
                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4'>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='offline-entry-date' className='text-sm font-medium text-[#808080]'>Date</label>
+                            <label htmlFor='offline-entry-date' className='text-sm font-medium text-slate-600'>Date</label>
                             <input
                                 id='offline-entry-date'
                                 type='date'
@@ -99,7 +99,7 @@ const AddOfflineEntryModal = ({ isOpen, onClose, onSubmit }) => {
                             />
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='offline-entry-voucher' className='text-sm font-medium text-[#808080]'>Voucher Number</label>
+                            <label htmlFor='offline-entry-voucher' className='text-sm font-medium text-slate-600'>Voucher Number</label>
                             <input
                                 id='offline-entry-voucher'
                                 type='text'
@@ -109,7 +109,7 @@ const AddOfflineEntryModal = ({ isOpen, onClose, onSubmit }) => {
                             />
                         </div>
                         <div className='flex flex-col gap-y-2 sm:col-span-2'>
-                            <label htmlFor='offline-entry-ledger' className='text-sm font-medium text-[#808080]'>Ledger Account</label>
+                            <label htmlFor='offline-entry-ledger' className='text-sm font-medium text-slate-600'>Ledger Account</label>
                             <select
                                 id='offline-entry-ledger'
                                 value={form.ledgerAccount}
@@ -123,7 +123,7 @@ const AddOfflineEntryModal = ({ isOpen, onClose, onSubmit }) => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='offline-entry-type' className='text-sm font-medium text-[#808080]'>Transaction Type</label>
+                            <label htmlFor='offline-entry-type' className='text-sm font-medium text-slate-600'>Transaction Type</label>
                             <select
                                 id='offline-entry-type'
                                 value={form.transactionType}
@@ -136,7 +136,7 @@ const AddOfflineEntryModal = ({ isOpen, onClose, onSubmit }) => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='offline-entry-method' className='text-sm font-medium text-[#808080]'>Payment Method</label>
+                            <label htmlFor='offline-entry-method' className='text-sm font-medium text-slate-600'>Payment Method</label>
                             <select
                                 id='offline-entry-method'
                                 value={form.paymentMethod}
@@ -149,7 +149,7 @@ const AddOfflineEntryModal = ({ isOpen, onClose, onSubmit }) => {
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2 sm:col-span-2'>
-                            <label htmlFor='offline-entry-amount' className='text-sm font-medium text-[#808080]'>Amount (₹)</label>
+                            <label htmlFor='offline-entry-amount' className='text-sm font-medium text-slate-600'>Amount (₹)</label>
                             <input
                                 id='offline-entry-amount'
                                 type='number'
@@ -161,7 +161,7 @@ const AddOfflineEntryModal = ({ isOpen, onClose, onSubmit }) => {
                             />
                         </div>
                         <div className='flex flex-col gap-y-2 sm:col-span-2'>
-                            <label htmlFor='offline-entry-description' className='text-sm font-medium text-[#808080]'>Description</label>
+                            <label htmlFor='offline-entry-description' className='text-sm font-medium text-slate-600'>Description</label>
                             <textarea
                                 id='offline-entry-description'
                                 rows={2}
@@ -172,7 +172,7 @@ const AddOfflineEntryModal = ({ isOpen, onClose, onSubmit }) => {
                             />
                         </div>
                         <div className='flex flex-col gap-y-2 sm:col-span-2'>
-                            <label htmlFor='offline-entry-remarks' className='text-sm font-medium text-[#808080]'>Remarks</label>
+                            <label htmlFor='offline-entry-remarks' className='text-sm font-medium text-slate-600'>Remarks</label>
                             <textarea
                                 id='offline-entry-remarks'
                                 rows={2}
@@ -185,18 +185,18 @@ const AddOfflineEntryModal = ({ isOpen, onClose, onSubmit }) => {
                     </div>
                 </div>
 
-                <div className='flex justify-end gap-3 px-6 py-4 border-t border-[#F2F4F7]'>
+                <div className='flex justify-end gap-3 px-6 py-4 border-t border-[var(--erp-line)]'>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='text-sm font-medium text-[#515DEF] border border-[#515DEF] px-4 py-2 rounded-md hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                        className='text-sm font-medium text-[var(--erp-indigo)] border border-[var(--erp-indigo)] px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                     >
                         Cancel
                     </button>
                     <button
                         type='button'
                         onClick={handleSubmit}
-                        className='inline-flex items-center gap-2 bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all cursor-pointer'
+                        className='inline-flex items-center gap-2 bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer'
                     >
                         <Check size={16} />
                         Save Entry

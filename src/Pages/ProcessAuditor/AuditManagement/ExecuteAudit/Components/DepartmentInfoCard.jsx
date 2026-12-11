@@ -3,8 +3,8 @@ import { getDepartmentInfo } from '../executeAuditData'
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-xs font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E]'>{value || '—'}</span>
+        <span className='text-xs font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)]'>{value || '—'}</span>
     </div>
 )
 
@@ -12,9 +12,9 @@ const DepartmentInfoCard = ({ header }) => {
     const dept = getDepartmentInfo(header.department)
 
     return (
-        <div className='bg-white rounded-2xl shadow-md p-4'>
-            <h3 className='text-base font-semibold text-black mb-4'>Department Information</h3>
-            <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6 pb-4 border-b border-[#EDEEF5]'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+            <h3 className='text-base font-semibold text-[var(--erp-ink)] mb-4'>Department Information</h3>
+            <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6 pb-4 border-b border-[var(--erp-canvas)]'>
                 <Field label='Department Head' value={dept.departmentHead} />
                 <Field label='Coordinator' value={dept.coordinator} />
                 <Field label='Location' value={dept.location} />
@@ -23,7 +23,7 @@ const DepartmentInfoCard = ({ header }) => {
                 <Field label='Previous Audit Date' value={dept.previousAuditDate} />
             </div>
 
-            <h3 className='text-base font-semibold text-black mb-4'>Audit Information</h3>
+            <h3 className='text-base font-semibold text-[var(--erp-ink)] mb-4'>Audit Information</h3>
             <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4'>
                 <Field label='Audit Number' value={header.auditNumber} />
                 <Field label='Audit Name' value={header.auditName} />

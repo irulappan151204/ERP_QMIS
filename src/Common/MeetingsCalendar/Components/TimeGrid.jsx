@@ -45,6 +45,13 @@ function TimeGrid({ days, events, header, onSlotMouseDown, onEventClick, onEvent
 
     const snap = snapMinutes || DEFAULT_SNAP;
 
+    // Default scroll to 8:00 AM working hours on initial mount for immediate schedule visibility.
+    useEffect(() => {
+        if (gridRef.current && gridRef.current.scrollTop === 0) {
+            gridRef.current.scrollTop = HOUR_HEIGHT * 7.5;
+        }
+    }, []);
+
     // Recompute layout only when the days window or events actually change.
     const laidOutByDay = useMemo(
         () => days.map((d) => {
@@ -249,22 +256,22 @@ function TimeGrid({ days, events, header, onSlotMouseDown, onEventClick, onEvent
         // Single vertical scroll container: the sticky header, hour gutter and day
         // columns share one scroll context so headers stay pinned and aligned while
         // the 1 AM – 11 PM timeline scrolls.
-        <div className="flex flex-col flex-1 overflow-y-auto" ref={gridRef}>
+        <div className="flex flex-col flex-1 overflow-auto bg-[var(--erp-paper)]" ref={gridRef}>
             {/* Sticky day header (kept inside the scroll area for perfect column alignment) */}
             {header && (
-                <div className="sticky top-0 z-40 bg-white">{header}</div>
+                <div className="sticky top-0 z-40 bg-[var(--erp-paper)]">{header}</div>
             )}
 
-            <div className="flex flex-1">
+            <div className="flex flex-1 min-w-0">
                 {/* Hour labels */}
                 <div
-                    className="flex-none w-14 border-r border-slate-200 bg-white select-none sticky left-0 z-20"
+                    className="flex-none w-14 border-r border-[var(--erp-line)] bg-[var(--erp-paper)] select-none sticky left-0 z-20"
                     style={{ height: HOUR_HEIGHT * 24 }}
                 >
                     {HOUR_LABELS.map((label, i) => (
                         <div key={i} style={{ height: HOUR_HEIGHT }} className="relative">
                             {i > 0 && (
-                                <span className="absolute -top-2.5 right-2 text-xs text-slate-400 font-medium">
+                                <span className="absolute -top-2.5 right-2 text-[11px] text-[var(--erp-slate)] font-medium">
                                     {label}
                                 </span>
                             )}
@@ -285,17 +292,17 @@ function TimeGrid({ days, events, header, onSlotMouseDown, onEventClick, onEvent
                         <div
                             key={dayIdx}
                             data-daycol={dayIdx}
-                            className="flex-1 min-w-0 relative border-r border-slate-100 cursor-crosshair select-none"
+                            className={`flex-1 min-w-[76px] relative border-r border-[var(--erp-line)]/70 cursor-crosshair select-none ${isToday_ ? 'bg-[var(--erp-indigo-soft)]/20' : ''}`}
                             style={{ height: HOUR_HEIGHT * 24 }}
                             onPointerDown={(e) => onColumnPointerDown(e, dayIdx)}
                         >
                             {/* Hour lines */}
                             {Array.from({ length: 24 }, (_, i) => (
-                                <div key={i} className="absolute w-full border-t border-slate-100" style={{ top: i * HOUR_HEIGHT }} />
+                                <div key={i} className="absolute w-full border-t border-[var(--erp-line)]/70" style={{ top: i * HOUR_HEIGHT }} />
                             ))}
                             {/* Half-hour lines */}
                             {Array.from({ length: 24 }, (_, i) => (
-                                <div key={i} className="absolute w-full border-t border-dashed border-slate-100" style={{ top: i * HOUR_HEIGHT + HOUR_HEIGHT / 2 }} />
+                                <div key={i} className="absolute w-full border-t border-dashed border-[var(--erp-line)]/45" style={{ top: i * HOUR_HEIGHT + HOUR_HEIGHT / 2 }} />
                             ))}
 
                             {/* Now line */}
@@ -361,7 +368,7 @@ function TimeGrid({ days, events, header, onSlotMouseDown, onEventClick, onEvent
                                             className="absolute left-1 right-1 rounded-md bg-indigo-300/60 border border-indigo-400 pointer-events-none z-30 px-1.5 py-0.5"
                                             style={{ top, height: h }}
                                         >
-                                            <p className="text-xs font-medium text-indigo-900 truncate">
+                                            <p className="text-xs font-medium text-[var(--erp-indigo)] truncate">
                                                 {formatTime(fromMinutes(draft.startMin))} – {formatTime(fromMinutes(draft.endMin))}
                                             </p>
                                         </div>

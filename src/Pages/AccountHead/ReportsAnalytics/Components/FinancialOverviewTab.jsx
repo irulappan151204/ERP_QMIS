@@ -81,8 +81,8 @@ const FinancialOverviewTab = () => {
                             {REVENUE_BREAKDOWN.map((item) => (
                                 <div key={item.name} className='flex items-center gap-2 text-sm'>
                                     <span className='size-2.5 rounded-sm shrink-0' style={{ backgroundColor: item.color }} />
-                                    <span className='text-[#667085]'>{item.name}</span>
-                                    <span className='font-semibold text-[#1E1E1E]'>{item.percent}%</span>
+                                    <span className='text-[var(--erp-slate)]'>{item.name}</span>
+                                    <span className='font-semibold text-[var(--erp-ink)]'>{item.percent}%</span>
                                 </div>
                             ))}
                         </div>

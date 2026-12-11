@@ -38,7 +38,7 @@ const HierarchyFilterBar = ({
     return (
         <div className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-2xs ${className}`}>
             <div className='flex flex-wrap items-center gap-2 text-xs'>
-                <div className='flex items-center gap-1.5 text-slate-400 font-semibold px-2'>
+                <div className='flex items-center gap-1.5 text-slate-500 font-semibold px-2'>
                     <Filter size={14} />
                     <span className='hidden sm:inline'>Filters:</span>
                 </div>
@@ -64,7 +64,7 @@ const HierarchyFilterBar = ({
                             <option>Housekeeping & Facilities</option>
                             <option>Hostel Operations</option>
                         </select>
-                        <ChevronDown size={13} className='pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400' />
+                        <ChevronDown size={13} className='pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500' />
                     </div>
                 )}
 
@@ -85,7 +85,7 @@ const HierarchyFilterBar = ({
                             <option>Administrative Staff</option>
                             <option>Support & Logistics Crew</option>
                         </select>
-                        <ChevronDown size={13} className='pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400' />
+                        <ChevronDown size={13} className='pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500' />
                     </div>
                 )}
             </div>
@@ -105,7 +105,7 @@ const HierarchyFilterBar = ({
                         <option>Current Term</option>
                         <option>Academic Year (2026-27)</option>
                     </select>
-                    <ChevronDown size={13} className='pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400' />
+                    <ChevronDown size={13} className='pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500' />
                 </div>
             </div>
         </div>

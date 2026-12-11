@@ -6,7 +6,7 @@ const TimeTableModal = ({ timeTableModal, setTimeTableModal }) => {
     return (
         <div>
             {timeTableModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto'>
                     <div
                         className="absolute inset-0 bg-black/40"
                         onClick={() => setTimeTableModal(false)}
@@ -14,7 +14,7 @@ const TimeTableModal = ({ timeTableModal, setTimeTableModal }) => {
 
                     <div className="relative z-10 w-full max-w-4xl rounded-xl bg-white shadow-lg p-5 py-4">
                         <div className='flex justify-between items-center mb-4'>
-                            <h3 className='text-xl font-medium text-[#1E1E1E]'>Exam Time Table</h3>
+                            <h3 className='text-xl font-medium text-[var(--erp-ink)]'>Exam Time Table</h3>
                             <button onClick={() => setTimeTableModal(false)} className='hover:text-red-500 cursor-pointer'>
                                 <X />
                             </button>

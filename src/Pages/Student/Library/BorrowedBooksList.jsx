@@ -46,9 +46,9 @@ const BorrowedBooksList = () => {
     })
 
     const badgeColor = {
-        Returned: 'bg-[#4CAF5033] text-[#4CAF50]',
+        Returned: 'bg-[#4CAF5033] text-[#047857]',
         Borrowed: 'bg-[#FF980033] text-[#FF9800]',
-        Overdue: 'bg-[#FF000033] text-[#FF0000]',
+        Overdue: 'bg-[#FF000033] text-[#DC2626]',
         Requested: 'bg-[#2196F333] text-[#2196F3]',
     }
 
@@ -96,12 +96,12 @@ const BorrowedBooksList = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
                     <button
                         type='button'
                         onClick={handleClearFilters}
-                        className='bg-[#515DEF] text-white uppercase text-xs font-semibold px-4 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-xs font-semibold px-4 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'
                     >
                         Clear Filters
                     </button>
@@ -120,7 +120,7 @@ const BorrowedBooksList = () => {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Title, author, or book ID...'
-                            className='text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                            className='text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
                     <div className='flex flex-col gap-y-1.5'>
@@ -131,7 +131,7 @@ const BorrowedBooksList = () => {
                             id='status'
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                            className='text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             <option value=''>All Statuses</option>
                             <option value='Borrowed'>Borrowed</option>
@@ -148,7 +148,7 @@ const BorrowedBooksList = () => {
                                 onChange={(date) => setFromDate(date)}
                                 isClearable
                                 placeholderText='Start Date'
-                                className='w-full text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                className='w-full text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={15}
@@ -164,7 +164,7 @@ const BorrowedBooksList = () => {
                                 onChange={(date) => setToDate(date)}
                                 isClearable
                                 placeholderText='End Date'
-                                className='w-full text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                className='w-full text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={15}
@@ -175,7 +175,7 @@ const BorrowedBooksList = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
                     <div>
                         <h2 className='text-xl font-bold text-gray-900'>Borrowed Books List</h2>
@@ -186,7 +186,7 @@ const BorrowedBooksList = () => {
                     <button
                         type='button'
                         onClick={() => setShowRequestModal(true)}
-                        className='inline-flex items-center gap-1.5 bg-[#515DEF] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-opacity-95 transition-all shadow-sm cursor-pointer'
+                        className='inline-flex items-center gap-1.5 bg-[var(--erp-indigo)] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-opacity-95 transition-colors shadow-sm cursor-pointer'
                     >
                         <Plus className='w-4 h-4' />
                         Request New Book
@@ -194,15 +194,15 @@ const BorrowedBooksList = () => {
                 </div>
 
                 <div className='relative overflow-x-auto rounded-lg border border-gray-100'>
-                    <table className='w-full text-sm text-left rtl:text-right'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr className='rounded-lg'>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase rounded-s-lg'>Book ID</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Book Name</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Author Name</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Issued Date</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Return Date</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase rounded-e-lg'>Status</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase rounded-s-lg'>Book ID</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Book Name</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Author Name</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Issued Date</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Return Date</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase rounded-e-lg'>Status</th>
                             </tr>
                         </thead>
 
@@ -210,7 +210,7 @@ const BorrowedBooksList = () => {
                             {filteredBooks.map((item) => (
                                 <tr
                                     key={item.id}
-                                    className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7] rounded-lg transition-colors'
+                                    className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50 rounded-lg transition-colors'
                                 >
                                     <td className='px-3 py-4 font-semibold text-gray-900 rounded-s-lg'>
                                         {item.id}
@@ -239,11 +239,11 @@ const BorrowedBooksList = () => {
 
             {/* Request New Book Modal */}
             {showRequestModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-xl'>
                         <div className='flex items-center justify-between pb-3 border-b mb-4'>
                             <h3 className='text-lg font-bold text-gray-900 flex items-center gap-2'>
-                                <BookOpen className='w-5 h-5 text-[#515DEF]' />
+                                <BookOpen className='w-5 h-5 text-[var(--erp-indigo)]' />
                                 Request Book from Library
                             </h3>
                             <button
@@ -268,7 +268,7 @@ const BorrowedBooksList = () => {
                                     onChange={(e) =>
                                         setRequestForm({ ...requestForm, bookTitle: e.target.value })
                                     }
-                                    className='w-full text-sm p-2.5 border rounded-lg focus:ring-2 focus:ring-[#515DEF]'
+                                    className='w-full text-sm p-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -283,7 +283,7 @@ const BorrowedBooksList = () => {
                                     onChange={(e) =>
                                         setRequestForm({ ...requestForm, author: e.target.value })
                                     }
-                                    className='w-full text-sm p-2.5 border rounded-lg focus:ring-2 focus:ring-[#515DEF]'
+                                    className='w-full text-sm p-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -296,7 +296,7 @@ const BorrowedBooksList = () => {
                                     onChange={(e) =>
                                         setRequestForm({ ...requestForm, category: e.target.value })
                                     }
-                                    className='w-full text-sm p-2.5 border rounded-lg focus:ring-2 focus:ring-[#515DEF]'
+                                    className='w-full text-sm p-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 >
                                     <option value='Mathematics'>Mathematics</option>
                                     <option value='Physics'>Physics</option>
@@ -320,7 +320,7 @@ const BorrowedBooksList = () => {
                                     onChange={(e) =>
                                         setRequestForm({ ...requestForm, purpose: e.target.value })
                                     }
-                                    className='w-full text-sm p-2.5 border rounded-lg focus:ring-2 focus:ring-[#515DEF]'
+                                    className='w-full text-sm p-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -334,7 +334,7 @@ const BorrowedBooksList = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-5 py-2 text-sm text-white bg-[#515DEF] rounded-lg hover:bg-opacity-90 font-medium'
+                                    className='px-5 py-2 text-sm text-white bg-[var(--erp-indigo)] rounded-lg hover:bg-opacity-90 font-medium'
                                 >
                                     Submit Request
                                 </button>

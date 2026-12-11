@@ -448,11 +448,11 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
     }
 
     return (
-        <div className='min-h-screen bg-slate-50/60 p-4 md:p-6 lg:p-8 space-y-6 font-inter'>
+        <div className='p-4 md:p-6 lg:p-8 space-y-6 font-inter'>
             {/* Header with Dual View Tabs */}
             <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs'>
                 <div className='flex items-center gap-3'>
-                    <div className='p-2.5 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 shadow-2xs'>
+                    <div className='p-2.5 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs'>
                         {viewMode === 'staff' ? <FileCheck2 size={24} /> : <GraduationCap size={24} />}
                     </div>
                     <div>
@@ -477,9 +477,9 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                     <button
                         type='button'
                         onClick={() => setViewMode('staff')}
-                        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                             viewMode === 'staff'
-                                ? 'bg-white text-indigo-700 shadow-xs'
+                                ? 'bg-white text-[var(--erp-indigo)] shadow-xs'
                                 : 'text-slate-600 hover:text-slate-900'
                         }`}
                     >
@@ -489,15 +489,15 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                     <button
                         type='button'
                         onClick={() => setViewMode('student_tc')}
-                        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                             viewMode === 'student_tc'
-                                ? 'bg-white text-indigo-700 shadow-xs'
+                                ? 'bg-white text-[var(--erp-indigo)] shadow-xs'
                                 : 'text-slate-600 hover:text-slate-900'
                         }`}
                     >
                         <GraduationCap size={14} />
                         <span>Student TC Clearance</span>
-                        <span className='ml-1 px-1.5 py-0.2 rounded-md bg-indigo-50 text-[10px] text-indigo-700 font-bold'>
+                        <span className='ml-1 px-1.5 py-0.2 rounded-md bg-[#EEF2FF] text-xs text-[var(--erp-indigo)] font-bold'>
                             {tcRequests.length}
                         </span>
                     </button>
@@ -514,9 +514,9 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                 <button
                                     type='button'
                                     onClick={() => setStaffSubTab('my_request')}
-                                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                                         staffSubTab === 'my_request'
-                                            ? 'bg-indigo-600 text-white shadow-xs'
+                                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                                     }`}
                                 >
@@ -525,16 +525,16 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                 <button
                                     type='button'
                                     onClick={() => setStaffSubTab('approvals_queue')}
-                                    className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                                    className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                                         staffSubTab === 'approvals_queue'
-                                            ? 'bg-indigo-600 text-white shadow-xs'
+                                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                                     }`}
                                 >
                                     <FileCheck2 size={14} />
                                     <span>Staff Relieving Approvals &amp; NOC Queue</span>
-                                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                        staffSubTab === 'approvals_queue' ? 'bg-white/20 text-white' : 'bg-indigo-50 text-indigo-700'
+                                    <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
+                                        staffSubTab === 'approvals_queue' ? 'bg-white/20 text-white' : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                     }`}>
                                         {exits.length}
                                     </span>
@@ -553,22 +553,22 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                     {/* Employee Profile & Notice Terms Banner */}
                     <div className='grid grid-cols-1 md:grid-cols-4 gap-4'>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Employee Name</span>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Employee Name</span>
                             <p className='text-base font-bold text-slate-900 mt-0.5'>{employeeName}</p>
                             <p className='text-xs text-slate-500'>{currentEmployee?.designation || roleLabel}</p>
                         </div>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Department</span>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Department</span>
                             <p className='text-base font-bold text-slate-900 mt-0.5'>{currentEmployee?.department || 'Academics'}</p>
                             <p className='text-xs text-slate-500'>Category: {currentEmployee?.category || 'Academic'}</p>
                         </div>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Policy Notice Period</span>
-                            <p className='text-base font-bold text-indigo-600 mt-0.5'>30 Calendar Days</p>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Policy Notice Period</span>
+                            <p className='text-base font-bold text-[var(--erp-indigo)] mt-0.5'>30 Calendar Days</p>
                             <p className='text-xs text-slate-500'>Standard School HR Service Agreement</p>
                         </div>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Current Exit State</span>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Current Exit State</span>
                             <p className='text-base font-bold text-slate-900 mt-0.5'>
                                 {existingExit ? existingExit.status : 'Active Employment'}
                             </p>
@@ -585,7 +585,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                             <div className='bg-white p-6 rounded-2xl border border-slate-200 shadow-xs'>
                                 <div className='border-b border-slate-100 pb-3 mb-4'>
                                     <h2 className='text-base font-bold text-slate-900 flex items-center gap-2'>
-                                        <FileText size={18} className='text-indigo-600' />
+                                        <FileText size={18} className='text-[var(--erp-indigo)]' />
                                         {existingExit ? 'Submitted Relieving Application' : 'Apply for Relieving / Resignation'}
                                     </h2>
                                     <p className='text-xs text-slate-500 mt-0.5'>
@@ -595,10 +595,10 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
 
                                 {existingExit ? (
                                     <div className='space-y-4 text-xs'>
-                                        <div className='rounded-xl bg-indigo-50/50 border border-indigo-100 p-4 space-y-2 text-slate-700'>
+                                        <div className='rounded-xl bg-[#EEF2FF]/50 border border-[#C7D2FE] p-4 space-y-2 text-slate-700'>
                                             <div className='flex items-center justify-between'>
                                                 <span className='font-semibold text-slate-500'>Application Reference:</span>
-                                                <span className='font-mono font-bold text-indigo-700'>{existingExit.id}</span>
+                                                <span className='font-mono font-bold text-[var(--erp-indigo)]'>{existingExit.id}</span>
                                             </div>
                                             <div className='flex items-center justify-between'>
                                                 <span className='font-semibold text-slate-500'>Exit Type:</span>
@@ -612,7 +612,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                 <span className='font-semibold text-slate-500'>Handover Colleague:</span>
                                                 <span className='font-semibold text-slate-900'>{existingExit.handoverColleague || 'Designated Teacher'}</span>
                                             </div>
-                                            <div className='pt-2 border-t border-indigo-100'>
+                                            <div className='pt-2 border-t border-[#C7D2FE]'>
                                                 <span className='font-semibold text-slate-500 block mb-1'>Reason for Departure:</span>
                                                 <p className='text-slate-800 italic'>{existingExit.reason}</p>
                                             </div>
@@ -650,7 +650,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                             <select
                                                 value={exitType}
                                                 onChange={(e) => setExitType(e.target.value)}
-                                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none'
+                                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                             >
                                                 <option value='Resignation'>Formal Resignation</option>
                                                 <option value='Relocation'>Relocation / Personal Move</option>
@@ -666,7 +666,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                     type='date'
                                                     value={noticeStart}
                                                     onChange={(e) => setNoticeStart(e.target.value)}
-                                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none'
+                                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                                     required
                                                 />
                                             </div>
@@ -676,7 +676,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                     type='date'
                                                     value={lastWorkingDate}
                                                     onChange={(e) => setLastWorkingDate(e.target.value)}
-                                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none'
+                                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                                     required
                                                 />
                                             </div>
@@ -687,7 +687,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                             <select
                                                 value={handoverColleague}
                                                 onChange={(e) => setHandoverColleague(e.target.value)}
-                                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none'
+                                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                             >
                                                 {ENTERPRISE_EMPLOYEES.filter((e) => e.id !== employeeId).map((emp) => (
                                                     <option key={emp.id} value={emp.name}>
@@ -704,7 +704,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                 value={reason}
                                                 onChange={(e) => setReason(e.target.value)}
                                                 placeholder='Please describe the specific reasons for your departure and any transition notes...'
-                                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none'
+                                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                                 required
                                             />
                                         </div>
@@ -720,11 +720,11 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                     onChange={handleFileChange}
                                                     className='absolute inset-0 opacity-0 cursor-pointer w-full h-full'
                                                 />
-                                                <Upload size={20} className='text-slate-400 mx-auto mb-1' />
-                                                <p className='text-xs font-semibold text-indigo-600'>Click or drop resignation letter here</p>
-                                                <p className='text-[10px] text-slate-400 mt-0.5'>Supports PDF, PNG, JPG (Max 5MB)</p>
+                                                <Upload size={20} className='text-slate-500 mx-auto mb-1' />
+                                                <p className='text-xs font-semibold text-[var(--erp-indigo)]'>Click or drop resignation letter here</p>
+                                                <p className='text-xs text-slate-500 mt-0.5'>Supports PDF, PNG, JPG (Max 5MB)</p>
                                                 {attachedFile && (
-                                                    <div className='mt-2 inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-lg text-xs font-semibold'>
+                                                    <div className='mt-2 inline-flex items-center gap-1.5 px-3 py-1 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg text-xs font-semibold'>
                                                         <FileText size={12} />
                                                         <span>{attachedFile.name} ({attachedFile.size})</span>
                                                     </div>
@@ -735,7 +735,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                         <button
                                             type='submit'
                                             disabled={isSubmitting}
-                                            className='w-full rounded-xl bg-indigo-600 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-indigo-700 transition cursor-pointer'
+                                            className='w-full rounded-xl bg-[var(--erp-indigo)] py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                                         >
                                             {isSubmitting ? 'Submitting Application...' : 'Submit Relieving Application & Begin NOC'}
                                         </button>
@@ -750,14 +750,14 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                 <div className='flex items-center justify-between border-b border-slate-100 pb-3 mb-4'>
                                     <div>
                                         <h2 className='text-base font-bold text-slate-900 flex items-center gap-2'>
-                                            <ShieldAlert size={18} className='text-indigo-600' />
+                                            <ShieldAlert size={18} className='text-[var(--erp-indigo)]' />
                                             Departmental NOC Clearance Tracker
                                         </h2>
                                         <p className='text-xs text-slate-500 mt-0.5'>
                                             Mandatory sign-offs required before official relieving and full & final settlement.
                                         </p>
                                     </div>
-                                    <span className='font-bold text-xs px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700'>
+                                    <span className='font-bold text-xs px-2.5 py-1 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)]'>
                                         {completedNocCount} of {NOC_CLEARANCE_STEPS.length} Cleared
                                     </span>
                                 </div>
@@ -769,7 +769,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                         return (
                                             <div
                                                 key={step.key}
-                                                className={`rounded-xl border p-4 transition-all flex items-start justify-between gap-3 ${
+                                                className={`rounded-xl border p-4 transition-colors flex items-start justify-between gap-3 ${
                                                     isCleared
                                                         ? 'bg-emerald-50/40 border-emerald-200'
                                                         : 'bg-white border-slate-200/90'
@@ -783,12 +783,12 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                     </div>
                                                     <div>
                                                         <div className='flex items-center gap-2'>
-                                                            <span className='text-slate-400 font-bold'>Step {idx + 1}.</span>
+                                                            <span className='text-slate-500 font-bold'>Step {idx + 1}.</span>
                                                             <h3 className={`font-bold ${isCleared ? 'text-emerald-900' : 'text-slate-900'}`}>
                                                                 {step.label}
                                                             </h3>
                                                         </div>
-                                                        <p className='text-slate-500 text-[11px] mt-0.5 leading-relaxed'>
+                                                        <p className='text-slate-500 text-xs mt-0.5 leading-relaxed'>
                                                             {step.desc}
                                                         </p>
                                                     </div>
@@ -799,21 +799,21 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                         <button
                                                             type='button'
                                                             onClick={() => handleToggleStaffClearance(step.key)}
-                                                            className={`text-[11px] font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
+                                                            className={`text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                                                                 isCleared
                                                                     ? 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
-                                                                    : 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100'
+                                                                    : 'bg-[#EEF2FF] border-[#C7D2FE] text-[var(--erp-indigo)] hover:bg-[#EEF2FF]'
                                                             }`}
                                                         >
                                                             {isCleared ? 'Reopen' : 'Sign Off'}
                                                         </button>
                                                     )}
                                                     {isCleared ? (
-                                                        <span className='inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800'>
+                                                        <span className='inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800'>
                                                             <CheckCircle2 size={12} /> Cleared
                                                         </span>
                                                     ) : (
-                                                        <span className='inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700 border border-amber-200'>
+                                                        <span className='inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 border border-amber-200'>
                                                             <Clock size={12} /> Pending
                                                         </span>
                                                     )}
@@ -832,26 +832,26 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                     {/* Top Stats Banner */}
                     <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Total Relieving Requests</span>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Total Relieving Requests</span>
                             <p className='text-2xl font-bold text-slate-900 mt-1'>{exits.length}</p>
                             <p className='text-xs text-slate-500'>Submitted staff resignation records</p>
                         </div>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Awaiting Acceptance</span>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Awaiting Acceptance</span>
                             <p className='text-2xl font-bold text-amber-600 mt-1'>
                                 {exits.filter((x) => x.status === 'Initiated').length}
                             </p>
                             <p className='text-xs text-slate-500'>New requests requiring review</p>
                         </div>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>In Department Clearances</span>
-                            <p className='text-2xl font-bold text-blue-600 mt-1'>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>In Department Clearances</span>
+                            <p className='text-2xl font-bold text-[var(--erp-indigo)] mt-1'>
                                 {exits.filter((x) => ['In Progress', 'Pending Clearance', 'Pending Clearances'].includes(x.status)).length}
                             </p>
                             <p className='text-xs text-slate-500'>Active multi-department sign-offs</p>
                         </div>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Relieved &amp; Completed</span>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Relieved &amp; Completed</span>
                             <p className='text-2xl font-bold text-emerald-600 mt-1'>
                                 {exits.filter((x) => ['Completed', 'Approved'].includes(x.status)).length}
                             </p>
@@ -863,20 +863,20 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                     <div className='bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4'>
                         <div className='flex flex-wrap items-center gap-3 flex-1'>
                             <div className='relative flex-1 min-w-[220px] max-w-md'>
-                                <Search size={16} className='absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400' />
+                                <Search size={16} className='absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500' />
                                 <input
                                     type='text'
                                     placeholder='Search by employee name, ID, department, or reason...'
                                     value={queueSearch}
                                     onChange={(e) => setQueueSearch(e.target.value)}
-                                    className='w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-indigo-500'
+                                    className='w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-[var(--erp-indigo)]'
                                 />
                             </div>
 
                             <select
                                 value={queueStatusFilter}
                                 onChange={(e) => setQueueStatusFilter(e.target.value)}
-                                className='rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-700 focus:outline-hidden focus:border-indigo-500'
+                                className='rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-700 focus:outline-hidden focus:border-[var(--erp-indigo)]'
                             >
                                 <option value='All'>All Statuses</option>
                                 <option value='Initiated'>Initiated (Pending Acceptance)</option>
@@ -894,7 +894,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                     {/* Requests Data Table */}
                     <div className='bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead className='bg-slate-50 text-slate-700 font-bold border-b border-slate-200'>
                                     <tr>
                                         <th className='py-3.5 px-4'>Ref #</th>
@@ -909,7 +909,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                 <tbody className='divide-y divide-slate-100 text-slate-600'>
                                     {filteredQueueExits.length === 0 ? (
                                         <tr>
-                                            <td colSpan={7} className='py-12 text-center text-slate-400'>
+                                            <td colSpan={7} className='py-12 text-center text-slate-500'>
                                                 No staff relieving requests match the selected search or status filter.
                                             </td>
                                         </tr>
@@ -924,22 +924,22 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
 
                                             return (
                                                 <tr key={item.id} className='hover:bg-slate-50/80 transition'>
-                                                    <td className='py-3.5 px-4 font-mono font-bold text-indigo-700 whitespace-nowrap'>
+                                                    <td className='py-3.5 px-4 font-mono font-bold text-[var(--erp-indigo)] whitespace-nowrap'>
                                                         {item.id}
                                                     </td>
                                                     <td className='py-3.5 px-4'>
                                                         <div className='font-bold text-slate-900'>{staff.name}</div>
-                                                        <div className='text-[11px] text-slate-500'>
+                                                        <div className='text-xs text-slate-500'>
                                                             {staff.id} · {staff.designation || 'Staff'} ({staff.department})
                                                         </div>
                                                     </td>
                                                     <td className='py-3.5 px-4 whitespace-nowrap'>
                                                         <div className='font-semibold text-slate-900'>{item.lastWorkingDate}</div>
-                                                        <div className='text-[10px] text-slate-400'>Applied: {item.appliedDate || item.lastWorkingDate}</div>
+                                                        <div className='text-xs text-slate-500'>Applied: {item.appliedDate || item.lastWorkingDate}</div>
                                                     </td>
                                                     <td className='py-3.5 px-4 max-w-xs'>
                                                         <div className='font-medium text-slate-800 truncate' title={item.reason}>{item.reason}</div>
-                                                        <div className='text-[10px] text-slate-400'>
+                                                        <div className='text-xs text-slate-500'>
                                                             Handover: {item.handoverColleague || 'Colleague'}
                                                         </div>
                                                     </td>
@@ -952,21 +952,21 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                             </span>
                                                             <div className='w-20 bg-slate-100 rounded-full h-1.5 overflow-hidden'>
                                                                 <div
-                                                                    className={`h-full ${isDone ? 'bg-emerald-600' : 'bg-indigo-600'}`}
+                                                                    className={`h-full ${isDone ? 'bg-emerald-600' : 'bg-[var(--erp-indigo)]'}`}
                                                                     style={{ width: `${(clearedCount / NOC_CLEARANCE_STEPS.length) * 100}%` }}
                                                                 />
                                                             </div>
                                                         </div>
                                                     </td>
                                                     <td className='py-3.5 px-4 text-center'>
-                                                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                                                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                                                             isApprovedOrCompleted
                                                                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                                 : isRejected
                                                                 ? 'bg-rose-50 text-rose-700 border border-rose-200'
                                                                 : isInitiated
                                                                 ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                                                                : 'bg-blue-50 text-blue-700 border border-blue-200'
+                                                                : 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                         }`}>
                                                             {isApprovedOrCompleted && <CheckCircle2 size={11} />}
                                                             {isRejected && <X size={11} />}
@@ -980,7 +980,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                                 <button
                                                                     type='button'
                                                                     onClick={() => handleAcceptExit(item)}
-                                                                    className='inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold text-xs hover:bg-indigo-700 transition cursor-pointer shadow-2xs'
+                                                                    className='inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--erp-indigo)] text-white font-semibold text-xs hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer shadow-2xs'
                                                                     title='Accept and open departmental clearance checklist'
                                                                 >
                                                                     <Check size={12} />
@@ -993,7 +993,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                                 className='inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer'
                                                                 title='Inspect and toggle departmental sign-offs'
                                                             >
-                                                                <FileCheck2 size={12} className='text-indigo-600' />
+                                                                <FileCheck2 size={12} className='text-[var(--erp-indigo)]' />
                                                                 <span>NOC Checkpoints</span>
                                                             </button>
                                                             {!isApprovedOrCompleted && !isRejected && (
@@ -1024,7 +1024,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                             <button
                                                                 type='button'
                                                                 onClick={() => setSelectedExitForCert(item)}
-                                                                className='inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold text-xs transition cursor-pointer'
+                                                                className='inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] font-semibold text-xs transition cursor-pointer'
                                                                 title='View official relieving & experience certificate'
                                                             >
                                                                 <FileText size={12} />
@@ -1049,11 +1049,11 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
             {/* MODAL: STAFF DEPARTMENT NOC CHECKPOINTS                                    */}
             {/* ========================================================================= */}
             {selectedExitForNoc && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div className='flex items-center gap-3'>
-                                <div className='p-2.5 rounded-xl bg-indigo-50 text-indigo-600'>
+                                <div className='p-2.5 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)]'>
                                     <FileCheck2 size={20} />
                                 </div>
                                 <div>
@@ -1065,7 +1065,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                             </div>
                             <button
                                 onClick={() => setSelectedExitForNoc(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100 cursor-pointer'
                             >
                                 <X size={18} />
                             </button>
@@ -1078,7 +1078,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                 return (
                                     <div
                                         key={step.key}
-                                        className={`rounded-xl border p-3.5 transition-all flex items-start justify-between gap-3 ${
+                                        className={`rounded-xl border p-3.5 transition-colors flex items-start justify-between gap-3 ${
                                             isCleared ? 'bg-emerald-50/50 border-emerald-200' : 'bg-white border-slate-200'
                                         }`}
                                     >
@@ -1090,12 +1090,12 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                             </div>
                                             <div>
                                                 <div className='flex items-center gap-2'>
-                                                    <span className='text-slate-400 font-bold'>Step {idx + 1}.</span>
+                                                    <span className='text-slate-500 font-bold'>Step {idx + 1}.</span>
                                                     <h4 className={`font-bold ${isCleared ? 'text-emerald-900' : 'text-slate-900'}`}>
                                                         {step.label}
                                                     </h4>
                                                 </div>
-                                                <p className='text-slate-500 text-[11px] mt-0.5'>{step.desc}</p>
+                                                <p className='text-slate-500 text-xs mt-0.5'>{step.desc}</p>
                                             </div>
                                         </div>
 
@@ -1103,7 +1103,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                             <button
                                                 type='button'
                                                 onClick={() => handleToggleModalNocStep(step.key)}
-                                                className={`text-[11px] font-semibold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
+                                                className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
                                                     isCleared
                                                         ? 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                                                         : 'bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700 shadow-2xs'
@@ -1111,7 +1111,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                             >
                                                 {isCleared ? 'Reopen Check' : 'Mark Cleared'}
                                             </button>
-                                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
                                                 isCleared ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-700 border border-amber-200'
                                             }`}>
                                                 {isCleared ? <CheckCircle2 size={12} /> : <Clock size={12} />}
@@ -1130,7 +1130,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                             <button
                                 type='button'
                                 onClick={() => setSelectedExitForNoc(null)}
-                                className='px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs hover:bg-indigo-700 cursor-pointer shadow-xs'
+                                className='px-4 py-2 rounded-xl bg-[var(--erp-indigo)] text-white font-semibold text-xs hover:bg-[var(--erp-indigo-strong)] cursor-pointer shadow-xs'
                             >
                                 Done &amp; Save Clearances
                             </button>
@@ -1143,14 +1143,14 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
             {/* MODAL: REJECT EXIT REQUEST                                                */}
             {/* ========================================================================= */}
             {selectedExitForReject && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div className='flex items-center gap-2 text-rose-600'>
                                 <X size={20} />
                                 <h3 className='text-base font-bold text-slate-900'>Reject Relieving Request</h3>
                             </div>
-                            <button onClick={() => setSelectedExitForReject(null)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setSelectedExitForReject(null)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -1196,11 +1196,11 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
             {/* MODAL: OFFICIAL RELIEVING & EXPERIENCE CERTIFICATE                         */}
             {/* ========================================================================= */}
             {selectedExitForCert && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs overflow-y-auto'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-3xl rounded-2xl bg-white p-6 md:p-8 shadow-2xl space-y-6 my-8'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3 print:hidden'>
                             <div className='flex items-center gap-2'>
-                                <FileText size={20} className='text-indigo-600' />
+                                <FileText size={20} className='text-[var(--erp-indigo)]' />
                                 <h3 className='text-base font-bold text-slate-900'>Official Relieving &amp; Service Experience Certificate</h3>
                             </div>
                             <div className='flex items-center gap-2'>
@@ -1209,7 +1209,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                     onClick={() => window.print()}
                                     className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-semibold text-xs cursor-pointer'
                                 >
-                                    <Printer size={14} className='text-indigo-600' />
+                                    <Printer size={14} className='text-[var(--erp-indigo)]' />
                                     <span>Print</span>
                                 </button>
                                 <button
@@ -1222,7 +1222,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                 </button>
                                 <button
                                     onClick={() => setSelectedExitForCert(null)}
-                                    className='p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer'
+                                    className='p-1.5 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100 cursor-pointer'
                                 >
                                     <X size={18} />
                                 </button>
@@ -1233,13 +1233,13 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                         <div className='border-4 border-double border-slate-200 p-8 rounded-xl bg-white font-serif text-slate-900 space-y-6'>
                             {/* Letterhead */}
                             <div className='text-center border-b-2 border-indigo-900 pb-4'>
-                                <h1 className='text-2xl md:text-3xl font-extrabold tracking-tight text-indigo-950 font-sans'>
+                                <h2 className='text-2xl md:text-3xl font-extrabold tracking-tight text-indigo-950 font-sans'>
                                     QUEEN MIRA INTERNATIONAL SCHOOL
-                                </h1>
-                                <p className='text-xs font-sans tracking-wide text-indigo-800 uppercase font-semibold mt-0.5'>
+                                </h2>
+                                <p className='text-xs font-sans tracking-wide text-[var(--erp-indigo)] uppercase font-semibold mt-0.5'>
                                     Affiliated to CBSE, New Delhi — Affiliation No. 1930432
                                 </p>
-                                <p className='text-[11px] font-sans text-slate-500 mt-1'>
+                                <p className='text-xs font-sans text-slate-500 mt-1'>
                                     Melakkal Main Road, Kochadai, Madurai, Tamil Nadu 625016 · Phone: +91 452 238 2200 · Email: hr@queenmira.com
                                 </p>
                             </div>
@@ -1289,20 +1289,20 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                 <div className='text-center space-y-1'>
                                     <div className='h-10 border-b border-slate-400 w-36 mx-auto' />
                                     <p className='font-bold text-slate-900'>Dr. S. Meenakshi</p>
-                                    <p className='text-slate-500 text-[11px]'>Principal</p>
+                                    <p className='text-slate-500 text-xs'>Principal</p>
                                 </div>
 
                                 <div className='text-center space-y-1'>
-                                    <div className='w-20 h-20 rounded-full border-2 border-dashed border-indigo-300 flex items-center justify-center text-[10px] text-indigo-700 font-bold mx-auto uppercase'>
+                                    <div className='w-20 h-20 rounded-full border-2 border-dashed border-[#C7D2FE] flex items-center justify-center text-xs text-[var(--erp-indigo)] font-bold mx-auto uppercase'>
                                         Official Seal
                                     </div>
-                                    <p className='text-[10px] text-slate-400'>Queen Mira International</p>
+                                    <p className='text-xs text-slate-500'>Queen Mira International</p>
                                 </div>
 
                                 <div className='text-center space-y-1'>
                                     <div className='h-10 border-b border-slate-400 w-36 mx-auto' />
                                     <p className='font-bold text-slate-900'>Savitha Raman</p>
-                                    <p className='text-slate-500 text-[11px]'>Head of Human Resources</p>
+                                    <p className='text-slate-500 text-xs'>Head of Human Resources</p>
                                 </div>
                             </div>
                         </div>
@@ -1325,26 +1325,26 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                     {/* Top Stats Banner */}
                     <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Total TC Applications</span>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Total TC Applications</span>
                             <p className='text-2xl font-bold text-slate-900 mt-1'>{tcRequests.length}</p>
                             <p className='text-xs text-slate-500'>Active and completed cases</p>
                         </div>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Pending PRM Review</span>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Pending PRM Review</span>
                             <p className='text-2xl font-bold text-amber-600 mt-1'>
                                 {tcRequests.filter((r) => r.status === 'Pending PRM Review').length}
                             </p>
                             <p className='text-xs text-slate-500'>Initial verification needed</p>
                         </div>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Super Admin Review</span>
-                            <p className='text-2xl font-bold text-blue-600 mt-1'>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Super Admin Review</span>
+                            <p className='text-2xl font-bold text-[var(--erp-indigo)] mt-1'>
                                 {tcRequests.filter((r) => r.status === 'Pending Super Admin Approval').length}
                             </p>
                             <p className='text-xs text-slate-500'>Final clearance approval</p>
                         </div>
                         <div className='bg-white p-4 rounded-2xl border border-slate-200 shadow-xs'>
-                            <span className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Approved & Issued</span>
+                            <span className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Approved & Issued</span>
                             <p className='text-2xl font-bold text-emerald-600 mt-1'>
                                 {tcRequests.filter((r) => r.status === 'Approved').length}
                             </p>
@@ -1356,20 +1356,20 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                     <div className='bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4'>
                         <div className='flex flex-wrap items-center gap-3 flex-1'>
                             <div className='relative flex-1 min-w-[220px] max-w-md'>
-                                <Search size={16} className='absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400' />
+                                <Search size={16} className='absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500' />
                                 <input
                                     type='text'
                                     placeholder='Search by student, admission #, or TC ID...'
                                     value={tcSearch}
                                     onChange={(e) => setTcSearch(e.target.value)}
-                                    className='w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500'
+                                    className='w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[var(--erp-indigo)]'
                                 />
                             </div>
 
                             <select
                                 value={tcStatusFilter}
                                 onChange={(e) => setTcStatusFilter(e.target.value)}
-                                className='rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-700 focus:outline-none focus:border-indigo-500'
+                                className='rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-700 focus:outline-none focus:border-[var(--erp-indigo)]'
                             >
                                 <option value='All'>All Statuses</option>
                                 <option value='Pending Review'>Pending Review</option>
@@ -1383,7 +1383,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                         <button
                             type='button'
                             onClick={() => setShowNewTcModal(true)}
-                            className='inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-indigo-700 transition cursor-pointer'
+                            className='inline-flex items-center gap-2 rounded-xl bg-[var(--erp-indigo)] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                         >
                             <Plus size={15} />
                             <span>Raise Student TC Request</span>
@@ -1393,9 +1393,9 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                     {/* TC Requests Table */}
                     <div className='bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-200/80 bg-slate-50 text-slate-700 font-semibold uppercase tracking-wider text-[11px]'>
+                                    <tr className='border-b border-slate-200/80 bg-slate-50 text-slate-700 font-semibold uppercase tracking-wider text-xs'>
                                         <th className='py-3.5 px-4'>TC ID & Date</th>
                                         <th className='py-3.5 px-4'>Student & Admission #</th>
                                         <th className='py-3.5 px-4'>Class</th>
@@ -1408,7 +1408,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                 <tbody className='divide-y divide-slate-100'>
                                     {filteredTcRequests.length === 0 ? (
                                         <tr>
-                                            <td colSpan={7} className='py-8 text-center text-slate-400'>
+                                            <td colSpan={7} className='py-8 text-center text-slate-500'>
                                                 No Student TC requests found matching filters.
                                             </td>
                                         </tr>
@@ -1419,17 +1419,17 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                             return (
                                                 <tr key={req.id} className='hover:bg-slate-50/70 transition-colors'>
                                                     <td className='py-3.5 px-4'>
-                                                        <span className='font-mono font-bold text-indigo-700 block'>{req.requestId}</span>
-                                                        <span className='text-[10px] text-slate-400'>{req.requestedOn}</span>
+                                                        <span className='font-mono font-bold text-[var(--erp-indigo)] block'>{req.requestId}</span>
+                                                        <span className='text-xs text-slate-500'>{req.requestedOn}</span>
                                                     </td>
                                                     <td className='py-3.5 px-4'>
                                                         <span className='font-bold text-slate-900 block'>{req.studentName}</span>
-                                                        <span className='text-[10px] text-slate-400 font-mono'>{req.admissionNumber}</span>
+                                                        <span className='text-xs text-slate-500 font-mono'>{req.admissionNumber}</span>
                                                     </td>
                                                     <td className='py-3.5 px-4 font-semibold text-slate-700'>{req.classSection}</td>
                                                     <td className='py-3.5 px-4 max-w-xs'>
                                                         <p className='truncate text-slate-800 font-medium'>{req.reason}</p>
-                                                        <p className='truncate text-[10px] text-slate-400'>To: {req.transferTo}</p>
+                                                        <p className='truncate text-xs text-slate-500'>To: {req.transferTo}</p>
                                                     </td>
                                                     <td className='py-3.5 px-4'>
                                                         <div className='flex items-center gap-1.5'>
@@ -1442,13 +1442,13 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                                     }`}
                                                                 />
                                                             ))}
-                                                            <span className='text-[11px] font-semibold text-slate-600 ml-1'>
+                                                            <span className='text-xs font-semibold text-slate-600 ml-1'>
                                                                 {clearedCount}/5 Cleared
                                                             </span>
                                                         </div>
                                                     </td>
                                                     <td className='py-3.5 px-4'>
-                                                        <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                                                        <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold ${
                                                             statusBadgeColor[req.status] || 'bg-slate-100 text-slate-700'
                                                         }`}>
                                                             {req.status}
@@ -1459,7 +1459,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                             <button
                                                                 type='button'
                                                                 onClick={() => setSelectedTcForClearance(req)}
-                                                                className='rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100 transition cursor-pointer'
+                                                                className='rounded-lg bg-[#EEF2FF] px-2.5 py-1 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition cursor-pointer'
                                                             >
                                                                 Clearance NOC
                                                             </button>
@@ -1468,7 +1468,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                                 <button
                                                                     type='button'
                                                                     onClick={() => handleForwardTc(req.id)}
-                                                                    className='rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100 transition cursor-pointer'
+                                                                    className='rounded-lg bg-[#EEF2FF] px-2.5 py-1 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition cursor-pointer'
                                                                 >
                                                                     Forward
                                                                 </button>
@@ -1478,7 +1478,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                                 <button
                                                                     type='button'
                                                                     onClick={() => handleApproveTc(req.id)}
-                                                                    className='rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 transition cursor-pointer'
+                                                                    className='rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 transition cursor-pointer'
                                                                 >
                                                                     Approve
                                                                 </button>
@@ -1488,7 +1488,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                                                 <button
                                                                     type='button'
                                                                     onClick={() => toast.success(`Downloaded Transfer Certificate: ${req.tcDocumentName || 'TC.pdf'}`)}
-                                                                    className='rounded-lg bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-200 transition cursor-pointer'
+                                                                    className='rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-200 transition cursor-pointer'
                                                                 >
                                                                     <Download size={12} className='inline mr-1' /> TC PDF
                                                                 </button>
@@ -1508,17 +1508,17 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
 
             {/* MODAL 1: RAISE STUDENT TC REQUEST */}
             {showNewTcModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl border border-slate-200 text-xs'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3 mb-4'>
                             <div className='flex items-center gap-2'>
-                                <GraduationCap size={18} className='text-indigo-600' />
+                                <GraduationCap size={18} className='text-[var(--erp-indigo)]' />
                                 <h3 className='text-base font-bold text-slate-900'>Raise Student Transfer Certificate (TC)</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setShowNewTcModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer'
+                                className='p-1 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-600 cursor-pointer'
                             >
                                 <X size={16} />
                             </button>
@@ -1532,7 +1532,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                     value={newTcForm.studentName}
                                     onChange={(e) => setNewTcForm({ ...newTcForm, studentName: e.target.value })}
                                     placeholder='e.g. Rohan V. Verma'
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-indigo-500'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)]'
                                     required
                                 />
                             </div>
@@ -1545,7 +1545,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                         value={newTcForm.admissionNumber}
                                         onChange={(e) => setNewTcForm({ ...newTcForm, admissionNumber: e.target.value })}
                                         placeholder='ADM-2026-1048'
-                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-indigo-500'
+                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)]'
                                     />
                                 </div>
                                 <div>
@@ -1553,7 +1553,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                     <select
                                         value={newTcForm.classSection}
                                         onChange={(e) => setNewTcForm({ ...newTcForm, classSection: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-indigo-500'
+                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)]'
                                     >
                                         <option value='9-A'>Class 9 - Section A</option>
                                         <option value='9-B'>Class 9 - Section B</option>
@@ -1573,7 +1573,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                         value={newTcForm.transferTo}
                                         onChange={(e) => setNewTcForm({ ...newTcForm, transferTo: e.target.value })}
                                         placeholder='e.g. Delhi Public School'
-                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-indigo-500'
+                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)]'
                                         required
                                     />
                                 </div>
@@ -1583,7 +1583,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                         type='date'
                                         value={newTcForm.lastDateOfAttendance}
                                         onChange={(e) => setNewTcForm({ ...newTcForm, lastDateOfAttendance: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-indigo-500'
+                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)]'
                                         required
                                     />
                                 </div>
@@ -1596,7 +1596,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                     value={newTcForm.reason}
                                     onChange={(e) => setNewTcForm({ ...newTcForm, reason: e.target.value })}
                                     placeholder='Relocation, guardian job transfer, admission to another board...'
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-indigo-500'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)]'
                                     required
                                 />
                             </div>
@@ -1611,7 +1611,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-indigo-600 px-4 py-2 text-white font-semibold hover:bg-indigo-700 transition cursor-pointer'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 text-white font-semibold hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                                 >
                                     Submit TC & Initiate Clearances
                                 </button>
@@ -1623,13 +1623,13 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
 
             {/* MODAL 2: 5-DEPARTMENT MANAGER CLEARANCES DIALOG */}
             {selectedTcForClearance && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl border border-slate-200 text-xs space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div>
                                 <div className='flex items-center gap-2'>
                                     <h3 className='text-base font-bold text-slate-900'>Departmental NOC Clearances</h3>
-                                    <span className='font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded'>
+                                    <span className='font-mono font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded'>
                                         {selectedTcForClearance.requestId}
                                     </span>
                                 </div>
@@ -1640,7 +1640,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                             <button
                                 type='button'
                                 onClick={() => setSelectedTcForClearance(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer'
+                                className='p-1 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-600 cursor-pointer'
                             >
                                 <X size={16} />
                             </button>
@@ -1659,7 +1659,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                 return (
                                     <div
                                         key={noc.departmentKey}
-                                        className={`rounded-xl border p-3.5 transition-all flex items-start justify-between gap-3 ${
+                                        className={`rounded-xl border p-3.5 transition-colors flex items-start justify-between gap-3 ${
                                             isCleared ? 'bg-emerald-50/40 border-emerald-200' : 'bg-slate-50/60 border-slate-200'
                                         }`}
                                     >
@@ -1672,10 +1672,10 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                             <div>
                                                 <div className='flex items-center gap-2'>
                                                     <h4 className='font-bold text-slate-900'>{noc.department}</h4>
-                                                    <span className='text-[10px] text-slate-500'>Manager: {noc.manager}</span>
+                                                    <span className='text-xs text-slate-500'>Manager: {noc.manager}</span>
                                                 </div>
-                                                <p className='text-[11px] text-slate-600 mt-0.5'>{noc.remarks || deptMeta.desc}</p>
-                                                {noc.date && <p className='text-[10px] text-slate-400 mt-0.5'>Date: {noc.date}</p>}
+                                                <p className='text-xs text-slate-600 mt-0.5'>{noc.remarks || deptMeta.desc}</p>
+                                                {noc.date && <p className='text-xs text-slate-500 mt-0.5'>Date: {noc.date}</p>}
                                             </div>
                                         </div>
 
@@ -1683,7 +1683,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                             <button
                                                 type='button'
                                                 onClick={() => handleToggleStudentClearance(selectedTcForClearance.id, noc.departmentKey, noc.status)}
-                                                className={`text-[11px] font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
+                                                className={`text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                                                     isCleared
                                                         ? 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                                                         : 'bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700'
@@ -1691,7 +1691,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                             >
                                                 {isCleared ? 'Reopen Dues' : 'Mark Cleared'}
                                             </button>
-                                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
                                                 isCleared
                                                     ? 'bg-emerald-100 text-emerald-800'
                                                     : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -1715,7 +1715,7 @@ export default function StaffRelievingWorkspace({ roleOverride = null }) {
                                     <button
                                         type='button'
                                         onClick={() => handleForwardTc(selectedTcForClearance.id)}
-                                        className='rounded-xl bg-blue-600 px-4 py-2 text-white font-semibold hover:bg-blue-700 transition cursor-pointer'
+                                        className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 text-white font-semibold hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                                     >
                                         Forward to Super Admin
                                     </button>

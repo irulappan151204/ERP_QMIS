@@ -69,10 +69,10 @@ const ProfileUpload = () => {
                 className={`
           relative flex flex-col items-center justify-center
           w-full min-h-[140px] rounded-xl border-2 border-dashed
-          cursor-pointer transition-all duration-200
+          cursor-pointer transition-colors duration-200
           ${isDragging
-                        ? 'border-indigo-400 bg-indigo-50'
-                        : 'border-gray-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40'
+                        ? 'border-indigo-400 bg-[#EEF2FF]'
+                        : 'border-[var(--erp-line)] bg-white hover:border-[var(--erp-indigo)] hover:bg-[#EEF2FF]/40'
                     }
         `}
             >
@@ -90,14 +90,14 @@ const ProfileUpload = () => {
                             <img
                                 src={preview}
                                 alt="Profile preview"
-                                className="w-20 h-20 rounded-full object-cover ring-2 ring-indigo-200 shadow-md"
+                                className="w-20 h-20 rounded-full object-cover ring-2 ring-[#C7D2FE] shadow-md"
                             />
                             <button
                                 onClick={handleRemove}
                                 className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center hover:bg-red-600 shadow transition-colors cursor-pointer"
                                 title="Remove"
                             >
-                                ✕
+                                ×
                             </button>
                         </div>
                         <span className="text-xs text-gray-500 max-w-[180px] truncate">{fileName}</span>
@@ -105,7 +105,7 @@ const ProfileUpload = () => {
                     </div>
                 ) : (
                     <div className="flex flex-col items-center gap-2 py-8 px-4 select-none">
-                        <div className="w-12 h-12 rounded-full border border-gray-200 bg-white shadow-sm flex items-center justify-center mb-1">
+                        <div className="w-12 h-12 rounded-full border border-[var(--erp-line)] bg-white shadow-sm flex items-center justify-center mb-1">
                             <FileUp className='w-6 h-6 text-indigo-400' />
                         </div>
 

@@ -86,7 +86,7 @@ export default function EditDriver() {
                 <button
                     type='button'
                     onClick={() => navigate('/transport-manager/driver-management')}
-                    className='px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-semibold'
+                    className='px-4 py-2 bg-[var(--erp-indigo)] text-white rounded-xl text-xs font-semibold'
                 >
                     Back to Driver List
                 </button>
@@ -100,7 +100,7 @@ export default function EditDriver() {
                 <button
                     type='button'
                     onClick={() => navigate('/transport-manager/driver-management')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to Driver List
@@ -109,9 +109,9 @@ export default function EditDriver() {
             </div>
 
             <form onSubmit={handleSubmit} className='space-y-6'>
-                <div className='bg-white rounded-2xl shadow-md p-6 space-y-4'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6 space-y-4'>
                     <h2 className='text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2'>
-                        <User size={18} className='text-blue-600' /> Personal & Contact Details
+                        <User size={18} className='text-[var(--erp-indigo)]' /> Personal & Contact Details
                     </h2>
                     <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
                         <div>
@@ -122,7 +122,7 @@ export default function EditDriver() {
                                 name='firstName'
                                 value={form.firstName}
                                 onChange={handleChange}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-blue-600'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                             />
                         </div>
                         <div>
@@ -132,7 +132,7 @@ export default function EditDriver() {
                                 name='middleName'
                                 value={form.middleName}
                                 onChange={handleChange}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-blue-600'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                             />
                         </div>
                         <div>
@@ -142,7 +142,7 @@ export default function EditDriver() {
                                 name='lastName'
                                 value={form.lastName}
                                 onChange={handleChange}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-blue-600'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                             />
                         </div>
                         <div>
@@ -166,7 +166,7 @@ export default function EditDriver() {
                                 name='mobileNumber'
                                 value={form.mobileNumber}
                                 onChange={handleChange}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-blue-600'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                             />
                         </div>
                         <div>
@@ -176,15 +176,15 @@ export default function EditDriver() {
                                 name='email'
                                 value={form.email}
                                 onChange={handleChange}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-blue-600'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                             />
                         </div>
                     </div>
                 </div>
 
-                <div className='bg-white rounded-2xl shadow-md p-6 space-y-4'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6 space-y-4'>
                     <h2 className='text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2'>
-                        <Truck size={18} className='text-blue-600' /> Driving License & Vehicle Assignment
+                        <Truck size={18} className='text-[var(--erp-indigo)]' /> Driving License & Vehicle Assignment
                     </h2>
                     <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
                         <div>
@@ -195,7 +195,7 @@ export default function EditDriver() {
                                 name='licenseNumber'
                                 value={form.licenseNumber}
                                 onChange={handleChange}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-blue-600 font-mono uppercase'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15 font-mono uppercase'
                             />
                         </div>
                         <div>
@@ -205,7 +205,7 @@ export default function EditDriver() {
                                 name='experience'
                                 value={form.experience}
                                 onChange={handleChange}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-blue-600'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                             />
                         </div>
                         <div>
@@ -258,7 +258,7 @@ export default function EditDriver() {
                                 name='workShift'
                                 value={form.workShift}
                                 onChange={handleChange}
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-blue-600'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)]/15'
                             />
                         </div>
                     </div>
@@ -274,7 +274,7 @@ export default function EditDriver() {
                     </button>
                     <button
                         type='submit'
-                        className='px-6 py-2.5 rounded-xl bg-[#515DEF] text-white text-sm font-semibold hover:opacity-90 transition shadow-sm'
+                        className='px-6 py-2.5 rounded-xl bg-[var(--erp-indigo)] text-white text-sm font-semibold hover:opacity-90 transition shadow-sm'
                     >
                         Save & Update Driver
                     </button>

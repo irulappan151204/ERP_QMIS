@@ -67,11 +67,11 @@ const AllocateTeacher = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>Allocate Teacher</h2>
-                <p className='text-sm text-[#667085] mt-1'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Allocate Teacher</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>
                     Assign class teacher role, teaching classes, and subjects for{' '}
-                    <span className='font-medium text-[#1E1E1E]'>{teacher.name}</span>.
+                    <span className='font-medium text-[var(--erp-ink)]'>{teacher.name}</span>.
                 </p>
                 <div className='lg:mt-8 mt-4'>
                     <TeacherAllocationForm
@@ -89,28 +89,28 @@ const AllocateTeacher = () => {
                 <button
                     type='button'
                     onClick={() => navigate(routeBase)}
-                    className='bg-white text-[#515DEF] text-sm px-8 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-all duration-200 cursor-pointer'
+                    className='bg-white text-[var(--erp-indigo)] text-sm px-8 py-2 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors duration-200 cursor-pointer'
                 >
                     Cancel
                 </button>
                 <button
                     type='button'
                     onClick={handleReset}
-                    className='bg-white text-[#515DEF] text-sm px-8 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-all duration-200 cursor-pointer'
+                    className='bg-white text-[var(--erp-indigo)] text-sm px-8 py-2 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors duration-200 cursor-pointer'
                 >
                     Reset
                 </button>
                 <button
                     type='submit'
                     form='teacher-allocation-form'
-                    className='bg-[#515DEF] text-white text-sm px-8 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer'
+                    className='bg-[var(--erp-indigo)] text-white text-sm px-8 py-2 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer'
                 >
                     Save
                 </button>
                 <button
                     type='button'
                     onClick={handleSaveContinue}
-                    className='bg-[#515DEF] text-white text-sm px-8 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer'
+                    className='bg-[var(--erp-indigo)] text-white text-sm px-8 py-2 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer'
                 >
                     Save &amp; Continue
                 </button>

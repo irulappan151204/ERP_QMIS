@@ -18,17 +18,17 @@ const SECTION_ICONS = {
 }
 
 const SummaryCard = ({ label, value, description }) => (
-    <div className='bg-white rounded-2xl shadow-md p-5'>
-        <p className='text-sm font-medium text-[#808080]'>{label}</p>
-        <p className='text-3xl font-bold text-[#0C1E5B] mt-2'>{value}</p>
-        {description && <p className='text-sm text-[#667085] mt-2'>{description}</p>}
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-5'>
+        <p className='text-sm font-medium text-slate-600'>{label}</p>
+        <p className='text-3xl font-bold text-[var(--erp-ink)] mt-2'>{value}</p>
+        {description && <p className='text-sm text-[var(--erp-slate)] mt-2'>{description}</p>}
     </div>
 )
 
 const MiniStat = ({ label, value }) => (
-    <div className='rounded-xl border border-[#E4E7EC] bg-[#FAFBFC] p-4'>
-        <p className='text-xs font-medium text-[#808080]'>{label}</p>
-        <p className='text-xl font-semibold text-[#515DEF] mt-1'>{value}</p>
+    <div className='rounded-xl border border-[var(--erp-line)] bg-[#FAFBFC] p-4'>
+        <p className='text-xs font-medium text-slate-600'>{label}</p>
+        <p className='text-xl font-semibold text-[var(--erp-indigo)] mt-1'>{value}</p>
     </div>
 )
 
@@ -40,9 +40,9 @@ const TransportOverview = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h1 className='text-2xl font-semibold text-black'>Transport Overview</h1>
-                <p className='text-sm text-[#667085] mt-2'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>Transport Overview</h1>
+                <p className='text-sm text-[var(--erp-slate)] mt-2'>
                     School-wide transport governance view — routes, fleet, drivers, fuel, maintenance, and compliance documents.
                 </p>
             </div>
@@ -70,7 +70,7 @@ const TransportOverview = () => {
                 />
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-wrap gap-2'>
                     {OVERVIEW_SECTIONS.map((section) => {
                         const Icon = SECTION_ICONS[section.key]
@@ -82,8 +82,8 @@ const TransportOverview = () => {
                                 onClick={() => setActiveSection(section.key)}
                                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                                     isActive
-                                        ? 'bg-[#515DEF] text-white'
-                                        : 'bg-[#EDEEF5] text-[#515DEF] hover:bg-[#515DEF33]'
+                                        ? 'bg-[var(--erp-indigo)] text-white'
+                                        : 'bg-[var(--erp-canvas)] text-[var(--erp-indigo)] hover:bg-[#515DEF33]'
                                 }`}
                             >
                                 {Icon && <Icon size={16} />}
@@ -100,26 +100,26 @@ const TransportOverview = () => {
                 ))}
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex items-center gap-2 mb-4'>
                     {SECTION_ICONS[activeSection] && (
-                        <span className='flex size-9 items-center justify-center rounded-lg bg-[#515DEF33] text-[#515DEF]'>
+                        <span className='flex size-9 items-center justify-center rounded-lg bg-[#515DEF33] text-[var(--erp-indigo)]'>
                             {React.createElement(SECTION_ICONS[activeSection], { size: 18 })}
                         </span>
                     )}
-                    <h2 className='text-xl font-medium text-black'>
+                    <h2 className='text-xl font-medium text-[var(--erp-ink)]'>
                         {OVERVIEW_SECTIONS.find((s) => s.key === activeSection)?.label}
                     </h2>
                 </div>
 
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 {columns.map((column, index) => (
                                     <th
                                         key={column.key}
-                                        className={`px-2 py-3.5 text-[#0C1E5B] font-medium uppercase ${
+                                        className={`px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase ${
                                             index === 0 ? 'rounded-s-lg' : index === columns.length - 1 ? 'rounded-e-lg' : ''
                                         }`}
                                     >
@@ -130,14 +130,14 @@ const TransportOverview = () => {
                         </thead>
                         <tbody>
                             {rows.map((row) => (
-                                <tr key={row.id ?? `${row.vehicleNumber}-${row.docType ?? row.expenseId ?? row.serviceId}`} className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                                <tr key={row.id ?? `${row.vehicleNumber}-${row.docType ?? row.expenseId ?? row.serviceId}`} className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50'>
                                     {columns.map((column, index) => {
                                         const value = row[column.key] ?? '—'
                                         const badgeClass = column.badgeMap?.[value] ?? docStatusBadgeColor[value]
                                         return (
                                             <td key={column.key} className={`px-2 py-4 ${index === 0 ? 'rounded-s-lg' : ''}`}>
                                                 {column.badge ? (
-                                                    <span className={`inline-flex px-2 py-1 rounded-lg text-xs font-semibold ${badgeClass ?? 'bg-[#66708533] text-[#667085]'}`}>
+                                                    <span className={`inline-flex px-2 py-1 rounded-lg text-xs font-semibold ${badgeClass ?? 'bg-[#66708533] text-[var(--erp-slate)]'}`}>
                                                         {value}
                                                     </span>
                                                 ) : (
@@ -152,7 +152,7 @@ const TransportOverview = () => {
                     </table>
                 </div>
 
-                <p className='text-sm font-medium text-[#515DEF] mt-4'>
+                <p className='text-sm font-medium text-[var(--erp-indigo)] mt-4'>
                     Showing {rows.length} {rows.length === 1 ? 'entry' : 'entries'}
                 </p>
             </div>

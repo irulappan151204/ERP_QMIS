@@ -74,7 +74,7 @@ const StudentAllocationList = ({
             {filters.status ? (
                 <>
                     {' '}
-                    <span className='text-indigo-600 font-semibold'>( Filtered: Status: {filters.status} )</span>
+                    <span className='text-[var(--erp-indigo)] font-semibold'>( Filtered: Status: {filters.status} )</span>
                 </>
             ) : null}
         </>
@@ -101,9 +101,9 @@ const StudentAllocationList = ({
                     <button
                         type='button'
                         onClick={() => updateFilter('status', filters.status === 'Pending Approval' ? '' : 'Pending Approval')}
-                        className={`mb-4 text-left w-full sm:w-auto rounded-xl border px-4 py-3 transition-all cursor-pointer ${
+                        className={`mb-4 text-left w-full sm:w-auto rounded-xl border px-4 py-3 transition-colors cursor-pointer ${
                             filters.status === 'Pending Approval'
-                                ? 'border-[#3F46C7] bg-indigo-50/50 ring-2 ring-[#3F46C7]'
+                                ? 'border-[#3F46C7] bg-[#EEF2FF]/50 ring-2 ring-[#3F46C7]'
                                 : 'border-slate-200 hover:border-[#3F46C7]'
                         }`}
                     >
@@ -163,7 +163,7 @@ const StudentAllocationList = ({
                                 scrollableMonthYearDropdown
                                 className={inputClass}
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
                     <div className='flex flex-col'>
@@ -177,7 +177,7 @@ const StudentAllocationList = ({
                                 scrollableMonthYearDropdown
                                 className={inputClass}
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
                 </div>
@@ -205,8 +205,8 @@ const StudentAllocationList = ({
                     <span className='text-xs font-medium text-slate-500'>Entries Per Page</span>
                 </div>
                 <div className='relative overflow-x-auto rounded-xl border border-slate-200/80'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-[11px] bg-slate-50/90 text-slate-600 font-semibold uppercase tracking-wider whitespace-nowrap border-b border-slate-200/80'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs bg-slate-50/90 text-slate-600 font-semibold uppercase tracking-wider whitespace-nowrap border-b border-slate-200/80'>
                             <tr>
                                 <th className='px-4 py-3'>Profile</th>
                                 <th className='px-4 py-3'>Student</th>

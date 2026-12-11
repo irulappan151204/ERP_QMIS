@@ -104,8 +104,8 @@ const Offers = () => {
                     emptyDescription='Create the first letter from an eligible recruitment candidate.'
                     renderActions={(row) => (
                         <>
-                            <button type='button' className='min-h-9 rounded-md border border-[#D9D9D9] px-3 text-xs font-semibold text-[#344054] hover:bg-[#F2F4F7]' onClick={() => preview(row)}>Preview</button>
-                            {canMutate(row) && <button type='button' className='min-h-9 rounded-md border border-[#515DEF] px-3 text-xs font-semibold text-[#515DEF] hover:bg-[#F1F2FF]' onClick={() => setForm(row)}>Edit</button>}
+                            <button type='button' className='min-h-9 rounded-md border border-[var(--erp-line-strong)] px-3 text-xs font-semibold text-[var(--erp-ink)] hover:bg-slate-50' onClick={() => preview(row)}>Preview</button>
+                            {canMutate(row) && <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF]' onClick={() => setForm(row)}>Edit</button>}
                         </>
                     )}
                 />

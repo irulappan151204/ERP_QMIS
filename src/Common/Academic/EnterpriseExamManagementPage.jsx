@@ -145,12 +145,12 @@ export const SUBJECT_BLUEPRINTS = [
 // Official Grading Scale
 export const GRADING_SCALE = [
     { grade: 'A1', range: '91% – 100%', gradePoint: '10.0', remark: 'Outstanding Academic Performance', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-    { grade: 'A2', range: '81% – 90%', gradePoint: '9.0', remark: 'Excellent Mastery of Competencies', badge: 'bg-blue-100 text-blue-800 border-blue-200' },
-    { grade: 'B1', range: '71% – 80%', gradePoint: '8.0', remark: 'Very Good Conceptual Understanding', badge: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
-    { grade: 'B2', range: '61% – 70%', gradePoint: '7.0', remark: 'Good Academic Progress', badge: 'bg-cyan-100 text-cyan-800 border-cyan-200' },
+    { grade: 'A2', range: '81% – 90%', gradePoint: '9.0', remark: 'Excellent Mastery of Competencies', badge: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' },
+    { grade: 'B1', range: '71% – 80%', gradePoint: '8.0', remark: 'Very Good Conceptual Understanding', badge: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' },
+    { grade: 'B2', range: '61% – 70%', gradePoint: '7.0', remark: 'Good Academic Progress', badge: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' },
     { grade: 'C1', range: '51% – 60%', gradePoint: '6.0', remark: 'Fair & Satisfactory Achievement', badge: 'bg-amber-100 text-amber-800 border-amber-200' },
     { grade: 'C2', range: '41% – 50%', gradePoint: '5.0', remark: 'Average Attainment Standard', badge: 'bg-orange-100 text-orange-800 border-orange-200' },
-    { grade: 'D', range: '33% – 40%', gradePoint: '4.0', remark: 'Marginal Pass Threshold', badge: 'bg-purple-100 text-purple-800 border-purple-200' },
+    { grade: 'D', range: '33% – 40%', gradePoint: '4.0', remark: 'Marginal Pass Threshold', badge: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' },
     { grade: 'E', range: 'Below 33%', gradePoint: '0.0', remark: 'Remedial / Essential Repeat Required', badge: 'bg-red-100 text-red-800 border-red-200' },
 ]
 
@@ -353,7 +353,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                         <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                             Examinations & Academic Assessment
                         </h1>
-                        <span className='px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold'>
+                        <span className='px-2.5 py-0.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[var(--erp-indigo)] text-xs font-semibold'>
                             Academic Year 2025–2026
                         </span>
                         {isTeacher && (
@@ -384,13 +384,13 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                 setActionNotice('New examination term creator opened. Institutional parameters applied.')
                                 setTimeout(() => setActionNotice(''), 4000)
                             }}
-                            className='inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer'
+                            className='inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer'
                         >
                             <Plus size={14} /> Schedule Examination
                         </button>
                     ) : (
                         <span className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold'>
-                            <ShieldAlert size={13} className='text-slate-400' />
+                            <ShieldAlert size={13} className='text-slate-500' />
                             View Only
                         </span>
                     )}
@@ -410,28 +410,28 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                 <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs space-y-1.5'>
                     <div className='flex items-center justify-between text-slate-500'>
                         <span className='text-xs font-semibold'>Scheduled Terms</span>
-                        <CalendarDays size={18} className='text-blue-600' />
+                        <CalendarDays size={18} className='text-[var(--erp-indigo)]' />
                     </div>
                     <p className='text-2xl font-bold tracking-tight text-slate-900'>6 Active Cycles</p>
-                    <p className='text-[11px] text-slate-500'>Pre-Board & Annual active</p>
+                    <p className='text-xs text-slate-500'>Pre-Board & Annual active</p>
                 </div>
 
                 <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs space-y-1.5'>
                     <div className='flex items-center justify-between text-slate-500'>
                         <span className='text-xs font-semibold'>Total Assessment Papers</span>
-                        <BookOpen size={18} className='text-indigo-600' />
+                        <BookOpen size={18} className='text-[var(--erp-indigo)]' />
                     </div>
                     <p className='text-2xl font-bold tracking-tight text-slate-900'>192 Subject Papers</p>
-                    <p className='text-[11px] text-emerald-600 font-semibold'>82% evaluations finalized</p>
+                    <p className='text-xs text-emerald-600 font-semibold'>82% evaluations finalized</p>
                 </div>
 
                 <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs space-y-1.5'>
                     <div className='flex items-center justify-between text-slate-500'>
                         <span className='text-xs font-semibold'>Enrolled Candidates</span>
-                        <Users size={18} className='text-purple-600' />
+                        <Users size={18} className='text-[var(--erp-indigo)]' />
                     </div>
                     <p className='text-2xl font-bold tracking-tight text-slate-900'>1,240 Students</p>
-                    <p className='text-[11px] text-slate-500'>Classes 1 through 12</p>
+                    <p className='text-xs text-slate-500'>Classes 1 through 12</p>
                 </div>
 
                 <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs space-y-1.5'>
@@ -440,7 +440,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                         <Award size={18} className='text-amber-600' />
                     </div>
                     <p className='text-2xl font-bold tracking-tight text-slate-900'>33.0% Minimum</p>
-                    <p className='text-[11px] text-slate-500'>Theory + Internal composite</p>
+                    <p className='text-xs text-slate-500'>Theory + Internal composite</p>
                 </div>
             </div>
 
@@ -449,9 +449,9 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                 <button
                     type='button'
                     onClick={() => setActiveTab('schedules')}
-                    className={`py-3 px-3.5 border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+                    className={`py-3 px-3.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                         activeTab === 'schedules'
-                            ? 'border-blue-600 text-blue-700 font-bold bg-blue-50/30'
+                            ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] font-bold bg-[#EEF2FF]/30'
                             : 'border-transparent text-slate-600 hover:text-slate-900'
                     }`}
                 >
@@ -460,9 +460,9 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                 <button
                     type='button'
                     onClick={() => setActiveTab('blueprints')}
-                    className={`py-3 px-3.5 border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+                    className={`py-3 px-3.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                         activeTab === 'blueprints'
-                            ? 'border-blue-600 text-blue-700 font-bold bg-blue-50/30'
+                            ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] font-bold bg-[#EEF2FF]/30'
                             : 'border-transparent text-slate-600 hover:text-slate-900'
                     }`}
                 >
@@ -471,9 +471,9 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                 <button
                     type='button'
                     onClick={() => setActiveTab('grading')}
-                    className={`py-3 px-3.5 border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+                    className={`py-3 px-3.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                         activeTab === 'grading'
-                            ? 'border-blue-600 text-blue-700 font-bold bg-blue-50/30'
+                            ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] font-bold bg-[#EEF2FF]/30'
                             : 'border-transparent text-slate-600 hover:text-slate-900'
                     }`}
                 >
@@ -482,9 +482,9 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                 <button
                     type='button'
                     onClick={() => setActiveTab('duties')}
-                    className={`py-3 px-3.5 border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+                    className={`py-3 px-3.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                         activeTab === 'duties'
-                            ? 'border-blue-600 text-blue-700 font-bold bg-blue-50/30'
+                            ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] font-bold bg-[#EEF2FF]/30'
                             : 'border-transparent text-slate-600 hover:text-slate-900'
                     }`}
                 >
@@ -498,13 +498,13 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                     {/* Filters Bar */}
                     <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3'>
                         <div className='relative flex-1 max-w-sm'>
-                            <Search size={14} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' />
+                            <Search size={14} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500' />
                             <input
                                 type='text'
                                 placeholder='Search examination term, code...'
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className='w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500'
+                                className='w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[var(--erp-indigo)]'
                             />
                         </div>
 
@@ -547,7 +547,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                             const badgeStyle = isPublished
                                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                 : isInProgress
-                                ? 'bg-blue-50 text-blue-700 border-blue-200'
+                                ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
                                 : isEvaluating
                                 ? 'bg-amber-50 text-amber-700 border-amber-200'
                                 : 'bg-slate-100 text-slate-700 border-slate-200'
@@ -555,14 +555,14 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                             return (
                                 <div
                                     key={exam.id}
-                                    className='rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs flex flex-col justify-between hover:border-blue-300 transition-all space-y-4'
+                                    className='rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs flex flex-col justify-between hover:border-[var(--erp-indigo)] transition-colors space-y-4'
                                 >
                                     <div className='space-y-2.5'>
                                         <div className='flex items-center justify-between gap-2'>
-                                            <span className='font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md'>
+                                            <span className='font-mono text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded-md'>
                                                 {exam.code}
                                             </span>
-                                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeStyle}`}>
+                                            <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${badgeStyle}`}>
                                                 {exam.status}
                                             </span>
                                         </div>
@@ -591,7 +591,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                     </div>
 
                                     <div className='pt-3 border-t border-slate-100 flex items-center justify-between'>
-                                        <div className='text-[11px] text-slate-500'>
+                                        <div className='text-xs text-slate-500'>
                                             Evaluated: <span className='font-bold text-slate-800'>{exam.marksEnteredPapers}/{exam.totalPapers}</span> papers
                                         </div>
                                         <button
@@ -600,7 +600,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                                 setActionNotice(`Navigated to marks entry & assessment roster for ${exam.title}.`)
                                                 setTimeout(() => setActionNotice(''), 4000)
                                             }}
-                                            className='text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer'
+                                            className='text-xs font-bold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] flex items-center gap-1 cursor-pointer'
                                         >
                                             View Schedule <ChevronRight size={14} />
                                         </button>
@@ -623,9 +623,9 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                     </div>
 
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-left text-xs'>
+                        <table className='w-full text-left text-xs tabular-nums'>
                             <thead>
-                                <tr className='border-b border-slate-100 bg-slate-50/70 text-[11px] font-semibold text-slate-500 uppercase'>
+                                <tr className='border-b border-slate-100 bg-slate-50/70 text-xs font-semibold text-slate-500 uppercase'>
                                     <th className='py-3 px-4'>Subject</th>
                                     <th className='py-3 px-4 text-center'>Theory Marks</th>
                                     <th className='py-3 px-4 text-center'>Internal Assessment</th>
@@ -642,7 +642,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                         <td className='py-3 px-4 text-center font-semibold text-slate-800'>{bp.theory}</td>
                                         <td className='py-3 px-4 text-center font-semibold text-slate-800'>{bp.internal}</td>
                                         <td className='py-3 px-4 text-center font-semibold text-slate-800'>{bp.practical || '—'}</td>
-                                        <td className='py-3 px-4 text-center font-bold text-blue-700'>{bp.total}</td>
+                                        <td className='py-3 px-4 text-center font-bold text-[var(--erp-indigo)]'>{bp.total}</td>
                                         <td className='py-3 px-4 text-center'>
                                             <span className='px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-100'>
                                                 {bp.passMarks}% ({Math.ceil(bp.total * (bp.passMarks / 100))})
@@ -650,7 +650,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                         </td>
                                         <td className='py-3 px-4'>
                                             <span className='font-semibold text-slate-800'>{bp.duration}</span>
-                                            <p className='text-[11px] text-slate-500'>{bp.format}</p>
+                                            <p className='text-xs text-slate-500'>{bp.format}</p>
                                         </td>
                                     </tr>
                                 ))}
@@ -685,7 +685,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                     </span>
                                 </div>
                                 <div className='text-xs font-bold text-slate-900'>{item.range}</div>
-                                <p className='text-[11px] text-slate-500 leading-snug'>{item.remark}</p>
+                                <p className='text-xs text-slate-500 leading-snug'>{item.remark}</p>
                             </div>
                         ))}
                     </div>
@@ -698,14 +698,14 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                     {/* Invigilation Metrics Overview */}
                     <div className='grid grid-cols-2 md:grid-cols-4 gap-3'>
                         <div className='p-4 rounded-xl border border-slate-200/80 bg-white shadow-2xs'>
-                            <span className='text-[10px] uppercase font-bold text-slate-500 tracking-wider block'>Examination Halls</span>
+                            <span className='text-xs uppercase font-bold text-slate-500 tracking-wider block'>Examination Halls</span>
                             <div className='flex items-baseline justify-between mt-1'>
                                 <span className='text-2xl font-black text-slate-900'>{halls.length}</span>
-                                <span className='text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md'>Active</span>
+                                <span className='text-xs font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded-md'>Active</span>
                             </div>
                         </div>
                         <div className='p-4 rounded-xl border border-slate-200/80 bg-white shadow-2xs'>
-                            <span className='text-[10px] uppercase font-bold text-slate-500 tracking-wider block'>Total Desk Capacity</span>
+                            <span className='text-xs uppercase font-bold text-slate-500 tracking-wider block'>Total Desk Capacity</span>
                             <div className='flex items-baseline justify-between mt-1'>
                                 <span className='text-2xl font-black text-slate-900'>
                                     {halls.reduce((sum, h) => sum + (Number(h.capacity) || 0), 0)}
@@ -714,7 +714,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                             </div>
                         </div>
                         <div className='p-4 rounded-xl border border-slate-200/80 bg-white shadow-2xs'>
-                            <span className='text-[10px] uppercase font-bold text-slate-500 tracking-wider block'>Scheduled Duties</span>
+                            <span className='text-xs uppercase font-bold text-slate-500 tracking-wider block'>Scheduled Duties</span>
                             <div className='flex items-baseline justify-between mt-1'>
                                 <span className='text-2xl font-black text-slate-900'>
                                     {duties.filter((d) => d.status !== 'Cancelled').length}
@@ -723,10 +723,10 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                             </div>
                         </div>
                         <div className='p-4 rounded-xl border border-slate-200/80 bg-white shadow-2xs'>
-                            <span className='text-[10px] uppercase font-bold text-slate-500 tracking-wider block'>Faculty Pool</span>
+                            <span className='text-xs uppercase font-bold text-slate-500 tracking-wider block'>Faculty Pool</span>
                             <div className='flex items-baseline justify-between mt-1'>
                                 <span className='text-2xl font-black text-slate-900'>{FACULTY_INVIGILATOR_POOL.length}</span>
-                                <span className='text-xs font-semibold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md'>Teachers</span>
+                                <span className='text-xs font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded-md'>Teachers</span>
                             </div>
                         </div>
                     </div>
@@ -737,8 +737,8 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                             <button
                                 type='button'
                                 onClick={() => setDutySubTab('duties')}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                                    dutySubTab === 'duties' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                                    dutySubTab === 'duties' ? 'bg-white text-[var(--erp-indigo)] shadow-xs' : 'text-slate-600 hover:text-slate-900'
                                 }`}
                             >
                                 Duty Roster Allocation ({duties.length})
@@ -746,8 +746,8 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                             <button
                                 type='button'
                                 onClick={() => setDutySubTab('halls')}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                                    dutySubTab === 'halls' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                                    dutySubTab === 'halls' ? 'bg-white text-[var(--erp-indigo)] shadow-xs' : 'text-slate-600 hover:text-slate-900'
                                 }`}
                             >
                                 Examination Halls &amp; Layouts ({halls.length})
@@ -758,13 +758,13 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                             {dutySubTab === 'duties' && (
                                 <>
                                     <div className='relative'>
-                                        <Search size={14} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' />
+                                        <Search size={14} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500' />
                                         <input
                                             type='text'
                                             placeholder='Search teacher or room...'
                                             value={dutySearch}
                                             onChange={(e) => setDutySearch(e.target.value)}
-                                            className='pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500'
+                                            className='pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[var(--erp-indigo)]'
                                         />
                                     </div>
                                     <select
@@ -780,7 +780,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                         <button
                                             type='button'
                                             onClick={handleOpenScheduleModal}
-                                            className='inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer'
+                                            className='inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-bold transition-colors cursor-pointer'
                                         >
                                             <Plus size={14} /> Schedule Invigilation
                                         </button>
@@ -802,7 +802,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                 <button
                                     type='button'
                                     onClick={() => setShowAddHallModal(true)}
-                                    className='inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer'
+                                    className='inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-bold transition-colors cursor-pointer'
                                 >
                                     <Plus size={14} /> Add Examination Hall
                                 </button>
@@ -841,7 +841,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                                     <div className='flex items-center gap-2'>
                                                         <h4 className='font-bold text-slate-900 text-sm'>{duty.hallName}</h4>
                                                         <span
-                                                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                                                            className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                                                                 isCancelled
                                                                     ? 'bg-red-50 text-red-700 border-red-200'
                                                                     : 'bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -854,19 +854,19 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                                         {duty.examName} • <span className='font-semibold text-slate-700'>{duty.subject}</span>
                                                     </p>
                                                 </div>
-                                                <span className='text-[11px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg shrink-0'>
+                                                <span className='text-xs font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2.5 py-1 rounded-lg shrink-0'>
                                                     {duty.capacity} Desks
                                                 </span>
                                             </div>
 
                                             <div className='grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50/80 p-2.5 rounded-lg border border-slate-100'>
                                                 <div>
-                                                    <span className='block text-[10px] uppercase font-bold text-slate-400'>Session Date &amp; Time</span>
+                                                    <span className='block text-xs uppercase font-bold text-slate-500'>Session Date &amp; Time</span>
                                                     <span className='font-semibold text-slate-800'>{duty.sessionDate}</span>
-                                                    <span className='block text-slate-500 text-[11px]'>{duty.startTime} – {duty.endTime}</span>
+                                                    <span className='block text-slate-500 text-xs'>{duty.startTime} – {duty.endTime}</span>
                                                 </div>
                                                 <div>
-                                                    <span className='block text-[10px] uppercase font-bold text-slate-400'>Candidate Cohort</span>
+                                                    <span className='block text-xs uppercase font-bold text-slate-500'>Candidate Cohort</span>
                                                     <span className='font-semibold text-slate-800'>{duty.candidateClasses}</span>
                                                 </div>
                                             </div>
@@ -885,7 +885,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                             </div>
 
                                             {isCancelled && duty.cancellationReason && (
-                                                <div className='text-[11px] text-red-700 bg-red-50 p-2 rounded-lg border border-red-100'>
+                                                <div className='text-xs text-red-700 bg-red-50 p-2 rounded-lg border border-red-100'>
                                                     Cancellation Note: {duty.cancellationReason}
                                                 </div>
                                             )}
@@ -895,7 +895,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                                     <button
                                                         type='button'
                                                         onClick={() => handleCancelDuty(duty.id, duty.hallName)}
-                                                        className='text-[11px] font-semibold text-red-600 hover:text-red-800 px-2.5 py-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer'
+                                                        className='text-xs font-semibold text-red-600 hover:text-red-800 px-2.5 py-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer'
                                                     >
                                                         Cancel Duty
                                                     </button>
@@ -915,20 +915,20 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                     <div className='flex items-start justify-between gap-2'>
                                         <div>
                                             <div className='flex items-center gap-1.5'>
-                                                <span className='font-mono text-[10px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded'>
+                                                <span className='font-mono text-xs font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded'>
                                                     {hall.id}
                                                 </span>
                                                 <h4 className='font-bold text-slate-900 text-sm'>{hall.hallName}</h4>
                                             </div>
                                             <p className='text-xs text-slate-500 mt-0.5 flex items-center gap-1'>
-                                                <MapPin size={12} className='text-slate-400' /> {hall.wingBlock}
+                                                <MapPin size={12} className='text-slate-500' /> {hall.wingBlock}
                                             </p>
                                         </div>
                                         {canManageDuties && halls.length > 1 && (
                                             <button
                                                 type='button'
                                                 onClick={() => handleDeleteHall(hall.id, hall.hallName)}
-                                                className='text-slate-400 hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer'
+                                                className='text-slate-500 hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer'
                                                 title='Delete Hall'
                                             >
                                                 <Trash2 size={14} />
@@ -938,20 +938,20 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
 
                                     <div className='grid grid-cols-2 gap-2 text-xs bg-slate-50 p-2.5 rounded-lg border border-slate-100'>
                                         <div>
-                                            <span className='block text-[10px] uppercase font-bold text-slate-400'>Total Capacity</span>
-                                            <span className='text-base font-black text-blue-700'>{hall.capacity} Desks</span>
+                                            <span className='block text-xs uppercase font-bold text-slate-500'>Total Capacity</span>
+                                            <span className='text-base font-black text-[var(--erp-indigo)]'>{hall.capacity} Desks</span>
                                         </div>
                                         <div>
-                                            <span className='block text-[10px] uppercase font-bold text-slate-400'>Seating Grid</span>
+                                            <span className='block text-xs uppercase font-bold text-slate-500'>Seating Grid</span>
                                             <span className='font-semibold text-slate-700'>{hall.rows} Rows × {hall.columns} Cols</span>
                                         </div>
                                     </div>
 
                                     <div className='space-y-1.5'>
-                                        <span className='block text-[10px] uppercase font-bold text-slate-400'>Facilities &amp; Infrastructure</span>
+                                        <span className='block text-xs uppercase font-bold text-slate-500'>Facilities &amp; Infrastructure</span>
                                         <div className='flex flex-wrap gap-1'>
                                             {hall.facilities.map((fac, idx) => (
-                                                <span key={idx} className='text-[10px] font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md'>
+                                                <span key={idx} className='text-xs font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md'>
                                                     {fac}
                                                 </span>
                                             ))}
@@ -964,14 +964,14 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
 
                     {/* MODAL: Schedule Invigilation Duty */}
                     {showScheduleDutyModal && (
-                        <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4'>
+                        <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 overflow-y-auto'>
                             <div className='bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto animate-in fade-in duration-200'>
                                 <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                                     <h3 className='font-bold text-slate-900 text-base'>Schedule Invigilation Duty</h3>
                                     <button
                                         type='button'
                                         onClick={() => setShowScheduleDutyModal(false)}
-                                        className='text-slate-400 hover:text-slate-600 p-1 rounded-lg'
+                                        className='text-slate-500 hover:text-slate-600 p-1 rounded-lg'
                                     >
                                         <X size={18} />
                                     </button>
@@ -991,7 +991,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                             type='text'
                                             value={newDutyForm.examName}
                                             onChange={(e) => handleDutyFormChange({ examName: e.target.value })}
-                                            className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500'
+                                            className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]'
                                             required
                                         />
                                     </div>
@@ -1003,7 +1003,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                                 type='text'
                                                 value={newDutyForm.subject}
                                                 onChange={(e) => handleDutyFormChange({ subject: e.target.value })}
-                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500'
+                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]'
                                                 required
                                             />
                                         </div>
@@ -1012,7 +1012,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                             <select
                                                 value={newDutyForm.hallId}
                                                 onChange={(e) => handleDutyFormChange({ hallId: e.target.value })}
-                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500 bg-white'
+                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)] bg-white'
                                             >
                                                 {halls.map((h) => (
                                                     <option key={h.id} value={h.id}>
@@ -1030,7 +1030,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                                 type='date'
                                                 value={newDutyForm.sessionDate}
                                                 onChange={(e) => handleDutyFormChange({ sessionDate: e.target.value })}
-                                                className='w-full px-2.5 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500'
+                                                className='w-full px-2.5 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]'
                                                 required
                                             />
                                         </div>
@@ -1039,7 +1039,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                             <select
                                                 value={newDutyForm.startTime}
                                                 onChange={(e) => handleDutyFormChange({ startTime: e.target.value })}
-                                                className='w-full px-2.5 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500 bg-white'
+                                                className='w-full px-2.5 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)] bg-white'
                                             >
                                                 <option value='09:00 AM'>09:00 AM</option>
                                                 <option value='01:30 PM'>01:30 PM</option>
@@ -1051,7 +1051,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                             <select
                                                 value={newDutyForm.endTime}
                                                 onChange={(e) => handleDutyFormChange({ endTime: e.target.value })}
-                                                className='w-full px-2.5 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500 bg-white'
+                                                className='w-full px-2.5 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)] bg-white'
                                             >
                                                 <option value='12:00 PM'>12:00 PM</option>
                                                 <option value='04:30 PM'>04:30 PM</option>
@@ -1066,7 +1066,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                             <select
                                                 value={newDutyForm.primaryInvigilator}
                                                 onChange={(e) => handleDutyFormChange({ primaryInvigilator: e.target.value })}
-                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500 bg-white'
+                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)] bg-white'
                                             >
                                                 {FACULTY_INVIGILATOR_POOL.map((fac) => (
                                                     <option key={fac.id} value={fac.name}>
@@ -1080,7 +1080,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                             <select
                                                 value={newDutyForm.reserveInvigilator}
                                                 onChange={(e) => handleDutyFormChange({ reserveInvigilator: e.target.value })}
-                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500 bg-white'
+                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)] bg-white'
                                             >
                                                 {FACULTY_INVIGILATOR_POOL.map((fac) => (
                                                     <option key={fac.id} value={fac.name}>
@@ -1098,7 +1098,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                             value={newDutyForm.candidateClasses}
                                             onChange={(e) => handleDutyFormChange({ candidateClasses: e.target.value })}
                                             placeholder='e.g., Grade 10-A, 10-B'
-                                            className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500'
+                                            className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]'
                                             required
                                         />
                                     </div>
@@ -1114,7 +1114,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                         <button
                                             type='submit'
                                             disabled={Boolean(dutyConflictError)}
-                                            className='px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold shadow-xs'
+                                            className='px-4 py-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold shadow-xs'
                                         >
                                             Confirm Duty Allocation
                                         </button>
@@ -1126,14 +1126,14 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
 
                     {/* MODAL: Add Examination Hall */}
                     {showAddHallModal && (
-                        <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4'>
+                        <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 overflow-y-auto'>
                             <div className='bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4 animate-in fade-in duration-200'>
                                 <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                                     <h3 className='font-bold text-slate-900 text-base'>Add Examination Hall</h3>
                                     <button
                                         type='button'
                                         onClick={() => setShowAddHallModal(false)}
-                                        className='text-slate-400 hover:text-slate-600 p-1 rounded-lg'
+                                        className='text-slate-500 hover:text-slate-600 p-1 rounded-lg'
                                     >
                                         <X size={18} />
                                     </button>
@@ -1147,7 +1147,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                             value={newHallForm.hallName}
                                             onChange={(e) => setNewHallForm({ ...newHallForm, hallName: e.target.value })}
                                             placeholder='e.g., Auditorium Hall 4'
-                                            className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500'
+                                            className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]'
                                             required
                                         />
                                     </div>
@@ -1159,7 +1159,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                             value={newHallForm.wingBlock}
                                             onChange={(e) => setNewHallForm({ ...newHallForm, wingBlock: e.target.value })}
                                             placeholder='e.g., South Wing (Level 3)'
-                                            className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500'
+                                            className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]'
                                             required
                                         />
                                     </div>
@@ -1180,7 +1180,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                                         capacity: r * newHallForm.columns,
                                                     })
                                                 }}
-                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500'
+                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]'
                                             />
                                         </div>
                                         <div>
@@ -1198,7 +1198,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                                         capacity: newHallForm.rows * c,
                                                     })
                                                 }}
-                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500'
+                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]'
                                             />
                                         </div>
                                         <div>
@@ -1207,7 +1207,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                                 type='number'
                                                 value={newHallForm.capacity}
                                                 onChange={(e) => setNewHallForm({ ...newHallForm, capacity: Number(e.target.value) || 0 })}
-                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-blue-500'
+                                                className='w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:border-[var(--erp-indigo)]'
                                             />
                                         </div>
                                     </div>
@@ -1229,7 +1229,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                                                     setNewHallForm({ ...newHallForm, facilities: newHallForm.facilities.filter((f) => f !== fac) })
                                                                 }
                                                             }}
-                                                            className='rounded text-blue-600 focus:ring-blue-500'
+                                                            className='rounded text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)]'
                                                         />
                                                         <span>{fac}</span>
                                                     </label>
@@ -1248,7 +1248,7 @@ const EnterpriseExamManagementPage = ({ roleOverride }) => {
                                         </button>
                                         <button
                                             type='submit'
-                                            className='px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-xs'
+                                            className='px-4 py-2 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white font-bold shadow-xs'
                                         >
                                             Save Hall
                                         </button>

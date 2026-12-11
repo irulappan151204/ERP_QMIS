@@ -277,12 +277,12 @@ const FileRoomAccessApprovals = () => {
             render: (row) => (
                 <div>
                     <span className='font-mono text-xs font-bold text-slate-900'>{row.fileRefNo}</span>
-                    <div className='font-mono text-[10px] text-teal-700 mt-0.5'>{row.id}</div>
+                    <div className='font-mono text-xs text-[var(--erp-indigo)] mt-0.5'>{row.id}</div>
                     <span
                         className={`text-[9px] font-bold px-1.5 py-0.2 rounded border mt-1 inline-block ${
                             row.isReturnable === 'Non-Returnable'
-                                ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                                : 'bg-teal-50 text-teal-700 border-teal-200'
+                                ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
+                                : 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
                         }`}
                     >
                         {row.isReturnable || 'Returnable'}
@@ -297,11 +297,11 @@ const FileRoomAccessApprovals = () => {
             render: (row) => (
                 <div className='max-w-md'>
                     <div className='font-bold text-slate-900 text-xs'>{row.fileName}</div>
-                    <div className='text-[11px] text-slate-600 mt-0.5'>
+                    <div className='text-xs text-slate-600 mt-0.5'>
                         Requester: <span className='font-semibold text-slate-800'>{row.requestedByName}</span> ({row.requestedById || 'STAFF'}) · Dept: {row.department}
                     </div>
-                    <div className='text-[10px] text-teal-700 font-medium mt-0.5 flex items-center gap-1'>
-                        <ShieldCheck className='w-3 h-3 text-teal-600' />
+                    <div className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5 flex items-center gap-1'>
+                        <ShieldCheck className='w-3 h-3 text-[var(--erp-indigo)]' />
                         <span>HOD: {row.departmentHeadApprover}</span>
                         <span
                             className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${
@@ -327,7 +327,7 @@ const FileRoomAccessApprovals = () => {
                 return (
                     <div>
                         <span
-                            className={`px-2 py-0.5 rounded text-[11px] font-bold inline-flex items-center gap-1 ${
+                            className={`px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 ${
                                 isStrict
                                     ? 'bg-rose-100 text-rose-800 border border-rose-200'
                                     : 'bg-amber-100 text-amber-800 border border-amber-200'
@@ -336,7 +336,7 @@ const FileRoomAccessApprovals = () => {
                             <Lock className='w-3 h-3' />
                             {isStrict ? 'Strictly Confidential' : 'Executive'}
                         </span>
-                        <div className='text-[10px] text-slate-500 mt-0.5'>
+                        <div className='text-xs text-slate-500 mt-0.5'>
                             Requires: <span className='font-semibold'>{row.approvalRequired}</span>
                         </div>
                     </div>
@@ -357,7 +357,7 @@ const FileRoomAccessApprovals = () => {
                 let badgeColor = 'bg-slate-100 text-slate-700'
                 if (row.status === 'Approved') badgeColor = 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                 else if (row.status === 'Rejected') badgeColor = 'bg-rose-100 text-rose-800 border border-rose-200'
-                else if (row.status === 'Pending Dept Head') badgeColor = 'bg-purple-100 text-purple-800 border border-purple-200'
+                else if (row.status === 'Pending Dept Head') badgeColor = 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                 else if (row.status === 'Pending Approval') badgeColor = 'bg-amber-100 text-amber-800 border border-amber-200'
 
                 return (
@@ -381,7 +381,7 @@ const FileRoomAccessApprovals = () => {
                                     setDecisionModal(row)
                                     setDecisionType('APPROVE')
                                 }}
-                                className='px-2.5 py-1 text-xs font-semibold rounded-lg bg-purple-600 hover:bg-purple-700 text-white transition-colors shadow-xs'
+                                className='px-2.5 py-1 text-xs font-semibold rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                             >
                                 HOD Approve
                             </button>
@@ -404,7 +404,7 @@ const FileRoomAccessApprovals = () => {
                                     setDecisionModal(row)
                                     setDecisionType('APPROVE')
                                 }}
-                                className='px-2.5 py-1 text-xs font-semibold rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                className='px-2.5 py-1 text-xs font-semibold rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                             >
                                 Release
                             </button>
@@ -420,7 +420,7 @@ const FileRoomAccessApprovals = () => {
                             </button>
                         </>
                     ) : (
-                        <div className='text-[11px] text-slate-500'>
+                        <div className='text-xs text-slate-500'>
                             {row.approvedBy ? `Sign-off: ${row.approvedBy}` : 'Completed'}
                         </div>
                     )}
@@ -435,7 +435,7 @@ const FileRoomAccessApprovals = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <ClipboardCheck className='w-4 h-4' />
                             Security Governance &amp; Access Controls
                         </div>
@@ -450,7 +450,7 @@ const FileRoomAccessApprovals = () => {
                         <button
                             type='button'
                             onClick={() => setShowRaiseModal(true)}
-                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Raise Access Requisition
@@ -459,8 +459,8 @@ const FileRoomAccessApprovals = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600 shrink-0' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)] shrink-0' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -487,13 +487,13 @@ const FileRoomAccessApprovals = () => {
                 </div>
 
                 <div className='relative w-full md:w-64'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search file, requester, HOD...'
-                        className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>
@@ -516,7 +516,7 @@ const FileRoomAccessApprovals = () => {
 
             {/* Raise Access Requisition Modal */}
             {showRaiseModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
@@ -526,7 +526,7 @@ const FileRoomAccessApprovals = () => {
                             <button
                                 type='button'
                                 onClick={() => setShowRaiseModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -542,7 +542,7 @@ const FileRoomAccessApprovals = () => {
                                         value={newRequestForm.fileRefNo}
                                         onChange={(e) => setNewRequestForm({ ...newRequestForm, fileRefNo: e.target.value })}
                                         placeholder='e.g. EXAM/CBSE/X/2026/TAB-01'
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 font-mono'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] font-mono'
                                     />
                                 </div>
                                 <div>
@@ -550,7 +550,7 @@ const FileRoomAccessApprovals = () => {
                                     <select
                                         value={newRequestForm.isReturnable}
                                         onChange={(e) => setNewRequestForm({ ...newRequestForm, isReturnable: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 bg-white'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] bg-white'
                                     >
                                         <option value='Returnable'>Returnable Loan</option>
                                         <option value='Non-Returnable'>Non-Returnable (Permanent)</option>
@@ -566,7 +566,7 @@ const FileRoomAccessApprovals = () => {
                                     value={newRequestForm.fileName}
                                     onChange={(e) => setNewRequestForm({ ...newRequestForm, fileName: e.target.value })}
                                     placeholder='Descriptive title of physical dossier'
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -578,7 +578,7 @@ const FileRoomAccessApprovals = () => {
                                         required
                                         value={newRequestForm.requestedByName}
                                         onChange={(e) => setNewRequestForm({ ...newRequestForm, requestedByName: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                     />
                                 </div>
                                 <div>
@@ -587,7 +587,7 @@ const FileRoomAccessApprovals = () => {
                                         type='text'
                                         value={newRequestForm.requestedById}
                                         onChange={(e) => setNewRequestForm({ ...newRequestForm, requestedById: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 font-mono'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] font-mono'
                                     />
                                 </div>
                             </div>
@@ -598,7 +598,7 @@ const FileRoomAccessApprovals = () => {
                                     <select
                                         value={newRequestForm.department}
                                         onChange={(e) => setNewRequestForm({ ...newRequestForm, department: e.target.value })}
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 bg-white'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] bg-white'
                                     >
                                         <option value='Academics'>Academics</option>
                                         <option value='Administration'>Administration</option>
@@ -616,7 +616,7 @@ const FileRoomAccessApprovals = () => {
                                         value={newRequestForm.departmentHeadApprover}
                                         onChange={(e) => setNewRequestForm({ ...newRequestForm, departmentHeadApprover: e.target.value })}
                                         placeholder='e.g. Dr. Aruna Ramesh (Academic Dean)'
-                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                        className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                     />
                                 </div>
                             </div>
@@ -629,7 +629,7 @@ const FileRoomAccessApprovals = () => {
                                     value={newRequestForm.purpose}
                                     onChange={(e) => setNewRequestForm({ ...newRequestForm, purpose: e.target.value })}
                                     placeholder='Specify reason for requesting access to physical custody...'
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -638,7 +638,7 @@ const FileRoomAccessApprovals = () => {
                                 <select
                                     value={newRequestForm.confidentiality}
                                     onChange={(e) => setNewRequestForm({ ...newRequestForm, confidentiality: e.target.value })}
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 bg-white'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] bg-white'
                                 >
                                     <option value='Standard / Public'>Standard / Public</option>
                                     <option value='Department Restricted'>Department Restricted</option>
@@ -657,7 +657,7 @@ const FileRoomAccessApprovals = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white shadow-xs flex items-center gap-1.5'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white shadow-xs flex items-center gap-1.5'
                                 >
                                     <Send className='w-3.5 h-3.5' />
                                     Submit to Dept Head
@@ -670,7 +670,7 @@ const FileRoomAccessApprovals = () => {
 
             {/* Approval / Rejection Decision Modal */}
             {decisionModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
@@ -679,12 +679,12 @@ const FileRoomAccessApprovals = () => {
                                         ? `Dept Head ${decisionType === 'APPROVE' ? 'Approval' : 'Rejection'}`
                                         : `${decisionType === 'APPROVE' ? 'Release Approval' : 'Rejection'}`}
                                 </h3>
-                                <span className='text-[11px] font-mono text-teal-700'>{decisionModal.fileRefNo}</span>
+                                <span className='text-xs font-mono text-[var(--erp-indigo)]'>{decisionModal.fileRefNo}</span>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setDecisionModal(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -692,20 +692,20 @@ const FileRoomAccessApprovals = () => {
 
                         <form onSubmit={handleExecuteDecision} className='mt-4 space-y-3 text-xs'>
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-100'>
-                                <div className='text-slate-500 text-[11px]'>File Title:</div>
+                                <div className='text-slate-500 text-xs'>File Title:</div>
                                 <div className='font-bold text-slate-900 mt-0.5'>{decisionModal.fileName}</div>
-                                <div className='text-slate-500 text-[11px] mt-1'>
+                                <div className='text-slate-500 text-xs mt-1'>
                                     Requester: <strong className='text-slate-800'>{decisionModal.requestedByName}</strong> ({decisionModal.department})
                                 </div>
                             </div>
 
                             {decisionModal.confidentiality?.includes('MD Approval Only') && decisionModal.status !== 'Pending Dept Head' && (
                                 <div className='p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 space-y-2'>
-                                    <div className='flex items-center gap-1.5 font-bold text-[11px] text-rose-900'>
+                                    <div className='flex items-center gap-1.5 font-bold text-xs text-rose-900'>
                                         <Lock className='w-3.5 h-3.5 text-rose-600' />
                                         Strictly Confidential Dossier
                                     </div>
-                                    <p className='text-[11px] leading-relaxed'>
+                                    <p className='text-xs leading-relaxed'>
                                         Institutional Land Deeds &amp; Executive Records require Managing Director (MD) sign-off.
                                     </p>
                                     {!isMdOrSuperAdmin && (
@@ -716,7 +716,7 @@ const FileRoomAccessApprovals = () => {
                                                 onChange={(e) => setMdAuthorizedOverride(e.target.checked)}
                                                 className='rounded text-rose-600 focus:ring-rose-500'
                                             />
-                                            <span className='text-[11px] font-semibold text-rose-900'>
+                                            <span className='text-xs font-semibold text-rose-900'>
                                                 Executive Board Written Concurrence Attached
                                             </span>
                                         </label>
@@ -731,7 +731,7 @@ const FileRoomAccessApprovals = () => {
                                     value={decisionNotes}
                                     onChange={(e) => setDecisionNotes(e.target.value)}
                                     placeholder='Specify approval justification or rejection rationale...'
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -746,7 +746,7 @@ const FileRoomAccessApprovals = () => {
                                 <button
                                     type='submit'
                                     className={`px-3.5 py-1.5 font-semibold rounded-xl text-white shadow-xs ${
-                                        decisionType === 'APPROVE' ? 'bg-teal-600 hover:bg-teal-700' : 'bg-rose-600 hover:bg-rose-700'
+                                        decisionType === 'APPROVE' ? 'bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)]' : 'bg-rose-600 hover:bg-rose-700'
                                     }`}
                                 >
                                     Confirm {decisionType === 'APPROVE' ? 'Approval' : 'Rejection'}

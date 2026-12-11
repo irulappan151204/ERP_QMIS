@@ -44,11 +44,11 @@ const STUDENT_PROFILE_TABS = [
 
 const statusColorMap = {
     Active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    Graduated: 'bg-blue-50 text-blue-700 border-blue-200',
+    Graduated: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
     Withdrawn: 'bg-slate-100 text-slate-700 border-slate-300',
-    Promoted: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    Promoted: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
     Paid: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    'Partially Paid': 'bg-blue-50 text-blue-700 border-blue-200',
+    'Partially Paid': 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
     Pending: 'bg-amber-50 text-amber-700 border-amber-200',
     Overdue: 'bg-rose-50 text-rose-700 border-rose-200',
     Approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -83,7 +83,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                 <button
                     type='button'
                     onClick={() => navigate(routeBase)}
-                    className='inline-flex items-center gap-2 text-sm text-indigo-600 border border-indigo-200 bg-white rounded-lg px-4 py-2 hover:bg-indigo-50 transition-colors cursor-pointer shadow-xs font-medium'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[#C7D2FE] bg-white rounded-lg px-4 py-2 hover:bg-[#EEF2FF] transition-colors cursor-pointer shadow-xs font-medium'
                 >
                     <ArrowLeft size={16} />
                     Back to Student Directory
@@ -113,7 +113,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                     <select
                         value={selectedYear}
                         onChange={(e) => setSelectedYear(e.target.value)}
-                        className='text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none cursor-pointer'
+                        className='text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none cursor-pointer'
                     >
                         {student.availableAcademicYears.map((yr) => (
                             <option key={yr} value={yr}>
@@ -131,7 +131,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                         <img
                             src={student.photo || mo_user}
                             alt={student.name}
-                            className='w-24 h-24 rounded-full object-cover ring-4 ring-indigo-50 border border-slate-200 shadow-xs shrink-0'
+                            className='w-24 h-24 rounded-full object-cover ring-4 ring-[#C7D2FE] border border-slate-200 shadow-xs shrink-0'
                         />
                         <div>
                             <div className='flex flex-wrap items-center gap-3'>
@@ -156,7 +156,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                 </div>
                                 <div>
                                     <span className='text-slate-500'>Class & Sec:</span>{' '}
-                                    <span className='font-semibold text-indigo-700'>{student.classSection}</span>
+                                    <span className='font-semibold text-[var(--erp-indigo)]'>{student.classSection}</span>
                                 </div>
                                 <div>
                                     <span className='text-slate-500'>Roll No:</span>{' '}
@@ -194,9 +194,9 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                     key={tab.id}
                                     type='button'
                                     onClick={() => setActiveTab(tab.id)}
-                                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                                         isActive
-                                            ? 'bg-indigo-600 text-white shadow-xs'
+                                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                                     }`}
                                 >
@@ -235,7 +235,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                         <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-500 uppercase'>Fee Balance</span>
-                                <span className='p-2 bg-indigo-50 text-indigo-600 rounded-lg'>
+                                <span className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg'>
                                     <CreditCard size={18} />
                                 </span>
                             </div>
@@ -245,7 +245,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                             <div className='text-xs text-slate-600 font-medium mt-1'>
                                 Status:{' '}
                                 <span
-                                    className={`inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold ${
+                                    className={`inline-block px-1.5 py-0.5 rounded text-xs font-semibold ${
                                         statusColorMap[student.overviewKPIs.feeStatus] || statusColorMap.Paid
                                     }`}
                                 >
@@ -257,14 +257,14 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                         <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-500 uppercase'>Academic Performance</span>
-                                <span className='p-2 bg-blue-50 text-blue-600 rounded-lg'>
+                                <span className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg'>
                                     <GraduationCap size={18} />
                                 </span>
                             </div>
                             <div className='text-2xl font-bold text-slate-900 mt-2'>
                                 {student.overviewKPIs.academicPerformance}
                             </div>
-                            <div className='text-xs text-blue-700 font-medium mt-1'>
+                            <div className='text-xs text-[var(--erp-indigo)] font-medium mt-1'>
                                 {student.overviewKPIs.academicProgress}
                             </div>
                         </div>
@@ -272,14 +272,14 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                         <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-500 uppercase'>Pending Activities</span>
-                                <span className='p-2 bg-purple-50 text-purple-600 rounded-lg'>
+                                <span className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg'>
                                     <Shield size={18} />
                                 </span>
                             </div>
                             <div className='text-2xl font-bold text-slate-900 mt-2'>
                                 {student.overviewKPIs.pendingActivities}
                             </div>
-                            <div className='text-xs text-purple-700 font-medium mt-1'>
+                            <div className='text-xs text-[var(--erp-indigo)] font-medium mt-1'>
                                 Security & Academic Clearance
                             </div>
                         </div>
@@ -314,7 +314,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                     </div>
 
                     {/* Star of the Month Recognition Card */}
-                    <div className='bg-gradient-to-r from-amber-50/80 via-amber-100/40 to-white rounded-2xl border border-amber-200 shadow-xs p-6'>
+                    <div className='bg-[var(--erp-paper)] rounded-2xl border border-[var(--erp-line)] border-l-4 border-l-[var(--erp-amber)] shadow-2xs p-6'>
                         <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
                             <div className='flex items-center gap-3'>
                                 <div className='p-3 bg-amber-500 text-white rounded-2xl shadow-xs'>
@@ -337,13 +337,13 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
 
                             <div className='flex items-center gap-2'>
                                 <div className='px-4 py-2 bg-white rounded-xl border border-amber-200 text-center shadow-2xs'>
-                                    <div className='text-[10px] font-bold uppercase text-slate-500'>Rating</div>
+                                    <div className='text-xs font-bold uppercase text-slate-500'>Rating</div>
                                     <div className='text-base font-extrabold text-amber-600'>
                                         {'⭐'.repeat(student.starOfTheMonth?.latest?.ratingStars || 3)}
                                     </div>
                                 </div>
                                 <div className='px-4 py-2 bg-white rounded-xl border border-amber-200 text-center shadow-2xs'>
-                                    <div className='text-[10px] font-bold uppercase text-slate-500'>Monthly Score</div>
+                                    <div className='text-xs font-bold uppercase text-slate-500'>Monthly Score</div>
                                     <div className='text-base font-extrabold text-slate-900'>
                                         {student.starOfTheMonth?.latest?.score || 98}%
                                     </div>
@@ -355,7 +355,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                             <div className='mt-4 p-3.5 bg-white/90 rounded-xl border border-amber-200 text-xs text-slate-700 flex items-start gap-2'>
                                 <span className='font-bold text-amber-900 shrink-0'>Teacher Citation:</span>
                                 <span>"{student.starOfTheMonth.latest.citation}"</span>
-                                <span className='text-slate-400 ml-auto shrink-0'>— {student.starOfTheMonth.latest.nominatedBy}</span>
+                                <span className='text-slate-500 ml-auto shrink-0'>— {student.starOfTheMonth.latest.nominatedBy}</span>
                             </div>
                         )}
                     </div>
@@ -492,9 +492,9 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                 <p className='text-xs text-slate-500 mt-0.5'>Cumulative assessment across core subjects.</p>
                             </div>
                             <div className='flex items-center gap-3'>
-                                <div className='px-3.5 py-1.5 bg-indigo-50 border border-indigo-200 rounded-xl text-center'>
-                                    <div className='text-xs text-indigo-700 font-medium'>Overall Score</div>
-                                    <div className='text-lg font-bold text-indigo-900'>{student.academicRecords.overallPercentage}</div>
+                                <div className='px-3.5 py-1.5 bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl text-center'>
+                                    <div className='text-xs text-[var(--erp-indigo)] font-medium'>Overall Score</div>
+                                    <div className='text-lg font-bold text-[var(--erp-indigo)]'>{student.academicRecords.overallPercentage}</div>
                                 </div>
                                 <div className='px-3.5 py-1.5 bg-emerald-50 border border-emerald-200 rounded-xl text-center'>
                                     <div className='text-xs text-emerald-700 font-medium'>Overall Grade</div>
@@ -505,7 +505,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
 
                         {/* Subject Marks Table */}
                         <div className='mt-6 overflow-x-auto'>
-                            <table className='w-full text-sm text-left'>
+                            <table className='w-full text-sm text-left tabular-nums'>
                                 <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                     <tr>
                                         <th className='px-4 py-3'>Subject</th>
@@ -524,7 +524,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                             <td className='px-4 py-3 text-center font-medium text-slate-500'>{sub.maxMarks}</td>
                                             <td className='px-4 py-3 text-center font-bold text-slate-900'>{sub.obtainedMarks}</td>
                                             <td className='px-4 py-3 text-center'>
-                                                <span className='px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700'>
+                                                <span className='px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EEF2FF] text-[var(--erp-indigo)]'>
                                                     {sub.grade}
                                                 </span>
                                             </td>
@@ -545,7 +545,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                     <div className='bg-white rounded-2xl border border-slate-200 shadow-xs p-6'>
                         <h2 className='text-base font-bold text-slate-900 mb-3'>Academic Promotion History</h2>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-sm text-left'>
+                            <table className='w-full text-sm text-left tabular-nums'>
                                 <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                     <tr>
                                         <th className='px-4 py-3'>Academic Year</th>
@@ -560,7 +560,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                     {student.academicRecords.promotionHistory.map((hist, idx) => (
                                         <tr key={idx} className='hover:bg-slate-50'>
                                             <td className='px-4 py-3 font-medium text-slate-900'>{hist.academicYear}</td>
-                                            <td className='px-4 py-3 font-semibold text-indigo-700'>{hist.class}</td>
+                                            <td className='px-4 py-3 font-semibold text-[var(--erp-indigo)]'>{hist.class}</td>
                                             <td className='px-4 py-3 text-slate-600'>{hist.classTeacher}</td>
                                             <td className='px-4 py-3 font-mono text-slate-800'>{hist.gpa}</td>
                                             <td className='px-4 py-3'>
@@ -593,7 +593,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
 
                         {student.starOfTheMonth?.history?.length > 0 ? (
                             <div className='overflow-x-auto'>
-                                <table className='w-full text-sm text-left'>
+                                <table className='w-full text-sm text-left tabular-nums'>
                                     <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                         <tr>
                                             <th className='px-4 py-3'>Period / Month</th>
@@ -609,7 +609,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                         {student.starOfTheMonth.history.map((rec, idx) => (
                                             <tr key={rec.id || idx} className='hover:bg-slate-50'>
                                                 <td className='px-4 py-3 font-semibold text-slate-900'>{rec.month}</td>
-                                                <td className='px-4 py-3 font-medium text-indigo-700'>{rec.classSection}</td>
+                                                <td className='px-4 py-3 font-medium text-[var(--erp-indigo)]'>{rec.classSection}</td>
                                                 <td className='px-4 py-3 text-center font-bold text-amber-600'>
                                                     {'⭐'.repeat(rec.ratingStars || 3)}
                                                 </td>
@@ -617,14 +617,14 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                                     {rec.score}%
                                                 </td>
                                                 <td className='px-4 py-3 font-semibold text-slate-800'>
-                                                    <span className='px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-900'>
+                                                    <span className='px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900'>
                                                         {rec.awardTitle}
                                                     </span>
                                                 </td>
                                                 <td className='px-4 py-3 text-slate-600 max-w-[280px] truncate' title={rec.citation}>
                                                     {rec.citation || '—'}
                                                 </td>
-                                                <td className='px-4 py-3 text-slate-500 text-[11px]'>{rec.nominatedBy || 'Class Teacher'}</td>
+                                                <td className='px-4 py-3 text-slate-500 text-xs'>{rec.nominatedBy || 'Class Teacher'}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -657,16 +657,16 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                             <div className='text-xl font-bold text-rose-700'>{student.attendance.absentDays}</div>
                         </div>
                         <div className='bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs'>
-                            <div className='text-xs text-blue-600 font-medium'>Approved Leaves</div>
-                            <div className='text-xl font-bold text-blue-700'>{student.attendance.leaveDays}</div>
+                            <div className='text-xs text-[var(--erp-indigo)] font-medium'>Approved Leaves</div>
+                            <div className='text-xl font-bold text-[var(--erp-indigo)]'>{student.attendance.leaveDays}</div>
                         </div>
                         <div className='bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs'>
                             <div className='text-xs text-amber-600 font-medium'>Late Arrivals</div>
                             <div className='text-xl font-bold text-amber-700'>{student.attendance.lateArrivals}</div>
                         </div>
                         <div className='bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs'>
-                            <div className='text-xs text-indigo-600 font-medium'>Attendance %</div>
-                            <div className='text-xl font-bold text-indigo-700'>{student.attendance.attendancePercentage}</div>
+                            <div className='text-xs text-[var(--erp-indigo)] font-medium'>Attendance %</div>
+                            <div className='text-xl font-bold text-[var(--erp-indigo)]'>{student.attendance.attendancePercentage}</div>
                         </div>
                     </div>
 
@@ -695,7 +695,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
 
                         <div className='grid grid-cols-7 gap-2 text-center text-xs'>
                             {['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'].map((d) => (
-                                <div key={d} className='font-bold text-slate-400 py-1 uppercase tracking-wider text-[11px]'>
+                                <div key={d} className='font-bold text-slate-500 py-1 uppercase tracking-wider text-xs'>
                                     {d}
                                 </div>
                             ))}
@@ -706,10 +706,10 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                         : c.status === 'Absent'
                                         ? 'bg-rose-50 border-rose-200 text-rose-800'
                                         : c.status === 'Leave'
-                                        ? 'bg-blue-50 border-blue-200 text-blue-800'
+                                        ? 'bg-[#EEF2FF] border-[#C7D2FE] text-[var(--erp-indigo)]'
                                         : c.status === 'Late'
                                         ? 'bg-amber-50 border-amber-200 text-amber-800'
-                                        : 'bg-slate-50 border-slate-200 text-slate-400'
+                                        : 'bg-slate-50 border-slate-200 text-slate-500'
 
                                 return (
                                     <div
@@ -718,7 +718,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                         className={`p-2 rounded-xl border flex flex-col justify-between h-14 ${bg}`}
                                     >
                                         <span className='font-bold text-sm'>{c.day}</span>
-                                        <span className='text-[10px] truncate font-medium'>{c.label}</span>
+                                        <span className='text-xs truncate font-medium'>{c.label}</span>
                                     </div>
                                 )
                             })}
@@ -729,7 +729,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                     <div className='bg-white rounded-2xl border border-slate-200 shadow-xs p-6'>
                         <h2 className='text-base font-bold text-slate-900 mb-3'>Recent Attendance Log</h2>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-sm text-left'>
+                            <table className='w-full text-sm text-left tabular-nums'>
                                 <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                     <tr>
                                         <th className='px-4 py-3'>Date</th>
@@ -753,7 +753,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                                             ? 'bg-emerald-50 text-emerald-700'
                                                             : att.status === 'Late'
                                                             ? 'bg-amber-50 text-amber-700'
-                                                            : 'bg-blue-50 text-blue-700'
+                                                            : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                     }`}
                                                 >
                                                     {att.status}
@@ -808,7 +808,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                             <div className='bg-white rounded-2xl border border-slate-200 shadow-xs p-6'>
                                 <h2 className='text-base font-bold text-slate-900 mb-3'>Fee Structure & Installment Breakdown</h2>
                                 <div className='overflow-x-auto'>
-                                    <table className='w-full text-sm text-left'>
+                                    <table className='w-full text-sm text-left tabular-nums'>
                                         <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                             <tr>
                                                 <th className='px-4 py-3'>Term / Installment</th>
@@ -849,7 +849,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                             <div className='bg-white rounded-2xl border border-slate-200 shadow-xs p-6'>
                                 <h2 className='text-base font-bold text-slate-900 mb-3'>Payment History & Receipts Register</h2>
                                 <div className='overflow-x-auto'>
-                                    <table className='w-full text-sm text-left'>
+                                    <table className='w-full text-sm text-left tabular-nums'>
                                         <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                             <tr>
                                                 <th className='px-4 py-3'>Receipt No</th>
@@ -865,7 +865,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                         <tbody className='divide-y divide-slate-100'>
                                             {student.feesAndPayments.paymentHistory.map((rcp, idx) => (
                                                 <tr key={idx} className='hover:bg-slate-50'>
-                                                    <td className='px-4 py-3 font-mono font-semibold text-indigo-700'>{rcp.receiptNumber}</td>
+                                                    <td className='px-4 py-3 font-mono font-semibold text-[var(--erp-indigo)]'>{rcp.receiptNumber}</td>
                                                     <td className='px-4 py-3 text-xs text-slate-800'>{rcp.paymentDate}</td>
                                                     <td className='px-4 py-3 text-slate-600'>{rcp.category}</td>
                                                     <td className='px-4 py-3 font-bold text-emerald-700'>{rcp.amountPaid}</td>
@@ -880,7 +880,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                                         <button
                                                             type='button'
                                                             onClick={() => setViewReceiptModal(rcp)}
-                                                            className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer'
+                                                            className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] hover:bg-[#EEF2FF] rounded-lg transition-colors cursor-pointer'
                                                         >
                                                             <Eye size={13} />
                                                             View
@@ -910,7 +910,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                     </div>
 
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden'>
+                        <table className='w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden tabular-nums'>
                             <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold border-b border-slate-200'>
                                 <tr>
                                     <th className='px-3 py-3 w-16 text-center'>Period</th>
@@ -958,7 +958,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                             <div key={idx} className='p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2'>
                                 <div className='flex items-start justify-between gap-2'>
                                     <div className='font-bold text-slate-900 text-sm'>{act.title}</div>
-                                    <span className='px-2 py-0.5 bg-indigo-100 text-indigo-800 rounded-md text-[11px] font-semibold shrink-0'>
+                                    <span className='px-2 py-0.5 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-md text-xs font-semibold shrink-0'>
                                         {act.level}
                                     </span>
                                 </div>
@@ -988,7 +988,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                         </div>
 
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-sm text-left'>
+                            <table className='w-full text-sm text-left tabular-nums'>
                                 <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                     <tr>
                                         <th className='px-4 py-3'>Pass Number</th>
@@ -1004,7 +1004,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                 <tbody className='divide-y divide-slate-100'>
                                     {student.leaveAndGatePass.gatePasses.map((gp, idx) => (
                                         <tr key={idx} className='hover:bg-slate-50'>
-                                            <td className='px-4 py-3 font-mono font-semibold text-indigo-700'>
+                                            <td className='px-4 py-3 font-mono font-semibold text-[var(--erp-indigo)]'>
                                                 {gp.gatePassNumber || gp.id}
                                             </td>
                                             <td className='px-4 py-3'>
@@ -1046,7 +1046,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                     <div className='bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4'>
                         <h2 className='text-base font-bold text-slate-900'>Approved Student Leaves</h2>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-sm text-left'>
+                            <table className='w-full text-sm text-left tabular-nums'>
                                 <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                     <tr>
                                         <th className='px-4 py-3'>Leave Type</th>
@@ -1089,7 +1089,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                         {student.documents.map((doc, idx) => (
                             <div key={idx} className='py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
                                 <div className='flex items-center gap-3'>
-                                    <div className='p-2 bg-indigo-50 text-indigo-600 rounded-lg'>
+                                    <div className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg'>
                                         <FileText size={18} />
                                     </div>
                                     <div>
@@ -1107,7 +1107,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                     <button
                                         type='button'
                                         onClick={() => toast.info(`Viewing document: ${doc.name}`)}
-                                        className='p-1.5 text-slate-600 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer'
+                                        className='p-1.5 text-slate-600 hover:text-[var(--erp-indigo)] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer'
                                         title='Download Document'
                                     >
                                         <Download size={16} />
@@ -1134,7 +1134,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                             <select
                                 value={historyFilterType}
                                 onChange={(e) => setHistoryFilterType(e.target.value)}
-                                className='text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none'
+                                className='text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none'
                             >
                                 <option value='All'>All Event Types</option>
                                 <option value='Attendance Milestone'>Attendance</option>
@@ -1151,7 +1151,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                             .filter((item) => (historyFilterType === 'All' ? true : item.category === historyFilterType))
                             .map((ev) => (
                                 <div key={ev.id} className='relative pl-4'>
-                                    <span className='absolute -left-[1.625rem] top-1.5 w-3 h-3 rounded-full bg-indigo-600 ring-4 ring-indigo-50'></span>
+                                    <span className='absolute -left-[1.625rem] top-1.5 w-3 h-3 rounded-full bg-[var(--erp-indigo)] ring-4 ring-[#C7D2FE]'></span>
                                     <div className='p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5'>
                                         <div className='flex flex-wrap items-center justify-between gap-2'>
                                             <div className='font-bold text-slate-900 text-sm'>{ev.title}</div>
@@ -1160,7 +1160,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                             </span>
                                         </div>
                                         <p className='text-xs text-slate-700'>{ev.description}</p>
-                                        <div className='flex flex-wrap items-center gap-3 text-[11px] text-slate-500 pt-1'>
+                                        <div className='flex flex-wrap items-center gap-3 text-xs text-slate-500 pt-1'>
                                             <span>
                                                 Category: <strong className='text-slate-700'>{ev.category}</strong>
                                             </span>
@@ -1187,7 +1187,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
 
             {/* View Receipt Modal */}
             {viewReceiptModal && (
-                <div className='fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-5'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div>
@@ -1197,7 +1197,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                             <button
                                 type='button'
                                 onClick={() => setViewReceiptModal(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100 cursor-pointer'
                             >
                                 <X size={20} />
                             </button>
@@ -1206,7 +1206,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                         <div className='space-y-3 text-sm'>
                             <div className='flex justify-between py-1 border-b border-slate-100'>
                                 <span className='text-slate-500'>Receipt No:</span>
-                                <span className='font-mono font-bold text-indigo-700'>{viewReceiptModal.receiptNumber}</span>
+                                <span className='font-mono font-bold text-[var(--erp-indigo)]'>{viewReceiptModal.receiptNumber}</span>
                             </div>
                             <div className='flex justify-between py-1 border-b border-slate-100'>
                                 <span className='text-slate-500'>Student:</span>
@@ -1255,7 +1255,7 @@ const ViewStudentPage = ({ routeBase = '/front-office/student-management' }) => 
                                 onClick={() => {
                                     window.print()
                                 }}
-                                className='inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors cursor-pointer shadow-xs'
+                                className='inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg transition-colors cursor-pointer shadow-xs'
                             >
                                 <Printer size={14} />
                                 Print Receipt

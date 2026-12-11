@@ -1179,7 +1179,7 @@ export const INITIAL_EMPLOYEE_ACTIVITIES = [
         activityType: 'Task Execution',
         title: 'Formulated Inter-School Science Olympiad Participation Roster',
         description: 'Selected 28 student delegates based on diagnostic assessment scores.',
-        moduleRef: 'Student Activities',
+        moduleRef: 'Curriculum & Plans',
         pageAccessed: '/coordinator/competitions',
         referenceId: 'OLYMP-SCI-2026',
         statusBefore: 'Draft',
@@ -1231,30 +1231,758 @@ export const INITIAL_EMPLOYEE_ACTIVITIES = [
         reviewedAt: '2026-10-19T09:01:00.000Z',
         reviewRemarks: 'Privileged session authenticated via hardware biometric key.',
         approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-036',
+        isoTimestamp: '2026-10-31T08:40:00.000Z',
+        timestamp: '31-10-2026 08:40 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-TCH-014',
+        employeeName: 'Priya Menon',
+        roleKey: 'teacher',
+        department: 'Academics & Teaching',
+        team: 'Secondary Wing (Grade 10-A)',
+        reportingManagerId: 'EMP-CRD-001',
+        action: 'UPDATE',
+        activityType: 'Form Submit',
+        title: 'Finalized Grade 10-A Term-2 Mathematics Formative Moderation',
+        description: 'Moderated internal assessment rubrics for 42 students and synced verified grade sheets.',
+        moduleRef: 'Examination & Marks',
+        pageAccessed: '/teacher/academic/marks-entry',
+        referenceId: 'MOD-10A-MATH-02',
+        statusBefore: 'Draft',
+        statusAfter: 'Completed',
+        previousValues: { moderatedCount: 38 },
+        updatedValues: { moderatedCount: 42, averageScore: 84.5 },
+        delayFlag: false,
+        duration: '14m 20s',
+        ipAddress: '192.168.1.44',
+        sessionId: 'SESS-2026-TCH014',
+        evidence: 'grade10a_math_moderation.pdf',
+        reviewStatus: 'Pending Approval',
+        reviewedBy: null,
+        reviewedByRole: null,
+        reviewedAt: null,
+        reviewRemarks: '',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-037',
+        isoTimestamp: '2026-10-30T15:20:00.000Z',
+        timestamp: '30-10-2026 03:20 PM',
+        date: '30-10-2026',
+        employeeId: 'EMP-TCH-007',
+        employeeName: 'Dr. Subramanian',
+        roleKey: 'teacher',
+        department: 'Academics & Teaching',
+        team: 'Senior Secondary Wing',
+        reportingManagerId: 'EMP-CRD-001',
+        action: 'CREATE',
+        activityType: 'Task Execution',
+        title: 'Published Grade 12 Physics Practical Exam Calibration Schedule',
+        description: 'Assigned laboratory bench batches, apparatus safety sheets, and external viva rubrics.',
+        moduleRef: 'Curriculum & Plans',
+        pageAccessed: '/teacher/lesson-plans',
+        referenceId: 'LAB-PHY-12-2026',
+        statusBefore: 'None',
+        statusAfter: 'Completed',
+        previousValues: null,
+        updatedValues: { batchesScheduled: 4, studentsCovered: 64 },
+        delayFlag: false,
+        duration: '19m 10s',
+        ipAddress: '192.168.1.48',
+        sessionId: 'SESS-2026-TCH007',
+        evidence: 'physics_practical_schedule.pdf',
+        reviewStatus: 'Approved',
+        reviewedBy: 'Kavita Menon (Coordinator)',
+        reviewedByRole: 'coordinator',
+        reviewedAt: '2026-10-30T16:15:00.000Z',
+        reviewRemarks: 'Lab schedule verified with safety officer.',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-038',
+        isoTimestamp: '2026-10-31T09:15:00.000Z',
+        timestamp: '31-10-2026 09:15 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-PRM-001',
+        employeeName: 'Kavita Reddy',
+        roleKey: 'prm',
+        department: 'Public Relations & Reception',
+        team: 'Admissions & Parent Relations',
+        reportingManagerId: 'EMP-ADM-001',
+        action: 'UPDATE',
+        activityType: 'Task Execution',
+        title: 'Coordinated Parent Open-House Tour & Admission Counseling Slots',
+        description: 'Allocated 18 prospective family walk-ins across Primary and Middle School counseling desks.',
+        moduleRef: 'Admissions & Front Office',
+        pageAccessed: '/front-office/enquiry-list',
+        referenceId: 'ADM-OH-2026-11',
+        statusBefore: 'In Progress',
+        statusAfter: 'Completed',
+        previousValues: { scheduledVisits: 12 },
+        updatedValues: { scheduledVisits: 18, counselorsAssigned: 4 },
+        delayFlag: false,
+        duration: '22m 05s',
+        ipAddress: '192.168.1.61',
+        sessionId: 'SESS-2026-PRM001',
+        evidence: 'open_house_roster.xlsx',
+        reviewStatus: 'Pending Approval',
+        reviewedBy: null,
+        reviewedByRole: null,
+        reviewedAt: null,
+        reviewRemarks: '',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-039',
+        isoTimestamp: '2026-10-30T14:05:00.000Z',
+        timestamp: '30-10-2026 02:05 PM',
+        date: '30-10-2026',
+        employeeId: 'EMP-PRO-001',
+        employeeName: 'Arjun Krishnan',
+        roleKey: 'pro',
+        department: 'Public Relations & Reception',
+        team: 'Statutory Liaison & Press Desk',
+        reportingManagerId: 'EMP-PRM-001',
+        action: 'CREATE',
+        activityType: 'Form Submit',
+        title: 'Filed CBSE Annual Affiliation Compliance Dossier & District Circular',
+        description: 'Compiled updated fire-NOC certificate, faculty qualification annexure, and board submission log.',
+        moduleRef: 'Statutory Compliance',
+        pageAccessed: '/pro/compliance-calendar',
+        referenceId: 'CBSE-AFF-2026-09',
+        statusBefore: 'Draft',
+        statusAfter: 'Completed',
+        previousValues: { annexuresAttached: 5 },
+        updatedValues: { annexuresAttached: 9, dispatchAck: 'CBSE-RO-4481' },
+        delayFlag: false,
+        duration: '31m 40s',
+        ipAddress: '192.168.1.64',
+        sessionId: 'SESS-2026-PRO001',
+        evidence: 'cbse_affiliation_dossier.pdf',
+        reviewStatus: 'Pending Approval',
+        reviewedBy: null,
+        reviewedByRole: null,
+        reviewedAt: null,
+        reviewRemarks: '',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-040',
+        isoTimestamp: '2026-10-31T08:05:00.000Z',
+        timestamp: '31-10-2026 08:05 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-GK-001',
+        employeeName: 'Ram Singh',
+        roleKey: 'gatekeeper',
+        department: 'Campus Security & Access Control',
+        team: 'Gate-1 Morning Patrol',
+        reportingManagerId: 'EMP-GKM-001',
+        action: 'UPDATE',
+        activityType: 'Gate Clearance',
+        title: 'Logged Morning Visitor Badge Check-In & Contractor Escort Sign-Off',
+        description: 'Issued 14 temporary photo badges and reconciled all returned passes prior to midday shift change.',
+        moduleRef: 'Gate Pass & Security',
+        pageAccessed: '/gate-keeper/visitor-log',
+        referenceId: 'GATE1-LOG-3110',
+        statusBefore: 'In Progress',
+        statusAfter: 'Completed',
+        previousValues: { activeBadges: 14 },
+        updatedValues: { activeBadges: 2, returnedBadges: 12 },
+        delayFlag: false,
+        duration: '12m 30s',
+        ipAddress: '192.168.2.15',
+        sessionId: 'SESS-2026-GK001',
+        evidence: null,
+        reviewStatus: 'Approved',
+        reviewedBy: 'Bhawani Singh (Security Manager)',
+        reviewedByRole: 'gatekeepermanager',
+        reviewedAt: '2026-10-31T10:00:00.000Z',
+        reviewRemarks: 'Morning gate log balanced accurately.',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-041',
+        isoTimestamp: '2026-10-31T11:30:00.000Z',
+        timestamp: '31-10-2026 11:30 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-JDAUD-001',
+        employeeName: 'Harish Chandra',
+        roleKey: 'jointdirectoraudit',
+        department: 'Internal Audit & Compliance',
+        team: 'Executive Audit Directorate',
+        reportingManagerId: 'EMP-DIR-001',
+        action: 'APPROVE',
+        activityType: 'Approval Decision',
+        title: 'Signed Off Q3 Statutory Campus Safety & Financial Internal Audit',
+        description: 'Consolidated ISO process checklists, lab hazard logs, and procurement variance reports for MD review.',
+        moduleRef: 'Audit & Assurance',
+        pageAccessed: '/joint-director-audit/dashboard',
+        referenceId: 'AUD-Q3-2026-01',
+        statusBefore: 'Under Review',
+        statusAfter: 'Approved',
+        previousValues: { signedOff: false },
+        updatedValues: { signedOff: true, complianceScore: '97.4%' },
+        delayFlag: false,
+        duration: '28m 15s',
+        ipAddress: '192.168.1.90',
+        sessionId: 'SESS-2026-JDAUD',
+        evidence: 'q3_statutory_audit_signoff.pdf',
+        reviewStatus: 'Approved',
+        reviewedBy: 'Dr. Kavita Sharma (Director)',
+        reviewedByRole: 'director',
+        reviewedAt: '2026-10-31T12:10:00.000Z',
+        reviewRemarks: 'Q3 audit findings accepted.',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-042',
+        isoTimestamp: '2026-10-31T09:50:00.000Z',
+        timestamp: '31-10-2026 09:50 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-QA-001',
+        employeeName: 'Rajesh Kumar',
+        roleKey: 'qualityauditor',
+        department: 'Internal Audit & Compliance',
+        team: 'Academic Quality & Accreditation',
+        reportingManagerId: 'EMP-JDAUD-001',
+        action: 'CREATE',
+        activityType: 'Task Execution',
+        title: 'Completed Senior Wing Laboratory Quality & Lesson Plan Inspection',
+        description: 'Audited Chemistry and Biology teaching records across 14 class sections for SQAAF conformance.',
+        moduleRef: 'Quality Audit',
+        pageAccessed: '/quality-auditor/execute-audit',
+        referenceId: 'QA-SQAAF-2026-18',
+        statusBefore: 'Scheduled',
+        statusAfter: 'Completed',
+        previousValues: { sectionsInspected: 0 },
+        updatedValues: { sectionsInspected: 14, nonConformities: 1 },
+        delayFlag: false,
+        duration: '36m 45s',
+        ipAddress: '192.168.1.92',
+        sessionId: 'SESS-2026-QA001',
+        evidence: 'sqaaf_quality_checklist.pdf',
+        reviewStatus: 'Pending Approval',
+        reviewedBy: null,
+        reviewedByRole: null,
+        reviewedAt: null,
+        reviewRemarks: '',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-043',
+        isoTimestamp: '2026-10-30T16:40:00.000Z',
+        timestamp: '30-10-2026 04:40 PM',
+        date: '30-10-2026',
+        employeeId: 'EMP-PA-001',
+        employeeName: 'Anita Deshmukh',
+        roleKey: 'processauditor',
+        department: 'Internal Audit & Compliance',
+        team: 'SOP Process Verification Team',
+        reportingManagerId: 'EMP-JDAUD-001',
+        action: 'UPDATE',
+        activityType: 'Task Execution',
+        title: 'Verified Stores GRN 3-Way Match & Vendor Quotation SOP Compliance',
+        description: 'Sampled 12 purchase orders from October ledger; confirmed vendor quote attachments on all entries.',
+        moduleRef: 'Process Audit',
+        pageAccessed: '/process-auditor/execute-audit',
+        referenceId: 'PA-SOP-2026-22',
+        statusBefore: 'In Progress',
+        statusAfter: 'Completed',
+        previousValues: { poSampled: 6 },
+        updatedValues: { poSampled: 12, complianceRate: '100%' },
+        delayFlag: false,
+        duration: '29m 00s',
+        ipAddress: '192.168.1.94',
+        sessionId: 'SESS-2026-PA001',
+        evidence: 'stores_sop_audit.pdf',
+        reviewStatus: 'Approved',
+        reviewedBy: 'Harish Chandra (JD Audit)',
+        reviewedByRole: 'jointdirectoraudit',
+        reviewedAt: '2026-10-30T17:15:00.000Z',
+        reviewRemarks: 'Clean 3-way match audit.',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-044',
+        isoTimestamp: '2026-10-31T10:15:00.000Z',
+        timestamp: '31-10-2026 10:15 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-JD-001',
+        employeeName: 'Vikramaditya Singhania',
+        roleKey: 'jointdirector',
+        department: 'Operations & Infrastructure',
+        team: 'Operations Directorate',
+        reportingManagerId: 'EMP-DIR-001',
+        action: 'APPROVE',
+        activityType: 'Approval Decision',
+        title: 'Sanctioned Smart Classroom UPS Replacement & Transport Bay Lighting',
+        description: 'Reviewed departmental vendor bids and cleared Phase-2 infrastructure upgrade work order.',
+        moduleRef: 'Operations Governance',
+        pageAccessed: '/joint-director/approvals',
+        referenceId: 'JD-INFRA-2026-11',
+        statusBefore: 'Pending Approval',
+        statusAfter: 'Approved',
+        previousValues: { clearanceStage: 'Finance Verified' },
+        updatedValues: { clearanceStage: 'JD Sanctioned', budgetCap: 145000 },
+        delayFlag: false,
+        duration: '17m 25s',
+        ipAddress: '192.168.1.14',
+        sessionId: 'SESS-2026-JD001',
+        evidence: 'infra_phase2_sanction.pdf',
+        reviewStatus: 'Approved',
+        reviewedBy: 'Dr. Kavita Sharma (Director)',
+        reviewedByRole: 'director',
+        reviewedAt: '2026-10-31T11:00:00.000Z',
+        reviewRemarks: 'Approved within annual capex allocation.',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-045',
+        isoTimestamp: '2026-10-31T09:05:00.000Z',
+        timestamp: '31-10-2026 09:05 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-JDA-001',
+        employeeName: 'Ananya Sharma',
+        roleKey: 'jointdirectorassistant',
+        department: 'Operations & Infrastructure',
+        team: 'Executive Coordination Desk',
+        reportingManagerId: 'EMP-JD-001',
+        action: 'EXPORT',
+        activityType: 'Download / Export',
+        title: 'Compiled Weekly Non-Academic Department SLA Tracker Workbook',
+        description: 'Consolidated transport, maintenance, stores, and housekeeping SLA metrics for Joint Director briefing.',
+        moduleRef: 'Operations Coordination',
+        pageAccessed: '/joint-director-assistant/reports',
+        referenceId: 'JDA-SLA-W44',
+        statusBefore: 'None',
+        statusAfter: 'Completed',
+        previousValues: null,
+        updatedValues: { departmentsCovered: 7, openEscalations: 2 },
+        delayFlag: false,
+        duration: '15m 50s',
+        ipAddress: '192.168.1.18',
+        sessionId: 'SESS-2026-JDA001',
+        evidence: 'weekly_ops_sla_w44.xlsx',
+        reviewStatus: 'Pending Approval',
+        reviewedBy: null,
+        reviewedByRole: null,
+        reviewedAt: null,
+        reviewRemarks: '',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-046',
+        isoTimestamp: '2026-10-30T11:20:00.000Z',
+        timestamp: '30-10-2026 11:20 AM',
+        date: '30-10-2026',
+        employeeId: 'EMP-STR-002',
+        employeeName: 'Harpreet Kaur',
+        roleKey: 'stationery-store-manager',
+        department: 'Stores & Procurement',
+        team: 'Campus Inventory & Stationery Control',
+        reportingManagerId: 'EMP-STR-001',
+        action: 'UPDATE',
+        activityType: 'Inventory Movement',
+        title: 'Completed Science Wing Lab Consumables Bin-Card Reconciliation',
+        description: 'Verified physical jar and titration stock counts across Rack-B and Rack-C against issue vouchers.',
+        moduleRef: 'Stores & Inventory',
+        pageAccessed: '/stationery-store-manager/inventory',
+        referenceId: 'BIN-REC-2026-08',
+        statusBefore: 'In Progress',
+        statusAfter: 'Completed',
+        previousValues: { itemsReconciled: 42 },
+        updatedValues: { itemsReconciled: 84, varianceCount: 0 },
+        delayFlag: false,
+        duration: '24m 10s',
+        ipAddress: '192.168.1.76',
+        sessionId: 'SESS-2026-STR002',
+        evidence: 'bin_reconciliation_oct.pdf',
+        reviewStatus: 'Approved',
+        reviewedBy: 'Gurpreet Singh (Stores Manager)',
+        reviewedByRole: 'stationerystoremanager',
+        reviewedAt: '2026-10-30T13:00:00.000Z',
+        reviewRemarks: 'Zero inventory variance.',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-047',
+        isoTimestamp: '2026-10-31T08:30:00.000Z',
+        timestamp: '31-10-2026 08:30 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-MNT-002',
+        employeeName: 'Ramesh Babu',
+        roleKey: 'staff',
+        department: 'Campus Infrastructure & Maintenance',
+        team: 'Electrical & Plumbing Operations',
+        reportingManagerId: 'EMP-MNT-001',
+        action: 'UPDATE',
+        activityType: 'Task Execution',
+        title: 'Inspected Main Block Solar Inverter Banks & Earthing Resistance',
+        description: 'Logged phase voltage balance across all three inverter arrays and tightened distribution busbars.',
+        moduleRef: 'Preventive Maintenance',
+        pageAccessed: '/maintenance-manager/tasks',
+        referenceId: 'PM-ELEC-3110',
+        statusBefore: 'Assigned',
+        statusAfter: 'Completed',
+        previousValues: { checksDone: 0 },
+        updatedValues: { checksDone: 6, voltageStatus: 'Nominal' },
+        delayFlag: false,
+        duration: '40m 00s',
+        ipAddress: '192.168.2.41',
+        sessionId: 'SESS-2026-MNT002',
+        evidence: 'solar_inverter_log.pdf',
+        reviewStatus: 'Pending Approval',
+        reviewedBy: null,
+        reviewedByRole: null,
+        reviewedAt: null,
+        reviewRemarks: '',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-048',
+        isoTimestamp: '2026-10-31T07:45:00.000Z',
+        timestamp: '31-10-2026 07:45 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-HK-002',
+        employeeName: 'Lakshmi Devi',
+        roleKey: 'cleaner',
+        department: 'Facilities & Campus Sanitation',
+        team: 'Primary Wing Sanitation Squad',
+        reportingManagerId: 'EMP-HK-001',
+        action: 'CREATE',
+        activityType: 'Task Execution',
+        title: 'Completed Pre-Bell Primary Wing Classroom & Washroom Sanitization',
+        description: 'Verified consumable refill and floor sanitization across Grades 1 to 5 before morning assembly.',
+        moduleRef: 'Sanitation & Hygiene',
+        pageAccessed: '/housekeeping-manager/daily-checklist',
+        referenceId: 'HK-PRI-3110',
+        statusBefore: 'None',
+        statusAfter: 'Completed',
+        previousValues: null,
+        updatedValues: { roomsCleared: 18, washroomsCleared: 6 },
+        delayFlag: false,
+        duration: '45m 00s',
+        ipAddress: '192.168.2.52',
+        sessionId: 'SESS-2026-HK002',
+        evidence: null,
+        reviewStatus: 'Approved',
+        reviewedBy: 'Savitri Devi (Housekeeping Manager)',
+        reviewedByRole: 'housekeepingmanager',
+        reviewedAt: '2026-10-31T08:15:00.000Z',
+        reviewRemarks: 'Pre-bell readiness confirmed.',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-049',
+        isoTimestamp: '2026-10-31T08:15:00.000Z',
+        timestamp: '31-10-2026 08:15 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-CNT-002',
+        employeeName: 'Suresh Kumar',
+        roleKey: 'canteenstaff',
+        department: 'Dining & Nutrition (Café)',
+        team: 'Kitchen & Cold Storage Operations',
+        reportingManagerId: 'EMP-CNT-001',
+        action: 'CREATE',
+        activityType: 'Form Submit',
+        title: 'Recorded Morning Cold-Chain Temperature & Milk Batch Quality Log',
+        description: 'Measured chiller unit temperatures at 3.5 C and logged morning produce receiving weights.',
+        moduleRef: 'Food Safety & Hygiene',
+        pageAccessed: '/canteen-manager/hygiene-logs',
+        referenceId: 'CNT-TEMP-3110',
+        statusBefore: 'None',
+        statusAfter: 'Completed',
+        previousValues: null,
+        updatedValues: { chillerTempC: 3.5, foodSampleRetained: true },
+        delayFlag: false,
+        duration: '10m 15s',
+        ipAddress: '192.168.2.63',
+        sessionId: 'SESS-2026-CNT002',
+        evidence: null,
+        reviewStatus: 'Pending Approval',
+        reviewedBy: null,
+        reviewedByRole: null,
+        reviewedAt: null,
+        reviewRemarks: '',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-050',
+        isoTimestamp: '2026-10-31T09:30:00.000Z',
+        timestamp: '31-10-2026 09:30 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-IT-002',
+        employeeName: 'Karthik Subramanian',
+        roleKey: 'labassistant',
+        department: 'IT Support & Systems',
+        team: 'Computer Lab & Classroom AV Desk',
+        reportingManagerId: 'EMP-IT-001',
+        action: 'UPDATE',
+        activityType: 'Ticket Resolution',
+        title: 'Applied OS Security Patches Across Senior Computer Lab Nodes',
+        description: 'Updated 36 lab workstations and tested smart-board HDMI capture bridges prior to practical exam.',
+        moduleRef: 'IT Helpdesk',
+        pageAccessed: '/it-support-manager/tickets',
+        referenceId: 'IT-LAB-050',
+        statusBefore: 'In Progress',
+        statusAfter: 'Resolved',
+        previousValues: { patchedNodes: 18 },
+        updatedValues: { patchedNodes: 36, pendingReboots: 0 },
+        delayFlag: false,
+        duration: '33m 45s',
+        ipAddress: '192.168.1.83',
+        sessionId: 'SESS-2026-IT002',
+        evidence: 'lab_patch_summary.csv',
+        reviewStatus: 'Approved',
+        reviewedBy: 'Rakesh Nair (IT Support Manager)',
+        reviewedByRole: 'itsupportmanager',
+        reviewedAt: '2026-10-31T10:15:00.000Z',
+        reviewRemarks: 'All 36 lab systems verified ready.',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-051',
+        isoTimestamp: '2026-10-31T10:25:00.000Z',
+        timestamp: '31-10-2026 10:25 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-ACC-002',
+        employeeName: 'Deepa Iyer',
+        roleKey: 'accountant',
+        department: 'Finance & Accounts',
+        team: 'Fee Ledger & Disbursement Cell',
+        reportingManagerId: 'EMP-ACC-001',
+        action: 'CREATE',
+        activityType: 'Fee Reconciliation',
+        title: 'Posted Term-2 Merit Concession Adjustments & Bank NEFT Batch',
+        description: 'Reconciled 24 approved fee waiver vouchers against student ledgers and uploaded settlement file.',
+        moduleRef: 'Fees & Payroll',
+        pageAccessed: '/account-head/fees-ledger',
+        referenceId: 'FIN-VCH-3110',
+        statusBefore: 'Pending',
+        statusAfter: 'Completed',
+        previousValues: { vouchersPosted: 0 },
+        updatedValues: { vouchersPosted: 24, ledgerBalanced: true },
+        delayFlag: false,
+        duration: '27m 10s',
+        ipAddress: '192.168.1.54',
+        sessionId: 'SESS-2026-ACC002',
+        evidence: 'term2_concession_batch.pdf',
+        reviewStatus: 'Pending Approval',
+        reviewedBy: null,
+        reviewedByRole: null,
+        reviewedAt: null,
+        reviewRemarks: '',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-052',
+        isoTimestamp: '2026-10-30T15:10:00.000Z',
+        timestamp: '30-10-2026 03:10 PM',
+        date: '30-10-2026',
+        employeeId: 'EMP-HR-002',
+        employeeName: 'Priya Krishnan',
+        roleKey: 'clerk',
+        department: 'Human Resources (HR)',
+        team: 'HR Payroll & Service Records',
+        reportingManagerId: 'EMP-HR-001',
+        action: 'UPDATE',
+        activityType: 'Form Submit',
+        title: 'Updated Faculty Biometric Shift Grace Mapping & Leave Ledger',
+        description: 'Synchronized October casual leave carry-forward balances across 48 academic and non-academic files.',
+        moduleRef: 'HR & Payroll',
+        pageAccessed: '/hr/leave-ledger',
+        referenceId: 'HR-LV-2026-10',
+        statusBefore: 'In Progress',
+        statusAfter: 'Completed',
+        previousValues: { updatedFiles: 30 },
+        updatedValues: { updatedFiles: 48, payrollSynced: true },
+        delayFlag: false,
+        duration: '21m 40s',
+        ipAddress: '192.168.1.59',
+        sessionId: 'SESS-2026-HR002',
+        evidence: 'oct_leave_ledger_sync.xlsx',
+        reviewStatus: 'Approved',
+        reviewedBy: 'Sunita Deshmukh (HR Manager)',
+        reviewedByRole: 'hr',
+        reviewedAt: '2026-10-30T16:00:00.000Z',
+        reviewRemarks: 'Leave ledger matches payroll export.',
+        approvalHistory: []
+    },
+    {
+        id: 'ACT-2026-053',
+        isoTimestamp: '2026-10-31T11:05:00.000Z',
+        timestamp: '31-10-2026 11:05 AM',
+        date: '31-10-2026',
+        employeeId: 'EMP-FO-001',
+        employeeName: 'Anita Desai',
+        roleKey: 'front-office',
+        department: 'Public Relations & Reception',
+        team: 'Visitor Desk & Reception Counter',
+        reportingManagerId: 'EMP-PRM-001',
+        action: 'CREATE',
+        activityType: 'Task Execution',
+        title: 'Processed Morning Parent Inquiries & Official Courier Dispatches',
+        description: 'Registered 9 prospective parent inquiries and logged 6 registered-post dispatches to exam boards.',
+        moduleRef: 'Admissions & Front Office',
+        pageAccessed: '/front-office/visitors',
+        referenceId: 'FO-DESK-3110',
+        statusBefore: 'None',
+        statusAfter: 'Completed',
+        previousValues: null,
+        updatedValues: { walkInInquiries: 9, couriersDispatched: 6 },
+        delayFlag: false,
+        duration: '16m 20s',
+        ipAddress: '192.168.1.62',
+        sessionId: 'SESS-2026-FO001',
+        evidence: null,
+        reviewStatus: 'Pending Approval',
+        reviewedBy: null,
+        reviewedByRole: null,
+        reviewedAt: null,
+        reviewRemarks: '',
+        approvalHistory: []
     }
 ]
 
-// Storage Accessors
-export const getAllEmployeeActivities = () => {
-    try {
-        if (typeof localStorage !== 'undefined') {
-            const raw = localStorage.getItem(ACTIVITY_STORAGE_KEY)
-            if (raw) {
-                const parsed = JSON.parse(raw)
-                if (Array.isArray(parsed) && parsed.length > 0) return parsed
-            }
-        }
-    } catch {
-        /* ignore */
-    }
-    if (_memoryActivities && Array.isArray(_memoryActivities) && _memoryActivities.length > 0) {
-        return _memoryActivities
-    }
-    _memoryActivities = [...INITIAL_EMPLOYEE_ACTIVITIES]
-    saveEmployeeActivities(_memoryActivities)
-    return _memoryActivities
+export const SUPPLEMENTAL_DIRECTORY_MEMBERS = [
+    { id: 'EMP-PRO-001', name: 'Arjun Krishnan', email: 'pro@school.com', roleKey: 'pro', roleLabel: 'Public Relations Officer (PRO)', department: 'Public Relations & Reception', team: 'Statutory Liaison & Press Desk', designation: 'Public Relations & Board Liaison Officer', reportingTo: 'EMP-PRM-001' },
+    { id: 'EMP-FIL-001', name: 'Sundararajan N', email: 'fileroom@school.com', roleKey: 'fileroom', roleLabel: 'File Room Officer', department: 'File Room & Central Records', team: 'Central Archives & Records', designation: 'Custodian of Central Records', reportingTo: 'EMP-ADM-001' },
+    { id: 'EMP-CCTV-001', name: 'Karthikeyan M', email: 'cctv@school.com', roleKey: 'cctv', roleLabel: 'CCTV Control Officer', department: 'Campus Surveillance & CCTV', team: 'Surveillance & Camera Operations', designation: 'CCTV Control Room Supervisor', reportingTo: 'EMP-ADM-001' },
+    { id: 'EMP-TCH-001', name: 'Nisha Gupta', email: 'nisha.gupta@school.com', roleKey: 'teacher', roleLabel: 'Class Teacher', department: 'Academics & Teaching', team: 'Primary Academic Wing', designation: 'Primary Mathematics & English Teacher', reportingTo: 'EMP-CRD-001' },
+    { id: 'EMP-TCH-002', name: 'Rohan Deshmukh', email: 'rohan.deshmukh@school.com', roleKey: 'teacher', roleLabel: 'Subject Faculty', department: 'Academics & Teaching', team: 'Senior Secondary Wing', designation: 'Senior Science Faculty', reportingTo: 'EMP-CRD-001' },
+    { id: 'EMP-TCH-004', name: 'Sunita Sharma', email: 'sunita.sharma@school.com', roleKey: 'teacher', roleLabel: 'Subject Faculty', department: 'Academics & Teaching', team: 'Middle School Academic Wing', designation: 'Middle School Social Science Faculty', reportingTo: 'EMP-CRD-001' },
+    { id: 'EMP-MNT-002', name: 'Ramesh Babu', email: 'ramesh.mnt@school.com', roleKey: 'staff', roleLabel: 'Maintenance Technician', department: 'Campus Infrastructure & Maintenance', team: 'Electrical & Plumbing Operations', designation: 'Senior Electrical & Solar Technician', reportingTo: 'EMP-MNT-001' },
+    { id: 'EMP-HK-002', name: 'Lakshmi Devi', email: 'lakshmi.hk@school.com', roleKey: 'cleaner', roleLabel: 'Sanitation Staff', department: 'Facilities & Campus Sanitation', team: 'Primary Wing Sanitation Squad', designation: 'Wing Housekeeping Attendant', reportingTo: 'EMP-HK-001' },
+    { id: 'EMP-CNT-002', name: 'Suresh Kumar', email: 'suresh.canteen@school.com', roleKey: 'canteenstaff', roleLabel: 'Kitchen Supervisor', department: 'Dining & Nutrition (Café)', team: 'Kitchen & Cold Storage Operations', designation: 'Cold-Chain & Pantry Assistant', reportingTo: 'EMP-CNT-001' },
+    { id: 'EMP-IT-002', name: 'Karthik Subramanian', email: 'karthik.it@school.com', roleKey: 'labassistant', roleLabel: 'IT Lab Technician', department: 'IT Support & Systems', team: 'Computer Lab & Classroom AV Desk', designation: 'Systems & AV Support Technician', reportingTo: 'EMP-IT-001' },
+    { id: 'EMP-ACC-002', name: 'Deepa Iyer', email: 'deepa.accounts@school.com', roleKey: 'accountant', roleLabel: 'Accounts Executive', department: 'Finance & Accounts', team: 'Fee Ledger & Disbursement Cell', designation: 'Senior Accounts & Voucher Executive', reportingTo: 'EMP-ACC-001' },
+    { id: 'EMP-HR-002', name: 'Priya Krishnan', email: 'priya.hr@school.com', roleKey: 'clerk', roleLabel: 'HR Executive', department: 'Human Resources (HR)', team: 'HR Payroll & Service Records', designation: 'HR Records & Payroll Coordinator', reportingTo: 'EMP-HR-001' }
+]
+
+const CO_CURRICULAR_MODULE_RE = /^(student\s*activities|cultural|sports|chess(\s*result)?|competitions)$/i
+
+const ROLE_HIERARCHY_RANK = {
+    superadmin: 100,
+    director: 95,
+    md: 95,
+    admin: 88,
+    jointdirector: 85,
+    jointdirectoraudit: 82,
+    principal: 80,
+    seniorprincipal: 80,
+    jointdirectorassistant: 75,
+    coordinator: 65,
+    academichead: 65,
+    stationerystoremanager: 60,
+    transportmanager: 60,
+    itsupportmanager: 60,
+    gatekeepermanager: 60,
+    housekeepingmanager: 60,
+    maintenancemanager: 60,
+    canteenmanager: 60,
+    accounthead: 60,
+    hr: 60,
+    cctv: 60,
+    fileroom: 60,
+    prm: 60,
+    pro: 60,
+    frontoffice: 60,
+    qualityauditor: 45,
+    processauditor: 45,
+    teacher: 40,
+    accountant: 40,
+    librarian: 40,
+    nurse: 40,
+    labassistant: 40,
+    clerk: 40,
+    gatekeeper: 40,
+    driver: 40,
+    cleaner: 40,
+    canteenstaff: 40,
+    kitchenstaff: 40,
+    attender: 40,
+    staff: 40,
+    student: 10,
+    parent: 10
 }
 
+export const getActivityRoleRank = (role) => {
+    const clean = (role || '').trim().toLowerCase().replace(/[-_\s]/g, '')
+    return ROLE_HIERARCHY_RANK[clean] ?? 40
+}
+
+const isOperationalActivity = (act) => {
+    const mod = (act?.moduleRef || act?.category || '').trim()
+    return !CO_CURRICULAR_MODULE_RE.test(mod)
+}
+
+const DEPT_HEAD_SCOPE_MAP = {
+    stationerystoremanager: 'Stores & Procurement',
+    transportmanager: 'Transport & Fleet Logistics',
+    itsupportmanager: 'IT Support & Systems',
+    gatekeepermanager: 'Campus Security & Access Control',
+    housekeepingmanager: 'Facilities & Campus Sanitation',
+    maintenancemanager: ['Campus Infrastructure & Maintenance', 'Facilities & Campus Sanitation', 'Physical Plant Maintenance'],
+    canteenmanager: 'Dining & Nutrition (Café)',
+    accounthead: 'Finance & Accounts',
+    hr: 'Human Resources (HR)',
+    cctv: 'Campus Surveillance & CCTV',
+    fileroom: 'File Room & Central Records',
+    prm: ['Public Relations & Reception', 'Public Relations', 'Front Office & Admissions'],
+    pro: ['Public Relations & Reception', 'Public Relations', 'Front Office & Admissions'],
+    frontoffice: ['Public Relations & Reception', 'Front Office & Admissions', 'Administration'],
+    jointdirectoraudit: ['Internal Audit', 'Internal Audit & Compliance', 'Internal Audit & Inspection'],
+    qualityauditor: ['Internal Audit', 'Internal Audit & Compliance', 'Internal Audit & Inspection'],
+    processauditor: ['Internal Audit', 'Internal Audit & Compliance', 'Internal Audit & Inspection']
+}
+
+const createHierarchyScopePredicate = ({ cleanRole, viewerRank, effectiveUserId, effectiveUserName, userDept }) => {
+    const isWithinRankCeiling = (role) => getActivityRoleRank(role) <= viewerRank
+
+    if (['director', 'superadmin', 'md'].includes(cleanRole)) {
+        return () => true
+    }
+    if (['admin', 'jointdirector', 'jointdirectorassistant'].includes(cleanRole)) {
+        return ({ role }) => isWithinRankCeiling(role)
+    }
+    if (['principal', 'seniorprincipal'].includes(cleanRole)) {
+        return ({ role, dept }) =>
+            ((dept || '').includes('Academic') || dept === 'Administration') && isWithinRankCeiling(role)
+    }
+    if (['coordinator', 'academichead'].includes(cleanRole)) {
+        return ({ role, dept }) => (dept || '').includes('Academic') && isWithinRankCeiling(role)
+    }
+
+    const assignedDept = DEPT_HEAD_SCOPE_MAP[cleanRole] || userDept
+    if (assignedDept) {
+        const matchesDept = (dept) => (Array.isArray(assignedDept) ? assignedDept.includes(dept) : dept === assignedDept)
+        return ({ role, dept, empId, managerId }) =>
+            (matchesDept(dept) && isWithinRankCeiling(role)) ||
+            Boolean(effectiveUserId && (empId === effectiveUserId || (managerId === effectiveUserId && isWithinRankCeiling(role))))
+    }
+
+    return ({ role, empId, empName }) => {
+        if (effectiveUserId) {
+            return empId === effectiveUserId || Boolean(effectiveUserName && empName === effectiveUserName)
+        }
+        return (role || '').toLowerCase().replace(/[-_\s]/g, '') === cleanRole
+    }
+}
+
+const mergeSeedActivities = (existing) => {
+    const normalized = existing.map((item) =>
+        item?.id === 'ACT-2026-034' && item?.moduleRef === 'Student Activities'
+            ? { ...item, moduleRef: 'Curriculum & Plans' }
+            : item
+    )
+    const seenIds = new Set(normalized.map((item) => item?.id).filter(Boolean))
+    const missingSeeds = INITIAL_EMPLOYEE_ACTIVITIES.filter((seed) => !seenIds.has(seed.id))
+    return missingSeeds.length > 0 ? [...normalized, ...missingSeeds] : normalized
+}
+
+// Storage Accessors
 export const saveEmployeeActivities = (activities) => {
     _memoryActivities = activities
     try {
@@ -1264,6 +1992,28 @@ export const saveEmployeeActivities = (activities) => {
     } catch {
         /* ignore */
     }
+}
+
+export const getAllEmployeeActivities = () => {
+    try {
+        if (typeof localStorage !== 'undefined') {
+            const raw = localStorage.getItem(ACTIVITY_STORAGE_KEY)
+            if (raw) {
+                const parsed = JSON.parse(raw)
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    return mergeSeedActivities(parsed)
+                }
+            }
+        }
+    } catch {
+        /* ignore */
+    }
+    if (_memoryActivities && Array.isArray(_memoryActivities) && _memoryActivities.length > 0) {
+        return mergeSeedActivities(_memoryActivities)
+    }
+    _memoryActivities = [...INITIAL_EMPLOYEE_ACTIVITIES]
+    saveEmployeeActivities(_memoryActivities)
+    return _memoryActivities
 }
 
 /**
@@ -1294,7 +2044,11 @@ export const captureActivityEvent = ({
     evidence = null
 }) => {
     const activities = getAllEmployeeActivities()
-    const nextSeq = activities.length + 1
+    const maxSeq = activities.reduce((acc, item) => {
+        const m = String(item?.id || '').match(/^ACT-\d{4}-(\d+)/)
+        return m ? Math.max(acc, Number(m[1])) : acc
+    }, activities.length)
+    const nextSeq = maxSeq + 1
     const newId = `ACT-2026-${String(nextSeq).padStart(3, '0')}`
 
     const now = new Date()
@@ -1461,7 +2215,9 @@ export const getHierarchicalActivityMonitoring = ({
     activityTypeFilter = 'ALL',
     statusFilter = 'ALL',
     reviewStatusFilter = 'ALL',
-    searchQuery = ''
+    scopeMode = 'all',
+    searchQuery = '',
+    employeesDirectory = []
 }) => {
     const effectiveRole = userRole || viewerRole || 'director'
     const effectiveUserId = userId || viewerEmployeeId || ''
@@ -1473,58 +2229,43 @@ export const getHierarchicalActivityMonitoring = ({
     const effectiveAction = targetAction !== 'ALL' ? targetAction : (actionFilter || 'ALL')
     const effectiveModule = targetModule !== 'ALL' ? targetModule : (moduleFilter || 'ALL')
 
-    const all = getAllEmployeeActivities()
+    const all = getAllEmployeeActivities().filter(isOperationalActivity)
     const normalizedRole = (effectiveRole || '').trim().toLowerCase()
     const cleanRole = normalizedRole.replace(/[-_\s]/g, '')
+    const viewerRank = getActivityRoleRank(cleanRole)
 
     // 1. Hierarchical Scoping (Strict Role-Based Access Control)
-    let scoped = all
-    if (['director', 'superadmin', 'md'].includes(cleanRole)) {
-        // Super Admin and Managing Director (Director) see organization-wide without restriction
-        scoped = all
-    } else if (['admin', 'jointdirector', 'jointdirectorassistant'].includes(cleanRole)) {
-        // Campus Administration & Operations Director
-        scoped = all
-    } else if (['principal', 'seniorprincipal'].includes(cleanRole)) {
-        // Principal sees Academic, Teaching, and Administration departments
-        scoped = all.filter((a) => (a.department || '').includes('Academic') || a.department === 'Administration')
-    } else if (['coordinator', 'academichead'].includes(cleanRole)) {
-        // Academic Coordinator sees Academic teachers & teaching activities
-        scoped = all.filter((a) => (a.department || '').includes('Academic'))
-    } else {
-        // Department Heads / Managers: Scoped strictly to their respective departments
-        const deptHeadMap = {
-            'stationerystoremanager': 'Stores & Procurement',
-            'transportmanager': 'Transport & Fleet Logistics',
-            'itsupportmanager': 'IT Support & Systems',
-            'gatekeepermanager': 'Campus Security & Access Control',
-            'housekeepingmanager': 'Facilities & Campus Sanitation',
-            'maintenancemanager': ['Facilities & Campus Sanitation', 'Physical Plant Maintenance'],
-            'canteenmanager': 'Dining & Nutrition (Café)',
-            'accounthead': 'Finance & Accounts',
-            'hr': 'Human Resources (HR)',
-            'cctv': 'Campus Surveillance & CCTV',
-            'fileroom': 'File Room & Central Records',
-            'jointdirectoraudit': 'Internal Audit',
-            'qualityauditor': 'Internal Audit',
-            'processauditor': 'Internal Audit'
-        }
-        const assignedDept = deptHeadMap[cleanRole] || userDept
-        if (assignedDept) {
-            const matchesDept = (dept) => Array.isArray(assignedDept) ? assignedDept.includes(dept) : dept === assignedDept
-            scoped = all.filter((a) => matchesDept(a.department) || (effectiveUserId && a.employeeId === effectiveUserId))
-        } else {
-            // Operational Staff (Teachers, Drivers, Clerks, Lab Assistants): Strictly scoped to self
-            scoped = all.filter((a) =>
-                effectiveUserId
-                    ? (a.employeeId === effectiveUserId || (effectiveUserName && a.employeeName === effectiveUserName))
-                    : (a.roleKey && a.roleKey.replace(/[-_\s]/g, '') === cleanRole)
-            )
-        }
+    const matchesScope = createHierarchyScopePredicate({
+        cleanRole,
+        viewerRank,
+        effectiveUserId,
+        effectiveUserName,
+        userDept
+    })
+
+    const scoped = all.filter((a) =>
+        matchesScope({
+            role: a.roleKey || a.role,
+            dept: a.department,
+            empId: a.employeeId,
+            empName: a.employeeName,
+            managerId: a.reportingManagerId
+        })
+    )
+
+    const isLowerGradeItem = ({ role, empId, managerId }) => {
+        const actRank = getActivityRoleRank(role)
+        const isDirectSubordinate = effectiveUserId && managerId === effectiveUserId && empId !== effectiveUserId
+        return actRank < viewerRank || isDirectSubordinate
     }
 
+    const lowerGradeScoped = scoped.filter((a) =>
+        isLowerGradeItem({ role: a.roleKey || a.role, empId: a.employeeId, managerId: a.reportingManagerId })
+    )
+    const activeScoped = scopeMode === 'lower-grade' ? lowerGradeScoped : scoped
+
     // 2. Apply Dynamic Multi-Facet Filters
-    let filtered = scoped
+    let filtered = activeScoped
 
     // Department Filter
     if (effectiveDept !== 'ALL') {
@@ -1650,7 +2391,7 @@ export const getHierarchicalActivityMonitoring = ({
 
     // 4. Department Breakdown (Structured Dictionary with total, completed, delayed + Array compatibility)
     const departmentBreakdownDict = {}
-    scoped.forEach((a) => {
+    activeScoped.forEach((a) => {
         const dept = a.department || 'Unassigned'
         if (!departmentBreakdownDict[dept]) {
             departmentBreakdownDict[dept] = {
@@ -1693,7 +2434,7 @@ export const getHierarchicalActivityMonitoring = ({
 
     // 5. Subordinate Performers Summary
     const employeeMap = {}
-    scoped.forEach((a) => {
+    activeScoped.forEach((a) => {
         if (!employeeMap[a.employeeId]) {
             employeeMap[a.employeeId] = {
                 employeeId: a.employeeId,
@@ -1758,6 +2499,65 @@ export const getHierarchicalActivityMonitoring = ({
     const approvedReviewCount = normalizedStream.filter((a) => a.reviewStatus === 'Approved').length
     const needsRevisionCount = normalizedStream.filter((a) => a.reviewStatus === 'Needs Revision').length
 
+    // Build complete role-scoped member roster from directory + supplemental staff + active logs
+    const memberRegistry = new Map()
+    const upsertMember = (entry) => {
+        const empId = entry.employeeId || entry.id
+        if (!empId || memberRegistry.has(empId)) return
+        memberRegistry.set(empId, {
+            employeeId: empId,
+            id: empId,
+            name: entry.name || entry.employeeName || empId,
+            email: entry.email || '',
+            roleKey: entry.roleKey || entry.role || 'staff',
+            roleLabel: entry.roleLabel || entry.designation || entry.roleKey || 'Staff',
+            department: entry.department || 'General Operations',
+            team: entry.team || entry.shiftDepartment || 'General',
+            designation: entry.designation || entry.roleLabel || entry.roleKey || 'Staff',
+            reportingTo: entry.reportingTo || entry.reportingManagerId || null
+        })
+    }
+
+    ;(Array.isArray(employeesDirectory) ? employeesDirectory : []).forEach(upsertMember)
+    SUPPLEMENTAL_DIRECTORY_MEMBERS.forEach(upsertMember)
+    activeScoped.forEach((a) => upsertMember(a))
+
+    const authorizedMembers = Array.from(memberRegistry.values())
+        .filter((m) =>
+            matchesScope({
+                role: m.roleKey,
+                dept: m.department,
+                empId: m.employeeId,
+                empName: m.name,
+                managerId: m.reportingTo
+            })
+        )
+        .filter((m) =>
+            scopeMode !== 'lower-grade' || isLowerGradeItem({ role: m.roleKey, empId: m.employeeId, managerId: m.reportingTo })
+        )
+        .map((m) => {
+            const memberLogs = normalizedStream.filter((a) => a.employeeId === m.employeeId)
+            const scopedMemberLogs = activeScoped.filter((a) => a.employeeId === m.employeeId)
+            const completedCount = scopedMemberLogs.filter((a) =>
+                ['Completed', 'Resolved', 'Fully Received', 'Security Cleared Out', 'Approved'].includes(a.statusAfter || a.status)
+            ).length
+            const pendingCount = scopedMemberLogs.filter((a) => (a.reviewStatus || 'Pending Approval') === 'Pending Approval').length
+            const delayedCount = scopedMemberLogs.filter((a) => Boolean(a.delayFlag) || a.status === 'Delayed').length
+            return {
+                ...m,
+                totalActivities: scopedMemberLogs.length,
+                filteredActivitiesCount: memberLogs.length,
+                completedCount,
+                inProgressCount: Math.max(0, scopedMemberLogs.length - completedCount),
+                pendingReviewCount: pendingCount,
+                delayedCount,
+                completionRate: scopedMemberLogs.length > 0 ? Math.round((completedCount / scopedMemberLogs.length) * 100) : 100,
+                lastActivity: scopedMemberLogs[0]?.timestamp || 'Scheduled Routine',
+                activities: scopedMemberLogs
+            }
+        })
+        .sort((a, b) => b.totalActivities - a.totalActivities || a.name.localeCompare(b.name))
+
     return {
         summary: {
             totalActivities,
@@ -1779,6 +2579,11 @@ export const getHierarchicalActivityMonitoring = ({
         actionsBreakdown,
         teamBreakdown,
         subordinatePerformers: Object.values(employeeMap),
+        authorizedMembers,
+        scopedActivities: scoped,
+        lowerGradeCount: lowerGradeScoped.length,
+        allScopeCount: scoped.length,
+        viewerRank,
         activities: normalizedStream,
         activityStream: normalizedStream
     }

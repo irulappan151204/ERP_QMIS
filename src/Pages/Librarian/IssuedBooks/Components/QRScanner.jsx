@@ -83,7 +83,7 @@ const QRScanner = ({ onScan }) => {
     }, [isOpen])
 
     return (
-        <div className="flex flex-col items-center gap-4 rounded-xl border-2 border-dashed border-gray-200 bg-white py-6 px-4">
+        <div className="flex flex-col items-center gap-4 rounded-xl border-2 border-dashed border-[var(--erp-line)] bg-white py-6 px-4">
             <div className="flex flex-col items-center gap-2">
                 <img
                     src={qrPlaceholder}
@@ -105,18 +105,18 @@ const QRScanner = ({ onScan }) => {
             <button
                 type="button"
                 onClick={startCamera}
-                className="flex items-center gap-2 bg-[#515DEF] text-white text-sm px-6 py-2.5 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer"
+                className="flex items-center gap-2 bg-[var(--erp-indigo)] text-white text-sm px-6 py-2.5 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer"
             >
                 <QrCode className="w-4 h-4" />
                 Scan QR
             </button>
 
             {isOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
                     <div className="relative w-full max-w-md rounded-2xl bg-white shadow-xl overflow-hidden">
                         <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100">
-                            <h3 className="flex items-center gap-2 text-base font-semibold text-black">
-                                <Camera className="w-5 h-5 text-[#515DEF]" />
+                            <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--erp-ink)]">
+                                <Camera className="w-5 h-5 text-[var(--erp-indigo)]" />
                                 Scan QR Code
                             </h3>
                             <button
@@ -136,7 +136,7 @@ const QRScanner = ({ onScan }) => {
                                     <button
                                         type="button"
                                         onClick={handleClose}
-                                        className="text-sm text-[#515DEF] font-medium cursor-pointer"
+                                        className="text-sm text-[var(--erp-indigo)] font-medium cursor-pointer"
                                     >
                                         Close
                                     </button>

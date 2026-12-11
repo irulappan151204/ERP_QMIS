@@ -17,28 +17,28 @@ import {
 } from './gatePassData'
 
 const Section = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h2 className='text-xl font-semibold text-black mb-6'>{title}</h2>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-6'>{title}</h2>
         {children}
     </div>
 )
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] whitespace-pre-wrap wrap-break-word'>{value || '—'}</span>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] whitespace-pre-wrap wrap-break-word'>{value || '—'}</span>
     </div>
 )
 
 const StudentGatePassView = ({ record }) => (
     <>
-        <div className='bg-white rounded-2xl shadow-md p-4'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
             <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
-                <img src={record.profile || mo_user} alt='' className='w-20 h-20 rounded-full object-cover ring-2 ring-indigo-100' />
+                <img src={record.profile || mo_user} alt='' className='w-20 h-20 rounded-full object-cover ring-2 ring-[#C7D2FE]' />
                 <div className='flex-1'>
-                    <h1 className='text-2xl font-semibold text-black'>{record.studentName}</h1>
-                    <p className='text-sm text-[#667085] mt-1'>
-                        Pass ID: <span className='font-medium text-[#1E1E1E]'>{record.passId}</span>
+                    <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{record.studentName}</h1>
+                    <p className='text-sm text-[var(--erp-slate)] mt-1'>
+                        Pass ID: <span className='font-medium text-[var(--erp-ink)]'>{record.passId}</span>
                     </p>
                 </div>
                 <span className={`inline-flex self-start px-3 py-1 rounded-lg text-xs font-semibold ${statusBadgeColor[record.status] ?? statusBadgeColor.Pending}`}>
@@ -71,13 +71,13 @@ const StudentGatePassView = ({ record }) => (
 
 const HostelGatePassView = ({ record }) => (
     <>
-        <div className='bg-white rounded-2xl shadow-md p-4'>
+        <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
             <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
-                <img src={record.profile || mo_user} alt='' className='w-20 h-20 rounded-full object-cover ring-2 ring-indigo-100' />
+                <img src={record.profile || mo_user} alt='' className='w-20 h-20 rounded-full object-cover ring-2 ring-[#C7D2FE]' />
                 <div className='flex-1'>
-                    <h1 className='text-2xl font-semibold text-black'>{record.studentName}</h1>
-                    <p className='text-sm text-[#667085] mt-1'>
-                        Pass ID: <span className='font-medium text-[#1E1E1E]'>{record.gatePassId}</span>
+                    <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{record.studentName}</h1>
+                    <p className='text-sm text-[var(--erp-slate)] mt-1'>
+                        Pass ID: <span className='font-medium text-[var(--erp-ink)]'>{record.gatePassId}</span>
                     </p>
                 </div>
                 <span className={`inline-flex self-start px-3 py-1 rounded-lg text-xs font-semibold ${statusBadgeColor[record.status] ?? statusBadgeColor.Pending}`}>
@@ -117,12 +117,12 @@ const MaterialGatePassView = ({ record }) => {
 
     return (
         <>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
                     <div>
-                        <h1 className='text-2xl font-semibold text-black'>{getPassTypeTitle(record.passType)}</h1>
-                        <p className='text-sm text-[#667085] mt-1'>
-                            MGP No: <span className='font-medium text-[#1E1E1E]'>{record.mgpNo}</span>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{getPassTypeTitle(record.passType)}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>
+                            MGP No: <span className='font-medium text-[var(--erp-ink)]'>{record.mgpNo}</span>
                         </p>
                     </div>
                     <span className={`inline-flex self-start px-3 py-1 rounded-lg text-xs font-semibold ${materialStatusBadgeColor[record.status] ?? materialStatusBadgeColor.Pending}`}>
@@ -133,29 +133,29 @@ const MaterialGatePassView = ({ record }) => {
 
             <Section title='Pass details'>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6'>
-                    <div className='rounded-lg border border-[#D9D9D9] p-3'>
-                        <p className='text-xs font-medium text-[#808080]'>Date</p>
-                        <p className='text-sm font-semibold text-[#1E1E1E] mt-1'>{record.date}</p>
+                    <div className='rounded-lg border border-[var(--erp-line-strong)] p-3'>
+                        <p className='text-xs font-medium text-slate-600'>Date</p>
+                        <p className='text-sm font-semibold text-[var(--erp-ink)] mt-1'>{record.date}</p>
                     </div>
-                    <div className='rounded-lg border border-[#D9D9D9] p-3'>
-                        <p className='text-xs font-medium text-[#808080]'>Time In</p>
-                        <p className='text-sm font-semibold text-[#1E1E1E] mt-1'>
+                    <div className='rounded-lg border border-[var(--erp-line-strong)] p-3'>
+                        <p className='text-xs font-medium text-slate-600'>Time In</p>
+                        <p className='text-sm font-semibold text-[var(--erp-ink)] mt-1'>
                             {formatDisplayTime(record.time, record.timePeriod)}
                         </p>
                     </div>
-                    <div className='rounded-lg border border-[#D9D9D9] p-3'>
-                        <p className='text-xs font-medium text-[#808080]'>Driver name</p>
-                        <p className='text-sm font-semibold text-[#1E1E1E] mt-1'>{record.driverName}</p>
+                    <div className='rounded-lg border border-[var(--erp-line-strong)] p-3'>
+                        <p className='text-xs font-medium text-slate-600'>Driver name</p>
+                        <p className='text-sm font-semibold text-[var(--erp-ink)] mt-1'>{record.driverName}</p>
                     </div>
-                    <div className='rounded-lg border border-[#D9D9D9] p-3'>
-                        <p className='text-xs font-medium text-[#808080]'>Vehicle no.</p>
-                        <p className='text-sm font-semibold text-[#1E1E1E] mt-1'>{record.vehicleNo}</p>
+                    <div className='rounded-lg border border-[var(--erp-line-strong)] p-3'>
+                        <p className='text-xs font-medium text-slate-600'>Vehicle no.</p>
+                        <p className='text-sm font-semibold text-[var(--erp-ink)] mt-1'>{record.vehicleNo}</p>
                     </div>
                 </div>
 
-                <div className='overflow-x-auto rounded-xl border border-[#D9D9D9] mb-6'>
-                    <table className='w-full min-w-[700px] text-sm'>
-                        <thead className='bg-[#EDEEF5] text-xs uppercase text-[#0C1E5B]'>
+                <div className='overflow-x-auto rounded-xl border border-[var(--erp-line-strong)] mb-6'>
+                    <table className='w-full min-w-[700px] text-sm tabular-nums'>
+                        <thead className='bg-[var(--erp-canvas)] text-xs uppercase text-[var(--erp-ink)]'>
                             <tr>
                                 <th className='px-3 py-3 w-16 text-left'>S.No.</th>
                                 <th className='px-3 py-3 text-left'>Description</th>
@@ -166,7 +166,7 @@ const MaterialGatePassView = ({ record }) => {
                         </thead>
                         <tbody>
                             {(record.materials ?? []).map((item, index) => (
-                                <tr key={item.id} className='border-t border-[#E4E7EC]'>
+                                <tr key={item.id} className='border-t border-[var(--erp-line)]'>
                                     <td className='px-3 py-3'>{index + 1}</td>
                                     <td className='px-3 py-3'>{item.description}</td>
                                     <td className='px-3 py-3'>{item.quantity}</td>
@@ -178,7 +178,7 @@ const MaterialGatePassView = ({ record }) => {
                     </table>
                 </div>
 
-                <div className='grid grid-cols-1 md:grid-cols-3 gap-4 border border-[#D9D9D9] rounded-xl p-4 mb-6'>
+                <div className='grid grid-cols-1 md:grid-cols-3 gap-4 border border-[var(--erp-line-strong)] rounded-xl p-4 mb-6'>
                     <Field label='Total no. of items' value={String(totalItems)} />
                     <Field label='Created by' value={record.createdBy} />
                     <Field label='Created at' value={record.createdAt} />
@@ -201,12 +201,12 @@ const ViewGatePass = () => {
                 <button
                     type='button'
                     onClick={() => navigate(ROUTE_BASE)}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>Gate pass not found.</div>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>Gate pass not found.</div>
             </section>
         )
     }
@@ -218,7 +218,7 @@ const ViewGatePass = () => {
             <button
                 type='button'
                 onClick={() => navigate(ROUTE_BASE)}
-                className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
             >
                 <ArrowLeft size={18} />
                 Back to list

@@ -7,39 +7,39 @@ const StickyAuditFooter = ({ scores, progress, findings, lastSavedAt, onSaveDraf
         <div className='flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3'>
             <div className='flex flex-wrap items-center gap-x-5 gap-y-2'>
                 <div>
-                    <p className='text-[10px] text-[#808080] uppercase'>Quality Score</p>
-                    <p className='text-xl font-bold text-[#515DEF] transition-all duration-300'>{scores.overallQualityScore}%</p>
+                    <p className='text-xs text-slate-600 uppercase'>Quality Score</p>
+                    <p className='text-xl font-bold text-[var(--erp-indigo)] transition-colors duration-300'>{scores.overallQualityScore}%</p>
                 </div>
                 <div className='h-8 w-px bg-[#E0E0E0] hidden sm:block' />
                 <div>
-                    <p className='text-[10px] text-[#808080] uppercase'>Avg Rating</p>
-                    <p className='text-base font-bold text-[#515DEF]'>
+                    <p className='text-xs text-slate-600 uppercase'>Avg Rating</p>
+                    <p className='text-base font-bold text-[var(--erp-indigo)]'>
                         {scores.averageRating ? `${scores.averageRating} / 5` : '— / 5'}
                     </p>
                 </div>
                 <div>
-                    <p className='text-[10px] text-[#808080] uppercase'>Excellent</p>
-                    <p className='text-base font-bold text-[#4CAF50]'>{scores.excellent}</p>
+                    <p className='text-xs text-slate-600 uppercase'>Excellent</p>
+                    <p className='text-base font-bold text-[#047857]'>{scores.excellent}</p>
                 </div>
                 <div>
-                    <p className='text-[10px] text-[#808080] uppercase'>Critical</p>
-                    <p className='text-base font-bold text-[#FF0000]'>{scores.critical}</p>
+                    <p className='text-xs text-slate-600 uppercase'>Critical</p>
+                    <p className='text-base font-bold text-[#DC2626]'>{scores.critical}</p>
                 </div>
                 <div className='h-8 w-px bg-[#E0E0E0] hidden md:block' />
                 <div>
-                    <p className='text-[10px] text-[#808080] uppercase'>Questions Left</p>
-                    <p className='text-base font-bold text-[#667085]'>{progress.unanswered}</p>
+                    <p className='text-xs text-slate-600 uppercase'>Questions Left</p>
+                    <p className='text-base font-bold text-[var(--erp-slate)]'>{progress.unanswered}</p>
                 </div>
                 <div>
-                    <p className='text-[10px] text-[#808080] uppercase'>Findings</p>
-                    <p className='text-base font-bold text-[#FF0000]'>{findings.totalFindings}</p>
+                    <p className='text-xs text-slate-600 uppercase'>Findings</p>
+                    <p className='text-base font-bold text-[#DC2626]'>{findings.totalFindings}</p>
                 </div>
                 <div>
-                    <p className='text-[10px] text-[#808080] uppercase'>Observations</p>
+                    <p className='text-xs text-slate-600 uppercase'>Observations</p>
                     <p className='text-base font-bold text-[#FF9800]'>{findings.observationsRaised}</p>
                 </div>
-                <div className='flex items-center gap-1.5 text-xs text-[#667085]'>
-                    {lastSavedAt ? <Cloud size={14} className='text-[#4CAF50]' /> : <CloudOff size={14} />}
+                <div className='flex items-center gap-1.5 text-xs text-[var(--erp-slate)]'>
+                    {lastSavedAt ? <Cloud size={14} className='text-[#047857]' /> : <CloudOff size={14} />}
                     <span>{formatRelativeTime(lastSavedAt)}</span>
                 </div>
             </div>
@@ -48,14 +48,14 @@ const StickyAuditFooter = ({ scores, progress, findings, lastSavedAt, onSaveDraf
                 <button
                     type='button'
                     onClick={onSaveDraft}
-                    className='flex-1 xl:flex-none bg-white text-[#515DEF] text-sm px-6 py-2.5 rounded-lg border border-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-all duration-200 cursor-pointer'
+                    className='flex-1 xl:flex-none bg-white text-[var(--erp-indigo)] text-sm px-6 py-2.5 rounded-lg border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors duration-200 cursor-pointer'
                 >
                     Save Draft
                 </button>
                 <button
                     type='button'
                     onClick={onSubmit}
-                    className='flex-1 xl:flex-none bg-[#515DEF] text-white text-sm px-6 py-2.5 rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer shadow-sm'
+                    className='flex-1 xl:flex-none bg-[var(--erp-indigo)] text-white text-sm px-6 py-2.5 rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer shadow-sm'
                 >
                     Submit Audit
                 </button>

@@ -27,40 +27,40 @@ const LessonPlanGroupedTable = ({
 
     return (
         <div className='relative overflow-x-auto'>
-            <table className='w-full text-sm text-left'>
-                <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+            <table className='w-full text-sm text-left tabular-nums'>
+                <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                     <tr>
-                        <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>S.No</th>
+                        <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>S.No</th>
                         {showTeacherColumn ? (
-                            <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Teacher</th>
+                            <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Teacher</th>
                         ) : null}
-                        <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Subject</th>
-                        <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Lesson Plans</th>
+                        <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Subject</th>
+                        <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Lesson Plans</th>
                         {showLatestSubmitted ? (
-                            <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Latest Submitted</th>
+                            <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Latest Submitted</th>
                         ) : null}
-                        <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Status Summary</th>
-                        <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg'>Action</th>
+                        <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Status Summary</th>
+                        <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg'>Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     {groups.map((group, index) => (
-                        <tr key={group.key} className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                        <tr key={group.key} className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50'>
                             <td className='px-2 py-4 rounded-s-lg align-top'>{index + 1}</td>
                             {showTeacherColumn ? (
                                 <td className='px-2 py-4 align-top'>
-                                    <span className='block font-medium text-[#1E1E1E]'>{group.submitterName}</span>
-                                    <span className='text-xs text-[#808080]'>{group.submitterRole}</span>
+                                    <span className='block font-medium text-[var(--erp-ink)]'>{group.submitterName}</span>
+                                    <span className='text-xs text-slate-600'>{group.submitterRole}</span>
                                 </td>
                             ) : null}
-                            <td className='px-2 py-4 font-medium text-[#1E1E1E] align-top'>{group.subject}</td>
+                            <td className='px-2 py-4 font-medium text-[var(--erp-ink)] align-top'>{group.subject}</td>
                             <td className='px-2 py-4 align-top'>
-                                <span className='inline-flex min-w-8 justify-center rounded-full bg-[#515DEF]/10 px-2.5 py-1 text-sm font-semibold text-[#515DEF]'>
+                                <span className='inline-flex min-w-8 justify-center rounded-full bg-[var(--erp-indigo)]/10 px-2.5 py-1 text-sm font-semibold text-[var(--erp-indigo)]'>
                                     {group.planCount}
                                 </span>
                             </td>
                             {showLatestSubmitted ? (
-                                <td className='px-2 py-4 whitespace-nowrap align-top text-[#1E1E1E]'>
+                                <td className='px-2 py-4 whitespace-nowrap align-top text-[var(--erp-ink)]'>
                                     {group.latestSubmittedAt || '—'}
                                 </td>
                             ) : null}
@@ -70,7 +70,7 @@ const LessonPlanGroupedTable = ({
                             <td className='px-2 py-4 rounded-e-lg align-top'>
                                 <NavLink
                                     to={getGroupHref(group)}
-                                    className='inline-flex items-center gap-1 text-sm font-medium text-[#515DEF] hover:underline'
+                                    className='inline-flex items-center gap-1 text-sm font-medium text-[var(--erp-indigo)] hover:underline'
                                 >
                                     {actionLabel}
                                     <ChevronRight size={16} />

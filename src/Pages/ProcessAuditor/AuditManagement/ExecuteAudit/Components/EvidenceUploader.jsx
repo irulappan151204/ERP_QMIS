@@ -5,10 +5,10 @@ import { emptyEvidence } from '../executeAuditData'
 const IconButton = ({ icon: Icon, active, title, onClick, children }) => (
     <label
         title={title}
-        className={`relative flex items-center justify-center size-9 rounded-lg cursor-pointer transition-all duration-200 ${
+        className={`relative flex items-center justify-center size-9 rounded-lg cursor-pointer transition-colors duration-200 ${
             active
-                ? 'bg-[#515DEF] text-white shadow-md scale-105'
-                : 'bg-[#F5F6FA] text-[#667085] hover:bg-[#515DEF]/10 hover:text-[#515DEF]'
+                ? 'bg-[var(--erp-indigo)] text-white shadow-md scale-105'
+                : 'bg-[var(--erp-canvas)] text-[var(--erp-slate)] hover:bg-[var(--erp-indigo)]/10 hover:text-[var(--erp-indigo)]'
         }`}
     >
         <Icon size={18} />
@@ -43,10 +43,10 @@ const EvidenceUploader = ({ evidence, onChange, showUrlInput: controlledShowUrl,
                 type='button'
                 onClick={toggleUrl}
                 title='Add URL'
-                className={`flex items-center justify-center size-9 rounded-lg transition-all duration-200 ${
+                className={`flex items-center justify-center size-9 rounded-lg transition-colors duration-200 ${
                     safeEvidence.url || showUrlInput
-                        ? 'bg-[#515DEF] text-white shadow-md'
-                        : 'bg-[#F5F6FA] text-[#667085] hover:bg-[#515DEF]/10 hover:text-[#515DEF]'
+                        ? 'bg-[var(--erp-indigo)] text-white shadow-md'
+                        : 'bg-[var(--erp-canvas)] text-[var(--erp-slate)] hover:bg-[var(--erp-indigo)]/10 hover:text-[var(--erp-indigo)]'
                 }`}
             >
                 <Link2 size={18} />
@@ -57,7 +57,7 @@ const EvidenceUploader = ({ evidence, onChange, showUrlInput: controlledShowUrl,
                     value={safeEvidence.url}
                     onChange={(e) => update('url', e.target.value)}
                     placeholder='Paste evidence URL'
-                    className='text-xs px-2 py-1.5 rounded-lg border border-[#D9D9D9] w-36 outline-none focus:border-[#515DEF] transition-colors'
+                    className='text-xs px-2 py-1.5 rounded-lg border border-[var(--erp-line-strong)] w-36 outline-none focus:border-[var(--erp-indigo)] transition-colors'
                 />
             )}
         </div>

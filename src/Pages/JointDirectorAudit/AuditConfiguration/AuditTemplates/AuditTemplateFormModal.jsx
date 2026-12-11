@@ -7,10 +7,10 @@ import {
 } from './auditTemplatesData'
 
 const inputClass =
-    'text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 w-full focus:outline-none focus:border-[#515DEF]'
+    'text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 w-full focus:outline-none focus:border-[var(--erp-indigo)]'
 
 const selectClass =
-    'text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 w-full bg-white focus:outline-none focus:border-[#515DEF]'
+    'text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 w-full bg-white focus:outline-none focus:border-[var(--erp-indigo)]'
 
 const AuditTemplateFormModal = ({
     isOpen,
@@ -46,16 +46,16 @@ const AuditTemplateFormModal = ({
     const title = mode === 'edit' ? 'Edit Audit Template' : mode === 'view' ? 'View Audit Template' : 'Create Audit Template'
 
     return (
-        <div className='fixed inset-0 z-50 flex items-center justify-center p-4'>
+        <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto'>
             <div className='absolute inset-0 bg-black/40' onClick={onClose} aria-hidden='true' />
 
             <div className='relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-xl'>
-                <div className='flex items-center justify-between px-6 py-4 border-b border-[#F2F4F7]'>
-                    <h2 className='text-lg font-semibold text-[#1E1E1E]'>{title}</h2>
+                <div className='flex items-center justify-between px-6 py-4 border-b border-[var(--erp-line)]'>
+                    <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>{title}</h2>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='text-[#667085] hover:text-[#FF5722] transition-colors cursor-pointer'
+                        className='text-[var(--erp-slate)] hover:text-[#DC2626] transition-colors cursor-pointer'
                         aria-label='Close modal'
                     >
                         <X size={20} />
@@ -65,7 +65,7 @@ const AuditTemplateFormModal = ({
                 <div className='px-6 py-5'>
                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                         <div className='flex flex-col gap-y-2 sm:col-span-2'>
-                            <label htmlFor='template-name' className='text-sm font-medium text-[#808080]'>Template Name</label>
+                            <label htmlFor='template-name' className='text-sm font-medium text-slate-600'>Template Name</label>
                             <input
                                 id='template-name'
                                 type='text'
@@ -77,7 +77,7 @@ const AuditTemplateFormModal = ({
                             />
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='template-department' className='text-sm font-medium text-[#808080]'>Department</label>
+                            <label htmlFor='template-department' className='text-sm font-medium text-slate-600'>Department</label>
                             <select
                                 id='template-department'
                                 value={form.department}
@@ -92,7 +92,7 @@ const AuditTemplateFormModal = ({
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='template-category' className='text-sm font-medium text-[#808080]'>Audit Category</label>
+                            <label htmlFor='template-category' className='text-sm font-medium text-slate-600'>Audit Category</label>
                             <select
                                 id='template-category'
                                 value={form.auditCategory}
@@ -107,17 +107,17 @@ const AuditTemplateFormModal = ({
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='template-version' className='text-sm font-medium text-[#808080]'>Version</label>
+                            <label htmlFor='template-version' className='text-sm font-medium text-slate-600'>Version</label>
                             <input
                                 id='template-version'
                                 type='text'
                                 value={form.version}
                                 readOnly
-                                className={`${inputClass} bg-[#F9FAFB] text-[#667085]`}
+                                className={`${inputClass} bg-[var(--erp-canvas)] text-[var(--erp-slate)]`}
                             />
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label htmlFor='template-status' className='text-sm font-medium text-[#808080]'>Status</label>
+                            <label htmlFor='template-status' className='text-sm font-medium text-slate-600'>Status</label>
                             <select
                                 id='template-status'
                                 value={form.status}
@@ -130,7 +130,7 @@ const AuditTemplateFormModal = ({
                             </select>
                         </div>
                         <div className='flex flex-col gap-y-2 sm:col-span-2'>
-                            <label htmlFor='template-description' className='text-sm font-medium text-[#808080]'>Description</label>
+                            <label htmlFor='template-description' className='text-sm font-medium text-slate-600'>Description</label>
                             <textarea
                                 id='template-description'
                                 value={form.description}
@@ -144,11 +144,11 @@ const AuditTemplateFormModal = ({
                     </div>
                 </div>
 
-                <div className='flex flex-col-reverse sm:flex-row sm:justify-end gap-3 px-6 py-4 border-t border-[#F2F4F7] bg-[#FAFAFA]'>
+                <div className='flex flex-col-reverse sm:flex-row sm:justify-end gap-3 px-6 py-4 border-t border-[var(--erp-line)] bg-[var(--erp-canvas)]'>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='sm:min-w-[120px] text-sm font-medium text-[#667085] border border-[#D9D9D9] bg-white px-5 py-2.5 rounded-md hover:bg-[#F9F9F9] transition-colors cursor-pointer'
+                        className='sm:min-w-[120px] text-sm font-medium text-[var(--erp-slate)] border border-[var(--erp-line-strong)] bg-white px-5 py-2.5 rounded-md hover:bg-slate-50 transition-colors cursor-pointer'
                     >
                         {isViewMode ? 'Close' : 'Cancel'}
                     </button>
@@ -157,7 +157,7 @@ const AuditTemplateFormModal = ({
                             <button
                                 type='button'
                                 onClick={handleSaveDraft}
-                                className='inline-flex items-center justify-center gap-2 sm:min-w-[140px] text-sm font-medium text-[#515DEF] border border-[#515DEF] bg-white px-5 py-2.5 rounded-md hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                                className='inline-flex items-center justify-center gap-2 sm:min-w-[140px] text-sm font-medium text-[var(--erp-indigo)] border border-[var(--erp-indigo)] bg-white px-5 py-2.5 rounded-xl hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                             >
                                 Save Draft
                                 <Save size={16} />
@@ -165,7 +165,7 @@ const AuditTemplateFormModal = ({
                             <button
                                 type='button'
                                 onClick={handlePublish}
-                                className='inline-flex items-center justify-center gap-2 sm:min-w-[140px] bg-[#515DEF] text-white text-sm font-medium px-5 py-2.5 rounded-md hover:opacity-90 transition-all cursor-pointer'
+                                className='inline-flex items-center justify-center gap-2 sm:min-w-[140px] bg-[var(--erp-indigo)] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-[width] cursor-pointer'
                             >
                                 Publish
                                 <Rocket size={16} />

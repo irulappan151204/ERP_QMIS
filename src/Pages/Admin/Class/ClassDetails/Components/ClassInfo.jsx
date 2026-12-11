@@ -1,7 +1,7 @@
 import React from 'react'
 import { CLASS_LEVEL_OPTIONS } from '../classDetailsOptions'
 
-const inputClass = 'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+const inputClass = 'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const ClassInfo = ({
     form,
@@ -11,7 +11,7 @@ const ClassInfo = ({
     return (
         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 lg:mt-8 mt-2'>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='className' className='text-base font-medium text-[#1E1E1E]'>Class:</label>
+                <label htmlFor='className' className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
                 <select
                     id='className'
                     value={form.className}
@@ -25,7 +25,7 @@ const ClassInfo = ({
                 </select>
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='classTeacher' className='text-base font-medium text-[#1E1E1E]'>Class Teacher:</label>
+                <label htmlFor='classTeacher' className='text-sm font-medium text-[var(--erp-ink)]'>Class Teacher:</label>
                 <select
                     id='classTeacher'
                     value={form.classTeacherEmail}
@@ -47,7 +47,7 @@ const ClassInfo = ({
                 </select>
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='classCapacity' className='text-base font-medium text-[#1E1E1E]'>Class Capacity:</label>
+                <label htmlFor='classCapacity' className='text-sm font-medium text-[var(--erp-ink)]'>Class Capacity:</label>
                 <input
                     id='classCapacity'
                     type='text'
@@ -58,7 +58,7 @@ const ClassInfo = ({
                 />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='classRoomNumber' className='text-base font-medium text-[#1E1E1E]'>Class Room Number:</label>
+                <label htmlFor='classRoomNumber' className='text-sm font-medium text-[var(--erp-ink)]'>Class Room Number:</label>
                 <input
                     id='classRoomNumber'
                     type='text'

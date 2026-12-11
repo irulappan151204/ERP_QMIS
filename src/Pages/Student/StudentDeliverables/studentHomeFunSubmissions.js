@@ -1,6 +1,6 @@
-import { SUBMISSIONS_LIST } from '../../Teacher/StudentDeliverables/HomeFun/homeFunSubmissionsData.js'
 import { DEFAULT_STUDENT_PROFILE } from '../studentPortalConfig.js'
 
+export const SUBMISSIONS_LIST = []
 export const CURRENT_STUDENT_ID = DEFAULT_STUDENT_PROFILE.id
 
 export const STORAGE_KEY = 'student-home-fun-submissions'

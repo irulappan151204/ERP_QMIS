@@ -48,10 +48,10 @@ const Candidates = () => {
                 </div>
             </PageIntro>
             <TableWrap title='Candidates' action={<><PrimaryButton onClick={() => setForm({ ...empty, jobId: jobs[0]?.id || '' })}>Add Candidate</PrimaryButton><PrimaryButton onClick={() => setExportOpen(true)}>Export</PrimaryButton></>}>
-                <DataTable caption='HR candidate register' rows={filtered} columns={columns} rowKey='id' emptyTitle='No candidates found' emptyDescription='Change source, status or search to review other candidates.' renderActions={(row) => <><button type='button' className='min-h-9 rounded-md border border-[var(--erp-line-strong)] px-3 text-sm font-semibold' onClick={() => setSelected(row)}>View</button><button type='button' className='min-h-9 rounded-md border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)]' onClick={() => setForm(row)}>Edit</button></>} />
+                <DataTable caption='HR candidate register' rows={filtered} columns={columns} rowKey='id' emptyTitle='No candidates found' emptyDescription='Change source, status or search to review other candidates.' renderActions={(row) => <><button type='button' className='min-h-9 rounded-md border border-[var(--erp-line-strong)] px-3 text-sm font-semibold' onClick={() => setSelected(row)}>View</button><button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)]' onClick={() => setForm(row)}>Edit</button></>} />
             </TableWrap>
             {selected && <Modal title={selected.name} onClose={() => setSelected(null)}>
-                <div className='grid sm:grid-cols-2 gap-3 text-sm'>{Object.entries(selected).map(([key, value]) => <p key={key}><span className='text-[#808080]'>{key}: </span>{String(value || '—')}</p>)}</div>
+                <div className='grid sm:grid-cols-2 gap-3 text-sm'>{Object.entries(selected).map(([key, value]) => <p key={key}><span className='text-slate-600'>{key}: </span>{String(value || '—')}</p>)}</div>
             </Modal>}
             {form && <Modal title='Candidate' onClose={() => setForm(null)} wide>
                 <form onSubmit={save} className='grid md:grid-cols-2 gap-3'>

@@ -9,7 +9,7 @@ const TrackBus = ({ showRouteDetails = false }) => {
             {showRouteDetails && <BusRouteCard title="Bus Route Details" />}
 
             <div className={`bg-white rounded-2xl shadow-md p-4 ${showRouteDetails ? 'mt-8' : ''}`}>
-                <h2 className='text-xl font-medium text-black'>Track Bus Location</h2>
+                <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Track Bus Location</h2>
                 <IntegrationNotice
                     state='demo'
                     title='Static route preview'
@@ -18,7 +18,7 @@ const TrackBus = ({ showRouteDetails = false }) => {
                 />
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md mt-8 overflow-hidden'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs mt-8 overflow-hidden'>
                 <BusTrackingMap />
             </div>
         </section>

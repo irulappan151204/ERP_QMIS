@@ -1,8 +1,8 @@
 import React from 'react'
 
 const SectionNav = ({ sections, activeSectionId, sectionStats, onNavigate }) => (
-    <nav className='bg-white rounded-2xl shadow-md border border-[#EDEEF5] overflow-hidden'>
-        <p className='text-xs font-semibold text-[#808080] uppercase tracking-wide px-4 py-3 border-b border-[#EDEEF5] bg-[#FAFBFF]'>
+    <nav className='bg-white rounded-2xl shadow-xs border border-[var(--erp-canvas)] overflow-hidden'>
+        <p className='text-xs font-semibold text-slate-600 uppercase tracking-wide px-4 py-3 border-b border-[var(--erp-canvas)] bg-[var(--erp-canvas)]'>
             Sections
         </p>
         <ul className='flex flex-col'>
@@ -15,23 +15,23 @@ const SectionNav = ({ sections, activeSectionId, sectionStats, onNavigate }) => 
                         <button
                             type='button'
                             onClick={() => onNavigate(section.id)}
-                            className={`w-full flex items-center justify-between gap-3 px-4 py-3 text-left border-l-4 transition-all duration-200 cursor-pointer ${
+                            className={`w-full flex items-center justify-between gap-3 px-4 py-3 text-left border-l-4 transition-colors duration-200 cursor-pointer ${
                                 isActive
-                                    ? 'border-l-[#515DEF] bg-[#515DEF]/5 text-[#515DEF]'
-                                    : 'border-l-transparent text-[#667085] hover:bg-[#FAFBFF] hover:text-[#1E1E1E]'
+                                    ? 'border-l-[var(--erp-indigo)] bg-[var(--erp-indigo)]/5 text-[var(--erp-indigo)]'
+                                    : 'border-l-transparent text-[var(--erp-slate)] hover:bg-[#E0E7FF] hover:text-[var(--erp-ink)]'
                             }`}
                         >
                             <span className={`text-sm truncate ${isActive ? 'font-semibold' : 'font-medium'}`}>
                                 {section.title}
                             </span>
                             <span className='flex items-center gap-2 shrink-0'>
-                                <span className={`text-[10px] px-2 py-0.5 rounded-full ${
-                                    isActive ? 'bg-[#515DEF]/15 text-[#515DEF]' : 'bg-[#EDEEF5] text-[#808080]'
+                                <span className={`text-xs px-2 py-0.5 rounded-full ${
+                                    isActive ? 'bg-[var(--erp-indigo)]/15 text-[var(--erp-indigo)]' : 'bg-[var(--erp-canvas)] text-slate-600'
                                 }`}>
                                     {stats.answered}/{stats.total}
                                 </span>
                                 {stats.findings > 0 && (
-                                    <span className='text-[10px] font-semibold text-[#FF0000]'>🔴 {stats.findings}</span>
+                                    <span className='text-xs font-semibold text-[#DC2626]'>{stats.findings}</span>
                                 )}
                             </span>
                         </button>

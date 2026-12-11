@@ -187,7 +187,7 @@ const FileRoomManagement = () => {
 
     return (
         <section className='space-y-5'>
-            <div className='flex flex-wrap items-center justify-between gap-3 bg-white p-5 rounded-2xl shadow-md'>
+            <div className='flex flex-wrap items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-[var(--erp-line)] shadow-xs'>
                 <div>
                     <div className='flex items-center gap-2'>
                         <span className='rounded-lg bg-[var(--erp-indigo)]/10 p-2 text-[var(--erp-indigo)]'>
@@ -212,7 +212,7 @@ const FileRoomManagement = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 space-y-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 space-y-4'>
                 <div className='flex flex-wrap items-center justify-between gap-3'>
                     <div className='flex flex-wrap items-center gap-3 flex-1'>
                         <div className='relative w-full max-w-sm'>
@@ -223,7 +223,7 @@ const FileRoomManagement = () => {
                                 placeholder='Search file, rack, ID or custodian…'
                                 className='w-full text-xs rounded-lg border border-[var(--erp-line-strong)] bg-white px-3 py-2 pl-9 text-[var(--erp-ink)]'
                             />
-                            <Search size={16} className='absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400' />
+                            <Search size={16} className='absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500' />
                         </div>
                         <select
                             value={selectedCategory}
@@ -267,7 +267,7 @@ const FileRoomManagement = () => {
 
             {/* Check Out Modal */}
             {movementModal.open && (
-                <div className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl'>
                         <div className='flex items-center justify-between border-b border-[var(--erp-line)] pb-3'>
                             <h3 className='text-base font-bold text-[var(--erp-ink)]'>
@@ -330,7 +330,7 @@ const FileRoomManagement = () => {
 
             {/* New Accession Modal */}
             {isAddModal && (
-                <div className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl'>
                         <div className='flex items-center justify-between border-b border-[var(--erp-line)] pb-3'>
                             <h3 className='text-base font-bold text-[var(--erp-ink)]'>

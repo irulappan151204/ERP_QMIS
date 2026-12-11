@@ -146,7 +146,7 @@ const ProChallans = () => {
             render: (row) => (
                 <div>
                     <span className='font-mono text-xs font-bold text-slate-900'>{row.challanNumber}</span>
-                    <div className='text-[11px] text-slate-400 mt-0.5'>{row.bankTreasuryBranch}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>{row.bankTreasuryBranch}</div>
                 </div>
             ),
         },
@@ -157,7 +157,7 @@ const ProChallans = () => {
             render: (row) => (
                 <div>
                     <div className='text-xs font-semibold text-slate-900'>{row.statutoryPurpose}</div>
-                    <div className='text-[11px] text-teal-700 font-medium mt-0.5'>{row.issuingDepartment}</div>
+                    <div className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5'>{row.issuingDepartment}</div>
                 </div>
             ),
         },
@@ -168,7 +168,7 @@ const ProChallans = () => {
             render: (row) => (
                 <div className='font-mono font-bold text-xs text-slate-900'>
                     ₹{row.amount.toLocaleString('en-IN')}
-                    <div className='text-[10px] text-slate-400 font-normal'>Paid: {row.paymentDate}</div>
+                    <div className='text-xs text-slate-500 font-normal'>Paid: {row.paymentDate}</div>
                 </div>
             ),
         },
@@ -177,8 +177,8 @@ const ProChallans = () => {
             label: 'Linked Finance Voucher',
             required: true,
             render: (row) => (
-                <div className='flex items-center gap-1.5 font-mono text-xs text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 w-fit'>
-                    <Receipt className='w-3 h-3 text-indigo-600' />
+                <div className='flex items-center gap-1.5 font-mono text-xs text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded border border-[#C7D2FE] w-fit'>
+                    <Receipt className='w-3 h-3 text-[var(--erp-indigo)]' />
                     {row.linkedFinanceVoucherId}
                 </div>
             ),
@@ -199,13 +199,13 @@ const ProChallans = () => {
                         <button
                             type='button'
                             onClick={() => handleVerify(row.id)}
-                            className='inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg bg-teal-600 text-white hover:bg-teal-700 font-semibold transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] font-semibold transition-colors shadow-xs'
                         >
                             <Check className='w-3 h-3' />
                             Reconcile &amp; Verify
                         </button>
                     ) : (
-                        <span className='text-[11px] font-semibold text-emerald-700 flex items-center gap-1'>
+                        <span className='text-xs font-semibold text-emerald-700 flex items-center gap-1'>
                             <CheckCircle2 className='w-3.5 h-3.5 text-emerald-600' />
                             Audited
                         </span>
@@ -221,7 +221,7 @@ const ProChallans = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Receipt className='w-4 h-4' />
                             Inter-Departmental Financial Reconciliation
                         </div>
@@ -235,8 +235,8 @@ const ProChallans = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -263,13 +263,13 @@ const ProChallans = () => {
                 </div>
 
                 <div className='relative w-full md:w-72'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search challan, voucher, or purpose...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>

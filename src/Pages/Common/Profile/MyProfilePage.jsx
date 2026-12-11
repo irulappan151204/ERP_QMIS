@@ -37,6 +37,7 @@ import { getExits, saveExits, nextId } from '../../HR/domain/hrStore'
 import { getAllTcRequests, createTcRequest } from '../../../Common/TcRequest/tcRequestData'
 import { ENTERPRISE_EMPLOYEES } from '../../../Common/AttendanceAndLeave/attendanceLeaveData'
 import ViewRecordModal from '../../../Common/CommonComponents/ViewRecordModal'
+import UserAvatar from '../../../Common/ui/UserAvatar'
 
 const TABS = [
     { id: 'personal', label: 'Personal Information', icon: User },
@@ -192,15 +193,12 @@ const MyProfilePage = () => {
                 <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-6'>
                     <div className='flex items-center gap-5'>
                         <div className='relative'>
-                            <img
-                                src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces'
-                                alt={displayName}
-                                className='size-20 rounded-full object-cover ring-4 ring-blue-50'
-                            />
+                            <UserAvatar name={displayName} size='lg' className='ring-4 ring-[#C7D2FE]' />
                             <button
                                 type='button'
                                 aria-label='Update photo'
-                                className='absolute bottom-0 right-0 flex size-6.5 items-center justify-center rounded-full bg-blue-600 text-white shadow-xs hover:bg-blue-700 transition-colors'
+                                onClick={() => toast.info('Profile photo upload requires backend media storage.')}
+                                className='absolute bottom-0 right-0 flex size-6.5 items-center justify-center rounded-full bg-[var(--erp-indigo)] text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer'
                             >
                                 <Camera size={13} />
                             </button>
@@ -211,12 +209,12 @@ const MyProfilePage = () => {
                                 <h1 className='text-xl font-bold tracking-tight text-slate-900'>
                                     {displayName}
                                 </h1>
-                                <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                                <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                     {roleLabel}
                                 </span>
                                 <span className='flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-100'>
                                     <span className='size-1.5 rounded-full bg-emerald-500' />
-                                    Active Employment
+                                    {role === 'student' ? 'Active Student' : role === 'parent' ? 'Active Guardian' : 'Active Staff'}
                                 </span>
                             </div>
                             <div className='mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500'>
@@ -236,7 +234,7 @@ const MyProfilePage = () => {
                             <button
                                 type='button'
                                 onClick={() => setActiveTab('relieving')}
-                                className='inline-flex items-center gap-2 rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2 text-xs font-semibold text-indigo-700 shadow-xs hover:bg-indigo-100 transition-colors cursor-pointer'
+                                className='inline-flex items-center gap-2 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] px-3.5 py-2 text-xs font-semibold text-[var(--erp-indigo)] shadow-xs hover:bg-[#EEF2FF] transition-colors cursor-pointer'
                             >
                                 <FileCheck2 size={14} />
                                 Apply for Relieving & NOC
@@ -245,7 +243,7 @@ const MyProfilePage = () => {
                             <button
                                 type='button'
                                 onClick={() => setActiveTab('tc')}
-                                className='inline-flex items-center gap-2 rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2 text-xs font-semibold text-indigo-700 shadow-xs hover:bg-indigo-100 transition-colors cursor-pointer'
+                                className='inline-flex items-center gap-2 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] px-3.5 py-2 text-xs font-semibold text-[var(--erp-indigo)] shadow-xs hover:bg-[#EEF2FF] transition-colors cursor-pointer'
                             >
                                 <GraduationCap size={14} />
                                 Apply for Student TC
@@ -254,7 +252,7 @@ const MyProfilePage = () => {
                         <button
                             type='button'
                             onClick={handleSave}
-                            className='inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition-colors cursor-pointer'
+                            className='inline-flex items-center gap-2 rounded-xl bg-[var(--erp-indigo)] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer'
                         >
                             <Save size={14} />
                             Save Changes
@@ -280,9 +278,9 @@ const MyProfilePage = () => {
                             key={tab.id}
                             type='button'
                             onClick={() => setActiveTab(tab.id)}
-                            className={`flex items-center gap-2 shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                            className={`flex items-center gap-2 shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                                 isActive
-                                    ? 'bg-blue-600 text-white shadow-xs'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                             }`}
                         >
@@ -308,7 +306,7 @@ const MyProfilePage = () => {
                                     type='text'
                                     value={personalInfo.fullName}
                                     onChange={(e) => setPersonalInfo({ ...personalInfo, fullName: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -317,7 +315,7 @@ const MyProfilePage = () => {
                                     type='date'
                                     value={personalInfo.dob}
                                     onChange={(e) => setPersonalInfo({ ...personalInfo, dob: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -325,7 +323,7 @@ const MyProfilePage = () => {
                                 <select
                                     value={personalInfo.gender}
                                     onChange={(e) => setPersonalInfo({ ...personalInfo, gender: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 >
                                     <option>Female</option>
                                     <option>Male</option>
@@ -338,7 +336,7 @@ const MyProfilePage = () => {
                                     type='text'
                                     value={personalInfo.bloodGroup}
                                     onChange={(e) => setPersonalInfo({ ...personalInfo, bloodGroup: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -347,7 +345,7 @@ const MyProfilePage = () => {
                                     type='text'
                                     value={personalInfo.nationality}
                                     onChange={(e) => setPersonalInfo({ ...personalInfo, nationality: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -356,7 +354,7 @@ const MyProfilePage = () => {
                                     type='text'
                                     value={personalInfo.languages}
                                     onChange={(e) => setPersonalInfo({ ...personalInfo, languages: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                         </div>
@@ -371,27 +369,27 @@ const MyProfilePage = () => {
                         </h2>
                         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
                             <div className='rounded-xl bg-slate-50 p-3.5'>
-                                <p className='text-slate-400 font-medium'>Designation</p>
+                                <p className='text-slate-500 font-medium'>Designation</p>
                                 <p className='font-bold text-slate-900 mt-1 text-sm'>{roleLabel}</p>
                             </div>
                             <div className='rounded-xl bg-slate-50 p-3.5'>
-                                <p className='text-slate-400 font-medium'>Department</p>
+                                <p className='text-slate-500 font-medium'>Department</p>
                                 <p className='font-bold text-slate-900 mt-1 text-sm'>Academic Wing</p>
                             </div>
                             <div className='rounded-xl bg-slate-50 p-3.5'>
-                                <p className='text-slate-400 font-medium'>Employment Status</p>
+                                <p className='text-slate-500 font-medium'>Employment Status</p>
                                 <p className='font-bold text-emerald-700 mt-1 text-sm'>Permanent / Confirmed</p>
                             </div>
                             <div className='rounded-xl bg-slate-50 p-3.5'>
-                                <p className='text-slate-400 font-medium'>Reporting Authority</p>
+                                <p className='text-slate-500 font-medium'>Reporting Authority</p>
                                 <p className='font-bold text-slate-900 mt-1 text-sm'>Principal / DA</p>
                             </div>
                             <div className='rounded-xl bg-slate-50 p-3.5'>
-                                <p className='text-slate-400 font-medium'>Date of Joining</p>
+                                <p className='text-slate-500 font-medium'>Date of Joining</p>
                                 <p className='font-bold text-slate-900 mt-1 text-sm'>01 June 2021 (5 Years)</p>
                             </div>
                             <div className='rounded-xl bg-slate-50 p-3.5'>
-                                <p className='text-slate-400 font-medium'>Work Schedule</p>
+                                <p className='text-slate-500 font-medium'>Work Schedule</p>
                                 <p className='font-bold text-slate-900 mt-1 text-sm'>Mon–Fri: 08:15 – 16:30 IST</p>
                             </div>
                         </div>
@@ -420,7 +418,7 @@ const MyProfilePage = () => {
                                     type='email'
                                     value={contactInfo.personalEmail}
                                     onChange={(e) => setContactInfo({ ...contactInfo, personalEmail: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -429,7 +427,7 @@ const MyProfilePage = () => {
                                     type='tel'
                                     value={contactInfo.phone}
                                     onChange={(e) => setContactInfo({ ...contactInfo, phone: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -438,7 +436,7 @@ const MyProfilePage = () => {
                                     type='text'
                                     value={contactInfo.emergencyContact}
                                     onChange={(e) => setContactInfo({ ...contactInfo, emergencyContact: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                         </div>
@@ -481,7 +479,7 @@ const MyProfilePage = () => {
                         <div className='space-y-3'>
                             <div className='rounded-xl border border-slate-200 p-3.5'>
                                 <p className='font-bold text-slate-800'>Queen Mira International School</p>
-                                <p className='text-blue-600 font-semibold'>{roleLabel} (2021 – Present)</p>
+                                <p className='text-[var(--erp-indigo)] font-semibold'>{roleLabel} (2021 – Present)</p>
                                 <p className='text-slate-500 mt-1'>Leading curriculum design, teacher evaluations, Bloom's Taxonomy implementation, and institutional accreditation.</p>
                             </div>
                             <div className='rounded-xl border border-slate-200 p-3.5'>
@@ -510,12 +508,12 @@ const MyProfilePage = () => {
                                 <div key={doc.title} className='flex items-center justify-between rounded-xl border border-slate-200 p-3 hover:bg-slate-50 transition-colors'>
                                     <div>
                                         <p className='font-semibold text-slate-800'>{doc.title}</p>
-                                        <p className='text-slate-400 mt-0.5'>{doc.file}</p>
+                                        <p className='text-slate-500 mt-0.5'>{doc.file}</p>
                                     </div>
                                     <button
                                         type='button'
                                         onClick={() => setViewingDocument(doc)}
-                                        className='text-blue-600 font-semibold hover:underline cursor-pointer'
+                                        className='text-[var(--erp-indigo)] font-semibold hover:underline cursor-pointer'
                                     >
                                         View
                                     </button>
@@ -532,15 +530,15 @@ const MyProfilePage = () => {
                             Biometric Punch Records & Attendance Scorecard
                         </h2>
                         <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4'>
-                            <div className='rounded-xl bg-blue-50 p-4 border border-blue-100'>
+                            <div className='rounded-xl bg-[#EEF2FF] p-4 border border-[#C7D2FE]'>
                                 <p className='text-slate-500 font-medium'>Current Month Rate</p>
-                                <p className='text-2xl font-bold text-blue-700 mt-1'>98.2%</p>
-                                <p className='text-slate-400 mt-1'>22/22 Working Days</p>
+                                <p className='text-2xl font-bold text-[var(--erp-indigo)] mt-1'>98.2%</p>
+                                <p className='text-slate-500 mt-1'>22/22 Working Days</p>
                             </div>
                             <div className='rounded-xl bg-slate-50 p-4 border border-slate-200'>
                                 <p className='text-slate-500 font-medium'>Average In-Time</p>
                                 <p className='text-2xl font-bold text-slate-800 mt-1'>08:12 AM</p>
-                                <p className='text-slate-400 mt-1'>Gate 1 SilkBio punch</p>
+                                <p className='text-slate-500 mt-1'>Gate 1 SilkBio punch</p>
                             </div>
                             <div className='rounded-xl bg-slate-50 p-4 border border-slate-200'>
                                 <p className='text-slate-500 font-medium'>Late Exceptions</p>
@@ -566,7 +564,7 @@ const MyProfilePage = () => {
                             ].map((l) => (
                                 <div key={l.type} className='rounded-xl border border-slate-200 p-3.5 bg-slate-50/50'>
                                     <p className='font-semibold text-slate-700'>{l.type}</p>
-                                    <p className='text-xl font-bold text-slate-900 mt-1.5'>{l.available} <span className='text-xs text-slate-400 font-normal'>/ {l.total} days</span></p>
+                                    <p className='text-xl font-bold text-slate-900 mt-1.5'>{l.available} <span className='text-xs text-slate-500 font-normal'>/ {l.total} days</span></p>
                                 </div>
                             ))}
                         </div>
@@ -589,9 +587,9 @@ const MyProfilePage = () => {
                                 <div key={i} className='flex items-center justify-between rounded-xl bg-slate-50 p-3'>
                                     <div>
                                         <p className='font-medium text-slate-800'>{act.action}</p>
-                                        <p className='text-slate-400 text-[11px] mt-0.5'>{act.time}</p>
+                                        <p className='text-slate-500 text-xs mt-0.5'>{act.time}</p>
                                     </div>
-                                    <span className='font-mono text-[10px] text-slate-400'>{act.ip}</span>
+                                    <span className='font-mono text-xs text-slate-500'>{act.ip}</span>
                                 </div>
                             ))}
                         </div>
@@ -629,7 +627,7 @@ const MyProfilePage = () => {
                                 <input
                                     type='password'
                                     placeholder='••••••••••••'
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <div>
@@ -637,13 +635,13 @@ const MyProfilePage = () => {
                                 <input
                                     type='password'
                                     placeholder='••••••••••••'
-                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
                             <button
                                 type='button'
                                 onClick={handleSave}
-                                className='rounded-xl bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-black transition-colors cursor-pointer'
+                                className='rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] px-4 py-2 font-semibold text-white transition-colors cursor-pointer'
                             >
                                 Update Password
                             </button>
@@ -657,7 +655,7 @@ const MyProfilePage = () => {
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div>
                                 <h2 className='text-sm font-semibold tracking-tight text-slate-900 flex items-center gap-2'>
-                                    <FileCheck2 size={16} className='text-indigo-600' />
+                                    <FileCheck2 size={16} className='text-[var(--erp-indigo)]' />
                                     Staff Relieving & Multi-Department NOC
                                 </h2>
                                 <p className='text-slate-500 mt-0.5'>
@@ -667,45 +665,45 @@ const MyProfilePage = () => {
                             <button
                                 type='button'
                                 onClick={() => navigate(`${ROLE_PREFIX[role] || ''}/staff-relieving`)}
-                                className='inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700 hover:bg-indigo-100 transition cursor-pointer'
+                                className='inline-flex items-center gap-1.5 rounded-xl bg-[#EEF2FF] px-3 py-1.5 font-bold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition cursor-pointer'
                             >
                                 Open Full Relieving Workspace <ArrowRight size={13} />
                             </button>
                         </div>
 
                         {myExit ? (
-                            <div className='rounded-2xl border border-indigo-100 bg-indigo-50/40 p-5 space-y-4'>
-                                <div className='flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 pb-3'>
+                            <div className='rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF]/40 p-5 space-y-4'>
+                                <div className='flex flex-wrap items-center justify-between gap-2 border-b border-[#C7D2FE] pb-3'>
                                     <div>
-                                        <span className='font-mono font-bold text-indigo-700'>{myExit.id}</span>
+                                        <span className='font-mono font-bold text-[var(--erp-indigo)]'>{myExit.id}</span>
                                         <p className='text-slate-900 font-bold mt-0.5'>
-                                            Status: <span className='text-indigo-600'>{myExit.status}</span>
+                                            Status: <span className='text-[var(--erp-indigo)]'>{myExit.status}</span>
                                         </p>
                                     </div>
                                     <div className='text-right'>
-                                        <span className='text-slate-400 text-[11px] block'>Proposed Last Working Day</span>
+                                        <span className='text-slate-500 text-xs block'>Proposed Last Working Day</span>
                                         <span className='font-bold text-slate-800'>{myExit.lastWorkingDate}</span>
                                     </div>
                                 </div>
 
                                 <div className='grid grid-cols-1 sm:grid-cols-3 gap-3 text-slate-700'>
                                     <div className='p-3 rounded-xl bg-white border border-slate-200'>
-                                        <span className='text-[10px] text-slate-400 font-semibold block'>Handover</span>
-                                        <span className='font-bold text-slate-800'>{myExit.handover ? '✓ Completed' : '⏳ In Progress'}</span>
+                                        <span className='text-xs text-slate-500 font-semibold block'>Handover</span>
+                                        <span className='font-bold text-slate-800'>{myExit.handover ? 'Completed' : 'In Progress'}</span>
                                     </div>
                                     <div className='p-3 rounded-xl bg-white border border-slate-200'>
-                                        <span className='text-[10px] text-slate-400 font-semibold block'>Assets & IT Return</span>
-                                        <span className='font-bold text-slate-800'>{myExit.assets ? '✓ Surrendered' : '⏳ Pending'}</span>
+                                        <span className='text-xs text-slate-500 font-semibold block'>Assets & IT Return</span>
+                                        <span className='font-bold text-slate-800'>{myExit.assets ? 'Surrendered' : 'Pending'}</span>
                                     </div>
                                     <div className='p-3 rounded-xl bg-white border border-slate-200'>
-                                        <span className='text-[10px] text-slate-400 font-semibold block'>Finance Settlement</span>
-                                        <span className='font-bold text-slate-800'>{myExit.finance ? '✓ Settled' : '⏳ Pending'}</span>
+                                        <span className='text-xs text-slate-500 font-semibold block'>Finance Settlement</span>
+                                        <span className='font-bold text-slate-800'>{myExit.finance ? 'Settled' : 'Pending'}</span>
                                     </div>
                                 </div>
 
                                 {myExit.hrClearance ? (
                                     <div className='p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold flex items-center justify-between'>
-                                        <span>✓ Final HR NOC Approved. Relieving Certificate is available.</span>
+                                        <span>Final HR NOC Approved. Relieving Certificate is available.</span>
                                         <button
                                             type='button'
                                             onClick={() => toast.success('Downloaded Relieving Certificate (PDF)')}
@@ -728,7 +726,7 @@ const MyProfilePage = () => {
                                         type='date'
                                         value={relievingDate}
                                         onChange={(e) => setRelievingDate(e.target.value)}
-                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-indigo-500'
+                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)]'
                                         required
                                     />
                                 </div>
@@ -739,14 +737,14 @@ const MyProfilePage = () => {
                                         value={relievingReason}
                                         onChange={(e) => setRelievingReason(e.target.value)}
                                         placeholder='Please mention reason for resigning / relieving (e.g. higher studies, relocation)...'
-                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-indigo-500'
+                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)]'
                                         required
                                     />
                                 </div>
                                 <button
                                     type='submit'
                                     disabled={isSubmittingRelieving}
-                                    className='rounded-xl bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700 transition cursor-pointer'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                                 >
                                     {isSubmittingRelieving ? 'Submitting...' : 'Submit Relieving Application'}
                                 </button>
@@ -761,7 +759,7 @@ const MyProfilePage = () => {
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div>
                                 <h2 className='text-sm font-semibold tracking-tight text-slate-900 flex items-center gap-2'>
-                                    <GraduationCap size={16} className='text-indigo-600' />
+                                    <GraduationCap size={16} className='text-[var(--erp-indigo)]' />
                                     Student Transfer Certificate (TC) Requests
                                 </h2>
                                 <p className='text-slate-500 mt-0.5'>
@@ -771,7 +769,7 @@ const MyProfilePage = () => {
                             <button
                                 type='button'
                                 onClick={() => navigate('/student/tc-request')}
-                                className='inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700 hover:bg-indigo-100 transition cursor-pointer'
+                                className='inline-flex items-center gap-1.5 rounded-xl bg-[#EEF2FF] px-3 py-1.5 font-bold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition cursor-pointer'
                             >
                                 View All Requests <ArrowRight size={13} />
                             </button>
@@ -784,14 +782,14 @@ const MyProfilePage = () => {
                                     <div key={req.id} className='rounded-xl border border-slate-200 p-4 bg-slate-50/50 flex items-center justify-between gap-4'>
                                         <div>
                                             <div className='flex items-center gap-2'>
-                                                <span className='font-mono font-bold text-indigo-700'>{req.requestId}</span>
+                                                <span className='font-mono font-bold text-[var(--erp-indigo)]'>{req.requestId}</span>
                                                 <span className='font-semibold text-slate-900'>· {req.studentName}</span>
-                                                <span className='text-slate-400'>({req.classSection})</span>
+                                                <span className='text-slate-500'>({req.classSection})</span>
                                             </div>
                                             <p className='text-slate-500 mt-1'>Destination: {req.transferTo} · Date: {req.requestedOn}</p>
                                         </div>
                                         <div className='flex items-center gap-2'>
-                                            <span className='px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200'>
+                                            <span className='px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200'>
                                                 {req.status}
                                             </span>
                                             {req.status === 'Approved' && (
@@ -818,7 +816,7 @@ const MyProfilePage = () => {
                                         type='text'
                                         value={tcTransferTo}
                                         onChange={(e) => setTcTransferTo(e.target.value)}
-                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-indigo-500'
+                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)]'
                                         required
                                     />
                                 </div>
@@ -828,14 +826,14 @@ const MyProfilePage = () => {
                                         rows={2}
                                         value={tcReason}
                                         onChange={(e) => setTcReason(e.target.value)}
-                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-indigo-500'
+                                        className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-[var(--erp-indigo)]'
                                         required
                                     />
                                 </div>
                                 <button
                                     type='submit'
                                     disabled={isSubmittingTc}
-                                    className='rounded-xl bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700 transition cursor-pointer'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                                 >
                                     {isSubmittingTc ? 'Submitting...' : 'Submit TC Request & Initiate Clearances'}
                                 </button>

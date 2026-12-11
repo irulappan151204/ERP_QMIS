@@ -12,10 +12,10 @@ import {
 } from './studentStarRatingsData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const AddRatings = () => {
     const navigate = useNavigate()
@@ -65,14 +65,14 @@ const AddRatings = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>Add Star of the Month Rating</h2>
-                <p className='text-sm text-[#667085] mt-1'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Add Star of the Month Rating</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>
                     Rate students monthly using a 1–3 star scale ({RATING_CATEGORY}).
                 </p>
                 <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='class-section' className='text-base font-medium text-[#1E1E1E]'>Class & Section:</label>
+                        <label htmlFor='class-section' className='text-sm font-medium text-[var(--erp-ink)]'>Class & Section:</label>
                         <select
                             id='class-section'
                             value={classSection}
@@ -86,11 +86,11 @@ const AddRatings = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='rating-id' className='text-base font-medium text-[#1E1E1E]'>Rating ID:</label>
+                        <label htmlFor='rating-id' className='text-sm font-medium text-[var(--erp-ink)]'>Rating ID:</label>
                         <input type='text' id='rating-id' placeholder='Auto-generated' className={inputClass} readOnly />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='month' className='text-base font-medium text-[#1E1E1E]'>Month:</label>
+                        <label htmlFor='month' className='text-sm font-medium text-[var(--erp-ink)]'>Month:</label>
                         <select
                             id='month'
                             value={month}
@@ -103,7 +103,7 @@ const AddRatings = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='student-select' className='text-base font-medium text-[#1E1E1E]'>Student Name:</label>
+                        <label htmlFor='student-select' className='text-sm font-medium text-[var(--erp-ink)]'>Student Name:</label>
                         <select
                             id='student-select'
                             value={selectedStudentId}
@@ -117,7 +117,7 @@ const AddRatings = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='roll-number' className='text-base font-medium text-[#1E1E1E]'>Roll Number:</label>
+                        <label htmlFor='roll-number' className='text-sm font-medium text-[var(--erp-ink)]'>Roll Number:</label>
                         <input
                             type='text'
                             id='roll-number'
@@ -127,7 +127,7 @@ const AddRatings = () => {
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='student-id' className='text-base font-medium text-[#1E1E1E]'>Student ID:</label>
+                        <label htmlFor='student-id' className='text-sm font-medium text-[var(--erp-ink)]'>Student ID:</label>
                         <input
                             type='text'
                             id='student-id'
@@ -137,13 +137,13 @@ const AddRatings = () => {
                         />
                     </div>
                     <div className='flex flex-col gap-y-2 sm:col-span-2 lg:col-span-1'>
-                        <label className='text-base font-medium text-[#1E1E1E]'>{RATING_CATEGORY} (1–3 Stars):</label>
-                        <div className='border border-[#D9D9D9] rounded-md px-2 py-3 w-full'>
+                        <label className='text-sm font-medium text-[var(--erp-ink)]'>{RATING_CATEGORY} (1–3 Stars):</label>
+                        <div className='border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'>
                             <StarRatingInput value={rating} onChange={setRating} />
                         </div>
                     </div>
                     <div className='flex flex-col gap-y-2 sm:col-span-2 lg:col-span-2'>
-                        <label htmlFor='description' className='text-base font-medium text-[#1E1E1E]'>Description:</label>
+                        <label htmlFor='description' className='text-sm font-medium text-[var(--erp-ink)]'>Description:</label>
                         <input
                             type='text'
                             id='description'
@@ -160,7 +160,7 @@ const AddRatings = () => {
                 <button
                     type='button'
                     onClick={() => navigate(`${routeBase}/star-of-month`)}
-                    className='bg-white text-[#515DEF] text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white hover:border-[#515DEF] transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-white text-[var(--erp-indigo)] text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white hover:border-[var(--erp-indigo)] transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Discard Changes
                 </button>
@@ -168,7 +168,7 @@ const AddRatings = () => {
                     type='button'
                     onClick={handleSave}
                     disabled={!selectedStudent || rating < 1}
-                    className='bg-[#515DEF] text-white text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full disabled:opacity-50 disabled:cursor-not-allowed'
+                    className='bg-[var(--erp-indigo)] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full disabled:opacity-50 disabled:cursor-not-allowed'
                 >
                     Save Changes
                 </button>

@@ -90,11 +90,11 @@ const ProofUpload = ({
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            className={`relative flex flex-col items-center justify-center w-full min-h-[160px] rounded-xl border-2 transition-all duration-200 ${
+            className={`relative flex flex-col items-center justify-center w-full min-h-[160px] rounded-xl border-2 transition-colors duration-200 ${
                 fileData
                     ? 'cursor-default border-[#E5E7EB] bg-white'
-                    : 'cursor-pointer border-dashed border-[#D9D9D9] bg-white hover:border-[#515DEF] hover:bg-[#515DEF08]'
-            } ${isDragging ? 'border-[#515DEF] bg-[#515DEF0D]' : ''}`}
+                    : 'cursor-pointer border-dashed border-[var(--erp-line-strong)] bg-white hover:border-[var(--erp-indigo)] hover:bg-[#515DEF08]'
+            } ${isDragging ? 'border-[var(--erp-indigo)] bg-[#EEF2FF]' : ''}`}
         >
             <input
                 ref={inputRef}
@@ -106,15 +106,15 @@ const ProofUpload = ({
 
             {fileData ? (
                 <div className='flex flex-col items-center gap-1.5 py-6 px-4'>
-                    <div className='size-14 rounded-full bg-[#EDEEF5] flex items-center justify-center mb-1'>
-                        <span className='text-xs font-bold text-[#515DEF] tracking-wide'>
+                    <div className='size-14 rounded-full bg-[var(--erp-canvas)] flex items-center justify-center mb-1'>
+                        <span className='text-xs font-bold text-[var(--erp-indigo)] tracking-wide'>
                             {fileData.ext}
                         </span>
                     </div>
-                    <span className='text-sm font-semibold text-[#1E1E1E] max-w-[200px] truncate'>
+                    <span className='text-sm font-semibold text-[var(--erp-ink)] max-w-[200px] truncate'>
                         {fileData.name}
                     </span>
-                    <span className='text-xs text-[#667085] mb-2'>
+                    <span className='text-xs text-[var(--erp-slate)] mb-2'>
                         {fileData.size}
                     </span>
                     <div className='flex gap-2.5'>
@@ -122,14 +122,14 @@ const ProofUpload = ({
                             type='button'
                             onClick={handleView}
                             disabled={!fileData.objectURL}
-                            className='px-5 py-1.5 rounded-lg text-sm font-medium text-[#515DEF] border border-[#515DEF] bg-white hover:bg-[#515DEF0D] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
+                            className='px-5 py-1.5 rounded-lg text-sm font-medium text-[var(--erp-indigo)] border border-[var(--erp-indigo)] bg-white hover:bg-[#EEF2FF] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
                         >
                             View
                         </button>
                         <button
                             type='button'
                             onClick={handleDelete}
-                            className='px-5 py-1.5 rounded-lg text-sm font-medium text-white bg-[#515DEF] border border-[#515DEF] hover:opacity-90 transition-colors cursor-pointer'
+                            className='px-5 py-1.5 rounded-lg text-sm font-medium text-white bg-[var(--erp-indigo)] border border-[var(--erp-indigo)] hover:opacity-90 transition-colors cursor-pointer'
                         >
                             Delete
                         </button>
@@ -137,11 +137,11 @@ const ProofUpload = ({
                 </div>
             ) : (
                 <div className='flex flex-col items-center gap-2 py-8 px-4 select-none'>
-                    <div className='size-12 rounded-full bg-[#FF57221A] flex items-center justify-center mb-1'>
-                        <FileUp className='size-6 text-[#FF5722]' />
+                    <div className='size-12 rounded-full bg-[#FDECEF] flex items-center justify-center mb-1'>
+                        <FileUp className='size-6 text-[#DC2626]' />
                     </div>
-                    <p className='text-sm text-[#667085] text-center'>
-                        <span className='text-[#515DEF] font-medium'>Click to Upload</span>
+                    <p className='text-sm text-[var(--erp-slate)] text-center'>
+                        <span className='text-[var(--erp-indigo)] font-medium'>Click to Upload</span>
                         {' '}or drag and drop
                     </p>
                 </div>

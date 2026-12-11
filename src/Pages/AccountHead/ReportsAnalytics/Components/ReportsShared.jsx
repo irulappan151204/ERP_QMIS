@@ -22,7 +22,7 @@ const SUMMARY_ICON_MAP = {
 export const Panel = ({ title, action, children, className = '' }) => (
     <div className={`bg-white rounded-2xl shadow-md p-4 h-full ${className}`}>
         <div className='flex justify-between items-center mb-4 gap-3'>
-            <h3 className='text-base font-semibold text-[#1E1E1E]'>{title}</h3>
+            <h3 className='text-base font-semibold text-[var(--erp-ink)]'>{title}</h3>
             {action}
         </div>
         {children}
@@ -34,21 +34,21 @@ export const SummaryCards = ({ cards }) => (
         {cards.map((card) => {
             const Icon = SUMMARY_ICON_MAP[card.label] ?? BarChart3
             return (
-                <div key={card.label} className='bg-white rounded-2xl shadow-md p-4'>
+                <div key={card.label} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                     <div className='flex items-start justify-between gap-2 mb-3'>
                         <div className={`p-2 rounded-xl ${ICON_TONES[card.iconTone]}`}>
                             {createElement(Icon, { 'aria-hidden': true, size: 18 })}
                         </div>
                     </div>
-                    <p className='text-xs text-[#808080]'>{card.label}</p>
-                    <p className='text-xl font-semibold text-[#1E1E1E] mt-1'>{card.value}</p>
+                    <p className='text-xs text-slate-600'>{card.label}</p>
+                    <p className='text-xl font-semibold text-[var(--erp-ink)] mt-1'>{card.value}</p>
                     {card.sub && (
                         <p className={`text-xs mt-1 ${
                             card.subTone === 'success'
-                                ? 'text-[#4CAF50] font-medium'
+                                ? 'text-[#047857] font-medium'
                                 : card.subTone === 'danger'
-                                    ? 'text-[#FF5722] font-medium'
-                                    : 'text-[#667085]'
+                                    ? 'text-[#DC2626] font-medium'
+                                    : 'text-[var(--erp-slate)]'
                         }`}>
                             {card.sub}
                         </p>
@@ -64,12 +64,12 @@ export const FlowBars = ({ items }) => (
         {items.map((item) => (
             <div key={item.label}>
                 <div className='flex items-center justify-between text-sm mb-1.5'>
-                    <span className='text-[#667085]'>{item.label}</span>
-                    <span className='font-semibold text-[#1E1E1E]'>{item.amount}</span>
+                    <span className='text-[var(--erp-slate)]'>{item.label}</span>
+                    <span className='font-semibold text-[var(--erp-ink)]'>{item.amount}</span>
                 </div>
-                <div className='h-2 rounded-full bg-[#EDEEF5] overflow-hidden'>
+                <div className='h-2 rounded-full bg-[var(--erp-canvas)] overflow-hidden'>
                     <div
-                        className={`h-full rounded-full ${item.tone === 'in' ? 'bg-[#4CAF50]' : 'bg-[#FF5722]'}`}
+                        className={`h-full rounded-full ${item.tone === 'in' ? 'bg-[#047857]' : 'bg-[#DC2626]'}`}
                         style={{ width: `${item.value}%` }}
                     />
                 </div>
@@ -80,17 +80,17 @@ export const FlowBars = ({ items }) => (
 
 export const ReportTile = ({ title, sub, icon: Icon }) => (
     <article className='h-full rounded-xl border border-[var(--erp-line)] p-4'>
-        {createElement(Icon, { 'aria-hidden': true, className: 'mb-2 text-[#515DEF]', size: 20 })}
-        <p className='text-sm font-semibold text-[#1E1E1E]'>{title}</p>
-        <p className='text-xs text-[#667085] mt-1'>{sub}</p>
-        <p className='mt-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--erp-muted)]'>Preview specification</p>
+        {createElement(Icon, { 'aria-hidden': true, className: 'mb-2 text-[var(--erp-indigo)]', size: 20 })}
+        <p className='text-sm font-semibold text-[var(--erp-ink)]'>{title}</p>
+        <p className='text-xs text-[var(--erp-slate)] mt-1'>{sub}</p>
+        <p className='mt-3 text-xs font-semibold uppercase tracking-wide text-[var(--erp-muted)]'>Preview specification</p>
     </article>
 )
 
 export const TableCard = ({ title, filters, children }) => (
-    <div className='bg-white rounded-2xl shadow-md overflow-hidden'>
-        <div className='flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 p-4 border-b border-[#F2F4F7]'>
-            <h3 className='text-base font-semibold text-[#1E1E1E]'>{title}</h3>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs overflow-hidden'>
+        <div className='flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 p-4 border-b border-[var(--erp-line)]'>
+            <h3 className='text-base font-semibold text-[var(--erp-ink)]'>{title}</h3>
             {filters}
         </div>
         <div className='relative overflow-x-auto p-4 pt-0'>{children}</div>

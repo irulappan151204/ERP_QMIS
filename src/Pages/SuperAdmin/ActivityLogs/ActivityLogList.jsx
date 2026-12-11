@@ -105,7 +105,7 @@ const ActivityLogList = ({ logType }) => {
                     onClick={() => setViewMode('table')}
                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                         viewMode === 'table'
-                            ? 'bg-blue-600 text-white shadow-xs'
+                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                             : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                     }`}
                 >
@@ -116,7 +116,7 @@ const ActivityLogList = ({ logType }) => {
                     onClick={() => setViewMode('timeline')}
                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                         viewMode === 'timeline'
-                            ? 'bg-blue-600 text-white shadow-xs'
+                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                             : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                     }`}
                 >

@@ -18,6 +18,8 @@ const AppShell = ({ roleKey, children, showBreadcrumb }) => {
     const location = useLocation()
     const portalMeta = getPortalLayout(roleKey)
     const menuButtonRef = useRef(null)
+    const mainRef = useRef(null)
+    const hasNavigatedRef = useRef(false)
     const [sidebarHidden, setSidebarHidden] = useState(
         () => getInitialSidebarState(getViewportWidth()).sidebarHidden,
     )
@@ -71,6 +73,12 @@ const AppShell = ({ roleKey, children, showBreadcrumb }) => {
 
     useEffect(() => {
         if (getViewportWidth() < 1024) setSidebarHidden(true)
+        if (!hasNavigatedRef.current) {
+            hasNavigatedRef.current = true
+            return
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' })
+        mainRef.current?.focus({ preventScroll: true })
     }, [location.pathname])
 
     const renderBreadcrumb = showBreadcrumb ?? portalMeta.showBreadcrumb
@@ -108,6 +116,7 @@ const AppShell = ({ roleKey, children, showBreadcrumb }) => {
 
             <main
                 id='main-content'
+                ref={mainRef}
                 tabIndex={-1}
                 className={`min-h-screen bg-[var(--erp-canvas)] pt-[4.75rem] transition-[margin] duration-200 motion-reduce:transition-none ${
                     sidebarHidden ? 'lg:ml-[90px]' : 'lg:ml-[280px]'

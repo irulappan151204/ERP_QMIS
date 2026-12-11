@@ -182,11 +182,11 @@ const CctvFootageRequests = () => {
                     <span className='font-mono font-bold text-xs text-slate-900'>{row.id}</span>
                     <div className='mt-1'>
                         {row.isSensitive ? (
-                            <span className='px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200 inline-flex items-center gap-1'>
+                            <span className='px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200 inline-flex items-center gap-1'>
                                 <Lock className='w-3 h-3' /> Sensitive (MD)
                             </span>
                         ) : (
-                            <span className='px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600'>
+                            <span className='px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600'>
                                 Standard Tier
                             </span>
                         )}
@@ -201,8 +201,8 @@ const CctvFootageRequests = () => {
             render: (row) => (
                 <div className='max-w-xs'>
                     <div className='font-bold text-slate-900 text-xs'>{row.requesterName}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>Dept: {row.department}</div>
-                    <div className='text-[11px] text-teal-700 font-medium mt-0.5'>{row.reasonCategory}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Dept: {row.department}</div>
+                    <div className='text-xs text-[var(--erp-indigo)] font-medium mt-0.5'>{row.reasonCategory}</div>
                 </div>
             ),
         },
@@ -213,10 +213,10 @@ const CctvFootageRequests = () => {
             render: (row) => (
                 <div className='text-xs'>
                     <div className='font-mono font-medium text-slate-800'>{row.incidentDate}</div>
-                    <div className='font-mono text-[11px] text-slate-500 mt-0.5'>
+                    <div className='font-mono text-xs text-slate-500 mt-0.5'>
                         {row.timeWindowStart} - {row.timeWindowEnd}
                     </div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>
+                    <div className='text-xs text-slate-500 mt-0.5'>
                         Cams: {Array.isArray(row.cameraIds) ? row.cameraIds.join(', ') : row.cameraIds}
                     </div>
                 </div>
@@ -234,14 +234,14 @@ const CctvFootageRequests = () => {
                             e.stopPropagation()
                             toast.info(`Supporting Attachment:\nFilename: ${row.attachmentFileName}\nAssociated with Requisition ${row.id}`)
                         }}
-                        className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-[11px] font-medium transition-colors'
+                        className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EEF2FF] hover:bg-[#EEF2FF] border border-[#C7D2FE] text-[var(--erp-indigo)] text-xs font-medium transition-colors'
                         title={`Click to view ${row.attachmentFileName}`}
                     >
-                        <Paperclip className='w-3.5 h-3.5 text-teal-600' />
+                        <Paperclip className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                         <span className='font-mono max-w-[120px] truncate'>{row.attachmentFileName}</span>
                     </button>
                 ) : (
-                    <span className='text-[11px] text-slate-400 font-mono'>No file</span>
+                    <span className='text-xs text-slate-500 font-mono'>No file</span>
                 ),
         },
         {
@@ -273,19 +273,19 @@ const CctvFootageRequests = () => {
                 const mdOk = chain.managingDirector?.status === 'Approved'
 
                 return (
-                    <div className='flex items-center gap-1.5 text-[11px] font-mono'>
+                    <div className='flex items-center gap-1.5 text-xs font-mono'>
                         <span className={`px-1.5 py-0.5 rounded ${hodOk ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
-                            HOD {hodOk ? '✓' : ''}
+                            HOD {hodOk ? 'Done' : ''}
                         </span>
                         <ChevronRight className='w-3 h-3 text-slate-300' />
                         <span className={`px-1.5 py-0.5 rounded ${jdOk ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
-                            JD {jdOk ? '✓' : ''}
+                            JD {jdOk ? 'Done' : ''}
                         </span>
                         {row.isSensitive && (
                             <>
                                 <ChevronRight className='w-3 h-3 text-slate-300' />
                                 <span className={`px-1.5 py-0.5 rounded ${mdOk ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
-                                    MD {mdOk ? '✓' : ''}
+                                    MD {mdOk ? 'Done' : ''}
                                 </span>
                             </>
                         )}
@@ -315,7 +315,7 @@ const CctvFootageRequests = () => {
                                 setApprovalModal({ request: row, role: 'HOD' })
                                 setApprovalDecision(true)
                             }}
-                            className='text-xs px-2.5 py-1 rounded-lg bg-teal-600 text-white hover:bg-teal-700 font-semibold transition-colors shadow-xs'
+                            className='text-xs px-2.5 py-1 rounded-lg bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] font-semibold transition-colors shadow-xs'
                         >
                             HOD Review
                         </button>
@@ -328,7 +328,7 @@ const CctvFootageRequests = () => {
                                 setApprovalModal({ request: row, role: 'JD' })
                                 setApprovalDecision(true)
                             }}
-                            className='text-xs px-2.5 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 font-semibold transition-colors shadow-xs'
+                            className='text-xs px-2.5 py-1 rounded-lg bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] font-semibold transition-colors shadow-xs'
                         >
                             JD Review
                         </button>
@@ -341,7 +341,7 @@ const CctvFootageRequests = () => {
                                 setApprovalModal({ request: row, role: 'MD' })
                                 setApprovalDecision(true)
                             }}
-                            className='text-xs px-2.5 py-1 rounded-lg bg-purple-600 text-white hover:bg-purple-700 font-semibold transition-colors shadow-xs'
+                            className='text-xs px-2.5 py-1 rounded-lg bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] font-semibold transition-colors shadow-xs'
                         >
                             MD Sign-off
                         </button>
@@ -357,7 +357,7 @@ const CctvFootageRequests = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Video className='w-4 h-4' />
                             Footage Requisitions &amp; Multi-Tier Governance
                         </div>
@@ -380,7 +380,7 @@ const CctvFootageRequests = () => {
                         <button
                             type='button'
                             onClick={() => setShowRequestModal(true)}
-                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             New Footage Request
@@ -389,8 +389,8 @@ const CctvFootageRequests = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -417,13 +417,13 @@ const CctvFootageRequests = () => {
                 </div>
 
                 <div className='relative w-full md:w-72'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search request ID, requester, or reason...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>
@@ -446,14 +446,14 @@ const CctvFootageRequests = () => {
 
             {/* New Footage Request Modal */}
             {showRequestModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <h3 className='text-base font-bold text-slate-900'>Submit CCTV Footage Requisition</h3>
                             <button
                                 type='button'
                                 onClick={() => setShowRequestModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -468,7 +468,7 @@ const CctvFootageRequests = () => {
                                         required
                                         value={form.incidentDate}
                                         onChange={(e) => setForm({ ...form, incidentDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -476,7 +476,7 @@ const CctvFootageRequests = () => {
                                     <select
                                         value={form.reasonCategory}
                                         onChange={(e) => setForm({ ...form, reasonCategory: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {REASON_CATEGORIES.filter((c) => c !== 'ALL').map((c) => (
                                             <option key={c} value={c}>{c}</option>
@@ -494,7 +494,7 @@ const CctvFootageRequests = () => {
                                         value={form.timeWindowStart}
                                         onChange={(e) => setForm({ ...form, timeWindowStart: e.target.value })}
                                         placeholder='08:15 AM'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -505,7 +505,7 @@ const CctvFootageRequests = () => {
                                         value={form.timeWindowEnd}
                                         onChange={(e) => setForm({ ...form, timeWindowEnd: e.target.value })}
                                         placeholder='08:45 AM'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -519,7 +519,7 @@ const CctvFootageRequests = () => {
                                         const selected = Array.from(e.target.selectedOptions, (option) => option.value)
                                         setForm({ ...form, cameraIds: selected })
                                     }}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden h-24'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden h-24'
                                 >
                                     {cameras.map((cam) => (
                                         <option key={cam.id} value={cam.id}>
@@ -527,7 +527,7 @@ const CctvFootageRequests = () => {
                                         </option>
                                     ))}
                                 </select>
-                                <span className='text-[10px] text-slate-400 mt-1 block'>Hold Ctrl / Cmd to select multiple cameras</span>
+                                <span className='text-xs text-slate-500 mt-1 block'>Hold Ctrl / Cmd to select multiple cameras</span>
                             </div>
 
                             <div className='grid grid-cols-2 gap-3'>
@@ -538,7 +538,7 @@ const CctvFootageRequests = () => {
                                         required
                                         value={form.requesterName}
                                         onChange={(e) => setForm({ ...form, requesterName: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -548,7 +548,7 @@ const CctvFootageRequests = () => {
                                         required
                                         value={form.department}
                                         onChange={(e) => setForm({ ...form, department: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -561,7 +561,7 @@ const CctvFootageRequests = () => {
                                     value={form.justificationText}
                                     onChange={(e) => setForm({ ...form, justificationText: e.target.value })}
                                     placeholder='Specify why footage extraction is required and persons involved...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -579,18 +579,18 @@ const CctvFootageRequests = () => {
                                             })
                                         }
                                     }}
-                                    className='w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100 cursor-pointer'
+                                    className='w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#EEF2FF] file:text-[var(--erp-indigo)] hover:file:bg-[#EEF2FF] cursor-pointer'
                                 />
                                 {form.attachmentFileName && (
-                                    <div className='mt-2 flex items-center justify-between p-2 rounded-lg bg-teal-50 border border-teal-200 text-xs text-teal-800'>
+                                    <div className='mt-2 flex items-center justify-between p-2 rounded-lg bg-[#EEF2FF] border border-[#C7D2FE] text-xs text-[var(--erp-indigo)]'>
                                         <div className='flex items-center gap-1.5 font-mono truncate'>
-                                            <Paperclip className='w-3.5 h-3.5 text-teal-600 shrink-0' />
+                                            <Paperclip className='w-3.5 h-3.5 text-[var(--erp-indigo)] shrink-0' />
                                             <span className='truncate'>{form.attachmentFileName}</span>
                                         </div>
                                         <button
                                             type='button'
                                             onClick={() => setForm({ ...form, attachmentFileName: '', attachmentData: '' })}
-                                            className='text-slate-400 hover:text-rose-600'
+                                            className='text-slate-500 hover:text-rose-600'
                                         >
                                             <X className='w-3.5 h-3.5' />
                                         </button>
@@ -604,7 +604,7 @@ const CctvFootageRequests = () => {
                                         type='checkbox'
                                         checked={form.isSensitive}
                                         onChange={(e) => setForm({ ...form, isSensitive: e.target.checked })}
-                                        className='rounded text-teal-600'
+                                        className='rounded text-[var(--erp-indigo)]'
                                     />
                                     Mark as Sensitive / High-Impact Case (Requires Managing Director final sign-off)
                                 </label>
@@ -620,7 +620,7 @@ const CctvFootageRequests = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Submit for HOD Approval
                                 </button>
@@ -632,7 +632,7 @@ const CctvFootageRequests = () => {
 
             {/* Process Tier Approval Modal */}
             {approvalModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
@@ -644,7 +644,7 @@ const CctvFootageRequests = () => {
                             <button
                                 type='button'
                                 onClick={() => setApprovalModal(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -663,24 +663,24 @@ const CctvFootageRequests = () => {
                                 <button
                                     type='button'
                                     onClick={() => setApprovalDecision(true)}
-                                    className={`py-2 rounded-xl text-xs font-bold transition-all border ${
+                                    className={`py-2 rounded-xl text-xs font-bold transition-colors border ${
                                         approvalDecision
                                             ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                                             : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                                     }`}
                                 >
-                                    ✓ Approve Tier
+                                    Approve Tier
                                 </button>
                                 <button
                                     type='button'
                                     onClick={() => setApprovalDecision(false)}
-                                    className={`py-2 rounded-xl text-xs font-bold transition-all border ${
+                                    className={`py-2 rounded-xl text-xs font-bold transition-colors border ${
                                         !approvalDecision
                                             ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
                                             : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                                     }`}
                                 >
-                                    ✗ Reject Requisition
+                                    Reject Requisition
                                 </button>
                             </div>
 
@@ -697,7 +697,7 @@ const CctvFootageRequests = () => {
                                             ? 'Dr. K. S. Sundaram (Joint Director)'
                                             : 'Dr. V. Thirunavukkarasu (Managing Director)'
                                     }
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -708,7 +708,7 @@ const CctvFootageRequests = () => {
                                     value={approvalRemarks}
                                     onChange={(e) => setApprovalRemarks(e.target.value)}
                                     placeholder='Specify constraints, approved duration, or rejection rationale...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -723,7 +723,7 @@ const CctvFootageRequests = () => {
                                 <button
                                     type='submit'
                                     className={`px-4 py-2 text-xs font-semibold rounded-xl text-white transition-colors shadow-xs ${
-                                        approvalDecision ? 'bg-teal-600 hover:bg-teal-700' : 'bg-rose-600 hover:bg-rose-700'
+                                        approvalDecision ? 'bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)]' : 'bg-rose-600 hover:bg-rose-700'
                                     }`}
                                 >
                                     Confirm Decision
@@ -736,11 +736,11 @@ const CctvFootageRequests = () => {
 
             {/* Request Detail Drawer / Modal */}
             {selectedRequest && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className='text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded uppercase font-mono'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded uppercase font-mono'>
                                     {selectedRequest.id}
                                 </span>
                                 <h3 className='text-sm font-bold text-slate-900 mt-1'>{selectedRequest.reasonCategory}</h3>
@@ -748,7 +748,7 @@ const CctvFootageRequests = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedRequest(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -757,44 +757,44 @@ const CctvFootageRequests = () => {
                         <div className='mt-4 space-y-3 text-xs'>
                             <div className='grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100'>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Requester</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Requester</span>
                                     <span className='font-semibold text-slate-900'>{selectedRequest.requesterName}</span>
-                                    <span className='text-[10px] text-slate-400 block'>{selectedRequest.department}</span>
+                                    <span className='text-xs text-slate-500 block'>{selectedRequest.department}</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Incident Window</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Incident Window</span>
                                     <span className='font-mono text-slate-800 font-semibold'>{selectedRequest.incidentDate}</span>
-                                    <span className='text-[10px] text-slate-400 block'>{selectedRequest.timeWindowStart} - {selectedRequest.timeWindowEnd}</span>
+                                    <span className='text-xs text-slate-500 block'>{selectedRequest.timeWindowStart} - {selectedRequest.timeWindowEnd}</span>
                                 </div>
                             </div>
 
                             <div>
-                                <span className='text-slate-400 block text-[11px] font-medium'>Target Cameras</span>
-                                <span className='font-mono font-semibold text-teal-800 bg-teal-50 px-2 py-0.5 rounded'>
+                                <span className='text-slate-500 block text-xs font-medium'>Target Cameras</span>
+                                <span className='font-mono font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded'>
                                     {Array.isArray(selectedRequest.cameraIds) ? selectedRequest.cameraIds.join(', ') : selectedRequest.cameraIds}
                                 </span>
                             </div>
 
                             <div>
-                                <span className='text-slate-400 block text-[11px] font-medium'>Justification</span>
+                                <span className='text-slate-500 block text-xs font-medium'>Justification</span>
                                 <p className='text-slate-800 mt-0.5 p-2 rounded-lg bg-slate-50 border border-slate-100'>
                                     {selectedRequest.justificationText}
                                 </p>
                             </div>
 
                             {selectedRequest.attachmentFileName && (
-                                <div className='p-3 bg-teal-50/70 rounded-xl border border-teal-200 text-xs flex items-center justify-between'>
+                                <div className='p-3 bg-[#EEF2FF]/70 rounded-xl border border-[#C7D2FE] text-xs flex items-center justify-between'>
                                     <div className='flex items-center gap-2'>
-                                        <Paperclip className='w-4 h-4 text-teal-700' />
+                                        <Paperclip className='w-4 h-4 text-[var(--erp-indigo)]' />
                                         <div>
                                             <div className='font-bold text-teal-900'>Attached Incident Document</div>
-                                            <div className='text-[11px] font-mono text-teal-700'>{selectedRequest.attachmentFileName}</div>
+                                            <div className='text-xs font-mono text-[var(--erp-indigo)]'>{selectedRequest.attachmentFileName}</div>
                                         </div>
                                     </div>
                                     <button
                                         type='button'
                                         onClick={() => toast.info(`Downloading attachment: ${selectedRequest.attachmentFileName}`)}
-                                        className='px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-teal-800 hover:bg-teal-100 text-xs font-semibold flex items-center gap-1 shadow-2xs'
+                                        className='px-2.5 py-1 rounded-lg bg-white border border-[#C7D2FE] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] text-xs font-semibold flex items-center gap-1 shadow-2xs'
                                     >
                                         <Download className='w-3 h-3' /> Download
                                     </button>

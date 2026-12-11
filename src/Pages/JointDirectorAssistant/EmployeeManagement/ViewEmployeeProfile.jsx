@@ -30,21 +30,21 @@ const ROLE_ICONS = {
 }
 
 const ModernSection = ({ title, icon: Icon, children }) => (
-    <div className='bg-white rounded-2xl shadow-sm border border-[#EEF0F6] overflow-hidden'>
-        <div className='flex items-center gap-3 px-6 py-4 border-b border-[#EEF0F6] bg-linear-to-r from-[#F8F9FF] to-white'>
-            <div className='p-2.5 rounded-xl bg-[#515DEF]/10'>
-                <Icon className='w-5 h-5 text-[#515DEF]' />
+    <div className='bg-[var(--erp-paper)] rounded-2xl shadow-2xs border border-[var(--erp-line)] overflow-hidden'>
+        <div className='flex items-center gap-3 px-6 py-4 border-b border-[var(--erp-line)] bg-[var(--erp-canvas)]/70'>
+            <div className='p-2.5 rounded-xl bg-[var(--erp-indigo-soft)]'>
+                <Icon className='w-5 h-5 text-[var(--erp-indigo)]' />
             </div>
-            <h2 className='text-lg font-semibold text-[#0C1E5B]'>{title}</h2>
+            <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>{title}</h2>
         </div>
         <div className='p-6'>{children}</div>
     </div>
 )
 
 const InfoCard = ({ label, value }) => (
-    <div className='rounded-xl border border-[#E8ECF4] bg-[#FAFBFD] px-4 py-3.5 hover:border-[#515DEF]/25 transition-colors'>
-        <span className='text-xs font-medium uppercase tracking-wide text-[#808080]'>{label}</span>
-        <p className='text-sm font-medium text-[#1E1E1E] mt-1 whitespace-pre-wrap wrap-break-word'>{value}</p>
+    <div className='rounded-xl border border-[#C7D2FE] bg-[var(--erp-canvas)] px-4 py-3.5 hover:border-[var(--erp-indigo)]/25 transition-colors'>
+        <span className='text-xs font-medium uppercase tracking-wide text-slate-600'>{label}</span>
+        <p className='text-sm font-medium text-[var(--erp-ink)] mt-1 whitespace-pre-wrap wrap-break-word'>{value}</p>
     </div>
 )
 
@@ -71,36 +71,34 @@ const ViewEmployeeProfile = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='relative overflow-hidden rounded-2xl shadow-md bg-linear-to-br from-[#515DEF] via-[#6366F1] to-[#7C3AED] p-6 sm:p-8'>
-                <div className='absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3' />
-                <div className='absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/4' />
+            <div className='relative overflow-hidden rounded-2xl border border-[var(--erp-line)] shadow-2xs bg-[var(--erp-paper)] p-6 sm:p-8'>
                 <div className='relative flex flex-col sm:flex-row sm:items-center gap-6'>
                     <div className='relative shrink-0'>
                         <img
                             src={employee.profileImage || mo_user}
                             alt=''
-                            className='w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover ring-4 ring-white/30 shadow-lg'
+                            className='w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover ring-4 ring-[var(--erp-indigo-soft)]'
                         />
-                        <div className='absolute -bottom-2 -right-2 p-2 rounded-xl bg-white shadow-md'>
-                            <HeaderIcon className='w-5 h-5 text-[#515DEF]' />
+                        <div className='absolute -bottom-2 -right-2 p-2 rounded-xl bg-[var(--erp-indigo)] text-white shadow-xs'>
+                            <HeaderIcon className='w-5 h-5' />
                         </div>
                     </div>
                     <div className='flex-1 min-w-0'>
-                        <p className='text-white/70 text-sm font-medium uppercase tracking-wider'>{profileLabel}</p>
-                        <h1 className='text-2xl sm:text-3xl font-bold text-white mt-1'>{displayName}</h1>
-                        <p className='text-white/80 text-sm mt-2'>
-                            Employee ID: <span className='font-semibold text-white'>{employee.employeeId}</span>
+                        <p className='text-[var(--erp-slate)] text-xs font-semibold uppercase tracking-wider'>{profileLabel}</p>
+                        <h1 className='text-2xl sm:text-3xl font-bold text-[var(--erp-ink)] mt-1'>{displayName}</h1>
+                        <p className='text-[var(--erp-slate)] text-sm mt-2'>
+                            Employee ID: <span className='font-semibold text-[var(--erp-ink)]'>{employee.employeeId}</span>
                             {' · '}
                             User ID: {employee.userId}
                         </p>
                         <div className='flex flex-wrap gap-2 mt-4'>
-                            <span className='px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white backdrop-blur-sm'>
+                            <span className='px-3 py-1 rounded-full text-xs font-semibold bg-[var(--erp-indigo-soft)] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                 {prof.designation}
                             </span>
-                            <span className='px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white backdrop-blur-sm'>
+                            <span className='px-3 py-1 rounded-full text-xs font-semibold bg-[var(--erp-canvas)] text-[var(--erp-slate)] border border-[var(--erp-line)]'>
                                 {prof.yearsOfExperience} Experience
                             </span>
-                            <span className='px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white backdrop-blur-sm'>
+                            <span className='px-3 py-1 rounded-full text-xs font-semibold bg-[var(--erp-canvas)] text-[var(--erp-slate)] border border-[var(--erp-line)]'>
                                 {emp.assignedCampus}
                             </span>
                         </div>
@@ -173,53 +171,53 @@ const ViewEmployeeProfile = () => {
                 </ModernSection>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-sm border border-[#EEF0F6] overflow-hidden'>
-                <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-6 py-4 border-b border-[#EEF0F6] bg-linear-to-r from-[#F8F9FF] to-white'>
+            <div className='bg-[var(--erp-paper)] rounded-2xl shadow-2xs border border-[var(--erp-line)] overflow-hidden'>
+                <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-6 py-4 border-b border-[var(--erp-line)] bg-[var(--erp-canvas)]/70'>
                     <div className='flex items-center gap-3'>
-                        <div className='p-2.5 rounded-xl bg-[#515DEF]/10'>
-                            <CalendarCheck className='w-5 h-5 text-[#515DEF]' />
+                        <div className='p-2.5 rounded-xl bg-[var(--erp-indigo)]/10'>
+                            <CalendarCheck className='w-5 h-5 text-[var(--erp-indigo)]' />
                         </div>
                         <div>
-                            <h2 className='text-lg font-semibold text-[#0C1E5B]'>Attendance Record</h2>
-                            <p className='text-sm text-[#808080]'>Recent attendance history for {roleTitle}</p>
+                            <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>Attendance Record</h2>
+                            <p className='text-sm text-slate-600'>Recent attendance history for {roleTitle}</p>
                         </div>
                     </div>
                     <div className='flex flex-wrap gap-3'>
-                        <div className='rounded-xl border border-[#E8ECF4] bg-[#FAFBFD] px-4 py-2 text-center min-w-[100px]'>
-                            <p className='text-xs text-[#808080] uppercase tracking-wide'>Present</p>
-                            <p className='text-lg font-bold text-[#4CAF50]'>{presentDays}</p>
+                        <div className='rounded-xl border border-[#C7D2FE] bg-[var(--erp-canvas)] px-4 py-2 text-center min-w-[100px]'>
+                            <p className='text-xs text-slate-600 uppercase tracking-wide'>Present</p>
+                            <p className='text-lg font-bold text-[#047857]'>{presentDays}</p>
                         </div>
-                        <div className='rounded-xl border border-[#E8ECF4] bg-[#FAFBFD] px-4 py-2 text-center min-w-[100px]'>
-                            <p className='text-xs text-[#808080] uppercase tracking-wide'>Rate</p>
-                            <p className='text-lg font-bold text-[#515DEF]'>{attendanceRate}%</p>
+                        <div className='rounded-xl border border-[#C7D2FE] bg-[var(--erp-canvas)] px-4 py-2 text-center min-w-[100px]'>
+                            <p className='text-xs text-slate-600 uppercase tracking-wide'>Rate</p>
+                            <p className='text-lg font-bold text-[var(--erp-indigo)]'>{attendanceRate}%</p>
                         </div>
-                        <div className='rounded-xl border border-[#E8ECF4] bg-[#FAFBFD] px-4 py-2 text-center min-w-[100px]'>
-                            <p className='text-xs text-[#808080] uppercase tracking-wide'>Total Days</p>
-                            <p className='text-lg font-bold text-[#0C1E5B]'>{attendanceRecords.length}</p>
+                        <div className='rounded-xl border border-[#C7D2FE] bg-[var(--erp-canvas)] px-4 py-2 text-center min-w-[100px]'>
+                            <p className='text-xs text-slate-600 uppercase tracking-wide'>Total Days</p>
+                            <p className='text-lg font-bold text-[var(--erp-ink)]'>{attendanceRecords.length}</p>
                         </div>
                     </div>
                 </div>
 
                 <div className='p-6'>
-                    <div className='relative overflow-x-auto rounded-xl border border-[#EEF0F6]'>
-                        <table className='w-full text-sm text-left rtl:text-right'>
-                            <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap'>
+                    <div className='relative overflow-x-auto rounded-xl border border-[var(--erp-line)]'>
+                        <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                            <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap'>
                                 <tr>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Date</th>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase'>Day</th>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase'>Check In</th>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase'>Check Out</th>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase'>Status</th>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg'>Remarks</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Date</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Day</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Check In</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Check Out</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Status</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg'>Remarks</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {attendanceRecords.map((record) => (
                                     <tr
                                         key={record.date}
-                                        className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#FAFBFD] transition-colors'
+                                        className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-[#E0E7FF] transition-colors'
                                     >
-                                        <td className='px-4 py-4 font-medium text-[#1E1E1E] rounded-s-lg'>{record.date}</td>
+                                        <td className='px-4 py-4 font-medium text-[var(--erp-ink)] rounded-s-lg'>{record.date}</td>
                                         <td className='px-4 py-4'>{record.day}</td>
                                         <td className='px-4 py-4'>{record.checkIn}</td>
                                         <td className='px-4 py-4'>{record.checkOut}</td>
@@ -237,42 +235,42 @@ const ViewEmployeeProfile = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-sm border border-[#EEF0F6] overflow-hidden'>
-                <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-6 py-4 border-b border-[#EEF0F6] bg-linear-to-r from-[#F8F9FF] to-white'>
+            <div className='bg-[var(--erp-paper)] rounded-2xl shadow-2xs border border-[var(--erp-line)] overflow-hidden'>
+                <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-6 py-4 border-b border-[var(--erp-line)] bg-[var(--erp-canvas)]/70'>
                     <div className='flex items-center gap-3'>
-                        <div className='p-2.5 rounded-xl bg-[#515DEF]/10'>
-                            <ClipboardList className='w-5 h-5 text-[#515DEF]' />
+                        <div className='p-2.5 rounded-xl bg-[var(--erp-indigo)]/10'>
+                            <ClipboardList className='w-5 h-5 text-[var(--erp-indigo)]' />
                         </div>
                         <div>
-                            <h2 className='text-lg font-semibold text-[#0C1E5B]'>Recent Tasks</h2>
-                            <p className='text-sm text-[#808080]'>Latest tasks assigned to {roleTitle}</p>
+                            <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>Recent Tasks</h2>
+                            <p className='text-sm text-slate-600'>Latest tasks assigned to {roleTitle}</p>
                         </div>
                     </div>
-                    <div className='rounded-xl border border-[#E8ECF4] bg-[#FAFBFD] px-4 py-2 text-center min-w-[100px]'>
-                        <p className='text-xs text-[#808080] uppercase tracking-wide'>Active</p>
-                        <p className='text-lg font-bold text-[#515DEF]'>{recentTasks.length}</p>
+                    <div className='rounded-xl border border-[#C7D2FE] bg-[var(--erp-canvas)] px-4 py-2 text-center min-w-[100px]'>
+                        <p className='text-xs text-slate-600 uppercase tracking-wide'>Active</p>
+                        <p className='text-lg font-bold text-[var(--erp-indigo)]'>{recentTasks.length}</p>
                     </div>
                 </div>
 
                 <div className='p-6'>
-                    <div className='relative overflow-x-auto rounded-xl border border-[#EEF0F6]'>
-                        <table className='w-full text-sm text-left rtl:text-right'>
-                            <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap'>
+                    <div className='relative overflow-x-auto rounded-xl border border-[var(--erp-line)]'>
+                        <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                            <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap'>
                                 <tr>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Task ID</th>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase'>Title</th>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase'>Assigned Date</th>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase'>Due Date</th>
-                                    <th className='px-4 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg'>Status</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Task ID</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Title</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Assigned Date</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Due Date</th>
+                                    <th className='px-4 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg'>Status</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {recentTasks.map((task) => (
                                     <tr
                                         key={task.taskId}
-                                        className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#FAFBFD] transition-colors'
+                                        className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-[#E0E7FF] transition-colors'
                                     >
-                                        <td className='px-4 py-4 font-medium text-[#1E1E1E] rounded-s-lg'>{task.taskId}</td>
+                                        <td className='px-4 py-4 font-medium text-[var(--erp-ink)] rounded-s-lg'>{task.taskId}</td>
                                         <td className='px-4 py-4 max-w-[280px]'>{task.title}</td>
                                         <td className='px-4 py-4'>{task.assignedDate}</td>
                                         <td className='px-4 py-4'>{task.dueDate}</td>

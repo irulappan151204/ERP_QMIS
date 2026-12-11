@@ -79,7 +79,7 @@ const OnlineClassDetails = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
                     <button
                         type='button'
@@ -87,31 +87,31 @@ const OnlineClassDetails = () => {
                             setSearchTerm('')
                             setStatusFilter('ALL')
                         }}
-                        className='bg-[#515DEF] text-white uppercase text-sm px-6 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'
                     >
                         Clear Filters
                     </button>
-                    <select className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full md:max-w-xs sm:max-w-full'>
+                    <select className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full md:max-w-xs sm:max-w-full'>
                         <option value="">Current Academic Term</option>
                     </select>
                 </div>
                 <div className='grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="search" className='text-base font-medium text-[#808080]'>Search</label>
+                        <label htmlFor="search" className='text-sm font-medium text-slate-600'>Search</label>
                         <input
                             type="text"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             placeholder='Search subject, teacher...'
-                            className='text-sm font-normal text-slate-800 border border-[#D9D9D9] rounded-md px-2 py-2 w-full focus:outline-none focus:border-[#515DEF]'
+                            className='text-sm font-normal text-slate-800 border border-[var(--erp-line-strong)] rounded-xl px-2 py-2 w-full focus:outline-none focus:border-[var(--erp-indigo)]'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor="class" className='text-base font-medium text-[#808080]'>Status</label>
+                        <label htmlFor="class" className='text-sm font-medium text-slate-600'>Status</label>
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='text-sm font-normal text-slate-800 border border-[#D9D9D9] rounded-md px-2 py-2 w-full focus:outline-none focus:border-[#515DEF]'
+                            className='text-sm font-normal text-slate-800 border border-[var(--erp-line-strong)] rounded-xl px-2 py-2 w-full focus:outline-none focus:border-[var(--erp-indigo)]'
                         >
                             <option value="ALL">All Statuses</option>
                             <option value="Live">Live Now</option>
@@ -120,7 +120,7 @@ const OnlineClassDetails = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>From</label>
+                        <label className='text-sm font-medium text-slate-600'>From</label>
 
                         <div className='relative w-full'>
                             <DatePicker
@@ -129,18 +129,18 @@ const OnlineClassDetails = () => {
                                 isClearable={true}
                                 showMonthYearDropdown={true}
                                 scrollableMonthYearDropdown={true}
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
 
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </div>
 
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>To</label>
+                        <label className='text-sm font-medium text-slate-600'>To</label>
 
                         <div className='relative'>
                             <DatePicker
@@ -149,33 +149,33 @@ const OnlineClassDetails = () => {
                                 isClearable={true}
                                 showMonthYearDropdown={true}
                                 scrollableMonthYearDropdown={true}
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
 
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
-                    <h2 className='text-xl font-medium text-black'>Online Live Sessions</h2>
+                    <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Online Live Sessions</h2>
                 </div>
                 <div className="relative overflow-x-auto">
-                    <table className="w-full text-sm text-left rtl:text-right">
-                        <thead className="text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg">
+                    <table className="w-full text-sm text-left rtl:text-right tabular-nums">
+                        <thead className="text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg">
                             <tr className='rounded-lg'>
-                                <th className="px-3 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg">Class</th>
-                                <th className="px-3 py-3.5 text-[#0C1E5B] font-medium uppercase">Subject</th>
-                                <th className="px-3 py-3.5 text-[#0C1E5B] font-medium uppercase">Teacher</th>
-                                <th className="px-3 py-3.5 text-[#0C1E5B] font-medium uppercase">Schedule Date</th>
-                                <th className="px-3 py-3.5 text-[#0C1E5B] font-medium uppercase">Timings</th>
-                                <th className="px-3 py-3.5 text-[#0C1E5B] font-medium uppercase text-center">Classroom Link</th>
-                                <th className="px-3 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg text-center">Status</th>
+                                <th className="px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg">Class</th>
+                                <th className="px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Subject</th>
+                                <th className="px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Teacher</th>
+                                <th className="px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Schedule Date</th>
+                                <th className="px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase">Timings</th>
+                                <th className="px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase text-center">Classroom Link</th>
+                                <th className="px-3 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg text-center">Status</th>
                             </tr>
                         </thead>
 
@@ -183,7 +183,7 @@ const OnlineClassDetails = () => {
                             {filteredClasses.map((item) => {
                                 const isLive = item.status === 'Live'
                                 return (
-                                    <tr key={item.id} className="text-[#667085] hover:bg-slate-50 transition-colors">
+                                    <tr key={item.id} className="text-[var(--erp-slate)] hover:bg-slate-50 transition-colors">
                                         <td className="px-3 py-4 font-bold text-slate-800 rounded-s-lg">{item.className}</td>
                                         <td className="px-3 py-4 font-semibold text-slate-900">{item.subject}</td>
                                         <td className="px-3 py-4">{item.teacher}</td>
@@ -195,17 +195,17 @@ const OnlineClassDetails = () => {
                                                     href={item.link}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                                                         isLive
                                                             ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
-                                                            : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
+                                                            : 'bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF]'
                                                     }`}
                                                 >
                                                     <Video size={14} />
                                                     {isLive ? 'Join Live Now' : 'Open Link'}
                                                 </a>
                                             ) : (
-                                                <span className='text-xs text-slate-400'>No link available</span>
+                                                <span className='text-xs text-slate-500'>No link available</span>
                                             )}
                                         </td>
                                         <td className="px-3 py-4 text-center rounded-e-lg">

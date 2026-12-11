@@ -36,12 +36,12 @@ const OperationsReportWorkspace = ({
 
     return (
         <section className='space-y-5'>
-            <div className='rounded-2xl bg-white p-4 shadow-md sm:p-5'>
+            <div className='rounded-2xl bg-white p-4 shadow-2xs sm:p-5'>
                 <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>{title}</h2>
                 <p className='mt-1 max-w-3xl text-sm text-[var(--erp-slate)]'>{description}</p>
                 <IntegrationNotice state='demo' className='mt-4' title={integrationTitle} description={integrationDescription} />
             </div>
-            <div className='rounded-2xl bg-white p-4 shadow-md'>
+            <div className='rounded-2xl bg-white p-4 shadow-2xs'>
                 <h3 className='text-sm font-semibold text-[var(--erp-ink)]'>Report dataset</h3>
                 <div className='mt-3 flex flex-wrap gap-2' role='tablist' aria-label={`${title} datasets`}>
                     {reportTypes.map((reportType) => (
@@ -59,7 +59,7 @@ const OperationsReportWorkspace = ({
                 </div>
             </div>
             {report ? (
-                <div className='overflow-hidden rounded-2xl bg-white shadow-md'>
+                <div className='overflow-hidden rounded-2xl bg-white shadow-2xs'>
                     <DataToolbar
                         query={query}
                         onQueryChange={setQuery}

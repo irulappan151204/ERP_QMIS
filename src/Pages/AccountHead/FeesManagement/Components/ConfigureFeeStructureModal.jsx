@@ -53,16 +53,16 @@ const ConfigureFeeStructureModal = ({ isOpen, onClose }) => {
     if (!isOpen) return null
 
     return (
-        <div className='fixed inset-0 z-50 flex items-center justify-center p-4'>
+        <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto'>
             <div className='absolute inset-0 bg-black/40' onClick={onClose} aria-hidden='true' />
 
             <div className='relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-xl'>
-                <div className='flex items-center justify-between px-6 py-4 border-b border-[#F2F4F7]'>
-                    <h2 className='text-lg font-semibold text-[#1E1E1E]'>Configure Fee Structure</h2>
+                <div className='flex items-center justify-between px-6 py-4 border-b border-[var(--erp-line)]'>
+                    <h2 className='text-lg font-semibold text-[var(--erp-ink)]'>Configure Fee Structure</h2>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='text-[#667085] hover:text-[#FF5722] transition-colors cursor-pointer'
+                        className='text-[var(--erp-slate)] hover:text-[#DC2626] transition-colors cursor-pointer'
                         aria-label='Close modal'
                     >
                         <X size={20} />
@@ -72,36 +72,36 @@ const ConfigureFeeStructureModal = ({ isOpen, onClose }) => {
                 <div className='px-6 py-5 space-y-6'>
                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-sm font-medium text-[#808080]'>No. of Grades</label>
+                            <label className='text-sm font-medium text-slate-600'>No. of Grades</label>
                             <input
                                 type='text'
                                 inputMode='numeric'
                                 value={numberOfGrades}
                                 onChange={(event) => setNumberOfGrades(event.target.value.replace(/[^\d]/g, ''))}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 focus:outline-none focus:border-[#515DEF]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]'
                             />
                         </div>
                         <div className='flex flex-col gap-y-2'>
-                            <label className='text-sm font-medium text-[#808080]'>No. of Terms</label>
+                            <label className='text-sm font-medium text-slate-600'>No. of Terms</label>
                             <input
                                 type='text'
                                 inputMode='numeric'
                                 value={numberOfTerms}
                                 onChange={(event) => setNumberOfTerms(event.target.value.replace(/[^\d]/g, ''))}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 focus:outline-none focus:border-[#515DEF]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[var(--erp-indigo)]'
                             />
                         </div>
                     </div>
 
                     <div>
                         <div className='flex items-center justify-between gap-3 mb-3'>
-                            <label className='text-sm font-medium text-[#808080]'>Categories</label>
-                            <span className='text-[10px] font-semibold text-[#808080] uppercase tracking-wide'>
+                            <label className='text-sm font-medium text-slate-600'>Categories</label>
+                            <span className='text-xs font-semibold text-slate-600 uppercase tracking-wide'>
                                 Select Included Fees
                             </span>
                         </div>
 
-                        <div className='rounded-xl border border-[#EDEEF5] bg-[#F9F9F9] p-4 flex flex-wrap gap-2'>
+                        <div className='rounded-xl border border-[var(--erp-canvas)] bg-[#F9F9F9] p-4 flex flex-wrap gap-2'>
                             {categories.map((category) => (
                                 <button
                                     key={category.id}
@@ -109,8 +109,8 @@ const ConfigureFeeStructureModal = ({ isOpen, onClose }) => {
                                     onClick={() => toggleCategory(category.id)}
                                     className={`inline-flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-full border transition-colors cursor-pointer ${
                                         category.selected
-                                            ? 'bg-[#515DEF] text-white border-[#515DEF]'
-                                            : 'bg-white text-[#667085] border-[#D9D9D9] hover:border-[#515DEF] hover:text-[#515DEF]'
+                                            ? 'bg-[var(--erp-indigo)] text-white border-[var(--erp-indigo)]'
+                                            : 'bg-white text-[var(--erp-slate)] border-[var(--erp-line-strong)] hover:border-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'
                                     }`}
                                 >
                                     {category.selected ? <Check size={14} /> : <Plus size={14} />}
@@ -131,12 +131,12 @@ const ConfigureFeeStructureModal = ({ isOpen, onClose }) => {
                                     }
                                 }}
                                 placeholder='Add new fee category...'
-                                className='w-full text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 pr-11 focus:outline-none focus:border-[#515DEF]'
+                                className='w-full text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 pr-11 focus:outline-none focus:border-[var(--erp-indigo)]'
                             />
                             <button
                                 type='button'
                                 onClick={handleAddCategory}
-                                className='absolute right-2 top-1/2 -translate-y-1/2 text-[#515DEF] hover:opacity-80 cursor-pointer'
+                                className='absolute right-2 top-1/2 -translate-y-1/2 text-[var(--erp-indigo)] hover:opacity-80 cursor-pointer'
                                 aria-label='Add category'
                             >
                                 <Send size={16} />
@@ -144,43 +144,43 @@ const ConfigureFeeStructureModal = ({ isOpen, onClose }) => {
                         </div>
                     </div>
 
-                    <div className='flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-dashed border-[#515DEF66] bg-[#515DEF0D] px-4 py-4'>
-                        <div className='size-11 rounded-lg bg-[#515DEF1A] text-[#515DEF] flex items-center justify-center shrink-0'>
+                    <div className='flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-dashed border-[#515DEF66] bg-[#EEF2FF] px-4 py-4'>
+                        <div className='size-11 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center shrink-0'>
                             <BarChart3 size={20} />
                         </div>
                         <div className='flex-1 min-w-0'>
-                            <p className='text-sm font-semibold text-[#1E1E1E]'>Configuration Summary</p>
+                            <p className='text-sm font-semibold text-[var(--erp-ink)]'>Configuration Summary</p>
                             <div className='flex flex-wrap gap-2 mt-2'>
-                                <span className='text-xs font-medium px-2.5 py-1 rounded-full bg-white border border-[#EDEEF5] text-[#667085]'>
+                                <span className='text-xs font-medium px-2.5 py-1 rounded-full bg-white border border-[var(--erp-canvas)] text-[var(--erp-slate)]'>
                                     Grades: {numberOfGrades || '0'}
                                 </span>
-                                <span className='text-xs font-medium px-2.5 py-1 rounded-full bg-white border border-[#EDEEF5] text-[#667085]'>
+                                <span className='text-xs font-medium px-2.5 py-1 rounded-full bg-white border border-[var(--erp-canvas)] text-[var(--erp-slate)]'>
                                     Terms: {numberOfTerms || '0'}
                                 </span>
-                                <span className='text-xs font-medium px-2.5 py-1 rounded-full bg-[#515DEF1A] text-[#515DEF]'>
+                                <span className='text-xs font-medium px-2.5 py-1 rounded-full bg-[#EEF2FF] text-[var(--erp-indigo)]'>
                                     Categories: {selectedCount}
                                 </span>
                             </div>
                         </div>
                         <div className='flex items-center gap-2 shrink-0'>
-                            <BadgeCheck size={18} className='text-[#4CAF50]' />
-                            <span className='text-xs font-bold text-[#4CAF50] uppercase tracking-wide'>Status: Ready</span>
+                            <BadgeCheck size={18} className='text-[#047857]' />
+                            <span className='text-xs font-bold text-[#047857] uppercase tracking-wide'>Status: Ready</span>
                         </div>
                     </div>
                 </div>
 
-                <div className='flex flex-col-reverse sm:flex-row sm:justify-end gap-3 px-6 py-4 border-t border-[#F2F4F7] bg-[#FAFAFA]'>
+                <div className='flex flex-col-reverse sm:flex-row sm:justify-end gap-3 px-6 py-4 border-t border-[var(--erp-line)] bg-[var(--erp-canvas)]'>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='sm:min-w-[120px] text-sm font-medium text-[#667085] border border-[#D9D9D9] bg-white px-5 py-2.5 rounded-md hover:bg-[#F9F9F9] transition-colors cursor-pointer'
+                        className='sm:min-w-[120px] text-sm font-medium text-[var(--erp-slate)] border border-[var(--erp-line-strong)] bg-white px-5 py-2.5 rounded-md hover:bg-slate-50 transition-colors cursor-pointer'
                     >
                         Cancel
                     </button>
                     <button
                         type='button'
                         onClick={onClose}
-                        className='inline-flex items-center justify-center gap-2 sm:min-w-[180px] bg-[#515DEF] text-white text-sm font-medium px-5 py-2.5 rounded-md hover:opacity-90 transition-all cursor-pointer'
+                        className='inline-flex items-center justify-center gap-2 sm:min-w-[180px] bg-[var(--erp-indigo)] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-[width] cursor-pointer'
                     >
                         Save Configuration
                         <Save size={16} />

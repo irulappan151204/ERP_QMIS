@@ -6,9 +6,10 @@ import {
     X,
     Pin,
     PinOff,
+    Search,
 } from 'lucide-react'
 import { PORTAL_LOGO, PORTAL_LOGO_ICON, PORTAL_LOGO_ALT } from '../../constants/portalLogo'
-import { isNavigationDestinationActive } from '../navigation/navigationHelpers'
+import { filterNavigationItems, isNavigationDestinationActive } from '../navigation/navigationHelpers'
 import { getNavigationForPath } from '../navigation/navigationRegistry'
 import {
     getNavigationPreferences,
@@ -18,6 +19,7 @@ import {
 } from '../navigation/navigationCustomizationData'
 import { useAuth } from '../../context/AuthContext'
 import { getProfileLabel } from '../../Pages/Authentication/profileOptions'
+import UserAvatar from '../ui/UserAvatar'
 
 const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
     const { role, name: authName, email: authEmail } = useAuth()
@@ -28,22 +30,21 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
     const location = useLocation()
     const flyoutRef = useRef(null)
 
-    // Base navigation links for authoritative role & path
     const sidebarLinks = useMemo(
         () => getNavigationForPath(location.pathname, activeRole),
         [activeRole, location.pathname]
     )
 
-    // Navigation preferences (pinned items, customized groups & module order)
     const [navPrefs, setNavPrefs] = useState(() =>
         getNavigationPreferences(activeRole, authEmail, sidebarLinks)
     )
 
-    // Menu dropdown states
+    const [navQuery, setNavQuery] = useState('')
     const [openMenus, setOpenMenus] = useState({})
+    const [collapsedGroups, setCollapsedGroups] = useState({})
     const [manuallyOpened, setManuallyOpened] = useState(null)
+    const [flyoutTop, setFlyoutTop] = useState(88)
 
-    // Subscribe to external navigation preference changes (e.g. from CommonHeader Pin button)
     useEffect(() => {
         setNavPrefs(getNavigationPreferences(activeRole, authEmail, sidebarLinks))
         return subscribeNavigationChange(() => {
@@ -51,8 +52,20 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
         })
     }, [activeRole, authEmail, sidebarLinks])
 
-    // Quick lookup map of modules by key
+    const filteredLinks = useMemo(
+        () => filterNavigationItems(sidebarLinks, navQuery),
+        [sidebarLinks, navQuery]
+    )
+
     const moduleMap = useMemo(() => {
+        const map = new Map()
+        filteredLinks.forEach((item) => {
+            map.set(getModuleKey(item), item)
+        })
+        return map
+    }, [filteredLinks])
+
+    const allModuleMap = useMemo(() => {
         const map = new Map()
         sidebarLinks.forEach((item) => {
             map.set(getModuleKey(item), item)
@@ -60,12 +73,12 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
         return map
     }, [sidebarLinks])
 
-    // Pinned modules
     const pinnedModules = useMemo(() => {
+        if (navQuery.trim()) return []
         return navPrefs.pinnedIds
-            .map((id) => moduleMap.get(id))
+            .map((id) => allModuleMap.get(id))
             .filter(Boolean)
-    }, [navPrefs.pinnedIds, moduleMap])
+    }, [navPrefs.pinnedIds, allModuleMap, navQuery])
 
     const handleLinkClick = () => {
         if (window.innerWidth < 1024) {
@@ -73,18 +86,29 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
         }
     }
 
-    const toggleSubMenu = (id) => {
+    const toggleSubMenu = (id, event) => {
         setOpenMenus((prev) => ({
             ...prev,
             [id]: !prev[id],
         }))
 
         if (sidebarHidden) {
+            if (event?.currentTarget) {
+                const rect = event.currentTarget.getBoundingClientRect()
+                const clampedTop = Math.max(16, Math.min(rect.top, window.innerHeight - 280))
+                setFlyoutTop(clampedTop)
+            }
             setManuallyOpened((prev) => (prev === id ? null : id))
         }
     }
 
-    // Auto open menus containing active child link
+    const toggleGroup = (groupId) => {
+        setCollapsedGroups((prev) => ({
+            ...prev,
+            [groupId]: !prev[groupId],
+        }))
+    }
+
     useEffect(() => {
         const newOpenMenus = {}
         ;(sidebarLinks || []).filter(Boolean).forEach((link) => {
@@ -108,7 +132,6 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
         }
     }, [sidebarHidden])
 
-    // Close flyout when clicking outside (collapsed sidebar mode)
     useEffect(() => {
         if (!sidebarHidden) return
 
@@ -123,9 +146,6 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
         return () => document.removeEventListener('mousedown', handleClickOutside)
     }, [sidebarHidden])
 
-    // ==========================================
-    // PIN ACTION HANDLER
-    // ==========================================
     const handleTogglePin = (e, moduleId) => {
         e.stopPropagation()
         e.preventDefault()
@@ -133,17 +153,19 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
         setNavPrefs(getNavigationPreferences(activeRole, authEmail, sidebarLinks))
     }
 
+    const isSearching = Boolean(navQuery.trim())
+
     return (
         <aside
             id='portal-navigation'
             aria-label={`${portalMeta?.shortLabel || 'Portal'} navigation`}
-            className={`bg-[#172033] flex flex-col h-full transition-all duration-200 motion-reduce:transition-none fixed top-0 left-0 z-300 font-inter overflow-visible ${
+            className={`bg-[#172033] flex flex-col h-full transition-colors duration-200 motion-reduce:transition-none fixed top-0 left-0 z-300 font-inter overflow-visible ${
                 sidebarHidden
                     ? 'w-[280px] -translate-x-full lg:translate-x-0 lg:w-[90px] shadow-none'
                     : 'w-[280px] translate-x-0 shadow-[var(--erp-shadow-overlay)] lg:shadow-none'
             }`}
         >
-            {/* Toggle Button - outside scrollable area */}
+            {/* Collapse / Expand Toggle Button */}
             <div className='hidden lg:flex justify-end relative z-50 px-2 pt-2'>
                 <button
                     type='button'
@@ -161,11 +183,7 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
             {/* User Profile Header */}
             <div className={`px-4 pt-3 pb-3 border-b border-white/10 ${sidebarHidden ? 'flex justify-center' : 'flex items-center gap-3'}`}>
                 <NavLink to='/my-profile' className='relative shrink-0' title={displayName}>
-                    <img
-                        src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces'
-                        alt={displayName}
-                        className='size-9 rounded-full object-cover ring-2 ring-white/20'
-                    />
+                    <UserAvatar name={displayName} size='sm' className='ring-2 ring-white/20' />
                     <span className='absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-[#172033]' />
                 </NavLink>
                 {!sidebarHidden && (
@@ -174,7 +192,7 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
                             <NavLink to='/my-profile' className='truncate text-sm font-semibold text-white hover:text-blue-300 transition-colors block'>
                                 {displayName}
                             </NavLink>
-                            <p className='truncate text-[11px] text-white/50'>
+                            <p className='truncate text-xs text-white/60'>
                                 {portalMeta?.shortLabel || roleLabel}
                             </p>
                         </div>
@@ -190,13 +208,30 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
                 )}
             </div>
 
+            {/* Sidebar Filter Input */}
+            {!sidebarHidden && (
+                <div className='px-3 pt-3'>
+                    <label className='relative block'>
+                        <span className='sr-only'>Filter navigation menu</span>
+                        <Search size={14} aria-hidden='true' className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/45' />
+                        <input
+                            type='search'
+                            value={navQuery}
+                            onChange={(e) => setNavQuery(e.target.value)}
+                            placeholder='Filter menu...'
+                            className='w-full rounded-xl border border-white/10 bg-white/5 py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-white/40 focus:border-white/30 focus:bg-white/10 focus:outline-none'
+                        />
+                    </label>
+                </div>
+            )}
+
             {/* Scrollable Links Container */}
             <div className={`flex-1 px-3 py-3 flex flex-col gap-y-3 ${sidebarHidden ? 'overflow-visible' : 'overflow-y-auto sidebar-scroll-hide'}`}>
-                {/* 1. PINNED MODULES SECTION (TOP OF NAVIGATION) */}
+                {/* 1. Pinned Modules */}
                 {pinnedModules.length > 0 && (
                     <div className='pb-2 border-b border-white/10'>
                         {!sidebarHidden && (
-                            <div className='flex items-center justify-between px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-amber-400/90'>
+                            <div className='flex items-center justify-between px-3 pb-1 text-xs font-semibold text-amber-300/90'>
                                 <span className='flex items-center gap-1.5'>
                                     <Pin size={12} className='fill-amber-400 rotate-45' />
                                     Pinned ({pinnedModules.length})
@@ -212,33 +247,34 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
 
                                 return (
                                     <li key={`pinned-${key}`} className='relative group'>
-                                        <NavLink
-                                            to={(item.to && item.to !== '#0') ? item.to : (item.subLinks?.[0]?.to ?? '#')}
-                                            onClick={handleLinkClick}
-                                            className={`flex w-full items-center gap-x-2.5 min-h-9 px-3 py-1.5 text-xs font-medium rounded-xl transition-all cursor-pointer ${
-                                                isActive
-                                                    ? 'text-slate-900 bg-white shadow-xs font-semibold'
-                                                    : 'text-amber-100/80 hover:bg-white/10 hover:text-white'
-                                            } ${sidebarHidden ? 'justify-center px-2' : 'justify-start'}`}
-                                        >
-                                            <item.icon width={17} height={17} className='shrink-0 text-amber-400' />
-                                            {!sidebarHidden && (
-                                                <>
+                                        <div className='flex items-center gap-1'>
+                                            <NavLink
+                                                to={(item.to && item.to !== '#0') ? item.to : (item.subLinks?.[0]?.to ?? '#')}
+                                                onClick={handleLinkClick}
+                                                className={`flex flex-1 min-w-0 items-center gap-x-2.5 min-h-9 px-3 py-1.5 text-xs font-medium rounded-xl transition-colors cursor-pointer ${
+                                                    isActive
+                                                        ? 'text-slate-900 bg-white shadow-xs font-semibold'
+                                                        : 'text-amber-100/85 hover:bg-white/10 hover:text-white'
+                                                } ${sidebarHidden ? 'justify-center px-2' : 'justify-start'}`}
+                                            >
+                                                <item.icon width={17} height={17} className='shrink-0 text-amber-400' />
+                                                {!sidebarHidden && (
                                                     <span className='flex-1 truncate text-left'>{item.title}</span>
-                                                    <button
-                                                        type='button'
-                                                        onClick={(e) => handleTogglePin(e, key)}
-                                                        title='Unpin module'
-                                                        aria-label='Unpin module'
-                                                        className='opacity-0 group-hover:opacity-100 size-5 rounded hover:bg-white/20 flex items-center justify-center text-amber-400 transition-opacity cursor-pointer'
-                                                    >
-                                                        <PinOff size={12} />
-                                                    </button>
-                                                </>
+                                                )}
+                                            </NavLink>
+                                            {!sidebarHidden && (
+                                                <button
+                                                    type='button'
+                                                    onClick={(e) => handleTogglePin(e, key)}
+                                                    title='Unpin module'
+                                                    aria-label={`Unpin ${item.title}`}
+                                                    className='size-7 shrink-0 rounded-lg opacity-70 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-white/15 flex items-center justify-center text-amber-400 transition-opacity cursor-pointer'
+                                                >
+                                                    <PinOff size={12} />
+                                                </button>
                                             )}
-                                        </NavLink>
+                                        </div>
 
-                                        {/* Tooltip for collapsed sidebar */}
                                         {sidebarHidden && (
                                             <div className='absolute left-full top-1/2 -translate-y-1/2 pl-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50'>
                                                 <div className='bg-[#172033] text-white text-xs font-medium px-3 py-1.5 rounded-lg whitespace-nowrap shadow-xl border border-white/10 flex items-center gap-1.5'>
@@ -254,7 +290,7 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
                     </div>
                 )}
 
-                {/* 2. MODULE GROUPS AND LINKS */}
+                {/* 2. Module Groups and Links */}
                 <ul className='flex flex-col gap-y-2' ref={flyoutRef}>
                     {(navPrefs.groups || []).filter(Boolean).map((group, index) => {
                         const groupItems = (group?.moduleIds || [])
@@ -265,164 +301,168 @@ const CommonSidebar = ({ sidebarHidden, toggleSidebar, portalMeta }) => {
                             return null
                         }
 
+                        const groupId = group?.id || `nav-group-${index}`
+                        const isGroupCollapsed = !isSearching && Boolean(collapsedGroups[groupId])
+
                         return (
-                            <li key={group?.id || group?.label || `nav-group-${index}`} className='rounded-xl'>
-                                {/* Group Header */}
+                            <li key={groupId} className='rounded-xl'>
                                 {!sidebarHidden && (
-                                    <div className='flex items-center justify-between px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-white/40'>
+                                    <button
+                                        type='button'
+                                        onClick={() => toggleGroup(groupId)}
+                                        aria-expanded={!isGroupCollapsed}
+                                        className='flex w-full items-center justify-between px-3 pb-1 pt-2 text-xs font-semibold text-white/55 hover:text-white/85 transition-colors cursor-pointer'
+                                    >
                                         <span className='truncate'>{group?.label || 'Modules'}</span>
-                                    </div>
+                                        <ChevronDown
+                                            size={13}
+                                            className={`shrink-0 transition-transform ${isGroupCollapsed ? '-rotate-90' : ''}`}
+                                        />
+                                    </button>
                                 )}
 
-                                {/* Group Modules List */}
-                                <ul className='flex flex-col gap-y-1 mt-0.5'>
-                                    {groupItems.map((item) => {
-                                        const key = getModuleKey(item)
-                                        const hasSubLinks = item.subLinks && item.subLinks.length > 0
-                                        const isOpen = Boolean(openMenus[item.id])
-                                        const isChildActive =
-                                            hasSubLinks &&
-                                            item.subLinks.some((sub) =>
-                                                isNavigationDestinationActive(sub.to, location.pathname)
-                                            )
-                                        const isPinned = navPrefs.pinnedIds.includes(key)
+                                {!isGroupCollapsed && (
+                                    <ul className='flex flex-col gap-y-1 mt-0.5'>
+                                        {groupItems.map((item) => {
+                                            const key = getModuleKey(item)
+                                            const hasSubLinks = item.subLinks && item.subLinks.length > 0
+                                            const isOpen = isSearching ? true : Boolean(openMenus[item.id])
+                                            const isChildActive =
+                                                hasSubLinks &&
+                                                item.subLinks.some((sub) =>
+                                                    isNavigationDestinationActive(sub.to, location.pathname)
+                                                )
+                                            const isPinned = navPrefs.pinnedIds.includes(key)
 
-                                        const commonClasses = (active) =>
-                                            `flex w-full items-center gap-x-2.5 min-h-9.5 px-3 py-1.5 text-xs font-medium rounded-xl transition-all group cursor-pointer ${
-                                                active
-                                                    ? 'text-slate-900 bg-white shadow-xs font-semibold'
-                                                    : 'text-white/70 hover:bg-white/10 hover:text-white'
-                                            } ${sidebarHidden ? 'justify-center px-2' : 'justify-start'}`
+                                            const commonClasses = (active) =>
+                                                `flex flex-1 min-w-0 items-center gap-x-2.5 min-h-9 px-3 py-1.5 text-xs font-medium rounded-xl transition-colors cursor-pointer ${
+                                                    active
+                                                        ? 'text-slate-900 bg-white shadow-xs font-semibold'
+                                                        : 'text-white/75 hover:bg-white/10 hover:text-white'
+                                                } ${sidebarHidden ? 'justify-center px-2' : 'justify-start'}`
 
-                                        return (
-                                            <li key={item.id} className='relative group rounded-xl'>
-                                                {hasSubLinks ? (
-                                                    <button
-                                                        type='button'
-                                                        aria-expanded={isOpen}
-                                                        aria-controls={`sidebar-group-${item.id}`}
-                                                        onClick={() => toggleSubMenu(item.id)}
-                                                        className={commonClasses(isChildActive)}
-                                                    >
-                                                        <item.icon width={18} height={18} aria-hidden='true' className='shrink-0' />
-                                                        {!sidebarHidden && (
-                                                            <>
-                                                                <span className='flex-1 truncate text-left'>{item.title}</span>
-                                                                {/* Inline Pin on Hover */}
-                                                                <button
-                                                                    type='button'
-                                                                    onClick={(e) => handleTogglePin(e, key)}
-                                                                    title={isPinned ? 'Unpin module' : 'Pin module to top'}
-                                                                    className={`opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-white/20 transition-opacity cursor-pointer mr-1 ${
-                                                                        isPinned ? 'opacity-100 text-amber-400' : 'text-white/40 hover:text-white'
-                                                                    }`}
-                                                                >
-                                                                    <Pin size={12} className={isPinned ? 'fill-amber-400 rotate-45' : ''} />
-                                                                </button>
-                                                                <ChevronDown
-                                                                    size={15}
-                                                                    className={`transition-transform duration-200 shrink-0 ${
-                                                                        isOpen ? 'rotate-180' : ''
-                                                                    }`}
-                                                                />
-                                                            </>
+                                            return (
+                                                <li key={item.id} className='relative group rounded-xl'>
+                                                    <div className='flex items-center gap-1'>
+                                                        {hasSubLinks ? (
+                                                            <button
+                                                                type='button'
+                                                                aria-expanded={isOpen}
+                                                                aria-controls={`sidebar-group-${item.id}`}
+                                                                onClick={(e) => toggleSubMenu(item.id, e)}
+                                                                className={commonClasses(isChildActive)}
+                                                            >
+                                                                <item.icon width={18} height={18} aria-hidden='true' className='shrink-0' />
+                                                                {!sidebarHidden && (
+                                                                    <>
+                                                                        <span className='flex-1 truncate text-left'>{item.title}</span>
+                                                                        <ChevronDown
+                                                                            size={15}
+                                                                            className={`transition-transform duration-200 shrink-0 ${
+                                                                                isOpen ? 'rotate-180' : ''
+                                                                            }`}
+                                                                        />
+                                                                    </>
+                                                                )}
+                                                            </button>
+                                                        ) : (
+                                                            <NavLink
+                                                                to={item.to}
+                                                                onClick={handleLinkClick}
+                                                                className={({ isActive }) => commonClasses(isActive)}
+                                                            >
+                                                                <item.icon width={18} height={18} aria-hidden='true' className='shrink-0' />
+                                                                {!sidebarHidden && (
+                                                                    <span className='flex-1 truncate text-left'>{item.title}</span>
+                                                                )}
+                                                            </NavLink>
                                                         )}
-                                                    </button>
-                                                ) : (
-                                                    <NavLink
-                                                        to={item.to}
-                                                        onClick={handleLinkClick}
-                                                        className={({ isActive }) => commonClasses(isActive)}
-                                                    >
-                                                        <item.icon width={18} height={18} aria-hidden='true' className='shrink-0' />
-                                                        {!sidebarHidden && (
-                                                            <>
-                                                                <span className='flex-1 truncate text-left'>{item.title}</span>
-                                                                {/* Inline Pin on Hover */}
-                                                                <button
-                                                                    type='button'
-                                                                    onClick={(e) => handleTogglePin(e, key)}
-                                                                    title={isPinned ? 'Unpin module' : 'Pin module to top'}
-                                                                    className={`opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-white/20 transition-opacity cursor-pointer ${
-                                                                        isPinned ? 'opacity-100 text-amber-400' : 'text-white/40 hover:text-white'
-                                                                    }`}
-                                                                >
-                                                                    <Pin size={12} className={isPinned ? 'fill-amber-400 rotate-45' : ''} />
-                                                                </button>
-                                                            </>
-                                                        )}
-                                                    </NavLink>
-                                                )}
 
-                                                {/* Hover tooltip when sidebar is collapsed */}
-                                                {sidebarHidden && manuallyOpened !== item.id && (
-                                                    <div className='absolute left-full top-1/2 -translate-y-1/2 pl-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50'>
-                                                        <div className='bg-[#172033] text-white text-xs font-medium px-3 py-1.5 rounded-lg whitespace-nowrap shadow-xl border border-white/10'>
-                                                            {item.title}
-                                                        </div>
+                                                        {!sidebarHidden && (
+                                                            <button
+                                                                type='button'
+                                                                onClick={(e) => handleTogglePin(e, key)}
+                                                                title={isPinned ? 'Unpin module' : 'Pin module to top'}
+                                                                aria-label={isPinned ? `Unpin ${item.title}` : `Pin ${item.title}`}
+                                                                className={`size-7 shrink-0 rounded-lg hover:bg-white/15 flex items-center justify-center transition-opacity cursor-pointer ${
+                                                                    isPinned
+                                                                        ? 'opacity-100 text-amber-400'
+                                                                        : 'opacity-60 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 text-white/45 hover:text-white'
+                                                                }`}
+                                                            >
+                                                                <Pin size={12} className={isPinned ? 'fill-amber-400 rotate-45' : ''} />
+                                                            </button>
+                                                        )}
                                                     </div>
-                                                )}
 
-                                                {/* Expanded sidebar: inline dropdown */}
-                                                {hasSubLinks && isOpen && !sidebarHidden && (
-                                                    <ul id={`sidebar-group-${item.id}`} className='mt-1 flex flex-col gap-y-0.5 pl-3'>
-                                                        {item.subLinks.map((sub, index) => (
-                                                            <li key={sub.to || index}>
-                                                                <NavLink
-                                                                    to={sub.to}
-                                                                    onClick={handleLinkClick}
-                                                                    className={({ isActive }) =>
-                                                                        `flex min-h-8.5 items-center gap-x-2.5 rounded-lg px-2.5 py-1.5 pl-6 text-xs transition-colors ${
-                                                                            isActive
-                                                                                ? 'bg-white/15 text-white font-semibold'
-                                                                                : 'text-white/60 hover:bg-white/5 hover:text-white'
-                                                                        }`
-                                                                    }
-                                                                >
-                                                                    <sub.icon size={16} className='shrink-0' />
-                                                                    <span className='truncate'>{sub.title}</span>
-                                                                </NavLink>
-                                                            </li>
-                                                        ))}
-                                                    </ul>
-                                                )}
+                                                    {sidebarHidden && manuallyOpened !== item.id && (
+                                                        <div className='absolute left-full top-1/2 -translate-y-1/2 pl-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50'>
+                                                            <div className='bg-[#172033] text-white text-xs font-medium px-3 py-1.5 rounded-lg whitespace-nowrap shadow-xl border border-white/10'>
+                                                                {item.title}
+                                                            </div>
+                                                        </div>
+                                                    )}
 
-                                                {/* Collapsed sidebar: flyout popup to the right */}
-                                                {hasSubLinks && sidebarHidden && manuallyOpened === item.id && (
-                                                    <ul
-                                                        id={`sidebar-group-${item.id}`}
-                                                        className='fixed left-[98px] w-56 bg-[#172033] rounded-xl shadow-2xl py-2 px-2 flex flex-col gap-y-1 z-50 border border-white/15'
-                                                    >
-                                                        <li className='px-3 py-1.5 text-xs font-semibold text-white/50 border-b border-white/10 mb-1'>
-                                                            {item.title}
-                                                        </li>
-                                                        {item.subLinks.map((sub, index) => (
-                                                            <li key={sub.to || index}>
-                                                                <NavLink
-                                                                    to={sub.to}
-                                                                    onClick={() => {
-                                                                        setOpenMenus({})
-                                                                        setManuallyOpened(null)
-                                                                    }}
-                                                                    className={({ isActive }) =>
-                                                                        `flex min-h-8.5 items-center gap-x-2.5 py-1.5 px-3 text-xs rounded-lg transition-colors whitespace-nowrap ${
-                                                                            isActive
-                                                                                ? 'bg-white text-slate-900 font-semibold'
-                                                                                : 'text-white/80 hover:bg-white/10 hover:text-white'
-                                                                        }`
-                                                                    }
-                                                                >
-                                                                    <sub.icon size={15} />
-                                                                    <span>{sub.title}</span>
-                                                                </NavLink>
+                                                    {hasSubLinks && isOpen && !sidebarHidden && (
+                                                        <ul id={`sidebar-group-${item.id}`} className='mt-1 flex flex-col gap-y-0.5 pl-3'>
+                                                            {item.subLinks.map((sub, subIdx) => (
+                                                                <li key={sub.to || subIdx}>
+                                                                    <NavLink
+                                                                        to={sub.to}
+                                                                        onClick={handleLinkClick}
+                                                                        className={({ isActive }) =>
+                                                                            `flex min-h-8.5 items-center gap-x-2.5 rounded-lg px-2.5 py-1.5 pl-6 text-xs transition-colors ${
+                                                                                isActive
+                                                                                    ? 'bg-white/15 text-white font-semibold'
+                                                                                    : 'text-white/65 hover:bg-white/5 hover:text-white'
+                                                                            }`
+                                                                        }
+                                                                    >
+                                                                        <sub.icon size={16} className='shrink-0' />
+                                                                        <span className='truncate'>{sub.title}</span>
+                                                                    </NavLink>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    )}
+
+                                                    {hasSubLinks && sidebarHidden && manuallyOpened === item.id && (
+                                                        <ul
+                                                            id={`sidebar-group-${item.id}`}
+                                                            style={{ top: `${flyoutTop}px` }}
+                                                            className='fixed left-[98px] max-h-[calc(100vh-32px)] overflow-y-auto w-56 bg-[#172033] rounded-xl shadow-2xl py-2 px-2 flex flex-col gap-y-1 z-50 border border-white/15'
+                                                        >
+                                                            <li className='px-3 py-1.5 text-xs font-semibold text-white/60 border-b border-white/10 mb-1'>
+                                                                {item.title}
                                                             </li>
-                                                        ))}
-                                                    </ul>
-                                                )}
-                                            </li>
-                                        )
-                                    })}
-                                </ul>
+                                                            {item.subLinks.map((sub, subIdx) => (
+                                                                <li key={sub.to || subIdx}>
+                                                                    <NavLink
+                                                                        to={sub.to}
+                                                                        onClick={() => {
+                                                                            setOpenMenus({})
+                                                                            setManuallyOpened(null)
+                                                                        }}
+                                                                        className={({ isActive }) =>
+                                                                            `flex min-h-8.5 items-center gap-x-2.5 py-1.5 px-3 text-xs rounded-lg transition-colors whitespace-nowrap ${
+                                                                                isActive
+                                                                                    ? 'bg-white text-slate-900 font-semibold'
+                                                                                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                                                                            }`
+                                                                        }
+                                                                    >
+                                                                        <sub.icon size={15} />
+                                                                        <span>{sub.title}</span>
+                                                                    </NavLink>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    )}
+                                                </li>
+                                            )
+                                        })}
+                                    </ul>
+                                )}
                             </li>
                         )
                     })}

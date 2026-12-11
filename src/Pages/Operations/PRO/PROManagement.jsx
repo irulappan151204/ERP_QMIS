@@ -192,7 +192,7 @@ const PROManagement = () => {
 
     return (
         <section className='space-y-5'>
-            <div className='flex flex-wrap items-center justify-between gap-3 bg-white p-5 rounded-2xl shadow-md'>
+            <div className='flex flex-wrap items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-[var(--erp-line)] shadow-xs'>
                 <div>
                     <div className='flex items-center gap-2'>
                         <span className='rounded-lg bg-pink-100 p-2 text-pink-700'>
@@ -227,7 +227,7 @@ const PROManagement = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md overflow-hidden'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs overflow-hidden'>
                 <div className='flex border-b border-[var(--erp-line)] px-5 pt-3 gap-5'>
                     <button
                         type='button'
@@ -274,11 +274,11 @@ const PROManagement = () => {
 
             {/* Coverage Modal */}
             {isCoverageModal && (
-                <div className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <h3 className='text-base font-bold text-[var(--erp-ink)]'>Archive Press Release / Media Clip</h3>
-                            <button onClick={() => setIsCoverageModal(false)} className='p-1 text-slate-400 hover:bg-slate-100 rounded-lg'>
+                            <button onClick={() => setIsCoverageModal(false)} className='p-1 text-slate-500 hover:bg-slate-100 rounded-lg'>
                                 <X size={20} />
                             </button>
                         </div>
@@ -338,11 +338,11 @@ const PROManagement = () => {
 
             {/* Visitor Modal */}
             {isVisitorModal && (
-                <div className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <h3 className='text-base font-bold text-[var(--erp-ink)]'>Log VIP Dignitary Visit</h3>
-                            <button onClick={() => setIsVisitorModal(false)} className='p-1 text-slate-400 hover:bg-slate-100 rounded-lg'>
+                            <button onClick={() => setIsVisitorModal(false)} className='p-1 text-slate-500 hover:bg-slate-100 rounded-lg'>
                                 <X size={20} />
                             </button>
                         </div>

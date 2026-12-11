@@ -29,9 +29,9 @@ import ClosedActionsReport from '../Pages/QualityAuditor/Reports/ActionsReports/
 import { AuditComponentsPage, SharedDeviationsPage } from '../Common/demoDomain/WorkflowScreens'
 
 const Placeholder = ({ title }) => (
-    <div className='bg-white rounded-2xl shadow-md p-8 text-center'>
-        <h2 className='text-xl font-semibold text-black'>{title}</h2>
-        <p className='text-sm text-[#667085] mt-2'>This page will be implemented next.</p>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center'>
+        <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>{title}</h2>
+        <p className='text-sm text-[var(--erp-slate)] mt-2'>This page will be implemented next.</p>
     </div>
 )
 

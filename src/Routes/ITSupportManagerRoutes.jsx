@@ -12,7 +12,7 @@ import ViewSupportTicket from '../Pages/ITSupportManager/SupportTickets/ViewSupp
 import RequestsApprovalsList from '../Pages/ITSupportManager/RequestsApprovals/RequestsApprovalsList'
 import AddRequest from '../Pages/ITSupportManager/RequestsApprovals/AddRequest'
 import ViewRequest from '../Pages/ITSupportManager/RequestsApprovals/ViewRequest'
-import UniversalReportsAnalyticsWorkspace from '../Common/ReportsAnalytics/UniversalReportsAnalyticsWorkspace'
+import { UniversalReportsAnalyticsWorkspace } from './LazySharedWorkspaces'
 import AnnouncementList from '../Pages/ITSupportManager/Announcement/AnnouncementList'
 import ViewAnnouncement from '../Pages/ITSupportManager/Announcement/ViewAnnouncement'
 import AddAnnouncement from '../Pages/ITSupportManager/Announcement/AddAnnouncement'

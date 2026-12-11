@@ -166,12 +166,12 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
     }
 
     return (
-        <div className='min-h-screen bg-slate-50/60 p-4 md:p-6 lg:p-8 space-y-6'>
+        <div className='p-4 md:p-6 lg:p-8 space-y-6'>
             {/* Header */}
             <div className='flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm'>
                 <div>
                     <div className='flex items-center gap-3'>
-                        <span className='p-2 bg-indigo-50 text-indigo-600 rounded-xl'>
+                        <span className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl'>
                             <ShieldAlert size={24} />
                         </span>
                         <div>
@@ -196,7 +196,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                         <p className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Total Received</p>
                         <p className='text-2xl font-bold text-slate-900 mt-1'>{kpis.total}</p>
                     </div>
-                    <div className='w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center'>
+                    <div className='w-12 h-12 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl flex items-center justify-center'>
                         <Layers size={22} />
                     </div>
                 </div>
@@ -237,13 +237,13 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
                     {/* Search */}
                     <div className='relative'>
-                        <Search className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' size={18} />
+                        <Search className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500' size={18} />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search by ID, title, auditor...'
-                            className='w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                            className='w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                         />
                     </div>
 
@@ -253,7 +253,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                             value={selectedDept}
                             onChange={(e) => setSelectedDept(e.target.value)}
                             disabled={!canSelectDepartment}
-                            className={`w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 ${!canSelectDepartment ? 'bg-slate-50 cursor-not-allowed' : ''}`}
+                            className={`w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)] ${!canSelectDepartment ? 'bg-slate-50 cursor-not-allowed' : ''}`}
                         >
                             {DEPARTMENT_OPTIONS.map((dept) => (
                                 <option key={dept} value={dept}>Department: {dept}</option>
@@ -266,7 +266,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                         <select
                             value={selectedStream}
                             onChange={(e) => setSelectedStream(e.target.value)}
-                            className='w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                            className='w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                         >
                             {AUDIT_STREAMS.map((str) => (
                                 <option key={str} value={str}>Stream: {str}</option>
@@ -279,7 +279,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                         <select
                             value={selectedStatus}
                             onChange={(e) => setSelectedStatus(e.target.value)}
-                            className='w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                            className='w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                         >
                             <option value='All'>Status: All</option>
                             <option value='Open'>Open</option>
@@ -300,7 +300,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                 </div>
 
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-left text-sm'>
+                    <table className='w-full text-left text-sm tabular-nums'>
                         <thead className='bg-slate-50/75 text-xs text-slate-600 font-semibold border-b border-slate-200'>
                             <tr>
                                 <th className='px-4 py-3'>Observation ID</th>
@@ -320,7 +320,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                     <td colSpan={8} className='px-4 py-12 text-center text-slate-500'>
                                         <ShieldCheck className='size-10 mx-auto text-emerald-500 mb-2 opacity-80' />
                                         <p className='font-medium text-slate-700'>No open audit observations found</p>
-                                        <p className='text-xs text-slate-400 mt-1'>
+                                        <p className='text-xs text-slate-500 mt-1'>
                                             {selectedDept === 'All' ? 'All departmental audit findings are closed or conforming.' : `No audit observations found for ${selectedDept}.`}
                                         </p>
                                     </td>
@@ -332,12 +332,12 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                         onClick={() => handleOpenObservation(item)}
                                         className='hover:bg-slate-50/80 transition-colors cursor-pointer group'
                                     >
-                                        <td className='px-4 py-3 font-semibold text-indigo-600 whitespace-nowrap'>
+                                        <td className='px-4 py-3 font-semibold text-[var(--erp-indigo)] whitespace-nowrap'>
                                             {item.observationId}
                                         </td>
                                         <td className='px-4 py-3 whitespace-nowrap'>
                                             <span className='block text-xs font-medium text-slate-900'>{item.category}</span>
-                                            <span className='block text-xs text-slate-400'>{item.stream}</span>
+                                            <span className='block text-xs text-slate-500'>{item.stream}</span>
                                         </td>
                                         <td className='px-4 py-3 max-w-xs'>
                                             <p className='font-medium text-slate-900 truncate'>{item.title}</p>
@@ -345,7 +345,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                         </td>
                                         <td className='px-4 py-3 whitespace-nowrap'>
                                             <span className='inline-flex items-center gap-1.5 text-xs text-slate-700 font-medium'>
-                                                <Building2 size={13} className='text-slate-400' />
+                                                <Building2 size={13} className='text-slate-500' />
                                                 {item.department || item.responsibleDepartment}
                                             </span>
                                         </td>
@@ -368,7 +368,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                             </div>
                                             <div className='flex items-center gap-1.5 mt-0.5'>
                                                 <span className='text-slate-500'>Recv: {item.quantityReceived ?? '—'}</span>
-                                                <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${item.receivingStatus === 'Received' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>
+                                                <span className={`inline-block px-1.5 py-0.5 rounded text-xs font-bold ${item.receivingStatus === 'Received' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>
                                                     {item.receivingStatus || 'Pending'}
                                                 </span>
                                             </div>
@@ -380,7 +380,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                                     e.stopPropagation()
                                                     handleOpenObservation(item)
                                                 }}
-                                                className='inline-flex items-center gap-1 text-xs font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors'
+                                                className='inline-flex items-center gap-1 text-xs font-medium text-[var(--erp-indigo)] bg-[#EEF2FF] hover:bg-[#EEF2FF] px-3 py-1.5 rounded-lg transition-colors'
                                             >
                                                 <Eye size={14} />
                                                 Respond
@@ -396,13 +396,13 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
 
             {/* Slide-over / Modal for Observation Inspection & Response */}
             {activeObservation && (
-                <div className='fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto'>
                     <div className='bg-white w-full max-w-3xl rounded-2xl shadow-xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col'>
                         {/* Modal Header */}
                         <div className='p-6 border-b border-slate-100 flex items-start justify-between bg-slate-50/50'>
                             <div>
                                 <div className='flex items-center gap-2'>
-                                    <span className='text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-100'>
+                                    <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2.5 py-1 rounded-md border border-[#C7D2FE]'>
                                         {activeObservation.observationId}
                                     </span>
                                     <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${priorityBadgeColor[activeObservation.priority] || priorityBadgeColor[activeObservation.severity]}`}>
@@ -420,7 +420,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                             <button
                                 type='button'
                                 onClick={handleCloseModal}
-                                className='p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors'
+                                className='p-1.5 text-slate-500 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors'
                             >
                                 <X size={20} />
                             </button>
@@ -431,30 +431,30 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                             <button
                                 type='button'
                                 onClick={() => setActiveTab('details')}
-                                className={`py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === 'details' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                                className={`py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === 'details' ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] font-semibold' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
                             >
                                 Observation Details
                             </button>
                             <button
                                 type='button'
                                 onClick={() => setActiveTab('rca')}
-                                className={`py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === 'rca' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                                className={`py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === 'rca' ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] font-semibold' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
                             >
-                                Root Cause Analysis (RCA) {activeObservation.rcaSubmitted && '✓'}
+                                Root Cause Analysis (RCA) {activeObservation.rcaSubmitted && 'Done'}
                             </button>
                             <button
                                 type='button'
                                 onClick={() => setActiveTab('atr')}
-                                className={`py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === 'atr' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                                className={`py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === 'atr' ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] font-semibold' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
                             >
-                                Action Taken Report (ATR) {activeObservation.atrSubmitted && '✓'}
+                                Action Taken Report (ATR) {activeObservation.atrSubmitted && 'Done'}
                             </button>
                             <button
                                 type='button'
                                 onClick={() => setActiveTab('receive-qty')}
-                                className={`py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === 'receive-qty' ? 'border-indigo-600 text-indigo-600 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                                className={`py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === 'receive-qty' ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)] font-semibold' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
                             >
-                                Receive Audit Quantities {activeObservation.receivingStatus === 'Received' && '✓'}
+                                Receive Audit Quantities {activeObservation.receivingStatus === 'Received' && 'Done'}
                             </button>
                         </div>
 
@@ -469,20 +469,20 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
 
                                     <div className='grid grid-cols-2 gap-4 text-sm'>
                                         <div className='bg-slate-50 p-3 rounded-xl border border-slate-100'>
-                                            <span className='text-xs text-slate-400 block'>Audit Location</span>
+                                            <span className='text-xs text-slate-500 block'>Audit Location</span>
                                             <span className='font-medium text-slate-800'>{activeObservation.location || 'Campus venue'}</span>
                                         </div>
                                         <div className='bg-slate-50 p-3 rounded-xl border border-slate-100'>
-                                            <span className='text-xs text-slate-400 block'>Assigned Auditee</span>
+                                            <span className='text-xs text-slate-500 block'>Assigned Auditee</span>
                                             <span className='font-medium text-slate-800'>{activeObservation.assignTo || activeObservation.responsiblePerson}</span>
                                         </div>
                                         <div className='bg-slate-50 p-3 rounded-xl border border-slate-100'>
-                                            <span className='text-xs text-slate-400 block'>Category</span>
+                                            <span className='text-xs text-slate-500 block'>Category</span>
                                             <span className='font-medium text-slate-800'>{activeObservation.category}</span>
                                         </div>
                                         <div className='bg-slate-50 p-3 rounded-xl border border-slate-100'>
-                                            <span className='text-xs text-slate-400 block'>Audit Evidence</span>
-                                            <span className='font-medium text-indigo-600'>{activeObservation.evidence || 'Attached in audit workbook'}</span>
+                                            <span className='text-xs text-slate-500 block'>Audit Evidence</span>
+                                            <span className='font-medium text-[var(--erp-indigo)]'>{activeObservation.evidence || 'Attached in audit workbook'}</span>
                                         </div>
                                     </div>
 
@@ -492,7 +492,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                             <div className='flex items-center gap-2 overflow-x-auto py-2'>
                                                 {activeObservation.timeline.map((step, idx) => (
                                                     <div key={step.stage} className='flex items-center gap-2 shrink-0'>
-                                                        <div className={`px-2.5 py-1 rounded-md text-xs font-medium ${step.done ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-400'}`}>
+                                                        <div className={`px-2.5 py-1 rounded-md text-xs font-medium ${step.done ? 'bg-[var(--erp-indigo)] text-white' : 'bg-slate-100 text-slate-500'}`}>
                                                             {step.stage}
                                                         </div>
                                                         {idx < activeObservation.timeline.length - 1 && (
@@ -508,7 +508,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
 
                             {activeTab === 'rca' && (
                                 <form onSubmit={handleSubmitRca} className='space-y-4'>
-                                    <div className='bg-indigo-50/50 p-3.5 rounded-xl border border-indigo-100 text-xs text-indigo-900'>
+                                    <div className='bg-[#EEF2FF]/50 p-3.5 rounded-xl border border-[#C7D2FE] text-xs text-[var(--erp-indigo)]'>
                                         As the auditee department head or owner, identify the root cause of this non-compliance to prevent recurrence.
                                     </div>
 
@@ -521,7 +521,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                             value={rcaForm.rootCause}
                                             onChange={(e) => setRcaForm({ ...rcaForm, rootCause: e.target.value })}
                                             placeholder='Explain why this gap or non-compliance occurred...'
-                                            className='w-full p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                                            className='w-full p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                                             required
                                         />
                                     </div>
@@ -535,7 +535,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                             value={rcaForm.contributingFactors}
                                             onChange={(e) => setRcaForm({ ...rcaForm, contributingFactors: e.target.value })}
                                             placeholder='Staffing transitions, material delays, vendor dependency...'
-                                            className='w-full p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                                            className='w-full p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                                         />
                                     </div>
 
@@ -548,7 +548,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                             value={rcaForm.preventiveAction}
                                             onChange={(e) => setRcaForm({ ...rcaForm, preventiveAction: e.target.value })}
                                             placeholder='SOP update, refresher training, daily checkpoint...'
-                                            className='w-full p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                                            className='w-full p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                                         />
                                     </div>
 
@@ -562,7 +562,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                         </button>
                                         <button
                                             type='submit'
-                                            className='inline-flex items-center gap-2 px-5 py-2 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors'
+                                            className='inline-flex items-center gap-2 px-5 py-2 bg-[var(--erp-indigo)] text-white rounded-xl text-sm font-semibold hover:bg-[var(--erp-indigo-strong)] transition-colors'
                                         >
                                             <Send size={15} />
                                             Submit RCA
@@ -586,7 +586,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                             value={atrForm.actionTaken}
                                             onChange={(e) => setAtrForm({ ...atrForm, actionTaken: e.target.value })}
                                             placeholder='Detailed actions executed to correct the observation...'
-                                            className='w-full p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                                            className='w-full p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                                             required
                                         />
                                     </div>
@@ -601,7 +601,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                                 value={atrForm.evidence}
                                                 onChange={(e) => setAtrForm({ ...atrForm, evidence: e.target.value })}
                                                 placeholder='e.g. updated-log-photo.jpg'
-                                                className='w-full p-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                                                className='w-full p-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                                             />
                                         </div>
                                         <div>
@@ -613,7 +613,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                                 value={atrForm.targetDate}
                                                 onChange={(e) => setAtrForm({ ...atrForm, targetDate: e.target.value })}
                                                 placeholder='DD-MM-YYYY'
-                                                className='w-full p-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                                                className='w-full p-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                                             />
                                         </div>
                                     </div>
@@ -645,11 +645,11 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
 
                                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                                         <div className='bg-slate-50 p-3.5 rounded-xl border border-slate-200'>
-                                            <span className='text-xs text-slate-500 block uppercase font-bold text-[10px]'>Quantity Given / Raised by Audit</span>
+                                            <span className='text-xs text-slate-500 block uppercase font-bold text-xs'>Quantity Given / Raised by Audit</span>
                                             <span className='text-lg font-black text-slate-800'>{activeObservation.quantityGiven || activeObservation.auditQuantity || 10} Units</span>
                                         </div>
                                         <div className='bg-slate-50 p-3.5 rounded-xl border border-slate-200'>
-                                            <span className='text-xs text-slate-500 block uppercase font-bold text-[10px]'>Current Receiving Status</span>
+                                            <span className='text-xs text-slate-500 block uppercase font-bold text-xs'>Current Receiving Status</span>
                                             <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${activeObservation.receivingStatus === 'Received' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
                                                 {activeObservation.receivingStatus || 'Pending Receipt'}
                                             </span>
@@ -667,7 +667,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                             onChange={(e) => setReceiveQtyForm({ ...receiveQtyForm, quantityReceived: e.target.value })}
                                             placeholder='e.g. 10'
                                             required
-                                            className='w-full p-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                                            className='w-full p-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                                         />
                                     </div>
 
@@ -680,7 +680,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                             value={receiveQtyForm.receivingNotes}
                                             onChange={(e) => setReceiveQtyForm({ ...receiveQtyForm, receivingNotes: e.target.value })}
                                             placeholder='Physical condition verified, seal intact, counted and added to departmental stock ledger...'
-                                            className='w-full p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500'
+                                            className='w-full p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]'
                                         />
                                     </div>
 
@@ -694,7 +694,7 @@ export default function AuditeeObservationsWorkspace({ roleOverride = null }) {
                                         </button>
                                         <button
                                             type='submit'
-                                            className='inline-flex items-center gap-2 px-5 py-2 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors'
+                                            className='inline-flex items-center gap-2 px-5 py-2 bg-[var(--erp-indigo)] text-white rounded-xl text-sm font-semibold hover:bg-[var(--erp-indigo-strong)] transition-colors'
                                         >
                                             <CheckCircle2 size={15} />
                                             Confirm Quantity Received

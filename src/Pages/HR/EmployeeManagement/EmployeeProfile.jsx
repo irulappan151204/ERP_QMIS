@@ -18,9 +18,9 @@ import { SOM_KEY, SOM_SEED } from '../../../Common/demoDomain/housekeeping'
 import { ensureSeed } from '../../../Common/demoDomain/storage'
 
 const Info = ({ label, value }) => (
-    <div className='rounded-xl border border-[#E8ECF4] bg-[#FAFBFD] px-4 py-3'>
-        <span className='text-xs uppercase text-[#808080]'>{label}</span>
-        <p className='text-sm font-medium text-[#1E1E1E] mt-1'>{value || '—'}</p>
+    <div className='rounded-xl border border-[#C7D2FE] bg-[var(--erp-canvas)] px-4 py-3'>
+        <span className='text-xs uppercase text-slate-600'>{label}</span>
+        <p className='text-sm font-medium text-[var(--erp-ink)] mt-1'>{value || '—'}</p>
     </div>
 )
 
@@ -110,7 +110,7 @@ const EmployeeProfile = () => {
         performance: <MiniTable headers={['Period', 'Rating', 'BSC', 'Audit', 'Reviewer']} rows={performance.map((item) => ({ key: item.id, cells: [item.period, item.rating, item.bsc, item.audit, item.reviewer] }))} />,
         recognition: <MiniTable headers={['Month', 'Employee', 'Criteria', 'Score', 'Rated By']} rows={somHistory.map((item) => ({ key: item.id, cells: [item.month, item.employee, item.criteria, item.score, item.ratedBy] }))} />,
         'hr-actions': <MiniTable headers={['Notice', 'Action', 'Date', 'Status']} rows={disciplinary.map((item) => ({ key: item.id, cells: [item.id, item.actionType, item.date, <Badge key='s' value={item.status} />] }))} />,
-        payroll: payroll ? <MiniTable headers={['Month', 'Gross', 'Basic', 'PF', 'ESI', 'Net']} rows={[{ key: 'pay', cells: ['June 2026', formatInr(payroll.grossSalary), formatInr(payroll.basicSalary), formatInr(payroll.pfEmployee), formatInr(payroll.esiEmployee), formatInr(payroll.netSalary)] }]} /> : <p className='text-sm text-[#667085]'>No June 2026 statement row.</p>,
+        payroll: payroll ? <MiniTable headers={['Month', 'Gross', 'Basic', 'PF', 'ESI', 'Net']} rows={[{ key: 'pay', cells: ['June 2026', formatInr(payroll.grossSalary), formatInr(payroll.basicSalary), formatInr(payroll.pfEmployee), formatInr(payroll.esiEmployee), formatInr(payroll.netSalary)] }]} /> : <p className='text-sm text-[var(--erp-slate)]'>No June 2026 statement row.</p>,
         advance: <MiniTable headers={['Request', 'Amount', 'Outstanding', 'Status']} rows={advances.map((item) => ({ key: item.id, cells: [item.id, formatInr(item.amount), formatInr(item.outstanding), <Badge key='s' value={item.status} />] }))} />,
         referral: <MiniTable headers={['Referral', 'Position', 'Amount', 'Status']} rows={referrals.map((item) => ({ key: item.id, cells: [item.id, item.position, formatInr(item.amount), <Badge key='s' value={item.status} />] }))} />,
         disciplinary: <MiniTable headers={['Notice', 'Type', 'Date', 'Status']} rows={disciplinary.map((item) => ({ key: item.id, cells: [item.id, item.actionType, item.date, <Badge key='s' value={item.status} />] }))} />,
@@ -123,21 +123,21 @@ const EmployeeProfile = () => {
 
     return (
         <section className='space-y-6'>
-            <NavLink to='/hr/employee-management/employees' className='inline-flex items-center gap-2 text-sm text-[#515DEF]'><ArrowLeft size={16} /> Employees</NavLink>
-            <div className='bg-white rounded-2xl shadow-md p-4 flex gap-4 items-center'>
+            <NavLink to='/hr/employee-management/employees' className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)]'><ArrowLeft size={16} /> Employees</NavLink>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 flex gap-4 items-center'>
                 <img src={mo_user} alt='' className='w-16 h-16 rounded-full object-cover' />
                 <div>
                     <h2 className='text-xl font-semibold'>{employee.name}</h2>
-                    <p className='text-sm text-[#667085]'>{employee.id} · {employee.designation} · {employee.department}</p>
+                    <p className='text-sm text-[var(--erp-slate)]'>{employee.id} · {employee.designation} · {employee.department}</p>
                     <Badge value={employee.status} />
                 </div>
             </div>
             <div className='flex gap-2 overflow-x-auto'>
                 {visibleTabs.map((item) => (
-                    <button key={item.id} type='button' onClick={() => setTab(item.id)} className={`text-sm px-3 py-2 rounded-md whitespace-nowrap cursor-pointer ${tab === item.id ? 'bg-[#515DEF] text-white' : 'bg-white text-[#515DEF] border border-[#515DEF]'}`}>{item.label}</button>
+                    <button key={item.id} type='button' onClick={() => setTab(item.id)} className={`text-sm px-3 py-2 rounded-md whitespace-nowrap cursor-pointer ${tab === item.id ? 'bg-[var(--erp-indigo)] text-white' : 'bg-white text-[var(--erp-indigo)] border border-[var(--erp-indigo)]'}`}>{item.label}</button>
                 ))}
             </div>
-            <div className='bg-white rounded-2xl shadow-md p-4'>{content[tab]}</div>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>{content[tab]}</div>
         </section>
     )
 }
@@ -147,7 +147,7 @@ const EXIT_QUESTIONS = ['Reason for leaving', 'What worked well', 'What should i
 const ExitInterview = ({ exits, employeeId }) => {
     const record = exits[0]
     const [answers, setAnswers] = useState(() => record?.exitInterviewResponse || {})
-    if (!record) return <p className='text-sm text-[#667085]'>No exit record for this employee yet. HR starts one from Exit Formalities.</p>
+    if (!record) return <p className='text-sm text-[var(--erp-slate)]'>No exit record for this employee yet. HR starts one from Exit Formalities.</p>
     const submit = (event) => {
         event.preventDefault()
         saveExits(getExits().map((item) => item.id === record.id ? { ...item, exitInterviewResponse: answers, exitInterviewSubmittedBy: employeeId } : item))
@@ -155,9 +155,9 @@ const ExitInterview = ({ exits, employeeId }) => {
     }
     return (
         <form onSubmit={submit} className='space-y-3'>
-            <p className='text-xs text-[#667085]'>Demo questions until the official QMIS exit-interview template is supplied. The same response appears on HR Exit Formalities.</p>
+            <p className='text-xs text-[var(--erp-slate)]'>Demo questions until the official QMIS exit-interview template is supplied. The same response appears on HR Exit Formalities.</p>
             {EXIT_QUESTIONS.map((question) => <label key={question} className='block text-sm'>{question}<input className='mt-1 w-full border rounded-md px-2 py-2' value={answers[question] || ''} onChange={(event) => setAnswers({ ...answers, [question]: event.target.value })} /></label>)}
-            <button type='submit' className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md cursor-pointer'>Submit response</button>
+            <button type='submit' className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl cursor-pointer'>Submit response</button>
         </form>
     )
 }

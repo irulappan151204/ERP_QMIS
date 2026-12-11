@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { getParentByEmail } from '../../../../../Common/ParentAccounts/parentAccountsData'
 
-const inputClass = 'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+const inputClass = 'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const AccountInformation = ({ form, onChange, isEnrolled = false }) => {
     const update = (key, value) => onChange?.(key, value)
@@ -24,7 +24,7 @@ const AccountInformation = ({ form, onChange, isEnrolled = false }) => {
     return (
         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 lg:mt-8 mt-2'>
             <div className='flex flex-col gap-y-2 lg:col-span-2'>
-                <label htmlFor='parentAccountEmail' className='text-base font-medium text-[#1E1E1E]'>
+                <label htmlFor='parentAccountEmail' className='text-sm font-medium text-[var(--erp-ink)]'>
                     Username / Email ID:
                 </label>
                 <input
@@ -41,11 +41,11 @@ const AccountInformation = ({ form, onChange, isEnrolled = false }) => {
                     placeholder='parent@example.com'
                 />
                 {existingParentHint && (
-                    <p className='text-sm text-[#515DEF]'>{existingParentHint}</p>
+                    <p className='text-sm text-[var(--erp-indigo)]'>{existingParentHint}</p>
                 )}
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor='parentAccountPassword' className='text-base font-medium text-[#1E1E1E]'>
+                <label htmlFor='parentAccountPassword' className='text-sm font-medium text-[var(--erp-ink)]'>
                     Password:
                 </label>
                 <input

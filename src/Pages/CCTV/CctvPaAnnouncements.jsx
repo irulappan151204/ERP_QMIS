@@ -171,7 +171,7 @@ const CctvPaAnnouncements = () => {
             render: (row) => (
                 <div>
                     <span className='font-mono font-bold text-xs text-slate-900'>{row.id}</span>
-                    <div className='text-[10px] text-slate-400 font-mono mt-0.5'>{row.date} · {row.time}</div>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>{row.date} · {row.time}</div>
                 </div>
             ),
         },
@@ -184,11 +184,11 @@ const CctvPaAnnouncements = () => {
                     <span className='text-xs font-semibold text-slate-800'>{row.category}</span>
                     <div className='mt-1'>
                         {row.isEmergency ? (
-                            <span className='inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200'>
+                            <span className='inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200'>
                                 <ShieldAlert className='w-3 h-3' /> Emergency Broadcast
                             </span>
                         ) : (
-                            <span className='px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600'>
+                            <span className='px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600'>
                                 Routine Public Address
                             </span>
                         )}
@@ -205,17 +205,17 @@ const CctvPaAnnouncements = () => {
                     <div className='flex flex-wrap gap-1'>
                         {Array.isArray(row.targetZones) ? (
                             row.targetZones.slice(0, 2).map((z, idx) => (
-                                <span key={idx} className='bg-teal-50 text-teal-800 text-[10px] px-1.5 py-0.5 rounded font-medium'>
+                                <span key={idx} className='bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs px-1.5 py-0.5 rounded font-medium'>
                                     {z}
                                 </span>
                             ))
                         ) : (
-                            <span className='bg-teal-50 text-teal-800 text-[10px] px-1.5 py-0.5 rounded'>
+                            <span className='bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs px-1.5 py-0.5 rounded'>
                                 {row.targetZones}
                             </span>
                         )}
                         {Array.isArray(row.targetZones) && row.targetZones.length > 2 && (
-                            <span className='text-[10px] text-slate-500 font-mono self-center'>
+                            <span className='text-xs text-slate-500 font-mono self-center'>
                                 +{row.targetZones.length - 2} more
                             </span>
                         )}
@@ -240,7 +240,7 @@ const CctvPaAnnouncements = () => {
             render: (row) => (
                 <div className='text-xs'>
                     <div className='font-medium text-slate-900'>{row.announcedBy}</div>
-                    <div className='text-[10px] text-slate-500 mt-0.5'>Auth: {row.authorizedBy}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Auth: {row.authorizedBy}</div>
                 </div>
             ),
         },
@@ -260,7 +260,7 @@ const CctvPaAnnouncements = () => {
                         }`}
                         title='Play audio speech simulation'
                     >
-                        <Volume2 className='w-3.5 h-3.5 text-teal-600' />
+                        <Volume2 className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                         {simulatingAudio === row.id ? 'Broadcasting...' : 'Play'}
                     </button>
                     <button
@@ -281,7 +281,7 @@ const CctvPaAnnouncements = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Volume2 className='w-4 h-4' />
                             Central Campus Acoustics &amp; Public Address
                         </div>
@@ -304,7 +304,7 @@ const CctvPaAnnouncements = () => {
                         <button
                             type='button'
                             onClick={() => setShowCreateModal(true)}
-                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             New PA Broadcast
@@ -313,8 +313,8 @@ const CctvPaAnnouncements = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -325,22 +325,22 @@ const CctvPaAnnouncements = () => {
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Total Broadcasts</div>
                     <div className='text-2xl font-bold text-slate-900 mt-1 font-mono'>{kpiMetrics.total}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Logged in register</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Logged in register</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Emergency Broadcasts</div>
                     <div className='text-2xl font-bold text-rose-600 mt-1 font-mono'>{kpiMetrics.emergencies}</div>
-                    <div className='text-[10px] text-rose-500 mt-0.5 font-semibold'>High-priority priority overrides</div>
+                    <div className='text-xs text-rose-500 mt-0.5 font-semibold'>High-priority priority overrides</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Active Audio Zones</div>
-                    <div className='text-2xl font-bold text-teal-700 mt-1 font-mono'>{AUDIO_ZONES.length}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Campus speakers online</div>
+                    <div className='text-2xl font-bold text-[var(--erp-indigo)] mt-1 font-mono'>{AUDIO_ZONES.length}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Campus speakers online</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Today's Transmissions</div>
                     <div className='text-2xl font-bold text-emerald-600 mt-1 font-mono'>{kpiMetrics.todayCount}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Broadcasted today</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Broadcasted today</div>
                 </div>
             </div>
 
@@ -348,20 +348,20 @@ const CctvPaAnnouncements = () => {
             <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3'>
                 <div className='flex items-center gap-3 w-full md:w-auto flex-wrap'>
                     <div className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search script or authority...'
-                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
 
                     <select
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         {CATEGORIES.map((c) => (
                             <option key={c} value={c}>{c}</option>
@@ -402,17 +402,17 @@ const CctvPaAnnouncements = () => {
 
             {/* New Announcement Modal */}
             {showCreateModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div className='flex items-center gap-2'>
-                                <Volume2 className='w-5 h-5 text-teal-600' />
+                                <Volume2 className='w-5 h-5 text-[var(--erp-indigo)]' />
                                 <h3 className='text-base font-bold text-slate-900'>Initiate PA Broadcast</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setShowCreateModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -427,7 +427,7 @@ const CctvPaAnnouncements = () => {
                                         required
                                         value={form.date}
                                         onChange={(e) => setForm({ ...form, date: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -435,7 +435,7 @@ const CctvPaAnnouncements = () => {
                                     <select
                                         value={form.category}
                                         onChange={(e) => setForm({ ...form, category: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {CATEGORIES.filter((c) => c !== 'All Categories').map((c) => (
                                             <option key={c} value={c}>{c}</option>
@@ -455,7 +455,7 @@ const CctvPaAnnouncements = () => {
                                                     type='checkbox'
                                                     checked={checked}
                                                     onChange={() => toggleZone(zone)}
-                                                    className='rounded text-teal-600'
+                                                    className='rounded text-[var(--erp-indigo)]'
                                                 />
                                                 <span className={checked ? 'font-semibold text-teal-900' : ''}>{zone}</span>
                                             </label>
@@ -472,7 +472,7 @@ const CctvPaAnnouncements = () => {
                                     value={form.message}
                                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                                     placeholder='Type announcement message to be broadcasted over loudspeakers...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -483,7 +483,7 @@ const CctvPaAnnouncements = () => {
                                         type='text'
                                         value={form.announcedBy}
                                         onChange={(e) => setForm({ ...form, announcedBy: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -492,7 +492,7 @@ const CctvPaAnnouncements = () => {
                                         type='text'
                                         value={form.authorizedBy}
                                         onChange={(e) => setForm({ ...form, authorizedBy: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -519,7 +519,7 @@ const CctvPaAnnouncements = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Broadcast Announcement
                                 </button>
@@ -531,11 +531,11 @@ const CctvPaAnnouncements = () => {
 
             {/* Details Modal */}
             {selectedAnnouncement && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className='text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded font-mono'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded font-mono'>
                                     {selectedAnnouncement.id}
                                 </span>
                                 <h3 className='text-sm font-bold text-slate-900 mt-1'>{selectedAnnouncement.category} Broadcast</h3>
@@ -543,7 +543,7 @@ const CctvPaAnnouncements = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedAnnouncement(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -566,16 +566,16 @@ const CctvPaAnnouncements = () => {
                             </div>
 
                             <div>
-                                <span className='text-slate-500 font-medium block text-[11px]'>Acoustic Coverage Zones:</span>
+                                <span className='text-slate-500 font-medium block text-xs'>Acoustic Coverage Zones:</span>
                                 <div className='flex flex-wrap gap-1 mt-1'>
                                     {Array.isArray(selectedAnnouncement.targetZones) ? (
                                         selectedAnnouncement.targetZones.map((z, idx) => (
-                                            <span key={idx} className='bg-teal-50 text-teal-800 text-[11px] px-2 py-0.5 rounded font-medium border border-teal-100'>
+                                            <span key={idx} className='bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs px-2 py-0.5 rounded font-medium border border-[#C7D2FE]'>
                                                 {z}
                                             </span>
                                         ))
                                     ) : (
-                                        <span className='bg-teal-50 text-teal-800 text-[11px] px-2 py-0.5 rounded'>
+                                        <span className='bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs px-2 py-0.5 rounded'>
                                             {selectedAnnouncement.targetZones}
                                         </span>
                                     )}
@@ -583,7 +583,7 @@ const CctvPaAnnouncements = () => {
                             </div>
 
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1'>
-                                <span className='text-[11px] text-slate-500 block font-medium'>Transmitted Message:</span>
+                                <span className='text-xs text-slate-500 block font-medium'>Transmitted Message:</span>
                                 <p className='text-slate-900 font-medium text-xs leading-relaxed'>"{selectedAnnouncement.message}"</p>
                             </div>
                         </div>
@@ -592,9 +592,9 @@ const CctvPaAnnouncements = () => {
                             <button
                                 type='button'
                                 onClick={() => simulateBroadcastAudio(selectedAnnouncement)}
-                                className='px-3 py-1.5 text-xs font-semibold rounded-xl bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition-colors flex items-center gap-1.5'
+                                className='px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] hover:bg-[#EEF2FF] transition-colors flex items-center gap-1.5'
                             >
-                                <Volume2 className='w-4 h-4 text-teal-600' />
+                                <Volume2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                                 Test Audio Stream
                             </button>
                             <button

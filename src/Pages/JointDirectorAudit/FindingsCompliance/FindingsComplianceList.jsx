@@ -85,7 +85,7 @@ const FindingsComplianceList = () => {
                 {records.length ? <>
                     <ResponsiveRecordList rows={records} columns={columns} getRowKey={(row) => row.id} renderActions={(row) => <FindingLink finding={row} />} />
                     <div className='hidden overflow-x-auto md:block'>
-                        <table className='w-full min-w-[1120px] text-left text-sm'>
+                        <table className='w-full min-w-[1120px] text-left text-sm tabular-nums'>
                             <thead className='bg-[var(--erp-canvas)] text-xs uppercase tracking-wide text-[var(--erp-navy)]'><tr>{columns.map((column) => <th key={column.key} className='px-4 py-3 font-semibold'>{column.label}</th>)}<th className='px-4 py-3 font-semibold'>Action</th></tr></thead>
                             <tbody className='divide-y divide-[var(--erp-line)]'>
                                 {records.map((row) => <tr key={row.id} className='align-top hover:bg-[var(--erp-canvas)]/70'>{columns.map((column) => <td key={column.key} className='px-4 py-4 text-[var(--erp-slate)]'>{column.render ? column.render(row) : row[column.key]}</td>)}<td className='px-4 py-4'><FindingLink finding={row} /></td></tr>)}

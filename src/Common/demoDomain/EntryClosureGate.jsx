@@ -98,7 +98,7 @@ export default function EntryClosureGate({ moduleName, actor, recordId = '', chi
                             Approved by {approvedRequest.approvedBy || 'Super Admin'} for: {approvedRequest.record || moduleName}
                         </span>
                     </div>
-                    <span className='text-[10px] text-[#059669] font-medium'>
+                    <span className='text-xs text-[#059669] font-medium'>
                         Changes will be audited under request #{approvedRequest.id}
                     </span>
                 </div>
@@ -128,7 +128,7 @@ export default function EntryClosureGate({ moduleName, actor, recordId = '', chi
                             value={specificRecord}
                             onChange={(e) => setSpecificRecord(e.target.value)}
                             placeholder='e.g., Grade 10-A Mathematics CA-1 Marks'
-                            className='w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-sm text-[#1E293B] focus:border-[#515DEF] focus:outline-none'
+                            className='w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-sm text-[#1E293B] focus:border-[var(--erp-indigo)] focus:outline-none'
                             required
                         />
                     </div>
@@ -142,7 +142,7 @@ export default function EntryClosureGate({ moduleName, actor, recordId = '', chi
                             onChange={(e) => setReason(e.target.value)}
                             rows={3}
                             placeholder='Provide detailed explanation for the post-closure modification...'
-                            className='w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-sm text-[#1E293B] focus:border-[#515DEF] focus:outline-none'
+                            className='w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-sm text-[#1E293B] focus:border-[var(--erp-indigo)] focus:outline-none'
                             required
                         />
                     </div>
@@ -158,7 +158,7 @@ export default function EntryClosureGate({ moduleName, actor, recordId = '', chi
                         <button
                             type='submit'
                             disabled={isSubmitting}
-                            className='rounded-xl bg-[#515DEF] hover:bg-[#434EBD] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors cursor-pointer disabled:opacity-50'
+                            className='rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors cursor-pointer disabled:opacity-50'
                         >
                             {isSubmitting ? 'Submitting...' : 'Submit to Super Admin'}
                         </button>

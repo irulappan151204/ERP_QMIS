@@ -158,7 +158,7 @@ const ProPermits = () => {
             render: (row) => (
                 <div>
                     <div className='font-semibold text-slate-900 text-xs'>{row.permitType}</div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>{row.issuingAuthority}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>{row.issuingAuthority}</div>
                 </div>
             ),
         },
@@ -181,12 +181,12 @@ const ProPermits = () => {
                 return (
                     <div>
                         <div className='flex items-center gap-1.5 font-mono text-xs'>
-                            <Calendar className={`w-3.5 h-3.5 ${isExpired ? 'text-rose-500' : isDueSoon ? 'text-amber-500' : 'text-slate-400'}`} />
+                            <Calendar className={`w-3.5 h-3.5 ${isExpired ? 'text-rose-500' : isDueSoon ? 'text-amber-500' : 'text-slate-500'}`} />
                             <span className={isExpired ? 'text-rose-700 font-bold' : isDueSoon ? 'text-amber-700 font-bold' : 'text-slate-800'}>
                                 {row.expiryDate}
                             </span>
                         </div>
-                        <span className='text-[10px] text-slate-400'>
+                        <span className='text-xs text-slate-500'>
                             Issue: {row.issueDate} ({row.renewalNoticeDays || 60}d notice)
                         </span>
                     </div>
@@ -198,8 +198,8 @@ const ProPermits = () => {
             label: 'File Room Archive',
             required: true,
             render: (row) => (
-                <div className='flex items-center gap-1 font-mono text-xs text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-100 w-fit'>
-                    <Archive className='w-3 h-3 text-teal-600' />
+                <div className='flex items-center gap-1 font-mono text-xs text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded border border-[#C7D2FE] w-fit'>
+                    <Archive className='w-3 h-3 text-[var(--erp-indigo)]' />
                     {row.physicalFileRef || 'Pending'}
                 </div>
             ),
@@ -223,13 +223,13 @@ const ProPermits = () => {
                                 setRenewingPermit(row)
                                 setRenewalReceipt(row.feePaymentReceipt || '')
                             }}
-                            className='inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg bg-teal-600 text-white hover:bg-teal-700 font-semibold transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] font-semibold transition-colors shadow-xs'
                         >
                             <RotateCw className='w-3 h-3' />
                             Initiate Renewal
                         </button>
                     ) : (
-                        <span className='text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md border border-indigo-200'>
+                        <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-1 rounded-md border border-[#C7D2FE]'>
                             In Renewal Pipeline
                         </span>
                     )}
@@ -244,7 +244,7 @@ const ProPermits = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <ShieldCheck className='w-4 h-4' />
                             Statutory Licensing &amp; NOC Tracker
                         </div>
@@ -267,7 +267,7 @@ const ProPermits = () => {
                         <button
                             type='button'
                             onClick={() => setShowRegisterModal(true)}
-                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Register Permit / NOC
@@ -276,8 +276,8 @@ const ProPermits = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -291,7 +291,7 @@ const ProPermits = () => {
                         <select
                             value={typeFilter}
                             onChange={(e) => setTypeFilter(e.target.value)}
-                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             {PERMIT_TYPES.map((t) => (
                                 <option key={t} value={t}>
@@ -306,7 +306,7 @@ const ProPermits = () => {
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             <option value='ALL'>All Validity States</option>
                             <option value='Valid'>Valid</option>
@@ -318,13 +318,13 @@ const ProPermits = () => {
                 </div>
 
                 <div className='relative w-full md:w-64'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search permit number or body...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>
@@ -347,7 +347,7 @@ const ProPermits = () => {
 
             {/* Initiate Renewal Modal */}
             {renewingPermit && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
@@ -357,7 +357,7 @@ const ProPermits = () => {
                             <button
                                 type='button'
                                 onClick={() => setRenewingPermit(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -379,7 +379,7 @@ const ProPermits = () => {
                                     value={renewalReceipt}
                                     onChange={(e) => setRenewalReceipt(e.target.value)}
                                     placeholder='e.g. CHAL-FIRE-2026-08'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                 />
                             </div>
 
@@ -391,7 +391,7 @@ const ProPermits = () => {
                                     value={renewalRemarks}
                                     onChange={(e) => setRenewalRemarks(e.target.value)}
                                     placeholder='Specify application filing status, fee payment requisition, or scheduled inspection...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -405,7 +405,7 @@ const ProPermits = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Confirm Renewal Initiation
                                 </button>
@@ -417,14 +417,14 @@ const ProPermits = () => {
 
             {/* Register New Permit Modal */}
             {showRegisterModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <h3 className='text-base font-bold text-slate-900'>Register New Statutory Permit / NOC</h3>
                             <button
                                 type='button'
                                 onClick={() => setShowRegisterModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -436,7 +436,7 @@ const ProPermits = () => {
                                 <select
                                     value={form.permitType}
                                     onChange={(e) => setForm({ ...form, permitType: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 >
                                     {PERMIT_TYPES.filter((t) => t !== 'ALL').map((t) => (
                                         <option key={t} value={t}>{t}</option>
@@ -453,7 +453,7 @@ const ProPermits = () => {
                                         value={form.permitNumber}
                                         onChange={(e) => setForm({ ...form, permitNumber: e.target.value })}
                                         placeholder='e.g. NOC/FIRE/MDU/2026/891'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                                 <div>
@@ -464,7 +464,7 @@ const ProPermits = () => {
                                         value={form.issuingAuthority}
                                         onChange={(e) => setForm({ ...form, issuingAuthority: e.target.value })}
                                         placeholder='e.g. Tamil Nadu Fire & Rescue'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -477,7 +477,7 @@ const ProPermits = () => {
                                         required
                                         value={form.issueDate}
                                         onChange={(e) => setForm({ ...form, issueDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -487,7 +487,7 @@ const ProPermits = () => {
                                         required
                                         value={form.expiryDate}
                                         onChange={(e) => setForm({ ...form, expiryDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -499,7 +499,7 @@ const ProPermits = () => {
                                         type='number'
                                         value={form.renewalNoticeDays}
                                         onChange={(e) => setForm({ ...form, renewalNoticeDays: Number(e.target.value) })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -509,7 +509,7 @@ const ProPermits = () => {
                                         value={form.physicalFileRef}
                                         onChange={(e) => setForm({ ...form, physicalFileRef: e.target.value })}
                                         placeholder='FILE-2026-006'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -524,7 +524,7 @@ const ProPermits = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Save Permit
                                 </button>

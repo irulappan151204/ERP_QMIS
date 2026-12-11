@@ -6,7 +6,7 @@ import {
 } from '../goodsReceivedPassData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
 
 const SignatorySection = ({ signatories, onChange, readOnly = false }) => {
     const updateSignatory = (key, field, value) => {
@@ -33,7 +33,7 @@ const SignatorySection = ({ signatories, onChange, readOnly = false }) => {
 
     return (
         <div className='space-y-4'>
-            <h3 className='text-base font-semibold text-[#0C1E5B]'>Signatory Section</h3>
+            <h3 className='text-base font-semibold text-[var(--erp-ink)]'>Signatory Section</h3>
             <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
                 {SIGNATORY_ROLES.map(({ key, label, useRoleSelect }) => {
                     const signatory = signatories[key] ?? (useRoleSelect ? { role: '', name: '' } : { name: '' })
@@ -41,9 +41,9 @@ const SignatorySection = ({ signatories, onChange, readOnly = false }) => {
                     return (
                         <div
                             key={key}
-                            className='rounded-xl border border-[#D9D9D9] bg-[#FAFBFC] p-4 flex flex-col gap-3 min-h-[140px]'
+                            className='rounded-xl border border-[var(--erp-line-strong)] bg-[#FAFBFC] p-4 flex flex-col gap-3 min-h-[140px]'
                         >
-                            <p className='text-sm font-semibold text-[#0C1E5B] border-b border-[#E4E7EC] pb-2'>
+                            <p className='text-sm font-semibold text-[var(--erp-ink)] border-b border-[var(--erp-line)] pb-2'>
                                 {label}
                             </p>
 
@@ -51,18 +51,18 @@ const SignatorySection = ({ signatories, onChange, readOnly = false }) => {
                                 readOnly ? (
                                     <>
                                         <div>
-                                            <span className='text-xs font-medium text-[#808080]'>Role</span>
-                                            <p className='text-sm text-[#1E1E1E] mt-1'>{signatory.role || '—'}</p>
+                                            <span className='text-xs font-medium text-slate-600'>Role</span>
+                                            <p className='text-sm text-[var(--erp-ink)] mt-1'>{signatory.role || '—'}</p>
                                         </div>
                                         <div>
-                                            <span className='text-xs font-medium text-[#808080]'>Name</span>
-                                            <p className='text-sm text-[#1E1E1E] mt-1'>{signatory.name || '—'}</p>
+                                            <span className='text-xs font-medium text-slate-600'>Name</span>
+                                            <p className='text-sm text-[var(--erp-ink)] mt-1'>{signatory.name || '—'}</p>
                                         </div>
                                     </>
                                 ) : (
                                     <>
                                         <div>
-                                            <label className='text-xs font-medium text-[#808080]'>Role</label>
+                                            <label className='text-xs font-medium text-slate-600'>Role</label>
                                             <select
                                                 value={signatory.role ?? ''}
                                                 onChange={(e) => updateSignatory(key, 'role', e.target.value)}
@@ -75,25 +75,25 @@ const SignatorySection = ({ signatories, onChange, readOnly = false }) => {
                                             </select>
                                         </div>
                                         <div>
-                                            <label className='text-xs font-medium text-[#808080]'>Name</label>
+                                            <label className='text-xs font-medium text-slate-600'>Name</label>
                                             <input
                                                 type='text'
                                                 readOnly
                                                 value={signatory.name ?? ''}
                                                 placeholder='Auto-filled from role'
-                                                className={`${inputClass} mt-1 bg-[#F9FAFB]`}
+                                                className={`${inputClass} mt-1 bg-[var(--erp-canvas)]`}
                                             />
                                         </div>
                                     </>
                                 )
                             ) : readOnly ? (
                                 <div>
-                                    <span className='text-xs font-medium text-[#808080]'>Name</span>
-                                    <p className='text-sm text-[#1E1E1E] mt-1'>{signatory.name || '—'}</p>
+                                    <span className='text-xs font-medium text-slate-600'>Name</span>
+                                    <p className='text-sm text-[var(--erp-ink)] mt-1'>{signatory.name || '—'}</p>
                                 </div>
                             ) : (
                                 <div>
-                                    <label className='text-xs font-medium text-[#808080]'>Name</label>
+                                    <label className='text-xs font-medium text-slate-600'>Name</label>
                                     <input
                                         type='text'
                                         value={signatory.name ?? ''}

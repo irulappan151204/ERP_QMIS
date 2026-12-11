@@ -52,12 +52,12 @@ export default function MultiTierApprovalModal({
     }
 
     return (
-        <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto animate-fadeIn font-inter'>
+        <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto animate-fadeIn font-inter'>
             <div className='relative w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden'>
                 {/* Header */}
                 <div className='flex items-center justify-between border-b border-slate-100 px-6 py-4 bg-slate-50/80'>
                     <div className='flex items-center gap-3'>
-                        <div className='flex size-10 items-center justify-center rounded-xl bg-blue-100 text-blue-700 shadow-xs'>
+                        <div className='flex size-10 items-center justify-center rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] shadow-xs'>
                             <ShieldCheck size={20} />
                         </div>
                         <div>
@@ -72,7 +72,7 @@ export default function MultiTierApprovalModal({
                     <button
                         type='button'
                         onClick={onClose}
-                        className='rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition'
+                        className='rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-600 transition'
                     >
                         <X size={18} />
                     </button>
@@ -150,7 +150,7 @@ export default function MultiTierApprovalModal({
                             value={remarks}
                             onChange={(e) => setRemarks(e.target.value)}
                             placeholder={decision === 'Approved' ? 'Enter sign-off comments or compliance endorsements...' : 'State specific grounds or remediation requirements...'}
-                            className='w-full rounded-xl border border-slate-300 p-3 text-xs text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition'
+                            className='w-full rounded-xl border border-slate-300 p-3 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)] outline-none transition'
                         />
                     </div>
 

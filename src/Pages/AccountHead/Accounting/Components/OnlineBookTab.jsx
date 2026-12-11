@@ -70,7 +70,7 @@ const OnlineBookTab = ({ entries, summary, onSelectTransaction, selectedTransact
                         <select
                             value={dateRange}
                             onChange={(event) => setDateRange(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[130px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[130px]'
                         >
                             {ONLINE_BOOK_DATE_RANGES.map((range) => (
                                 <option key={range} value={range}>{range}</option>
@@ -82,20 +82,20 @@ const OnlineBookTab = ({ entries, summary, onSelectTransaction, selectedTransact
                                     type='date'
                                     value={customFrom}
                                     onChange={(event) => setCustomFrom(event.target.value)}
-                                    className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                                    className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                                 />
                                 <input
                                     type='date'
                                     value={customTo}
                                     onChange={(event) => setCustomTo(event.target.value)}
-                                    className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                                    className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                                 />
                             </>
                         )}
                         <select
                             value={gateway}
                             onChange={(event) => setGateway(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                         >
                             {ONLINE_BOOK_GATEWAYS.map((item) => (
                                 <option key={item} value={item}>{item}</option>
@@ -104,7 +104,7 @@ const OnlineBookTab = ({ entries, summary, onSelectTransaction, selectedTransact
                         <select
                             value={paymentMethod}
                             onChange={(event) => setPaymentMethod(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[130px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[130px]'
                         >
                             {ONLINE_BOOK_PAYMENT_METHODS.map((method) => (
                                 <option key={method} value={method}>{method}</option>
@@ -113,20 +113,20 @@ const OnlineBookTab = ({ entries, summary, onSelectTransaction, selectedTransact
                         <select
                             value={status}
                             onChange={(event) => setStatus(event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[130px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[130px]'
                         >
                             {ONLINE_BOOK_STATUSES.map((item) => (
                                 <option key={item} value={item}>{item}</option>
                             ))}
                         </select>
                         <div className='relative min-w-[160px]'>
-                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-[#808080]' />
+                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-600' />
                             <input
                                 type='text'
                                 value={transactionSearch}
                                 onChange={(event) => setTransactionSearch(event.target.value)}
                                 placeholder='Transaction ID...'
-                                className='w-full text-sm border border-[#D9D9D9] rounded-md pl-9 pr-3 py-2'
+                                className='w-full text-sm border border-[var(--erp-line-strong)] rounded-md pl-9 pr-3 py-2'
                             />
                         </div>
                     </div>
@@ -139,8 +139,8 @@ const OnlineBookTab = ({ entries, summary, onSelectTransaction, selectedTransact
                     />
                 )}
             >
-                <table className='w-full text-sm text-left mt-4 min-w-[1100px]'>
-                    <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                <table className='w-full text-sm text-left mt-4 min-w-[1100px] tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                         <tr>
                             <th className={`${thClass} rounded-s-lg`}>Date & Time</th>
                             <th className={thClass}>Transaction ID</th>
@@ -157,16 +157,16 @@ const OnlineBookTab = ({ entries, summary, onSelectTransaction, selectedTransact
                     <tbody>
                         {filteredEntries.length === 0 ? (
                             <tr>
-                                <td colSpan={10} className='px-2 py-8 text-center text-[#667085]'>
+                                <td colSpan={10} className='px-2 py-8 text-center text-[var(--erp-slate)]'>
                                     No online transactions match the selected filters.
                                 </td>
                             </tr>
                         ) : (
                             filteredEntries.map((row) => (
-                                <tr key={row.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                                <tr key={row.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
                                     <td className={`${tdClass} rounded-s-lg whitespace-nowrap`}>{row.dateTime}</td>
-                                    <td className={`${tdClass} font-mono text-xs text-[#515DEF]`}>{row.transactionId}</td>
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E]`}>{row.party}</td>
+                                    <td className={`${tdClass} font-mono text-xs text-[var(--erp-indigo)]`}>{row.transactionId}</td>
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)]`}>{row.party}</td>
                                     <td className={tdClass}>
                                         <span className={`px-2 py-1 rounded-lg text-xs font-semibold ${onlineBookTransactionTypeBadgeColor[row.transactionType]}`}>
                                             {row.transactionType}
@@ -174,7 +174,7 @@ const OnlineBookTab = ({ entries, summary, onSelectTransaction, selectedTransact
                                     </td>
                                     <td className={tdClass}>{row.paymentGateway}</td>
                                     <td className={tdClass}>{row.paymentMethod}</td>
-                                    <td className={`${tdClass} font-semibold text-[#515DEF]`}>{row.amount}</td>
+                                    <td className={`${tdClass} font-semibold text-[var(--erp-indigo)]`}>{row.amount}</td>
                                     <td className={`${tdClass} font-mono text-xs max-w-[180px] truncate`} title={row.bankReference}>
                                         {row.bankReference}
                                     </td>
@@ -187,7 +187,7 @@ const OnlineBookTab = ({ entries, summary, onSelectTransaction, selectedTransact
                                         <button
                                             type='button'
                                             onClick={() => onSelectTransaction(row)}
-                                            className='inline-flex items-center gap-1.5 text-xs font-medium text-[#515DEF] hover:opacity-80 cursor-pointer'
+                                            className='inline-flex items-center gap-1.5 text-xs font-medium text-[var(--erp-indigo)] hover:opacity-80 cursor-pointer'
                                         >
                                             <Eye size={14} />
                                             Details

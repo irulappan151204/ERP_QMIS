@@ -226,15 +226,15 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
     return (
         <div className="space-y-6 pb-12">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-emerald-50 via-teal-50 to-sky-50 border border-emerald-100 p-6 rounded-2xl shadow-xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[var(--erp-paper)] border border-[var(--erp-line)] p-6 rounded-2xl shadow-2xs">
                 <div>
-                    <div className="flex items-center gap-2">
-                        <span className="p-2 bg-emerald-600 text-white rounded-xl shadow-xs">
+                    <div className="flex items-center gap-3">
+                        <span className="p-2.5 bg-[var(--erp-indigo-soft)] text-[var(--erp-indigo)] border border-[#C7D2FE] rounded-xl">
                             <Store className="w-6 h-6" />
                         </span>
                         <div>
-                            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Internal Store Requisitions & Inventory Desk</h1>
-                            <p className="text-xs text-slate-600 mt-0.5">
+                            <h1 className="text-2xl font-bold text-[var(--erp-ink)] tracking-tight">Internal Store Requisitions & Inventory Desk</h1>
+                            <p className="text-xs text-[var(--erp-slate)] mt-0.5">
                                 Campus Stock Catalog, Multi-Item Material Requisitions, HOD Endorsements & Store Issue Slips (ISS-2026-XXXX)
                             </p>
                         </div>
@@ -245,11 +245,11 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                     <button
                         type="button"
                         onClick={() => setActiveTab('basket')}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-xs transition relative"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-sm font-semibold rounded-xl transition cursor-pointer relative"
                     >
                         <ShoppingCart className="w-4 h-4" /> Requisition Basket
                         {basket.length > 0 && (
-                            <span className="ml-1 px-2 py-0.5 text-xs font-bold bg-white text-emerald-800 rounded-full">
+                            <span className="ml-1 px-2 py-0.5 text-xs font-bold bg-white text-[var(--erp-indigo)] rounded-full">
                                 {basket.reduce((sum, b) => sum + b.quantity, 0)}
                             </span>
                         )}
@@ -353,7 +353,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                     {/* Search & Category Filter */}
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200">
                         <div className="relative w-full md:w-80">
-                            <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                            <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
                             <input
                                 type="text"
                                 placeholder="Search stationery, lab items, chemicals..."
@@ -392,8 +392,8 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                                 >
                                     <div>
                                         <div className="flex items-center justify-between">
-                                            <span className="text-[10px] font-mono font-bold text-slate-400">{item.id}</span>
-                                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                                            <span className="text-xs font-mono font-bold text-slate-500">{item.id}</span>
+                                            <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                                                 isOutOfStock
                                                     ? 'bg-rose-100 text-rose-700'
                                                     : isLowStock
@@ -404,8 +404,8 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                                             </span>
                                         </div>
                                         <h4 className="text-xs font-bold text-slate-900 mt-2 line-clamp-2">{item.name}</h4>
-                                        <p className="text-[11px] text-slate-500 mt-1">{item.category}</p>
-                                        <p className="text-[11px] text-slate-400 font-mono mt-0.5">Location: <strong>{item.bin}</strong></p>
+                                        <p className="text-xs text-slate-500 mt-1">{item.category}</p>
+                                        <p className="text-xs text-slate-500 font-mono mt-0.5">Location: <strong>{item.bin}</strong></p>
                                     </div>
 
                                     <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
@@ -416,7 +416,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                                             onClick={() => addToBasket(item)}
                                             className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold rounded-lg shadow-xs transition ${
                                                 isOutOfStock
-                                                    ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                                    ? 'bg-slate-100 text-slate-500 cursor-not-allowed'
                                                     : 'bg-emerald-600 hover:bg-emerald-700 text-white'
                                             }`}
                                         >
@@ -447,7 +447,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                         <div className="py-12 text-center space-y-3">
                             <Package className="w-12 h-12 text-slate-300 mx-auto" />
                             <p className="text-sm font-semibold text-slate-600">Your requisition basket is empty</p>
-                            <p className="text-xs text-slate-400">Browse the store catalog and select items required for your department.</p>
+                            <p className="text-xs text-slate-500">Browse the store catalog and select items required for your department.</p>
                             <button
                                 type="button"
                                 onClick={() => setActiveTab('catalog')}
@@ -460,7 +460,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                         <form onSubmit={handleSubmitBasket} className="space-y-6">
                             {/* Basket Table */}
                             <div className="border border-slate-200 rounded-xl overflow-hidden">
-                                <table className="w-full text-xs text-left">
+                                <table className="w-full text-xs text-left tabular-nums">
                                     <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase">
                                         <tr>
                                             <th className="py-3 px-4">Item Name</th>
@@ -582,18 +582,18 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                                     <div className="flex items-center gap-2">
                                         <span className="font-mono text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">{req.id}</span>
                                         {req.issueSlipNumber && (
-                                            <span className="font-mono text-xs font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded">
+                                            <span className="font-mono text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded">
                                                 Slip: {req.issueSlipNumber}
                                             </span>
                                         )}
-                                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                                        <span className={`text-xs font-bold px-2 py-0.5 rounded ${
                                             req.priority === 'Urgent' ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'
                                         }`}>
                                             {req.priority}
                                         </span>
                                     </div>
                                     <p className="text-xs font-bold text-slate-800">Purpose: {req.purpose}</p>
-                                    <p className="text-[11px] text-slate-500">Dept: <strong>{req.department}</strong> | Requested by: <strong>{req.requestedBy}</strong> ({req.requestDate})</p>
+                                    <p className="text-xs text-slate-500">Dept: <strong>{req.department}</strong> | Requested by: <strong>{req.requestedBy}</strong> ({req.requestDate})</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <button
@@ -625,7 +625,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                             </div>
 
                             {/* Stepper Progress */}
-                            <div className="grid grid-cols-4 gap-2 text-center text-[11px]">
+                            <div className="grid grid-cols-4 gap-2 text-center text-xs">
                                 {[
                                     { label: '1. Submitted', done: req.stageIndex >= 0 },
                                     { label: '2. HOD Endorsed', done: req.stageIndex >= 1 },
@@ -637,7 +637,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                                         className={`p-2 rounded-lg font-bold border ${
                                             step.done
                                                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                                : 'bg-slate-50 text-slate-400 border-slate-200'
+                                                : 'bg-slate-50 text-slate-500 border-slate-200'
                                         }`}
                                     >
                                         {step.label}
@@ -647,7 +647,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
 
                             {/* Item Breakdown */}
                             <div className="bg-slate-50/70 p-3 rounded-xl border border-slate-100 space-y-1.5">
-                                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Requested Items:</p>
+                                <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Requested Items:</p>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                                     {req.items.map((it, idx) => (
                                         <div key={idx} className="bg-white p-2 rounded-lg border border-slate-200 text-xs flex justify-between">
@@ -701,7 +701,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                             </div>
 
                             <div className="space-y-1">
-                                <p className="text-[11px] font-bold text-slate-500 uppercase">Items Requested:</p>
+                                <p className="text-xs font-bold text-slate-500 uppercase">Items Requested:</p>
                                 <div className="space-y-1">
                                     {req.items.map((it, idx) => (
                                         <div key={idx} className="flex justify-between text-xs bg-slate-50 p-2 rounded border border-slate-200">
@@ -719,7 +719,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
             {/* VIEW 5: Storekeeper Issue Desk */}
             {activeTab === 'store-desk' && (
                 <div className="space-y-4">
-                    <div className="bg-sky-50 border border-sky-200 p-4 rounded-xl text-xs text-sky-900 flex items-center justify-between">
+                    <div className="bg-[#EEF2FF] border border-[#C7D2FE] p-4 rounded-xl text-xs text-[var(--erp-indigo)] flex items-center justify-between">
                         <span>Incoming endorsed requisitions ready for physical stock packaging and Issue Slip voucher generation.</span>
                         <span className="font-bold">Store Fulfillment Queue</span>
                     </div>
@@ -729,7 +729,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <span className="font-mono text-xs font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded">{req.id}</span>
+                                        <span className="font-mono text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded">{req.id}</span>
                                         {req.issueSlipNumber && (
                                             <span className="font-mono text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
                                                 {req.issueSlipNumber}
@@ -817,7 +817,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
 
             {/* MODAL 1: Store Issue Allocation Modal */}
             {showIssueModal && selectedRequisition && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-slate-900">Storekeeper Issue Desk: {selectedRequisition.id}</h3>
                         <p className="text-xs text-slate-500">
@@ -832,7 +832,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                                             <p className="text-slate-500">Requested: {it.requestedQty} {it.unit}</p>
                                         </div>
                                         <div className="w-28">
-                                            <label className="text-[10px] font-bold text-slate-500 block mb-0.5">Quantity to Issue</label>
+                                            <label className="text-xs font-bold text-slate-500 block mb-0.5">Quantity to Issue</label>
                                             <input
                                                 type="number"
                                                 min="0"
@@ -877,7 +877,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
 
             {/* MODAL 2: Printable Store Issue Slip Voucher */}
             {showVoucherModal && selectedRequisition && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-xl w-full p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
                         <div className="border-b-2 border-emerald-800 pb-4 flex justify-between items-start">
                             <div>
@@ -908,7 +908,7 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                         </div>
 
                         <div className="border border-slate-200 rounded-xl overflow-hidden">
-                            <table className="w-full text-xs text-left">
+                            <table className="w-full text-xs text-left tabular-nums">
                                 <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
                                     <tr>
                                         <th className="py-2.5 px-3">Item Description</th>
@@ -931,11 +931,11 @@ export default function StoreRequisitionWorkspace({ roleOverride = null }) {
                         <div className="pt-6 border-t border-slate-200 grid grid-cols-2 gap-8 text-xs text-slate-600">
                             <div>
                                 <p className="font-semibold text-slate-900">Issued by Storekeeper:</p>
-                                <p className="mt-8 border-t border-slate-300 pt-1 text-[11px]">{selectedRequisition.storeIssue?.issuedBy || 'Priya Sundaram (Storekeeper)'}</p>
+                                <p className="mt-8 border-t border-slate-300 pt-1 text-xs">{selectedRequisition.storeIssue?.issuedBy || 'Priya Sundaram (Storekeeper)'}</p>
                             </div>
                             <div>
                                 <p className="font-semibold text-slate-900">Received by Employee:</p>
-                                <p className="mt-8 border-t border-slate-300 pt-1 text-[11px]">Signature & Date</p>
+                                <p className="mt-8 border-t border-slate-300 pt-1 text-xs">Signature & Date</p>
                             </div>
                         </div>
 

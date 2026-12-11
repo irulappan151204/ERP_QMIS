@@ -94,7 +94,7 @@ export const UI_COLORS = Object.freeze({
     ink: '#172033',
     indigo: '#3F46C7',
     teal: '#087E8B',
-    canvas: '#F4F6FA',
+    canvas: '#F8FAFC',
     paper: '#FFFFFF',
     slate: '#5B6475',
     amber: '#C56A16',

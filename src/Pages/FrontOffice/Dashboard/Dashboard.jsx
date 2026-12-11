@@ -19,7 +19,7 @@ const SafeChart = ({ option, style, className, onEvents }) => {
         /* fallback below */
     }
     return (
-        <div style={style} className={`flex items-center justify-center bg-slate-50 text-[11px] text-slate-400 rounded-lg ${className || ''}`}>
+        <div style={style} className={`flex items-center justify-center bg-slate-50 text-xs text-slate-500 rounded-lg ${className || ''}`}>
             Chart visual loaded
         </div>
     )
@@ -372,10 +372,10 @@ const Dashboard = () => {
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-3.5 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-3">
                     {/* Academic Year */}
-                    <div className="flex items-center gap-2 border border-gray-200 rounded-lg px-3 py-2 bg-white">
+                    <div className="flex items-center gap-2 border border-[var(--erp-line)] rounded-lg px-3 py-2 bg-white">
                         <GraduationCap className="w-4 h-4 text-gray-500 shrink-0" />
                         <div className="flex flex-col">
-                            <span className="text-[10px] text-gray-400 font-medium leading-none">Academic Year</span>
+                            <span className="text-xs text-gray-400 font-medium leading-none">Academic Year</span>
                             <select
                                 value={academicYear}
                                 onChange={(e) => setAcademicYear(e.target.value)}
@@ -389,10 +389,10 @@ const Dashboard = () => {
                     </div>
 
                     {/* Date Range */}
-                    <div className="flex items-center gap-2.5 border border-gray-200 rounded-lg px-3 py-2 bg-white">
-                        <Calendar className="w-4 h-4 text-blue-600 shrink-0" />
+                    <div className="flex items-center gap-2.5 border border-[var(--erp-line)] rounded-lg px-3 py-2 bg-white">
+                        <Calendar className="w-4 h-4 text-[var(--erp-indigo)] shrink-0" />
                         <div className="flex flex-col">
-                            <span className="text-[10px] text-gray-400 font-medium leading-none">Date Range</span>
+                            <span className="text-xs text-gray-400 font-medium leading-none">Date Range</span>
                             <span className="text-xs font-semibold text-gray-800 pt-0.5 whitespace-nowrap">{dateRange}</span>
                         </div>
                         <Calendar className="w-3.5 h-3.5 text-gray-400 ml-2 shrink-0" />
@@ -404,7 +404,7 @@ const Dashboard = () => {
                     <button
                         type="button"
                         onClick={handleApplyFilters}
-                        className="bg-[#3B5CEB] hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                        className="bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
                     >
                         <Filter className="w-3.5 h-3.5" />
                         <span>Apply</span>
@@ -412,7 +412,7 @@ const Dashboard = () => {
                     <button
                         type="button"
                         onClick={handleReset}
-                        className="border border-gray-200 hover:bg-gray-50 text-gray-700 text-xs font-semibold px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
+                        className="border border-[var(--erp-line)] hover:bg-gray-50 text-gray-700 text-xs font-semibold px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                         <RotateCcw className="w-3.5 h-3.5 text-gray-500" />
                         <span>Reset</span>
@@ -425,8 +425,8 @@ const Dashboard = () => {
                 <div>
                     <div className="flex items-center gap-2.5">
                         <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Front Office Overview</h1>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
-                            <Info className="w-3 h-3 text-blue-600" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]">
+                            <Info className="w-3 h-3 text-[var(--erp-indigo)]" />
                             <span>Demo data</span>
                         </span>
                     </div>
@@ -440,7 +440,7 @@ const Dashboard = () => {
                     <button
                         type="button"
                         onClick={() => navigate('/front-office/admission-enquiry/add')}
-                        className="bg-[#3B5CEB] hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 shadow-sm transition-all cursor-pointer whitespace-nowrap"
+                        className="bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer whitespace-nowrap"
                     >
                         <Plus className="w-4 h-4 stroke-[2.5]" />
                         <span>Register Enquiry</span>
@@ -448,7 +448,7 @@ const Dashboard = () => {
                     <button
                         type="button"
                         onClick={() => navigate('/front-office/visitors')}
-                        className="bg-white border border-[#3B5CEB] text-[#3B5CEB] hover:bg-blue-50 text-xs font-semibold px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                        className="bg-white border border-[var(--erp-indigo)] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] text-xs font-semibold px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                     >
                         <Users className="w-4 h-4" />
                         <span>Check In Visitor</span>
@@ -456,7 +456,7 @@ const Dashboard = () => {
                     <button
                         type="button"
                         onClick={() => navigate('/front-office/add-gate-pass')}
-                        className="bg-white border border-[#3B5CEB] text-[#3B5CEB] hover:bg-blue-50 text-xs font-semibold px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                        className="bg-white border border-[var(--erp-indigo)] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] text-xs font-semibold px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                     >
                         <ShieldCheck className="w-4 h-4" />
                         <span>Issue Gate Pass</span>
@@ -469,18 +469,18 @@ const Dashboard = () => {
                 {/* 1. New Enquiries */}
                 <Link
                     to="/front-office/admission-enquiry"
-                    className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex items-center justify-between group"
+                    className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex items-center justify-between group"
                 >
                     <div>
-                        <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#3B5CEB] mb-2.5 group-hover:bg-[#3B5CEB] group-hover:text-white transition-colors">
+                        <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] flex items-center justify-center text-[var(--erp-indigo)] mb-2.5 group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors">
                             <Users className="w-5 h-5" />
                         </div>
                         <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-medium text-gray-500 group-hover:text-blue-600 transition-colors">New Enquiries</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-blue-500 transition-colors" />
+                            <span className="text-xs font-medium text-gray-500 group-hover:text-[var(--erp-indigo)] transition-colors">New Enquiries</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-[var(--erp-indigo)] transition-colors" />
                         </div>
                         <div className="text-2xl font-bold text-gray-900 mt-0.5">86</div>
-                        <div className="flex items-center gap-1 mt-1 text-[11px] whitespace-nowrap">
+                        <div className="flex items-center gap-1 mt-1 text-xs whitespace-nowrap">
                             <span className="text-emerald-600 font-semibold flex items-center">
                                 <ArrowUp className="w-3 h-3 stroke-[2.5]" /> +12%
                             </span>
@@ -495,18 +495,18 @@ const Dashboard = () => {
                 {/* 2. Today's Visitors */}
                 <Link
                     to="/front-office/visitors"
-                    className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex items-center justify-between group"
+                    className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex items-center justify-between group"
                 >
                     <div>
-                        <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#3B5CEB] mb-2.5 group-hover:bg-[#3B5CEB] group-hover:text-white transition-colors">
+                        <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] flex items-center justify-center text-[var(--erp-indigo)] mb-2.5 group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors">
                             <UserCheck className="w-5 h-5" />
                         </div>
                         <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-medium text-gray-500 group-hover:text-blue-600 transition-colors">Today's Visitors</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-blue-500 transition-colors" />
+                            <span className="text-xs font-medium text-gray-500 group-hover:text-[var(--erp-indigo)] transition-colors">Today's Visitors</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-[var(--erp-indigo)] transition-colors" />
                         </div>
                         <div className="text-2xl font-bold text-gray-900 mt-0.5">47</div>
-                        <div className="flex items-center gap-1 mt-1 text-[11px] whitespace-nowrap">
+                        <div className="flex items-center gap-1 mt-1 text-xs whitespace-nowrap">
                             <span className="text-emerald-600 font-semibold flex items-center">
                                 <ArrowUp className="w-3 h-3 stroke-[2.5]" /> +18%
                             </span>
@@ -521,18 +521,18 @@ const Dashboard = () => {
                 {/* 3. Pending Documents */}
                 <Link
                     to="/front-office/student-transfer"
-                    className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex items-center justify-between group"
+                    className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex items-center justify-between group"
                 >
                     <div>
-                        <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#3B5CEB] mb-2.5 group-hover:bg-[#3B5CEB] group-hover:text-white transition-colors">
+                        <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] flex items-center justify-center text-[var(--erp-indigo)] mb-2.5 group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors">
                             <FileText className="w-5 h-5" />
                         </div>
                         <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-medium text-gray-500 group-hover:text-blue-600 transition-colors">Pending Documents</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-blue-500 transition-colors" />
+                            <span className="text-xs font-medium text-gray-500 group-hover:text-[var(--erp-indigo)] transition-colors">Pending Documents</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-[var(--erp-indigo)] transition-colors" />
                         </div>
                         <div className="text-2xl font-bold text-gray-900 mt-0.5">28</div>
-                        <div className="flex items-center gap-1 mt-1 text-[11px] whitespace-nowrap">
+                        <div className="flex items-center gap-1 mt-1 text-xs whitespace-nowrap">
                             <span className="text-rose-600 font-semibold flex items-center">
                                 <ArrowDown className="w-3 h-3 stroke-[2.5]" /> -10%
                             </span>
@@ -547,18 +547,18 @@ const Dashboard = () => {
                 {/* 4. Gate Passes Issued */}
                 <Link
                     to="/front-office/gate-pass-list"
-                    className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex items-center justify-between group"
+                    className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex items-center justify-between group"
                 >
                     <div>
-                        <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#3B5CEB] mb-2.5 group-hover:bg-[#3B5CEB] group-hover:text-white transition-colors">
+                        <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] flex items-center justify-center text-[var(--erp-indigo)] mb-2.5 group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors">
                             <ShieldCheck className="w-5 h-5" />
                         </div>
                         <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-medium text-gray-500 group-hover:text-blue-600 transition-colors">Gate Passes Issued</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-blue-500 transition-colors" />
+                            <span className="text-xs font-medium text-gray-500 group-hover:text-[var(--erp-indigo)] transition-colors">Gate Passes Issued</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-[var(--erp-indigo)] transition-colors" />
                         </div>
                         <div className="text-2xl font-bold text-gray-900 mt-0.5">121</div>
-                        <div className="flex items-center gap-1 mt-1 text-[11px] whitespace-nowrap">
+                        <div className="flex items-center gap-1 mt-1 text-xs whitespace-nowrap">
                             <span className="text-emerald-600 font-semibold flex items-center">
                                 <ArrowUp className="w-3 h-3 stroke-[2.5]" /> +14%
                             </span>
@@ -585,7 +585,7 @@ const Dashboard = () => {
                         <select
                             value={trendTimeframe}
                             onChange={(e) => setTrendTimeframe(e.target.value)}
-                            className="text-[11px] font-medium text-gray-600 bg-gray-50 border border-gray-200 rounded px-1.5 py-0.5 outline-none cursor-pointer shrink-0"
+                            className="text-xs font-medium text-gray-600 bg-gray-50 border border-[var(--erp-line)] rounded px-1.5 py-0.5 outline-none cursor-pointer shrink-0"
                         >
                             <option value="Weekly">Weekly</option>
                             <option value="Monthly">Monthly</option>
@@ -596,7 +596,7 @@ const Dashboard = () => {
                         style={{ height: 150, width: '100%', cursor: 'pointer' }}
                         onEvents={{ click: () => navigate('/front-office/admission-enquiry') }}
                     />
-                    <div className="flex items-center justify-between pt-1.5 border-t border-gray-50 text-[11px] text-gray-500">
+                    <div className="flex items-center justify-between pt-1.5 border-t border-gray-50 text-xs text-gray-500">
                         <span>Period Total</span>
                         <span className="font-bold text-gray-900">86 Enquiries</span>
                     </div>
@@ -623,7 +623,7 @@ const Dashboard = () => {
                                 <button
                                     key={item.name}
                                     onClick={() => navigate('/front-office/admission-enquiry')}
-                                    className="flex items-center justify-between gap-1 text-[11px] hover:text-blue-600 transition-colors text-left"
+                                    className="flex items-center justify-between gap-1 text-xs hover:text-[var(--erp-indigo)] transition-colors text-left"
                                 >
                                     <div className="flex items-center gap-1.5 min-w-0">
                                         <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
@@ -634,7 +634,7 @@ const Dashboard = () => {
                             ))}
                         </div>
                     </div>
-                    <div className="pt-1.5 border-t border-gray-50 text-[10px] text-gray-400 text-center">
+                    <div className="pt-1.5 border-t border-gray-50 text-xs text-gray-400 text-center">
                         Total breakdown across 5 channels
                     </div>
                 </div>
@@ -651,7 +651,7 @@ const Dashboard = () => {
                         <select
                             value={visitorTimeframe}
                             onChange={(e) => setVisitorTimeframe(e.target.value)}
-                            className="text-[11px] font-medium text-gray-600 bg-gray-50 border border-gray-200 rounded px-1.5 py-0.5 outline-none cursor-pointer shrink-0"
+                            className="text-xs font-medium text-gray-600 bg-gray-50 border border-[var(--erp-line)] rounded px-1.5 py-0.5 outline-none cursor-pointer shrink-0"
                         >
                             <option value="Daily">Daily</option>
                             <option value="Weekly">Weekly</option>
@@ -664,12 +664,12 @@ const Dashboard = () => {
                     />
                     <div className="flex items-center justify-center gap-4 pt-1.5 border-t border-gray-50">
                         <div className="flex items-center gap-1.5">
-                            <span className="w-2.5 h-2.5 rounded-sm bg-[#3B5CEB]" />
-                            <span className="text-[11px] text-gray-600 font-medium">Check-in</span>
+                            <span className="w-2.5 h-2.5 rounded-sm bg-[var(--erp-indigo)]" />
+                            <span className="text-xs text-gray-600 font-medium">Check-in</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                             <span className="w-2.5 h-2.5 rounded-sm bg-[#C7D2FE]" />
-                            <span className="text-[11px] text-gray-600 font-medium">Check-out</span>
+                            <span className="text-xs text-gray-600 font-medium">Check-out</span>
                         </div>
                     </div>
                 </div>
@@ -695,7 +695,7 @@ const Dashboard = () => {
                                 <button
                                     key={item.name}
                                     onClick={() => navigate('/front-office/gate-pass-list')}
-                                    className="flex items-center justify-between gap-1 text-[11px] hover:text-blue-600 transition-colors text-left"
+                                    className="flex items-center justify-between gap-1 text-xs hover:text-[var(--erp-indigo)] transition-colors text-left"
                                 >
                                     <div className="flex items-center gap-1.5 min-w-0">
                                         <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
@@ -708,7 +708,7 @@ const Dashboard = () => {
                             ))}
                         </div>
                     </div>
-                    <div className="pt-1.5 border-t border-gray-50 text-[10px] text-gray-400 text-center">
+                    <div className="pt-1.5 border-t border-gray-50 text-xs text-gray-400 text-center">
                         Total 121 active campus passes
                     </div>
                 </div>
@@ -721,13 +721,13 @@ const Dashboard = () => {
                     <div>
                         <div className="flex items-center justify-between pb-3.5 border-b border-gray-100">
                             <div className="flex items-center gap-2">
-                                <Clock className="w-4 h-4 text-blue-600" />
+                                <Clock className="w-4 h-4 text-[var(--erp-indigo)]" />
                                 <h3 className="text-sm font-bold text-gray-900">Recent Activity</h3>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => navigate('/front-office/admission-enquiry')}
-                                className="text-xs font-semibold text-[#3B5CEB] hover:underline cursor-pointer"
+                                className="text-xs font-semibold text-[var(--erp-indigo)] hover:underline cursor-pointer"
                             >
                                 View All
                             </button>
@@ -738,17 +738,17 @@ const Dashboard = () => {
                             {/* Item 1 */}
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-start gap-3 min-w-0">
-                                    <div className="w-2 h-2 rounded-full bg-blue-600 mt-2 shrink-0" />
+                                    <div className="w-2 h-2 rounded-full bg-[var(--erp-indigo)] mt-2 shrink-0" />
                                     <span className="text-xs text-gray-400 w-24 shrink-0 pt-0.5 whitespace-nowrap">Today, 11:42 AM</span>
-                                    <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                    <div className="w-7 h-7 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center shrink-0">
                                         <UserPlus className="w-3.5 h-3.5" />
                                     </div>
                                     <div className="min-w-0">
                                         <h4 className="text-xs font-semibold text-gray-800 truncate">New enquiry registered</h4>
-                                        <p className="text-[11px] text-gray-500 truncate">Ruhaan K. - Grade 4</p>
+                                        <p className="text-xs text-gray-500 truncate">Ruhaan K. - Grade 4</p>
                                     </div>
                                 </div>
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 shrink-0">
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] shrink-0">
                                     Enquiry
                                 </span>
                             </div>
@@ -756,17 +756,17 @@ const Dashboard = () => {
                             {/* Item 2 */}
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-start gap-3 min-w-0">
-                                    <div className="w-2 h-2 rounded-full bg-blue-600 mt-2 shrink-0" />
+                                    <div className="w-2 h-2 rounded-full bg-[var(--erp-indigo)] mt-2 shrink-0" />
                                     <span className="text-xs text-gray-400 w-24 shrink-0 pt-0.5 whitespace-nowrap">Today, 11:10 AM</span>
-                                    <div className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                                    <div className="w-7 h-7 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center shrink-0">
                                         <Users className="w-3.5 h-3.5" />
                                     </div>
                                     <div className="min-w-0">
                                         <h4 className="text-xs font-semibold text-gray-800 truncate">Visitor checked in</h4>
-                                        <p className="text-[11px] text-gray-500 truncate">Parent - Anitha Raman</p>
+                                        <p className="text-xs text-gray-500 truncate">Parent - Anitha Raman</p>
                                     </div>
                                 </div>
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 shrink-0">
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] shrink-0">
                                     Visitor
                                 </span>
                             </div>
@@ -774,17 +774,17 @@ const Dashboard = () => {
                             {/* Item 3 */}
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-start gap-3 min-w-0">
-                                    <div className="w-2 h-2 rounded-full bg-blue-600 mt-2 shrink-0" />
+                                    <div className="w-2 h-2 rounded-full bg-[var(--erp-indigo)] mt-2 shrink-0" />
                                     <span className="text-xs text-gray-400 w-24 shrink-0 pt-0.5 whitespace-nowrap">Today, 10:37 AM</span>
                                     <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                                         <ShieldCheck className="w-3.5 h-3.5" />
                                     </div>
                                     <div className="min-w-0">
                                         <h4 className="text-xs font-semibold text-gray-800 truncate">Gate pass issued</h4>
-                                        <p className="text-[11px] text-gray-500 truncate">Vendor - Sri Sai Suppliers</p>
+                                        <p className="text-xs text-gray-500 truncate">Vendor - Sri Sai Suppliers</p>
                                     </div>
                                 </div>
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 shrink-0">
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 shrink-0">
                                     Gate Pass
                                 </span>
                             </div>
@@ -792,17 +792,17 @@ const Dashboard = () => {
                             {/* Item 4 */}
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-start gap-3 min-w-0">
-                                    <div className="w-2 h-2 rounded-full bg-blue-600 mt-2 shrink-0" />
+                                    <div className="w-2 h-2 rounded-full bg-[var(--erp-indigo)] mt-2 shrink-0" />
                                     <span className="text-xs text-gray-400 w-24 shrink-0 pt-0.5 whitespace-nowrap">Today, 09:58 AM</span>
                                     <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                                         <FileText className="w-3.5 h-3.5" />
                                     </div>
                                     <div className="min-w-0">
                                         <h4 className="text-xs font-semibold text-gray-800 truncate">Document uploaded</h4>
-                                        <p className="text-[11px] text-gray-500 truncate">ID Proof - Ruhaan K.</p>
+                                        <p className="text-xs text-gray-500 truncate">ID Proof - Ruhaan K.</p>
                                     </div>
                                 </div>
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 shrink-0">
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 shrink-0">
                                     Document
                                 </span>
                             </div>
@@ -815,13 +815,13 @@ const Dashboard = () => {
                     <div>
                         <div className="flex items-center justify-between pb-3.5 border-b border-gray-100">
                             <div className="flex items-center gap-2">
-                                <CheckCircle2 className="w-4 h-4 text-blue-600" />
+                                <CheckCircle2 className="w-4 h-4 text-[var(--erp-indigo)]" />
                                 <h3 className="text-sm font-bold text-gray-900">Follow-up List</h3>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => navigate('/front-office/admission-enquiry')}
-                                className="text-xs font-semibold text-[#3B5CEB] hover:underline cursor-pointer"
+                                className="text-xs font-semibold text-[var(--erp-indigo)] hover:underline cursor-pointer"
                             >
                                 View All
                             </button>
@@ -829,9 +829,9 @@ const Dashboard = () => {
 
                         {/* Follow-up List Table */}
                         <div className="mt-3 overflow-x-auto">
-                            <table className="w-full text-left">
+                            <table className="w-full text-left tabular-nums">
                                 <thead>
-                                    <tr className="border-b border-gray-100 text-[11px] font-medium text-gray-400 whitespace-nowrap">
+                                    <tr className="border-b border-gray-100 text-xs font-medium text-gray-400 whitespace-nowrap">
                                         <th className="pb-2.5 font-medium pr-3">Enquiry ID</th>
                                         <th className="pb-2.5 font-medium pr-3">Name</th>
                                         <th className="pb-2.5 font-medium pr-3">Grade (Interested)</th>
@@ -848,7 +848,7 @@ const Dashboard = () => {
                                         <td className="py-2.5 text-gray-500 pr-3">28 Oct 2026</td>
                                         <td className="py-2.5 text-gray-500 pr-3">03 Nov 2026</td>
                                         <td className="py-2.5 text-right">
-                                            <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                                            <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                                                 Pending
                                             </span>
                                         </td>
@@ -860,7 +860,7 @@ const Dashboard = () => {
                                         <td className="py-2.5 text-gray-500 pr-3">27 Oct 2026</td>
                                         <td className="py-2.5 text-gray-500 pr-3">04 Nov 2026</td>
                                         <td className="py-2.5 text-right">
-                                            <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                                            <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]">
                                                 In Progress
                                             </span>
                                         </td>
@@ -872,7 +872,7 @@ const Dashboard = () => {
                                         <td className="py-2.5 text-gray-500 pr-3">27 Oct 2026</td>
                                         <td className="py-2.5 text-gray-500 pr-3">02 Nov 2026</td>
                                         <td className="py-2.5 text-right">
-                                            <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                                            <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                                                 Pending
                                             </span>
                                         </td>
@@ -884,7 +884,7 @@ const Dashboard = () => {
                                         <td className="py-2.5 text-gray-500 pr-3">26 Oct 2026</td>
                                         <td className="py-2.5 text-gray-500 pr-3">01 Nov 2026</td>
                                         <td className="py-2.5 text-right">
-                                            <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                            <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                                 Closed
                                             </span>
                                         </td>

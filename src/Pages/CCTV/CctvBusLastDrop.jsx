@@ -187,7 +187,7 @@ const CctvBusLastDrop = () => {
             render: (row) => (
                 <div>
                     <span className='font-mono font-bold text-xs text-slate-900'>{row.id}</span>
-                    <div className='text-[10px] text-slate-400 font-mono mt-0.5'>{row.date}</div>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>{row.date}</div>
                 </div>
             ),
         },
@@ -198,13 +198,13 @@ const CctvBusLastDrop = () => {
             render: (row) => (
                 <div>
                     <div className='flex items-center gap-1.5'>
-                        <Bus className='w-3.5 h-3.5 text-teal-600' />
+                        <Bus className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                         <span className='font-bold text-slate-900 text-xs'>{row.busNo}</span>
-                        <span className='px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-700 font-mono'>
+                        <span className='px-1.5 py-0.5 rounded text-xs bg-slate-100 text-slate-700 font-mono'>
                             {row.routeNo}
                         </span>
                     </div>
-                    <div className='text-[11px] text-slate-500 mt-0.5'>Driver: {row.driverName}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Driver: {row.driverName}</div>
                 </div>
             ),
         },
@@ -215,7 +215,7 @@ const CctvBusLastDrop = () => {
             render: (row) => (
                 <div className='text-xs'>
                     <div className='font-semibold text-slate-900'>Conductor: {row.conductorName}</div>
-                    <div className='text-[10px] text-teal-700 font-bold mt-0.5'>
+                    <div className='text-xs text-[var(--erp-indigo)] font-bold mt-0.5'>
                         {row.totalStudentsDropped} Students Dispersed
                     </div>
                 </div>
@@ -228,7 +228,7 @@ const CctvBusLastDrop = () => {
             render: (row) => (
                 <div className='max-w-xs text-xs'>
                     <div className='font-medium text-slate-800 truncate' title={row.lastStopName}>{row.lastStopName}</div>
-                    <div className='text-[10px] text-slate-500 font-mono mt-0.5'>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>
                         Actual: {row.actualDropTime} (Sched: {row.scheduledTime})
                     </div>
                 </div>
@@ -240,11 +240,11 @@ const CctvBusLastDrop = () => {
             required: true,
             render: (row) =>
                 row.emptyBusVerified ? (
-                    <span className='inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200'>
+                    <span className='inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200'>
                         <CheckCircle2 className='w-3 h-3 text-emerald-600' /> Verified Empty
                     </span>
                 ) : (
-                    <span className='inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200'>
+                    <span className='inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200'>
                         <AlertCircle className='w-3 h-3 text-rose-600' /> Unconfirmed
                     </span>
                 ),
@@ -266,7 +266,7 @@ const CctvBusLastDrop = () => {
                         <button
                             type='button'
                             onClick={() => handleVerifyDrop(row)}
-                            className='inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white font-semibold transition-colors shadow-xs'
                         >
                             <ShieldCheck className='w-3 h-3' />
                             Verify Empty
@@ -283,7 +283,7 @@ const CctvBusLastDrop = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Bus className='w-4 h-4' />
                             Evening Student Safety &amp; Dispersal Audit
                         </div>
@@ -322,7 +322,7 @@ const CctvBusLastDrop = () => {
                         <button
                             type='button'
                             onClick={() => setShowCreateModal(true)}
-                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Record Last Drop
@@ -331,8 +331,8 @@ const CctvBusLastDrop = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -343,22 +343,22 @@ const CctvBusLastDrop = () => {
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Routes Audited</div>
                     <div className='text-2xl font-bold text-slate-900 mt-1 font-mono'>{kpiMetrics.total}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Active evening routes</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Active evening routes</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Empty Bus Compliance</div>
                     <div className='text-2xl font-bold text-emerald-600 mt-1 font-mono'>{kpiMetrics.complianceRate}%</div>
-                    <div className='text-[10px] text-emerald-600 mt-0.5 font-medium'>{kpiMetrics.verifiedCount} of {kpiMetrics.total} verified</div>
+                    <div className='text-xs text-emerald-600 mt-0.5 font-medium'>{kpiMetrics.verifiedCount} of {kpiMetrics.total} verified</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Pending Verification</div>
                     <div className='text-2xl font-bold text-rose-600 mt-1 font-mono'>{kpiMetrics.pendingCount}</div>
-                    <div className='text-[10px] text-rose-500 mt-0.5 font-semibold'>Awaiting conductor confirmation</div>
+                    <div className='text-xs text-rose-500 mt-0.5 font-semibold'>Awaiting conductor confirmation</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Students Dropped</div>
-                    <div className='text-2xl font-bold text-teal-700 mt-1 font-mono'>{kpiMetrics.totalStudents}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Safe transit total</div>
+                    <div className='text-2xl font-bold text-[var(--erp-indigo)] mt-1 font-mono'>{kpiMetrics.totalStudents}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Safe transit total</div>
                 </div>
             </div>
 
@@ -366,20 +366,20 @@ const CctvBusLastDrop = () => {
             <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3'>
                 <div className='flex items-center gap-3 w-full md:w-auto flex-wrap'>
                     <div className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search bus, conductor, stop...'
-                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
 
                     <select
                         value={selectedRoute}
                         onChange={(e) => setSelectedRoute(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         {ROUTES.map((r) => (
                             <option key={r} value={r}>{r}</option>
@@ -389,7 +389,7 @@ const CctvBusLastDrop = () => {
                     <select
                         value={complianceFilter}
                         onChange={(e) => setComplianceFilter(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         <option value='ALL'>All Compliance States</option>
                         <option value='VERIFIED'>Verified Empty Only</option>
@@ -420,17 +420,17 @@ const CctvBusLastDrop = () => {
 
             {/* Create Last Drop Modal */}
             {showCreateModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div className='flex items-center gap-2'>
-                                <Bus className='w-5 h-5 text-teal-600' />
+                                <Bus className='w-5 h-5 text-[var(--erp-indigo)]' />
                                 <h3 className='text-base font-bold text-slate-900'>Record Evening Final Drop</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setShowCreateModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -445,7 +445,7 @@ const CctvBusLastDrop = () => {
                                         required
                                         value={form.date}
                                         onChange={(e) => setForm({ ...form, date: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -455,7 +455,7 @@ const CctvBusLastDrop = () => {
                                         required
                                         value={form.busNo}
                                         onChange={(e) => setForm({ ...form, busNo: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -468,7 +468,7 @@ const CctvBusLastDrop = () => {
                                         required
                                         value={form.routeNo}
                                         onChange={(e) => setForm({ ...form, routeNo: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -478,7 +478,7 @@ const CctvBusLastDrop = () => {
                                         required
                                         value={form.totalStudentsDropped}
                                         onChange={(e) => setForm({ ...form, totalStudentsDropped: Number(e.target.value) })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -491,7 +491,7 @@ const CctvBusLastDrop = () => {
                                         required
                                         value={form.driverName}
                                         onChange={(e) => setForm({ ...form, driverName: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -501,7 +501,7 @@ const CctvBusLastDrop = () => {
                                         required
                                         value={form.conductorName}
                                         onChange={(e) => setForm({ ...form, conductorName: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -513,7 +513,7 @@ const CctvBusLastDrop = () => {
                                     required
                                     value={form.lastStopName}
                                     onChange={(e) => setForm({ ...form, lastStopName: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -524,7 +524,7 @@ const CctvBusLastDrop = () => {
                                         type='text'
                                         value={form.scheduledTime}
                                         onChange={(e) => setForm({ ...form, scheduledTime: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -533,18 +533,18 @@ const CctvBusLastDrop = () => {
                                         type='text'
                                         value={form.actualDropTime}
                                         onChange={(e) => setForm({ ...form, actualDropTime: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
 
-                            <div className='p-3 rounded-xl bg-teal-50 border border-teal-200'>
+                            <div className='p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE]'>
                                 <label className='flex items-center gap-2 text-xs font-bold text-teal-900 cursor-pointer'>
                                     <input
                                         type='checkbox'
                                         checked={form.emptyBusVerified}
                                         onChange={(e) => setForm({ ...form, emptyBusVerified: e.target.checked })}
-                                        className='rounded text-teal-600'
+                                        className='rounded text-[var(--erp-indigo)]'
                                     />
                                     Confirm Empty Bus Verification (Physically swept all seat rows; no student or baggage left)
                                 </label>
@@ -557,7 +557,7 @@ const CctvBusLastDrop = () => {
                                     value={form.remarks}
                                     onChange={(e) => setForm({ ...form, remarks: e.target.value })}
                                     placeholder='Specify handover status, bus parking bay, or exceptions...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -571,7 +571,7 @@ const CctvBusLastDrop = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Submit Dispersal Confirmation
                                 </button>
@@ -583,11 +583,11 @@ const CctvBusLastDrop = () => {
 
             {/* Details Modal */}
             {selectedDrop && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className='text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded font-mono'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded font-mono'>
                                     {selectedDrop.id}
                                 </span>
                                 <h3 className='text-sm font-bold text-slate-900 mt-1'>{selectedDrop.busNo} Last Drop Verification</h3>
@@ -595,7 +595,7 @@ const CctvBusLastDrop = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedDrop(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -617,7 +617,7 @@ const CctvBusLastDrop = () => {
                                 </div>
                                 <div className='flex justify-between'>
                                     <span className='text-slate-500'>Students Dropped:</span>
-                                    <span className='font-bold text-teal-800 font-mono'>{selectedDrop.totalStudentsDropped}</span>
+                                    <span className='font-bold text-[var(--erp-indigo)] font-mono'>{selectedDrop.totalStudentsDropped}</span>
                                 </div>
                                 <div className='flex justify-between'>
                                     <span className='text-slate-500'>Terminal Stop:</span>
@@ -643,7 +643,7 @@ const CctvBusLastDrop = () => {
                                         </>
                                     )}
                                 </div>
-                                <div className='text-[11px] mt-1'>
+                                <div className='text-xs mt-1'>
                                     {selectedDrop.emptyBusVerified
                                         ? 'Physical sweep performed; vehicle secured in parking bay.'
                                         : 'Immediate physical inspection of vehicle interior required.'}
@@ -651,7 +651,7 @@ const CctvBusLastDrop = () => {
                             </div>
 
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1'>
-                                <span className='text-[11px] text-slate-500 block font-medium'>Remarks:</span>
+                                <span className='text-xs text-slate-500 block font-medium'>Remarks:</span>
                                 <p className='text-slate-800'>{selectedDrop.remarks || 'No remarks provided.'}</p>
                             </div>
                         </div>

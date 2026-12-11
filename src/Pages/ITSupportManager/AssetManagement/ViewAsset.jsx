@@ -5,16 +5,16 @@ import { addServiceRecord, getAssetById, getServiceHistory, getTransfers, status
 import { getTicketsForAsset } from '../SupportTickets/supportTicketsData'
 
 const Section = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h2 className='text-xl font-semibold text-black mb-6'>{title}</h2>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-6'>{title}</h2>
         {children}
     </div>
 )
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] whitespace-pre-wrap wrap-break-word'>{value}</span>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] whitespace-pre-wrap wrap-break-word'>{value}</span>
     </div>
 )
 
@@ -30,23 +30,23 @@ const ViewAsset = () => {
     return (
         <section className='space-y-6'>
             <div className='flex flex-wrap items-center gap-3'>
-                <button type='button' onClick={() => navigate('/it-support-manager/asset-management')} className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                <button type='button' onClick={() => navigate('/it-support-manager/asset-management')} className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
             </div>
 
             {!asset ? (
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Asset not found or could not be loaded.
                 </div>
             ) : (
                 <>
-                    <div className='bg-white rounded-2xl shadow-md p-4'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                         <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
                             <div>
-                                <h1 className='text-2xl font-semibold text-black'>{asset.assetName}</h1>
-                                <p className='text-sm text-[#667085] mt-1'>{asset.assetId} · {asset.category}</p>
+                                <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{asset.assetName}</h1>
+                                <p className='text-sm text-[var(--erp-slate)] mt-1'>{asset.assetId} · {asset.category}</p>
                             </div>
                             <span className={`px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap w-fit ${statusBadgeColor[asset.status]}`}>
                                 {asset.status}
@@ -125,19 +125,19 @@ const ViewAsset = () => {
     )
 }
 
-const inputClass = 'border border-[#D9D9D9] rounded-md px-2 py-2 text-sm'
+const inputClass = 'border border-[var(--erp-line-strong)] rounded-md px-2 py-2 text-sm'
 
 const HistoryTable = ({ headers, rows, empty, linkIndex = -1, linkTo }) => (
     <div className='overflow-x-auto'>
-        <table className='w-full text-sm text-left'>
-            <thead className='bg-[#EDEEF5]'><tr>{headers.map((header) => <th key={header} className='px-2 py-2'>{header}</th>)}</tr></thead>
+        <table className='w-full text-sm text-left tabular-nums'>
+            <thead className='bg-[var(--erp-canvas)]'><tr>{headers.map((header) => <th key={header} className='px-2 py-2'>{header}</th>)}</tr></thead>
             <tbody>
-                {rows.length === 0 && <tr><td className='px-2 py-3 text-[#667085]' colSpan={headers.length}>{empty}</td></tr>}
+                {rows.length === 0 && <tr><td className='px-2 py-3 text-[var(--erp-slate)]' colSpan={headers.length}>{empty}</td></tr>}
                 {rows.map((row) => (
-                    <tr key={row[0]} className='border-b border-[#f2f4f7]'>
+                    <tr key={row[0]} className='border-b border-[var(--erp-line)]'>
                         {row.map((cell, index) => (
                             <td key={headers[index]} className='px-2 py-2'>
-                                {index === linkIndex && linkTo ? <NavLink className='text-[#515DEF]' to={linkTo(cell)}>{cell}</NavLink> : cell}
+                                {index === linkIndex && linkTo ? <NavLink className='text-[var(--erp-indigo)]' to={linkTo(cell)}>{cell}</NavLink> : cell}
                             </td>
                         ))}
                     </tr>
@@ -168,7 +168,7 @@ const ServiceForm = ({ assetId, onSaved }) => {
         setOpen(false)
         onSaved()
     }
-    if (!open) return <button type='button' onClick={() => setOpen(true)} className='mb-3 text-sm bg-[#515DEF] text-white px-3 py-2 rounded-md cursor-pointer'>Add Service Record</button>
+    if (!open) return <button type='button' onClick={() => setOpen(true)} className='mb-3 text-sm bg-[var(--erp-indigo)] text-white px-3 py-2 rounded-xl cursor-pointer'>Add Service Record</button>
     return (
         <form onSubmit={save} className='grid md:grid-cols-3 gap-3 mb-4'>
             <input name='serviceDate' type='date' required className={inputClass} />
@@ -180,7 +180,7 @@ const ServiceForm = ({ assetId, onSaved }) => {
             <select name='status' className={inputClass}><option>Open</option><option>Completed</option></select>
             <input name='completedDate' type='date' className={inputClass} />
             <input name='remarks' placeholder='Remarks' className={inputClass} />
-            <button type='submit' className='bg-[#515DEF] text-white text-sm rounded-md cursor-pointer'>Save service record</button>
+            <button type='submit' className='bg-[var(--erp-indigo)] text-white text-sm rounded-xl cursor-pointer'>Save service record</button>
         </form>
     )
 }
@@ -206,7 +206,7 @@ const TransferForm = ({ asset, onSaved }) => {
             <input name='transferDate' type='date' required className={inputClass} />
             <input name='reason' required placeholder='Reason' className={inputClass} />
             <input name='remarks' placeholder='Remarks' className={inputClass} />
-            <button type='submit' className='bg-[#515DEF] text-white text-sm rounded-md cursor-pointer'>Confirm transfer</button>
+            <button type='submit' className='bg-[var(--erp-indigo)] text-white text-sm rounded-xl cursor-pointer'>Confirm transfer</button>
         </form>
     )
 }

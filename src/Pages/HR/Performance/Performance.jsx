@@ -64,7 +64,7 @@ const Performance = () => {
     }
 
     const reviewColumns = [
-        { key: 'employeeId', label: 'Employee', required: true, render: (row) => <span className='block'><span className='block font-medium text-[#1E1E1E]'>{employeeName(row.employeeId)}</span><span className='block text-xs text-[#667085]'>{row.reviewer || 'Reviewer pending'}</span></span> },
+        { key: 'employeeId', label: 'Employee', required: true, render: (row) => <span className='block'><span className='block font-medium text-[var(--erp-ink)]'>{employeeName(row.employeeId)}</span><span className='block text-xs text-[var(--erp-slate)]'>{row.reviewer || 'Reviewer pending'}</span></span> },
         { key: 'period', label: 'Period' },
         { key: 'bsc', label: 'BSC' },
         { key: 'audit', label: 'Audit' },
@@ -88,12 +88,12 @@ const Performance = () => {
             {mode !== 'increment' && (
                 <TableWrap title={mode === 'bsc' ? 'BSC / Audit Score' : mode === 'comparison' ? 'Performance Comparison' : 'Performance Review'} action={mode === 'review' && <PrimaryButton onClick={() => setForm({ employeeId: employees[0].id, period: '2025–26', reviewer: '', goals: '', bsc: 70, audit: 70, score: 3, strengths: '', improvement: '', remarks: '', rating: 'Average', status: 'Pending' })}>Add Review</PrimaryButton>}>
                     <DataTable caption='Employee performance review register' rows={reviews} columns={reviewColumns} rowKey='id' emptyTitle='No performance reviews found' emptyDescription='Create a review when an employee enters the appraisal cycle.' />
-                    {mode === 'comparison' && <p className='text-sm text-[#667085] mt-3'>Above average: {reviews.filter((row) => row.rating === 'Above Average').length} · Average: {reviews.filter((row) => row.rating === 'Average').length} · Below average: {reviews.filter((row) => row.rating === 'Below Average').length}</p>}
+                    {mode === 'comparison' && <p className='text-sm text-[var(--erp-slate)] mt-3'>Above average: {reviews.filter((row) => row.rating === 'Above Average').length} · Average: {reviews.filter((row) => row.rating === 'Average').length} · Below average: {reviews.filter((row) => row.rating === 'Below Average').length}</p>}
                 </TableWrap>
             )}
             {mode === 'increment' && (
                 <TableWrap title='Increment / Promotion / Revision' action={<PrimaryButton onClick={() => setForm({ employeeId: employees[0].id, effectiveDate: '2026-04-01', currentDesignation: employees[0].designation, newDesignation: employees[0].designation, currentGross: employees[0].grossSalary, revisionPercent: 5, promotion: 'No', incrementType: 'Annual Increment', reason: '', approvedBy: 'Director Academics', status: 'Draft' })}>Add Revision</PrimaryButton>}>
-                    <DataTable caption='Salary revision and promotion register' rows={revisions} columns={revisionColumns} rowKey='id' emptyTitle='No salary revisions found' emptyDescription='Create a draft revision to begin the approval workflow.' renderActions={(row) => canMutate(row) ? <button type='button' className='min-h-9 rounded-md border border-[#515DEF] px-3 text-xs font-semibold text-[#515DEF] hover:bg-[#F1F2FF]' onClick={() => setForm({ ...row, promotion: row.promotion ? 'Yes' : 'No' })}>Edit</button> : null} />
+                    <DataTable caption='Salary revision and promotion register' rows={revisions} columns={revisionColumns} rowKey='id' emptyTitle='No salary revisions found' emptyDescription='Create a draft revision to begin the approval workflow.' renderActions={(row) => canMutate(row) ? <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF]' onClick={() => setForm({ ...row, promotion: row.promotion ? 'Yes' : 'No' })}>Edit</button> : null} />
                 </TableWrap>
             )}
             {form && mode !== 'increment' && <Modal title='Review' onClose={() => setForm(null)}>

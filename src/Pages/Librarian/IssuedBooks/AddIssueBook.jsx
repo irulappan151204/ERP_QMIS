@@ -137,7 +137,7 @@ const AddIssueBook = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/librarian/issued-books/issued-books-list')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-lg px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer font-medium'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-lg px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer font-medium'
                 >
                     <ArrowLeft size={16} />
                     Back to Issued Books
@@ -145,7 +145,7 @@ const AddIssueBook = () => {
                 <button
                     type='button'
                     onClick={() => setRequestModalOpen(true)}
-                    className='inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-50 text-[#515DEF] border border-indigo-200 rounded-lg text-xs font-bold hover:bg-indigo-100 transition-all cursor-pointer'
+                    className='inline-flex items-center gap-1.5 px-4 py-2 bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] rounded-lg text-xs font-bold hover:bg-[#EEF2FF] transition-colors cursor-pointer'
                 >
                     <BookmarkPlus size={15} />
                     Request New Book / Title
@@ -165,7 +165,7 @@ const AddIssueBook = () => {
             )}
 
             {/* Main Form Container */}
-            <div className='bg-white rounded-2xl shadow-md p-6 space-y-6'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-6 space-y-6'>
                 <div>
                     <h2 className='text-xl font-bold text-slate-900'>Issue Book from Central Catalog</h2>
                     <p className='text-xs text-slate-500 mt-1'>
@@ -177,7 +177,7 @@ const AddIssueBook = () => {
                     {/* SECTION 1: Member Selection & Quota Rules */}
                     <div className='p-4 bg-slate-50/80 rounded-xl border border-slate-200 space-y-4'>
                         <div className='flex items-center gap-2 text-sm font-bold text-slate-800'>
-                            <Users className='text-[#515DEF]' size={18} />
+                            <Users className='text-[var(--erp-indigo)]' size={18} />
                             <span>Borrower Member Identification & Loan Quota</span>
                         </div>
 
@@ -189,7 +189,7 @@ const AddIssueBook = () => {
                                 <select
                                     value={selectedMemberId}
                                     onChange={(e) => handleMemberChange(e.target.value)}
-                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF] bg-white font-medium text-slate-800'
+                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)] bg-white font-medium text-slate-800'
                                 >
                                     {REGISTERED_MEMBERS.map((m) => (
                                         <option key={m.id} value={m.id}>
@@ -231,7 +231,7 @@ const AddIssueBook = () => {
                                 </span>
                             </div>
                             {isLimitExceeded && (
-                                <span className='font-bold uppercase tracking-wider text-[11px] text-rose-700'>
+                                <span className='font-bold uppercase tracking-wider text-xs text-rose-700'>
                                     Quota Limit Reached
                                 </span>
                             )}
@@ -241,7 +241,7 @@ const AddIssueBook = () => {
                     {/* SECTION 2: Book Catalog Selection */}
                     <div className='p-4 bg-slate-50/80 rounded-xl border border-slate-200 space-y-4'>
                         <div className='flex items-center gap-2 text-sm font-bold text-slate-800'>
-                            <BookOpen className='text-[#515DEF]' size={18} />
+                            <BookOpen className='text-[var(--erp-indigo)]' size={18} />
                             <span>Catalog Book Selection & Availability</span>
                         </div>
 
@@ -253,7 +253,7 @@ const AddIssueBook = () => {
                                 <select
                                     value={selectedBookId}
                                     onChange={(e) => setSelectedBookId(e.target.value)}
-                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF] bg-white font-medium text-slate-800'
+                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)] bg-white font-medium text-slate-800'
                                 >
                                     {CATALOG_BOOKS.map((b) => (
                                         <option key={b.id} value={b.id}>
@@ -304,7 +304,7 @@ const AddIssueBook = () => {
                         <div className={`p-3 rounded-lg border text-xs flex items-center justify-between ${
                             isBookOutOfStock
                                 ? 'bg-rose-50 border-rose-200 text-rose-800'
-                                : 'bg-blue-50 border-blue-200 text-blue-800'
+                                : 'bg-[#EEF2FF] border-[#C7D2FE] text-[var(--erp-indigo)]'
                         }`}>
                             <div className='flex items-center gap-2'>
                                 <Info size={16} />
@@ -338,9 +338,9 @@ const AddIssueBook = () => {
                                     selected={issuedDate}
                                     onChange={(date) => setIssuedDate(date)}
                                     dateFormat='dd/MM/yyyy'
-                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                 />
-                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                             </div>
                         </div>
 
@@ -353,9 +353,9 @@ const AddIssueBook = () => {
                                     selected={returnedDate}
                                     onChange={(date) => setReturnedDate(date)}
                                     dateFormat='dd/MM/yyyy'
-                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                    className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                 />
-                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                             </div>
                         </div>
 
@@ -367,7 +367,7 @@ const AddIssueBook = () => {
                                 type='text'
                                 value={returnComment}
                                 onChange={(e) => setReturnComment(e.target.value)}
-                                className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                className='w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                 placeholder='e.g. In good condition'
                             />
                         </div>
@@ -406,10 +406,10 @@ const AddIssueBook = () => {
                         <button
                             type='submit'
                             disabled={isLimitExceeded || isBookOutOfStock}
-                            className={`px-6 py-2.5 rounded-xl text-sm font-bold text-white shadow-sm transition-all ${
+                            className={`px-6 py-2.5 rounded-xl text-sm font-bold text-white shadow-sm transition-colors ${
                                 isLimitExceeded || isBookOutOfStock
                                     ? 'bg-slate-300 cursor-not-allowed'
-                                    : 'bg-[#515DEF] hover:bg-[#434ecb] cursor-pointer'
+                                    : 'bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                             }`}
                         >
                             Confirm & Issue Book
@@ -420,17 +420,17 @@ const AddIssueBook = () => {
 
             {/* REQUEST BOOK MODAL */}
             {requestModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <div className='flex items-center gap-2'>
-                                <BookmarkPlus className='text-[#515DEF]' size={20} />
+                                <BookmarkPlus className='text-[var(--erp-indigo)]' size={20} />
                                 <h3 className='text-lg font-bold text-slate-900'>Submit Book Requisition Request</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setRequestModalOpen(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+                                className='p-1 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-600'
                             >
                                 <X size={20} />
                             </button>
@@ -446,7 +446,7 @@ const AddIssueBook = () => {
                                     required
                                     value={reqForm.title}
                                     onChange={(e) => setReqForm({ ...reqForm, title: e.target.value })}
-                                    className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                    className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     placeholder='e.g. S. Chand Principles of Physics'
                                 />
                             </div>
@@ -461,7 +461,7 @@ const AddIssueBook = () => {
                                         required
                                         value={reqForm.author}
                                         onChange={(e) => setReqForm({ ...reqForm, author: e.target.value })}
-                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     />
                                 </div>
                                 <div>
@@ -471,7 +471,7 @@ const AddIssueBook = () => {
                                     <select
                                         value={reqForm.category}
                                         onChange={(e) => setReqForm({ ...reqForm, category: e.target.value })}
-                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                        className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     >
                                         <option value='Science'>Science</option>
                                         <option value='Mathematics'>Mathematics</option>
@@ -491,7 +491,7 @@ const AddIssueBook = () => {
                                     type='text'
                                     value={reqForm.isbn}
                                     onChange={(e) => setReqForm({ ...reqForm, isbn: e.target.value })}
-                                    className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                    className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     placeholder='978-xxxxxxxxxx'
                                 />
                             </div>
@@ -505,7 +505,7 @@ const AddIssueBook = () => {
                                     required
                                     value={reqForm.reason}
                                     onChange={(e) => setReqForm({ ...reqForm, reason: e.target.value })}
-                                    className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[#515DEF]'
+                                    className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-[var(--erp-indigo)]'
                                     placeholder='Academic project, competitive exam preparation, or reference requirement...'
                                 />
                             </div>
@@ -520,7 +520,7 @@ const AddIssueBook = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 bg-[#515DEF] hover:bg-[#434ecb] text-white rounded-lg text-sm font-semibold shadow-sm'
+                                    className='px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg text-sm font-semibold shadow-sm'
                                 >
                                     Submit Request
                                 </button>

@@ -44,8 +44,8 @@ const Disciplinary = () => {
             <TableWrap title='Disciplinary Action' action={<PrimaryButton onClick={() => employees[0] && setForm({ employeeId: employees[0].id, date: '2026-09-24', actionType: 'Warning', incident: '', details: '', remarks: '' })}>New notice</PrimaryButton>}>
                 <DataTable caption='Disciplinary action register' rows={rows} columns={columns} rowKey='id' emptyTitle='No disciplinary notices found' emptyDescription='Create a notice when a documented HR review is required.' renderActions={(row) => (
                     <>
-                        <button type='button' className='min-h-9 rounded-md border border-[#D9D9D9] px-3 text-xs font-semibold text-[#344054]' onClick={() => setView(row)}>History</button>
-                        {canMutate(row) && row.status !== 'APPROVED' && <button type='button' className='min-h-9 rounded-md border border-[#515DEF] px-3 text-xs font-semibold text-[#515DEF]' onClick={() => setPendingAction({ type: 'advance', row })}>Review</button>}
+                        <button type='button' className='min-h-9 rounded-md border border-[var(--erp-line-strong)] px-3 text-xs font-semibold text-[var(--erp-ink)]' onClick={() => setView(row)}>History</button>
+                        {canMutate(row) && row.status !== 'APPROVED' && <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)]' onClick={() => setPendingAction({ type: 'advance', row })}>Review</button>}
                         {row.status === 'APPROVED' && row.acknowledgement !== 'Acknowledged' && <button type='button' className='min-h-9 rounded-md border border-[#039855] px-3 text-xs font-semibold text-[#027A48]' onClick={() => setPendingAction({ type: 'acknowledge', row })}>Acknowledge</button>}
                     </>
                 )} />

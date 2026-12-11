@@ -239,7 +239,7 @@ const ChequeBounceTrackerModal = ({ isOpen, onClose }) => {
                     )}
 
                     <div className='rounded-xl border border-[var(--erp-line)] overflow-x-auto shadow-xs'>
-                        <table className='w-full text-xs text-left'>
+                        <table className='w-full text-xs text-left tabular-nums'>
                             <thead className='bg-[var(--erp-canvas)] text-[var(--erp-slate)] uppercase tracking-wider font-semibold border-b border-[var(--erp-line)]'>
                                 <tr>
                                     <th className='px-3 py-3'>Ref ID</th>
@@ -258,14 +258,14 @@ const ChequeBounceTrackerModal = ({ isOpen, onClose }) => {
                                         <td className='px-3 py-2.5 font-bold text-[var(--erp-ink)]'>{item.id}</td>
                                         <td className='px-3 py-2.5'>
                                             <span className='font-semibold block text-[var(--erp-ink)]'>{item.studentName}</span>
-                                            <span className='text-[11px] text-[var(--erp-muted)]'>{item.admissionNo || item.className}</span>
+                                            <span className='text-xs text-[var(--erp-muted)]'>{item.admissionNo || item.className}</span>
                                         </td>
                                         <td className='px-3 py-2.5'>
                                             <span className='font-mono font-medium block'>#{item.chequeNo}</span>
-                                            <span className='text-[11px] text-[var(--erp-muted)]'>{item.bankName}</span>
+                                            <span className='text-xs text-[var(--erp-muted)]'>{item.bankName}</span>
                                         </td>
                                         <td className='px-3 py-2.5'>
-                                            <span className='inline-flex items-center gap-1 text-red-700 font-semibold bg-red-50 border border-red-200 rounded px-2 py-0.5 text-[10px]'>
+                                            <span className='inline-flex items-center gap-1 text-red-700 font-semibold bg-red-50 border border-red-200 rounded px-2 py-0.5 text-xs'>
                                                 <AlertTriangle size={11} /> {item.reason}
                                             </span>
                                         </td>
@@ -273,7 +273,7 @@ const ChequeBounceTrackerModal = ({ isOpen, onClose }) => {
                                         <td className='px-3 py-2.5 font-bold text-red-600'>+{formatCurrency(item.penalty)}</td>
                                         <td className='px-3 py-2.5 font-bold text-[var(--erp-ink)]'>{formatCurrency(item.totalRecoverable)}</td>
                                         <td className='px-3 py-2.5'>
-                                            <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
+                                            <span className={`inline-block px-2 py-0.5 rounded text-xs font-bold ${
                                                 item.status.includes('Cleared') || item.status.includes('Paid')
                                                     ? 'bg-emerald-100 text-emerald-800'
                                                     : 'bg-amber-100 text-amber-800'

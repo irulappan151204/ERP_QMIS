@@ -40,12 +40,12 @@ const GeneralLedgerTab = ({ entries, summary, registerRef }) => {
                                 type='date'
                                 value={dateFilter}
                                 onChange={(event) => setDateFilter(event.target.value)}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                             />
                             <select
                                 value={ledgerAccount}
                                 onChange={(event) => setLedgerAccount(event.target.value)}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[180px]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[180px]'
                             >
                                 {GENERAL_LEDGER_ACCOUNTS.map((account) => (
                                     <option key={account} value={account}>{account}</option>
@@ -54,7 +54,7 @@ const GeneralLedgerTab = ({ entries, summary, registerRef }) => {
                             <select
                                 value={voucherType}
                                 onChange={(event) => setVoucherType(event.target.value)}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[130px]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[130px]'
                             >
                                 {GENERAL_LEDGER_VOUCHER_TYPES.map((type) => (
                                     <option key={type} value={type}>{type}</option>
@@ -63,7 +63,7 @@ const GeneralLedgerTab = ({ entries, summary, registerRef }) => {
                             <select
                                 value={department}
                                 onChange={(event) => setDepartment(event.target.value)}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[150px]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[150px]'
                             >
                                 {GENERAL_LEDGER_DEPARTMENTS.map((item) => (
                                     <option key={item} value={item}>{item}</option>
@@ -72,7 +72,7 @@ const GeneralLedgerTab = ({ entries, summary, registerRef }) => {
                             <select
                                 value={financialYear}
                                 onChange={(event) => setFinancialYear(event.target.value)}
-                                className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[110px]'
+                                className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[110px]'
                             >
                                 {['All Years', ...GENERAL_LEDGER_FINANCIAL_YEARS].map((year) => (
                                     <option key={year} value={year}>{year}</option>
@@ -88,8 +88,8 @@ const GeneralLedgerTab = ({ entries, summary, registerRef }) => {
                         />
                     )}
                 >
-                    <table className='w-full text-sm text-left mt-4 min-w-[1100px]'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left mt-4 min-w-[1100px] tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Date</th>
                                 <th className={thClass}>Voucher No.</th>
@@ -105,22 +105,22 @@ const GeneralLedgerTab = ({ entries, summary, registerRef }) => {
                         <tbody>
                             {filteredEntries.length === 0 ? (
                                 <tr>
-                                    <td colSpan={9} className='px-2 py-8 text-center text-[#667085]'>
+                                    <td colSpan={9} className='px-2 py-8 text-center text-[var(--erp-slate)]'>
                                         No ledger entries match the selected filters.
                                     </td>
                                 </tr>
                             ) : (
                                 filteredEntries.map((row) => (
-                                    <tr key={row.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                                    <tr key={row.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
                                         <td className={`${tdClass} rounded-s-lg whitespace-nowrap`}>{row.date}</td>
-                                        <td className={`${tdClass} font-mono text-xs text-[#515DEF]`}>{row.voucherNo}</td>
-                                        <td className={`${tdClass} font-medium text-[#1E1E1E]`}>{row.ledgerAccount}</td>
+                                        <td className={`${tdClass} font-mono text-xs text-[var(--erp-indigo)]`}>{row.voucherNo}</td>
+                                        <td className={`${tdClass} font-medium text-[var(--erp-ink)]`}>{row.ledgerAccount}</td>
                                         <td className={tdClass}>{row.description}</td>
-                                        <td className={`${tdClass} text-[#4CAF50] font-medium`}>{row.debit}</td>
-                                        <td className={`${tdClass} text-[#FF5722] font-medium`}>{row.credit}</td>
+                                        <td className={`${tdClass} text-[#047857] font-medium`}>{row.debit}</td>
+                                        <td className={`${tdClass} text-[#DC2626] font-medium`}>{row.credit}</td>
                                         <td className={`${tdClass} font-semibold`}>{row.balance}</td>
                                         <td className={tdClass}>
-                                            <span className='text-xs font-medium px-2 py-1 rounded bg-[#515DEF1A] text-[#515DEF] whitespace-nowrap'>
+                                            <span className='text-xs font-medium px-2 py-1 rounded bg-[#EEF2FF] text-[var(--erp-indigo)] whitespace-nowrap'>
                                                 {row.referenceModule}
                                             </span>
                                         </td>

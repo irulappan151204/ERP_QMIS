@@ -10,10 +10,10 @@ import Dialog from '../../../../Common/ui/Dialog'
 import FormField from '../../../../Common/ui/FormField'
 
 const inputClass =
-    'text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 w-full focus:outline-none focus:border-[#515DEF]'
+    'text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 w-full focus:outline-none focus:border-[var(--erp-indigo)]'
 
 const selectClass =
-    'text-sm border border-[#D9D9D9] rounded-md px-3 py-2.5 w-full bg-white focus:outline-none focus:border-[#515DEF]'
+    'text-sm border border-[var(--erp-line-strong)] rounded-xl px-3 py-2.5 w-full bg-white focus:outline-none focus:border-[var(--erp-indigo)]'
 
 export const AddAccountModal = ({ isOpen, onClose, onSubmit, parentAccounts = COA_PARENT_ACCOUNTS }) => {
     const [form, setForm] = useState(DEFAULT_ADD_ACCOUNT_FORM)

@@ -101,7 +101,7 @@ const MarkEntryApprovalTierView = ({
                     <>
                         <NavLink
                             to={reportCardPath}
-                            className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-blue-600 bg-blue-50 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-100 transition-colors'
+                            className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--erp-indigo)] bg-[#EEF2FF] px-4 text-sm font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition-colors'
                         >
                             <FileText size={16} /> Progress Report Cards
                         </NavLink>
@@ -133,11 +133,11 @@ const MarkEntryApprovalTierView = ({
                 <button
                     type='button'
                     onClick={() => { setApprovalStatus(''); setPage(1) }}
-                    className={`rounded-[var(--erp-radius-surface)] border bg-white p-3.5 text-left transition-all ${
+                    className={`rounded-[var(--erp-radius-surface)] border bg-white p-3.5 text-left transition-colors ${
                         !approvalStatus ? 'border-[var(--erp-indigo)] ring-1 ring-[var(--erp-indigo)]' : 'border-[var(--erp-line)]'
                     }`}
                 >
-                    <span className='text-[11px] font-semibold uppercase tracking-wide text-[var(--erp-muted)]'>All Submissions</span>
+                    <span className='text-xs font-semibold uppercase tracking-wide text-[var(--erp-muted)]'>All Submissions</span>
                     <strong className='mt-1 block text-2xl text-[var(--erp-ink)]'>
                         {sessions.filter((item) => item.status === 'submitted').length}
                     </strong>
@@ -147,7 +147,7 @@ const MarkEntryApprovalTierView = ({
                         key={status}
                         type='button'
                         onClick={() => { setApprovalStatus(approvalStatus === status ? '' : status); setPage(1) }}
-                        className={`rounded-[var(--erp-radius-surface)] border bg-white p-3.5 text-left transition-all ${
+                        className={`rounded-[var(--erp-radius-surface)] border bg-white p-3.5 text-left transition-colors ${
                             approvalStatus === status ? 'border-[var(--erp-indigo)] ring-1 ring-[var(--erp-indigo)]' : 'border-[var(--erp-line)]'
                         }`}
                     >
@@ -197,7 +197,7 @@ const MarkEntryApprovalTierView = ({
                                 aria-label={`${needsAction ? (isCoordinator ? 'Verify' : 'Approve') : 'View'} ${getSessionDisplayLabel(session)}`}
                                 className={`inline-flex min-h-9 items-center gap-1.5 rounded-md border px-3 text-sm font-semibold transition-colors ${
                                     needsAction
-                                        ? 'border-blue-600 bg-blue-50 text-blue-700 hover:bg-blue-100'
+                                        ? 'border-[var(--erp-indigo)] bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF]'
                                         : 'border-[var(--erp-line-strong)] text-[var(--erp-indigo)] hover:bg-slate-50'
                                 }`}
                             >

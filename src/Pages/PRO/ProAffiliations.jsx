@@ -148,7 +148,7 @@ const ProAffiliations = () => {
             render: (row) => (
                 <div>
                     <span className='font-bold text-slate-900 text-xs'>{row.boardAuthority}</span>
-                    <div className='font-mono text-teal-700 text-[11px] font-semibold mt-0.5'>{row.affiliationCode}</div>
+                    <div className='font-mono text-[var(--erp-indigo)] text-xs font-semibold mt-0.5'>{row.affiliationCode}</div>
                 </div>
             ),
         },
@@ -165,7 +165,7 @@ const ProAffiliations = () => {
             render: (row) => (
                 <div className='text-xs font-mono text-slate-800'>
                     <span>{row.validityStartDate}</span>
-                    <span className='text-slate-400 mx-1'>to</span>
+                    <span className='text-slate-500 mx-1'>to</span>
                     <span className='font-bold text-slate-900'>{row.validityEndDate}</span>
                 </div>
             ),
@@ -195,7 +195,7 @@ const ProAffiliations = () => {
                 <button
                     type='button'
                     onClick={() => setSelectedAffiliation(row)}
-                    className='text-xs px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100 font-semibold transition-colors'
+                    className='text-xs px-3 py-1.5 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] font-semibold transition-colors'
                 >
                     Review Conditions
                 </button>
@@ -209,7 +209,7 @@ const ProAffiliations = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Award className='w-4 h-4' />
                             Statutory Affiliations &amp; Recognitions
                         </div>
@@ -232,7 +232,7 @@ const ProAffiliations = () => {
                         <button
                             type='button'
                             onClick={() => setShowAddModal(true)}
-                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Add Affiliation
@@ -241,8 +241,8 @@ const ProAffiliations = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -269,13 +269,13 @@ const ProAffiliations = () => {
                 </div>
 
                 <div className='relative w-full md:w-64'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search affiliation or grades...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>
@@ -298,14 +298,14 @@ const ProAffiliations = () => {
 
             {/* Add Affiliation Modal */}
             {showAddModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <h3 className='text-base font-bold text-slate-900'>Add Affiliation / Recognition</h3>
                             <button
                                 type='button'
                                 onClick={() => setShowAddModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -316,7 +316,7 @@ const ProAffiliations = () => {
                                 <select
                                     value={form.boardAuthority}
                                     onChange={(e) => setForm({ ...form, boardAuthority: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 >
                                     <option value='CBSE'>CBSE (Central Board of Secondary Education)</option>
                                     <option value='Cambridge International CAIE'>Cambridge International CAIE</option>
@@ -335,7 +335,7 @@ const ProAffiliations = () => {
                                         value={form.affiliationCode}
                                         onChange={(e) => setForm({ ...form, affiliationCode: e.target.value })}
                                         placeholder='e.g. CBSE/AFF/1930882'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                                 <div>
@@ -346,7 +346,7 @@ const ProAffiliations = () => {
                                         value={form.sanctionedGrades}
                                         onChange={(e) => setForm({ ...form, sanctionedGrades: e.target.value })}
                                         placeholder='e.g. Pre-KG to Grade 12'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -359,7 +359,7 @@ const ProAffiliations = () => {
                                         required
                                         value={form.validityStartDate}
                                         onChange={(e) => setForm({ ...form, validityStartDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -369,7 +369,7 @@ const ProAffiliations = () => {
                                         required
                                         value={form.validityEndDate}
                                         onChange={(e) => setForm({ ...form, validityEndDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -381,7 +381,7 @@ const ProAffiliations = () => {
                                         type='date'
                                         value={form.renewalDueDate}
                                         onChange={(e) => setForm({ ...form, renewalDueDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -391,7 +391,7 @@ const ProAffiliations = () => {
                                         value={form.fileRoomLocation}
                                         onChange={(e) => setForm({ ...form, fileRoomLocation: e.target.value })}
                                         placeholder='Cupboard 04, Shelf 01, Box 08'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -406,7 +406,7 @@ const ProAffiliations = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Save Affiliation
                                 </button>
@@ -418,21 +418,21 @@ const ProAffiliations = () => {
 
             {/* Review Conditions Modal */}
             {selectedAffiliation && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
                                 <h3 className='text-sm font-bold text-slate-900'>
                                     {selectedAffiliation.boardAuthority} Compliance Conditions
                                 </h3>
-                                <div className='font-mono text-xs text-teal-700 font-semibold'>
+                                <div className='font-mono text-xs text-[var(--erp-indigo)] font-semibold'>
                                     {selectedAffiliation.affiliationCode}
                                 </div>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setSelectedAffiliation(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -441,7 +441,7 @@ const ProAffiliations = () => {
                         <div className='mt-4 space-y-3'>
                             <div className='flex items-center justify-between text-xs text-slate-500'>
                                 <span>Specific Conditions Stipulated by Board:</span>
-                                <span className='font-mono text-[11px] text-slate-400'>
+                                <span className='font-mono text-xs text-slate-500'>
                                     Archive: {selectedAffiliation.fileRoomLocation || 'Vault'}
                                 </span>
                             </div>
@@ -460,7 +460,7 @@ const ProAffiliations = () => {
                                                 <div className={`font-medium ${isComplied ? 'text-emerald-900' : 'text-slate-800'}`}>
                                                     {cond.conditionText}
                                                 </div>
-                                                <div className='text-[11px] text-slate-500 mt-1 flex items-center gap-2'>
+                                                <div className='text-xs text-slate-500 mt-1 flex items-center gap-2'>
                                                     <span>Target Date: {cond.deadline}</span>
                                                     <span>·</span>
                                                     <span className={isComplied ? 'text-emerald-700 font-bold' : 'text-amber-700 font-semibold'}>

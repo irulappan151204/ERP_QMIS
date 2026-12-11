@@ -10,11 +10,11 @@ import {
 } from '../observationsData'
 
 const inputClass =
-    'text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-2 w-full focus:border-[#515DEF] outline-none'
+    'text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-xl px-3 py-2 w-full focus:border-[var(--erp-indigo)] outline-none'
 
 const Field = ({ label, children }) => (
     <div className='flex flex-col gap-y-2'>
-        <label className='text-sm font-medium text-[#808080]'>{label}</label>
+        <label className='text-sm font-medium text-slate-600'>{label}</label>
         {children}
     </div>
 )
@@ -42,17 +42,17 @@ const ObservationForm = ({ form, onChange, readOnly = false }) => {
                     ['Evidence', form.evidence || '—'],
                 ].map(([label, value]) => (
                     <div key={label} className='flex flex-col gap-y-1'>
-                        <span className='text-sm font-medium text-[#808080]'>{label}</span>
-                        <span className='text-sm text-[#1E1E1E]'>{value || '—'}</span>
+                        <span className='text-sm font-medium text-slate-600'>{label}</span>
+                        <span className='text-sm text-[var(--erp-ink)]'>{value || '—'}</span>
                     </div>
                 ))}
                 <div className='sm:col-span-2 lg:col-span-3 flex flex-col gap-y-1'>
-                    <span className='text-sm font-medium text-[#808080]'>Observation Title</span>
-                    <span className='text-sm text-[#1E1E1E]'>{form.title}</span>
+                    <span className='text-sm font-medium text-slate-600'>Observation Title</span>
+                    <span className='text-sm text-[var(--erp-ink)]'>{form.title}</span>
                 </div>
                 <div className='sm:col-span-2 lg:col-span-3 flex flex-col gap-y-1'>
-                    <span className='text-sm font-medium text-[#808080]'>Description</span>
-                    <span className='text-sm text-[#1E1E1E] whitespace-pre-wrap'>{form.description}</span>
+                    <span className='text-sm font-medium text-slate-600'>Description</span>
+                    <span className='text-sm text-[var(--erp-ink)] whitespace-pre-wrap'>{form.description}</span>
                 </div>
             </div>
         )

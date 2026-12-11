@@ -45,13 +45,13 @@ import {
 } from './activitiesData'
 
 const CATEGORY_TABS = [
-    { key: 'all', label: 'All Activities', icon: Trophy, color: 'text-blue-600' },
-    { key: 'cultural', label: 'Cultural', icon: Palette, color: 'text-purple-600' },
+    { key: 'all', label: 'All Activities', icon: Trophy, color: 'text-[var(--erp-indigo)]' },
+    { key: 'cultural', label: 'Cultural', icon: Palette, color: 'text-[var(--erp-indigo)]' },
     { key: 'sports', label: 'Sports & Athletics', icon: Dumbbell, color: 'text-emerald-600' },
     { key: 'chess', label: 'Chess Tournaments', icon: Trophy, color: 'text-amber-600' },
     { key: 'competition', label: 'Competitions & Olympiads', icon: Award, color: 'text-orange-600' },
-    { key: 'academic', label: 'Academic & STEM', icon: BookOpen, color: 'text-cyan-600' },
-    { key: 'administrative', label: 'Institutional Gala', icon: Landmark, color: 'text-indigo-600' },
+    { key: 'academic', label: 'Academic & STEM', icon: BookOpen, color: 'text-[var(--erp-indigo)]' },
+    { key: 'administrative', label: 'Institutional Gala', icon: Landmark, color: 'text-[var(--erp-indigo)]' },
 ]
 
 export default function CentralActivitiesWorkspace({ defaultCategory = 'all', roleKey = 'admin' }) {
@@ -291,7 +291,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
             <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
                 <div>
                     <div className='flex items-center gap-2.5'>
-                        <div className='p-2 rounded-xl bg-blue-50 text-blue-600 border border-blue-100'>
+                        <div className='p-2 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                             <Trophy size={20} />
                         </div>
                         <div>
@@ -314,7 +314,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                     </button>
                     <button
                         onClick={() => setIsAddModalOpen(true)}
-                        className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition'
+                        className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition'
                     >
                         <Plus size={14} /> Add New Activity
                     </button>
@@ -323,13 +323,13 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
 
             {/* Metric KPI Cards (Reference Visual Standard) */}
             <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-                <div className='rounded-[1.25rem] border border-blue-100 bg-[#E8F1FD]/60 p-4 shadow-2xs'>
+                <div className='rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/60 p-4 shadow-2xs'>
                     <div className='flex items-center justify-between'>
                         <span className='text-xs font-semibold text-slate-600'>Total Activities</span>
-                        <Trophy size={16} className='text-blue-600' />
+                        <Trophy size={16} className='text-[var(--erp-indigo)]' />
                     </div>
                     <p className='mt-2 text-2xl font-bold tracking-tight text-slate-900'>{stats.total}</p>
-                    <p className='mt-1 text-[11px] text-slate-500'>Across 6 domains & campus wings</p>
+                    <p className='mt-1 text-xs text-slate-500'>Across 6 domains & campus wings</p>
                 </div>
 
                 <div className='rounded-[1.25rem] border border-emerald-100 bg-emerald-50/50 p-4 shadow-2xs'>
@@ -338,7 +338,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                         <CheckCircle2 size={16} className='text-emerald-600' />
                     </div>
                     <p className='mt-2 text-2xl font-bold tracking-tight text-emerald-900'>{stats.approved}</p>
-                    <p className='mt-1 text-[11px] text-emerald-700 font-medium'>Ready & scheduled on calendar</p>
+                    <p className='mt-1 text-xs text-emerald-700 font-medium'>Ready & scheduled on calendar</p>
                 </div>
 
                 <div className='rounded-[1.25rem] border border-amber-100 bg-amber-50/50 p-4 shadow-2xs'>
@@ -347,18 +347,18 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                         <AlertCircle size={16} className='text-amber-600' />
                     </div>
                     <p className='mt-2 text-2xl font-bold tracking-tight text-amber-900'>{stats.pending}</p>
-                    <p className='mt-1 text-[11px] text-amber-700 font-medium'>Awaiting director sign-off</p>
+                    <p className='mt-1 text-xs text-amber-700 font-medium'>Awaiting director sign-off</p>
                 </div>
 
-                <div className='rounded-[1.25rem] border border-purple-100 bg-purple-50/50 p-4 shadow-2xs'>
+                <div className='rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/50 p-4 shadow-2xs'>
                     <div className='flex items-center justify-between'>
                         <span className='text-xs font-semibold text-slate-600'>Total Student Engaged</span>
-                        <Users size={16} className='text-purple-600' />
+                        <Users size={16} className='text-[var(--erp-indigo)]' />
                     </div>
-                    <p className='mt-2 text-2xl font-bold tracking-tight text-purple-900'>
+                    <p className='mt-2 text-2xl font-bold tracking-tight text-[var(--erp-indigo)]'>
                         {stats.totalParticipants.toLocaleString()}+
                     </p>
-                    <p className='mt-1 text-[11px] text-purple-700 font-medium'>Active participant entries</p>
+                    <p className='mt-1 text-xs text-[var(--erp-indigo)] font-medium'>Active participant entries</p>
                 </div>
             </div>
 
@@ -382,14 +382,14 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                             onClick={() => setActiveCategory(tab.key)}
                             className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap shrink-0 ${
                                 isActive
-                                    ? 'bg-blue-600 text-white shadow-xs'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                     : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                             }`}
                         >
                             <Icon size={14} className={isActive ? 'text-white' : tab.color} />
                             <span>{tab.label}</span>
                             <span
-                                className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+                                className={`rounded-full px-1.5 py-0.2 text-xs font-bold ${
                                     isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
                                 }`}
                             >
@@ -404,13 +404,13 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
             <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-3'>
                 {/* Search */}
                 <div className='relative flex-1 min-w-[240px]'>
-                    <Search className='absolute left-3 top-2.5 text-slate-400' size={14} />
+                    <Search className='absolute left-3 top-2.5 text-slate-500' size={14} />
                     <input
                         type='text'
                         placeholder='Search activities by name, venue, coach or class...'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className='w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:outline-none'
+                        className='w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[var(--erp-indigo)] focus:outline-none'
                     />
                 </div>
 
@@ -420,7 +420,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                     <select
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className='rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-1.5 text-xs font-semibold text-slate-700 focus:bg-white focus:border-blue-500 focus:outline-none'
+                        className='rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-1.5 text-xs font-semibold text-slate-700 focus:bg-white focus:border-[var(--erp-indigo)] focus:outline-none'
                     >
                         <option value='ALL'>All Statuses</option>
                         <option value='Approved'>Approved Only</option>
@@ -433,7 +433,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                         <button
                             onClick={() => setViewMode('table')}
                             className={`p-1.5 rounded-lg transition ${
-                                viewMode === 'table' ? 'bg-white shadow-2xs text-blue-600' : 'text-slate-500 hover:text-slate-800'
+                                viewMode === 'table' ? 'bg-white shadow-2xs text-[var(--erp-indigo)]' : 'text-slate-500 hover:text-slate-800'
                             }`}
                             title='Table View'
                         >
@@ -442,7 +442,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                         <button
                             onClick={() => setViewMode('cards')}
                             className={`p-1.5 rounded-lg transition ${
-                                viewMode === 'cards' ? 'bg-white shadow-2xs text-blue-600' : 'text-slate-500 hover:text-slate-800'
+                                viewMode === 'cards' ? 'bg-white shadow-2xs text-[var(--erp-indigo)]' : 'text-slate-500 hover:text-slate-800'
                             }`}
                             title='Cards Grid View'
                         >
@@ -451,7 +451,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                         <button
                             onClick={() => setViewMode('timeline')}
                             className={`p-1.5 rounded-lg transition ${
-                                viewMode === 'timeline' ? 'bg-white shadow-2xs text-blue-600' : 'text-slate-500 hover:text-slate-800'
+                                viewMode === 'timeline' ? 'bg-white shadow-2xs text-[var(--erp-indigo)]' : 'text-slate-500 hover:text-slate-800'
                             }`}
                             title='Chronological Timeline'
                         >
@@ -464,7 +464,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
             {/* Main Content Area Based on viewMode */}
             {filteredActivities.length === 0 ? (
                 <div className='rounded-2xl border border-slate-200 bg-white p-12 text-center'>
-                    <div className='w-12 h-12 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3'>
+                    <div className='w-12 h-12 rounded-full bg-slate-100 text-slate-500 mx-auto flex items-center justify-center mb-3'>
                         <Trophy size={24} />
                     </div>
                     <h3 className='text-sm font-bold text-slate-900'>No activities found</h3>
@@ -476,9 +476,9 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                 /* TABLE VIEW */
                 <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-left text-xs'>
+                        <table className='w-full text-left text-xs tabular-nums'>
                             <thead>
-                                <tr className='border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                <tr className='border-b border-slate-100 bg-slate-50/60 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                     <th className='py-3 px-4'>ID & Event</th>
                                     <th className='py-3 px-4'>Category</th>
                                     <th className='py-3 px-4'>Date & Time</th>
@@ -500,13 +500,13 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                         <tr key={act.id} className='hover:bg-slate-50/70 transition'>
                                             <td className='py-3 px-4'>
                                                 <div className='min-w-[200px]'>
-                                                    <span className='font-mono font-bold text-[10px] text-blue-600 block'>
+                                                    <span className='font-mono font-bold text-xs text-[var(--erp-indigo)] block'>
                                                         {act.id}
                                                     </span>
                                                     <span className='font-semibold text-slate-900 block mt-0.5 line-clamp-1'>
                                                         {act.eventName}
                                                     </span>
-                                                    <span className='text-[11px] text-slate-400'>
+                                                    <span className='text-xs text-slate-500'>
                                                         {act.eventType} · {act.className}
                                                     </span>
                                                 </div>
@@ -518,10 +518,10 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                             </td>
                                             <td className='py-3 px-4 whitespace-nowrap'>
                                                 <div className='flex items-center gap-1.5 text-slate-800 font-medium'>
-                                                    <Calendar size={12} className='text-slate-400' />
+                                                    <Calendar size={12} className='text-slate-500' />
                                                     <span>{act.eventDate}</span>
                                                 </div>
-                                                <div className='flex items-center gap-1 text-[11px] text-slate-400 mt-0.5'>
+                                                <div className='flex items-center gap-1 text-xs text-slate-500 mt-0.5'>
                                                     <Clock size={11} />
                                                     <span>
                                                         {act.startTime} - {act.endTime}
@@ -530,7 +530,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='flex items-center gap-1.5 text-slate-700 max-w-[180px] truncate'>
-                                                    <MapPin size={12} className='text-slate-400 shrink-0' />
+                                                    <MapPin size={12} className='text-slate-500 shrink-0' />
                                                     <span className='truncate'>{act.venue}</span>
                                                 </div>
                                             </td>
@@ -538,13 +538,13 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                                 <span className='font-medium text-slate-800'>{inCharge || 'Principal Office'}</span>
                                             </td>
                                             <td className='py-3 px-4'>
-                                                <span className='rounded-full bg-slate-100 px-2 py-0.5 font-bold text-slate-700 text-[11px]'>
+                                                <span className='rounded-full bg-slate-100 px-2 py-0.5 font-bold text-slate-700 text-xs'>
                                                     {count} Students
                                                 </span>
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <span
-                                                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold ${
                                                         isApproved
                                                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-100'
                                                             : isPending
@@ -565,7 +565,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                             <td className='py-3 px-4 text-right'>
                                                 <button
                                                     onClick={() => setSelectedActivity(act)}
-                                                    className='inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100 transition'
+                                                    className='inline-flex items-center gap-1 rounded-lg bg-[#EEF2FF] px-2.5 py-1 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition'
                                                 >
                                                     <Eye size={12} /> Inspect
                                                 </button>
@@ -588,15 +588,15 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                         return (
                             <div
                                 key={act.id}
-                                className='rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs hover:border-blue-300 transition flex flex-col justify-between'
+                                className='rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs hover:border-[var(--erp-indigo)] transition flex flex-col justify-between'
                             >
                                 <div>
                                     <div className='flex items-center justify-between gap-2 mb-2'>
-                                        <span className='rounded bg-blue-50 px-2 py-0.5 text-[10px] font-mono font-bold text-blue-700'>
+                                        <span className='rounded bg-[#EEF2FF] px-2 py-0.5 text-xs font-mono font-bold text-[var(--erp-indigo)]'>
                                             {act.id}
                                         </span>
                                         <span
-                                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                            className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                                                 isApproved
                                                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-100'
                                                     : 'bg-amber-50 text-amber-700 border border-amber-100'
@@ -613,17 +613,17 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
 
                                     <div className='mt-4 space-y-2 text-xs border-t border-slate-100 pt-3'>
                                         <div className='flex items-center gap-2 text-slate-700'>
-                                            <Calendar size={13} className='text-slate-400' />
+                                            <Calendar size={13} className='text-slate-500' />
                                             <span>
                                                 {act.eventDate} ({act.startTime} - {act.endTime})
                                             </span>
                                         </div>
                                         <div className='flex items-center gap-2 text-slate-700'>
-                                            <MapPin size={13} className='text-slate-400' />
+                                            <MapPin size={13} className='text-slate-500' />
                                             <span className='truncate'>{act.venue}</span>
                                         </div>
                                         <div className='flex items-center gap-2 text-slate-700'>
-                                            <Users size={13} className='text-slate-400' />
+                                            <Users size={13} className='text-slate-500' />
                                             <span>
                                                 {count} Participants · In charge: {inCharge || 'Principal Office'}
                                             </span>
@@ -632,12 +632,12 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                 </div>
 
                                 <div className='mt-4 pt-3 border-t border-slate-100 flex items-center justify-between'>
-                                    <span className='capitalize text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded'>
+                                    <span className='capitalize text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded'>
                                         {act.type}
                                     </span>
                                     <button
                                         onClick={() => setSelectedActivity(act)}
-                                        className='inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800'
+                                        className='inline-flex items-center gap-1 text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'
                                     >
                                         Inspect Details <ChevronRight size={14} />
                                     </button>
@@ -649,7 +649,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
             ) : (
                 /* CHRONOLOGICAL TIMELINE VIEW */
                 <div className='rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs'>
-                    <div className='relative border-l-2 border-blue-200 ml-4 space-y-8 pl-6 py-2'>
+                    <div className='relative border-l-2 border-[#C7D2FE] ml-4 space-y-8 pl-6 py-2'>
                         {filteredActivities.map((act) => {
                             const inCharge = getPersonInCharge(act)
                             const isApproved = act.mdApprovalStatus === MD_APPROVAL_STATUS.APPROVED
@@ -663,10 +663,10 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                         }`}
                                     />
 
-                                    <div className='rounded-xl border border-slate-100 bg-slate-50/60 p-4 hover:bg-blue-50/30 transition'>
+                                    <div className='rounded-xl border border-slate-100 bg-slate-50/60 p-4 hover:bg-[#EEF2FF]/30 transition'>
                                         <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2'>
                                             <div>
-                                                <span className='text-[10px] font-bold font-mono text-blue-600'>
+                                                <span className='text-xs font-bold font-mono text-[var(--erp-indigo)]'>
                                                     {act.eventDate} · {act.startTime}
                                                 </span>
                                                 <h4 className='font-bold text-slate-900 text-sm mt-0.5'>
@@ -674,7 +674,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                                 </h4>
                                             </div>
                                             <span
-                                                className={`rounded-full px-2 py-0.5 text-[10px] font-bold self-start ${
+                                                className={`rounded-full px-2 py-0.5 text-xs font-bold self-start ${
                                                     isApproved
                                                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-100'
                                                         : 'bg-amber-50 text-amber-700 border border-amber-100'
@@ -685,7 +685,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                         </div>
 
                                         <p className='text-xs text-slate-500 mt-1'>{act.description}</p>
-                                        <div className='mt-2 flex items-center gap-4 text-[11px] text-slate-500'>
+                                        <div className='mt-2 flex items-center gap-4 text-xs text-slate-500'>
                                             <span className='flex items-center gap-1'>
                                                 <MapPin size={11} /> {act.venue}
                                             </span>
@@ -695,7 +695,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                         <div className='mt-3 flex justify-end'>
                                             <button
                                                 onClick={() => setSelectedActivity(act)}
-                                                className='text-xs font-semibold text-blue-600 hover:underline'
+                                                className='text-xs font-semibold text-[var(--erp-indigo)] hover:underline'
                                             >
                                                 View Complete Details →
                                             </button>
@@ -710,12 +710,12 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
 
             {/* DETAIL SLIDE-OVER DRAWER */}
             {selectedActivity && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl border border-slate-100 overflow-hidden animate-scaleUp'>
                         {/* Drawer Header */}
                         <div className='flex items-center justify-between border-b border-slate-100 px-6 py-4 bg-slate-50/70'>
                             <div className='flex items-center gap-2'>
-                                <span className='font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded'>
+                                <span className='font-mono text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded'>
                                     {selectedActivity.id}
                                 </span>
                                 <span className='capitalize text-xs font-semibold text-slate-600'>
@@ -724,7 +724,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                             </div>
                             <button
                                 onClick={() => setSelectedActivity(null)}
-                                className='p-1.5 rounded-lg text-slate-400 hover:bg-slate-200/60 hover:text-slate-700'
+                                className='p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/60 hover:text-slate-700'
                             >
                                 <X size={16} />
                             </button>
@@ -742,31 +742,31 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                             {/* Details Grid */}
                             <div className='grid grid-cols-2 sm:grid-cols-3 gap-3'>
                                 <div className='rounded-xl bg-slate-50 p-3'>
-                                    <span className='text-[10px] text-slate-400 font-semibold uppercase'>Event Date</span>
+                                    <span className='text-xs text-slate-500 font-semibold uppercase'>Event Date</span>
                                     <p className='font-bold text-slate-900 mt-0.5'>{selectedActivity.eventDate}</p>
                                 </div>
                                 <div className='rounded-xl bg-slate-50 p-3'>
-                                    <span className='text-[10px] text-slate-400 font-semibold uppercase'>Timing</span>
+                                    <span className='text-xs text-slate-500 font-semibold uppercase'>Timing</span>
                                     <p className='font-bold text-slate-900 mt-0.5'>
                                         {selectedActivity.startTime} - {selectedActivity.endTime}
                                     </p>
                                 </div>
                                 <div className='rounded-xl bg-slate-50 p-3'>
-                                    <span className='text-[10px] text-slate-400 font-semibold uppercase'>Venue</span>
+                                    <span className='text-xs text-slate-500 font-semibold uppercase'>Venue</span>
                                     <p className='font-bold text-slate-900 mt-0.5 truncate'>{selectedActivity.venue}</p>
                                 </div>
                                 <div className='rounded-xl bg-slate-50 p-3'>
-                                    <span className='text-[10px] text-slate-400 font-semibold uppercase'>Person in Charge</span>
+                                    <span className='text-xs text-slate-500 font-semibold uppercase'>Person in Charge</span>
                                     <p className='font-bold text-slate-900 mt-0.5'>
                                         {getPersonInCharge(selectedActivity) || 'Principal Office'}
                                     </p>
                                 </div>
                                 <div className='rounded-xl bg-slate-50 p-3'>
-                                    <span className='text-[10px] text-slate-400 font-semibold uppercase'>Target Audience</span>
+                                    <span className='text-xs text-slate-500 font-semibold uppercase'>Target Audience</span>
                                     <p className='font-bold text-slate-900 mt-0.5'>{selectedActivity.className}</p>
                                 </div>
                                 <div className='rounded-xl bg-slate-50 p-3'>
-                                    <span className='text-[10px] text-slate-400 font-semibold uppercase'>MD Approval</span>
+                                    <span className='text-xs text-slate-500 font-semibold uppercase'>MD Approval</span>
                                     <p className='font-bold text-emerald-700 mt-0.5'>{selectedActivity.mdApprovalStatus}</p>
                                 </div>
                             </div>
@@ -784,12 +784,12 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                 <div className='space-y-2 border-t border-slate-100 pt-4'>
                                     <div className='flex items-center justify-between'>
                                         <h4 className='font-bold text-slate-900 text-xs flex items-center gap-1.5'>
-                                            <Users size={14} className='text-blue-600' /> Enrolled Student Participants ({selectedActivity.participants.length})
+                                            <Users size={14} className='text-[var(--erp-indigo)]' /> Enrolled Student Participants ({selectedActivity.participants.length})
                                         </h4>
                                     </div>
                                     <div className='overflow-x-auto rounded-xl border border-slate-200'>
-                                        <table className='w-full text-left text-xs'>
-                                            <thead className='bg-slate-50 text-[10px] text-slate-500 uppercase font-semibold'>
+                                        <table className='w-full text-left text-xs tabular-nums'>
+                                            <thead className='bg-slate-50 text-xs text-slate-500 uppercase font-semibold'>
                                                 <tr>
                                                     <th className='py-2 px-3'>Student</th>
                                                     <th className='py-2 px-3'>Class</th>
@@ -803,23 +803,23 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                                     <tr key={p.studentId} className='hover:bg-slate-50'>
                                                         <td className='py-2 px-3 font-semibold text-slate-800'>{p.studentName}</td>
                                                         <td className='py-2 px-3 text-slate-600'>{p.className}</td>
-                                                        <td className='py-2 px-3 text-slate-500 font-mono text-[11px]'>{p.enrolledAt}</td>
+                                                        <td className='py-2 px-3 text-slate-500 font-mono text-xs'>{p.enrolledAt}</td>
                                                         <td className='py-2 px-3 text-center'>
                                                             <button
                                                                 onClick={() => {
                                                                     updateStudentActivityAttendance(selectedActivity.id, p.studentId, !p.attended)
                                                                     setRefreshTrigger((k) => k + 1)
                                                                 }}
-                                                                className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                                                className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                                                                     p.attended
                                                                         ? 'bg-emerald-100 text-emerald-800'
                                                                         : 'bg-slate-100 text-slate-600'
                                                                 }`}
                                                             >
-                                                                {p.attended ? '✓ Attended' : 'Mark Present'}
+                                                                {p.attended ? 'Attended' : 'Mark Present'}
                                                             </button>
                                                         </td>
-                                                        <td className='py-2 px-3 font-medium text-blue-700'>{p.award || p.result || 'Enrolled'}</td>
+                                                        <td className='py-2 px-3 font-medium text-[var(--erp-indigo)]'>{p.award || p.result || 'Enrolled'}</td>
                                                     </tr>
                                                 ))}
                                             </tbody>
@@ -835,15 +835,15 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                         <h4 className='font-bold text-slate-900 text-xs flex items-center gap-1.5'>
                                             <Trophy size={14} className='text-amber-500' /> Participant Rankings & Tournament Standings
                                         </h4>
-                                        <span className='text-[11px] text-slate-500 font-semibold'>
+                                        <span className='text-xs text-slate-500 font-semibold'>
                                             {selectedActivity.players.length} Competitors
                                         </span>
                                     </div>
 
                                     <div className='overflow-x-auto rounded-xl border border-slate-200'>
-                                        <table className='w-full text-left text-xs'>
+                                        <table className='w-full text-left text-xs tabular-nums'>
                                             <thead>
-                                                <tr className='bg-slate-50 text-[10px] font-semibold text-slate-500 uppercase'>
+                                                <tr className='bg-slate-50 text-xs font-semibold text-slate-500 uppercase'>
                                                     <th className='py-2 px-3'>Rank</th>
                                                     <th className='py-2 px-3'>Player Name</th>
                                                     <th className='py-2 px-3'>Category</th>
@@ -861,16 +861,16 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                                         <td className='py-2 px-3 font-semibold text-slate-900'>{p.name}</td>
                                                         <td className='py-2 px-3 text-slate-600'>{p.category}</td>
                                                         <td className='py-2 px-3 text-slate-600'>{p.className}</td>
-                                                        <td className='py-2 px-3 font-mono font-bold text-blue-700'>
+                                                        <td className='py-2 px-3 font-mono font-bold text-[var(--erp-indigo)]'>
                                                             {p.score}
                                                         </td>
                                                         <td className='py-2 px-3'>
                                                             <span
-                                                                className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                                                                className={`rounded px-1.5 py-0.5 text-xs font-bold ${
                                                                     p.result === 'Winner'
                                                                         ? 'bg-emerald-50 text-emerald-700'
                                                                         : p.result === 'Runner Up'
-                                                                        ? 'bg-blue-50 text-blue-700'
+                                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                                         : 'bg-slate-100 text-slate-600'
                                                                 }`}
                                                             >
@@ -898,7 +898,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                             <div className='flex items-center gap-2'>
                                 <button
                                     onClick={() => setIsEnrollModalOpen(true)}
-                                    className='rounded-xl border border-blue-200 bg-blue-50 text-blue-700 px-3 py-2 text-xs font-semibold hover:bg-blue-100 transition'
+                                    className='rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] text-[var(--erp-indigo)] px-3 py-2 text-xs font-semibold hover:bg-[#EEF2FF] transition'
                                 >
                                     + Enroll Participant
                                 </button>
@@ -908,9 +908,9 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                             setActivityForApproval(selectedActivity)
                                             setIsApprovalModalOpen(true)
                                         }}
-                                        className='rounded-xl bg-blue-600 text-white px-4 py-2 text-xs font-bold hover:bg-blue-700 shadow-xs transition'
+                                        className='rounded-xl bg-[var(--erp-indigo)] text-white px-4 py-2 text-xs font-bold hover:bg-[var(--erp-indigo-strong)] shadow-xs transition'
                                     >
-                                        Review & Authorize ✍️
+                                        Review & Authorize
                                     </button>
                                 )}
                             </div>
@@ -936,11 +936,11 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
 
             {/* ENROLL STUDENT MODAL */}
             {isEnrollModalOpen && selectedActivity && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-fadeIn font-inter'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-fadeIn font-inter overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden p-6 space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-sm font-bold text-slate-900'>Enroll Student Participant</h3>
-                            <button onClick={() => setIsEnrollModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsEnrollModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={16} />
                             </button>
                         </div>
@@ -953,7 +953,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                     value={enrollStudentName}
                                     onChange={(e) => setEnrollStudentName(e.target.value)}
                                     placeholder='e.g. Aarav Sharma'
-                                    className='w-full rounded-xl border border-slate-300 p-2.5 outline-none focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-300 p-2.5 outline-none focus:border-[var(--erp-indigo)]'
                                 />
                             </div>
                             <div>
@@ -963,7 +963,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                     value={enrollClassName}
                                     onChange={(e) => setEnrollClassName(e.target.value)}
                                     placeholder='e.g. Grade 10-A'
-                                    className='w-full rounded-xl border border-slate-300 p-2.5 outline-none focus:border-blue-500'
+                                    className='w-full rounded-xl border border-slate-300 p-2.5 outline-none focus:border-[var(--erp-indigo)]'
                                 />
                             </div>
                             <div className='flex justify-end gap-2 pt-2'>
@@ -976,7 +976,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-blue-600 px-4 py-2 font-bold text-white hover:bg-blue-700 shadow-xs'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-bold text-white hover:bg-[var(--erp-indigo-strong)] shadow-xs'
                                 >
                                     Confirm Enrolment
                                 </button>
@@ -988,16 +988,16 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
 
             {/* ADD ACTIVITY MODAL */}
             {isAddModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-100 overflow-hidden animate-scaleUp'>
                         <div className='flex items-center justify-between border-b border-slate-100 px-6 py-4 bg-slate-50/70'>
                             <div className='flex items-center gap-2'>
-                                <Plus size={16} className='text-blue-600' />
+                                <Plus size={16} className='text-[var(--erp-indigo)]' />
                                 <h3 className='font-bold text-slate-900 text-sm'>Create Institutional Activity</h3>
                             </div>
                             <button
                                 onClick={() => setIsAddModalOpen(false)}
-                                className='p-1.5 rounded-lg text-slate-400 hover:bg-slate-200/60'
+                                className='p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/60'
                             >
                                 <X size={16} />
                             </button>
@@ -1014,7 +1014,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                         setNewActivity((prev) => ({ ...prev, eventName: e.target.value }))
                                     }
                                     placeholder='e.g., Annual Science Fest & Robotics Exposition'
-                                    className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                    className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                 />
                             </div>
 
@@ -1026,7 +1026,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                         onChange={(e) =>
                                             setNewActivity((prev) => ({ ...prev, type: e.target.value }))
                                         }
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                     >
                                         <option value='cultural'>Cultural & Arts</option>
                                         <option value='sports'>Sports & Athletics</option>
@@ -1044,7 +1044,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                             setNewActivity((prev) => ({ ...prev, eventType: e.target.value }))
                                         }
                                         placeholder='e.g., Debate / Tournament / Quiz'
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                     >
                                     </input>
                                 </div>
@@ -1060,7 +1060,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                         onChange={(e) =>
                                             setNewActivity((prev) => ({ ...prev, eventDate: e.target.value }))
                                         }
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                     />
                                 </div>
                                 <div>
@@ -1073,7 +1073,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                             setNewActivity((prev) => ({ ...prev, venue: e.target.value }))
                                         }
                                         placeholder='e.g., Main Auditorium, Senior Lab 1'
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                     />
                                 </div>
                             </div>
@@ -1088,7 +1088,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                             setNewActivity((prev) => ({ ...prev, personInCharge: e.target.value }))
                                         }
                                         placeholder='e.g., Sunita Rao / Coach Vikram'
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                     />
                                 </div>
                                 <div>
@@ -1099,7 +1099,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                         onChange={(e) =>
                                             setNewActivity((prev) => ({ ...prev, participantCount: e.target.value }))
                                         }
-                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none'
+                                        className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none'
                                     />
                                 </div>
                             </div>
@@ -1113,7 +1113,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                         setNewActivity((prev) => ({ ...prev, description: e.target.value }))
                                     }
                                     placeholder='Brief summary of activity objectives, rules, and student schedule...'
-                                    className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none resize-none'
+                                    className='w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-none resize-none'
                                 />
                             </div>
 
@@ -1127,7 +1127,7 @@ export default function CentralActivitiesWorkspace({ defaultCategory = 'all', ro
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 shadow-xs'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] shadow-xs'
                                 >
                                     Save & Publish Activity
                                 </button>

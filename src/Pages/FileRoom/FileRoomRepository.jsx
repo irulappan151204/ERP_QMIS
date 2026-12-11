@@ -274,7 +274,7 @@ const FileRoomRepository = () => {
             required: true,
             render: (row) => (
                 <div className='flex items-center gap-1.5 font-mono text-xs font-bold text-slate-900'>
-                    <Archive className='w-3.5 h-3.5 text-teal-600' />
+                    <Archive className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                     {row.fileRefNo}
                 </div>
             ),
@@ -289,18 +289,18 @@ const FileRoomRepository = () => {
                         <span className='font-bold text-slate-900 text-xs'>{row.fileName}</span>
                         {row.attachment && (
                             <span
-                                className='p-0.5 rounded text-teal-600 bg-teal-50 border border-teal-200 inline-flex items-center'
+                                className='p-0.5 rounded text-[var(--erp-indigo)] bg-[#EEF2FF] border border-[#C7D2FE] inline-flex items-center'
                                 title={`Scanned Document: ${row.attachment.fileName} (${row.attachment.fileSize})`}
                             >
                                 <Paperclip className='w-3 h-3' />
                             </span>
                         )}
                     </div>
-                    <div className='text-[11px] text-slate-500 mt-0.5 flex flex-wrap items-center gap-2'>
+                    <div className='text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-2'>
                         <span className='bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded'>{row.category}</span>
                         <span>Dept: <strong className='text-slate-700'>{row.ownerDepartment}</strong></span>
                         {row.accessionDate && (
-                            <span className='text-slate-400 font-mono'>Registered: {row.accessionDate}</span>
+                            <span className='text-slate-500 font-mono'>Registered: {row.accessionDate}</span>
                         )}
                     </div>
                 </div>
@@ -314,12 +314,12 @@ const FileRoomRepository = () => {
                 const loc = row.storageLocation || {}
                 return (
                     <div className='font-mono text-xs text-slate-700 bg-slate-50 px-2 py-1 rounded border border-slate-100 flex items-center gap-1.5'>
-                        <MapPin className='w-3 h-3 text-slate-400' />
+                        <MapPin className='w-3 h-3 text-slate-500' />
                         <span>{loc.cupboardRack || loc.rackNo || 'Rack'}</span>
                         <span className='text-slate-300'>/</span>
                         <span>{loc.shelfLevel || loc.shelfNo || 'Shelf'}</span>
                         <span className='text-slate-300'>/</span>
-                        <span className='font-semibold text-teal-800'>{loc.boxFolder || loc.boxNo || 'Box'}</span>
+                        <span className='font-semibold text-[var(--erp-indigo)]'>{loc.boxFolder || loc.boxNo || 'Box'}</span>
                     </div>
                 )
             },
@@ -330,7 +330,7 @@ const FileRoomRepository = () => {
             required: true,
             render: (row) => (
                 <span
-                    className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                    className={`px-2 py-0.5 rounded text-xs font-semibold ${
                         row.confidentiality?.includes('MD')
                             ? 'bg-rose-100 text-rose-800 font-bold border border-rose-200'
                             : row.confidentiality?.includes('Executive')
@@ -368,7 +368,7 @@ const FileRoomRepository = () => {
                             setNewFileName(row.fileName)
                             setRenameError('')
                         }}
-                        className='text-xs px-2 py-1 rounded-lg bg-teal-50 text-teal-800 hover:bg-teal-100 font-semibold transition-colors flex items-center gap-1'
+                        className='text-xs px-2 py-1 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] font-semibold transition-colors flex items-center gap-1'
                     >
                         <Edit3 className='w-3 h-3' /> Rename
                     </button>
@@ -383,7 +383,7 @@ const FileRoomRepository = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <FolderOpen className='w-4 h-4' />
                             Physical Document Custody &amp; Archives
                         </div>
@@ -406,7 +406,7 @@ const FileRoomRepository = () => {
                         <button
                             type='button'
                             onClick={() => setShowRegisterModal(true)}
-                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Register Physical File
@@ -422,8 +422,8 @@ const FileRoomRepository = () => {
                 )}
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600 shrink-0' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)] shrink-0' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -435,7 +435,7 @@ const FileRoomRepository = () => {
                     <div className='flex flex-wrap items-center gap-3'>
                         {/* Date Range Filtering */}
                         <div className='flex items-center gap-1.5 text-xs text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200'>
-                            <Calendar className='w-3.5 h-3.5 text-teal-600' />
+                            <Calendar className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                             <span className='font-semibold text-slate-500'>Date:</span>
                             <input
                                 type='date'
@@ -444,7 +444,7 @@ const FileRoomRepository = () => {
                                 className='px-1.5 py-0.5 text-xs rounded border border-slate-200 bg-white font-mono'
                                 title='From Accession / Registration Date'
                             />
-                            <span className='text-slate-400'>to</span>
+                            <span className='text-slate-500'>to</span>
                             <input
                                 type='date'
                                 value={toDate}
@@ -460,7 +460,7 @@ const FileRoomRepository = () => {
                             <select
                                 value={deptFilter}
                                 onChange={(e) => setDeptFilter(e.target.value)}
-                                className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                                className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             >
                                 {DEPARTMENTS.map((d) => (
                                     <option key={d} value={d}>
@@ -476,7 +476,7 @@ const FileRoomRepository = () => {
                             <select
                                 value={categoryFilter}
                                 onChange={(e) => setCategoryFilter(e.target.value)}
-                                className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500 max-w-[220px] truncate'
+                                className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] max-w-[220px] truncate'
                             >
                                 {CATEGORIES.map((c) => (
                                     <option key={c} value={c}>
@@ -492,7 +492,7 @@ const FileRoomRepository = () => {
                             <select
                                 value={confidentialityFilter}
                                 onChange={(e) => setConfidentialityFilter(e.target.value)}
-                                className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                                className='px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             >
                                 <option value='ALL'>All Security Tiers</option>
                                 <option value='Standard / Public'>Standard / Public</option>
@@ -515,13 +515,13 @@ const FileRoomRepository = () => {
 
                     {/* Search by barcode, title, rack */}
                     <div className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search barcode, title, rack...'
-                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
                 </div>
@@ -545,14 +545,14 @@ const FileRoomRepository = () => {
 
             {/* Register New Physical File Modal */}
             {showRegisterModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <h3 className='text-base font-bold text-slate-900'>Register New Physical File</h3>
                             <button
                                 type='button'
                                 onClick={() => setShowRegisterModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -568,7 +568,7 @@ const FileRoomRepository = () => {
                                         value={form.fileRefNo}
                                         onChange={(e) => setForm({ ...form, fileRefNo: e.target.value })}
                                         placeholder='e.g. EXAM/CBSE/X/2026/TAB-05'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                                 <div>
@@ -576,7 +576,7 @@ const FileRoomRepository = () => {
                                     <select
                                         value={form.ownerDepartment}
                                         onChange={(e) => setForm({ ...form, ownerDepartment: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {DEPARTMENTS.filter((d) => d !== 'ALL').map((d) => (
                                             <option key={d} value={d}>{d}</option>
@@ -593,7 +593,7 @@ const FileRoomRepository = () => {
                                     value={form.fileName}
                                     onChange={(e) => setForm({ ...form, fileName: e.target.value })}
                                     placeholder='Descriptive title of physical dossier or binder'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -603,7 +603,7 @@ const FileRoomRepository = () => {
                                     <select
                                         value={form.category}
                                         onChange={(e) => setForm({ ...form, category: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {CATEGORIES.filter((c) => c !== 'ALL').map((c) => (
                                             <option key={c} value={c}>{c}</option>
@@ -617,7 +617,7 @@ const FileRoomRepository = () => {
                                         required
                                         value={form.accessionDate}
                                         onChange={(e) => setForm({ ...form, accessionDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                                 <div>
@@ -625,7 +625,7 @@ const FileRoomRepository = () => {
                                     <select
                                         value={form.isReturnable}
                                         onChange={(e) => setForm({ ...form, isReturnable: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Returnable'>Returnable</option>
                                         <option value='Non-Returnable'>Non-Returnable</option>
@@ -638,7 +638,7 @@ const FileRoomRepository = () => {
                                 <select
                                     value={form.confidentiality}
                                     onChange={(e) => setForm({ ...form, confidentiality: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 >
                                     <option value='Standard / Public'>Standard / Public</option>
                                     <option value='Department Restricted'>Department Restricted</option>
@@ -650,18 +650,18 @@ const FileRoomRepository = () => {
                             {/* Scanned Document File Upload */}
                             <div className='p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2'>
                                 <label className='block text-xs font-bold text-slate-800 flex items-center gap-1.5'>
-                                    <Paperclip className='w-3.5 h-3.5 text-teal-600' />
+                                    <Paperclip className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                                     Scanned Dossier Attachment (PDF / Image, Max 10MB)
                                 </label>
                                 <input
                                     type='file'
                                     accept='.pdf,.jpg,.jpeg,.png,.docx'
                                     onChange={handleFileUpload}
-                                    className='block w-full text-xs text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100'
+                                    className='block w-full text-xs text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#EEF2FF] file:text-[var(--erp-indigo)] hover:file:bg-[#EEF2FF]'
                                 />
                                 {form.attachment && (
-                                    <div className='text-[11px] text-teal-800 font-medium flex items-center gap-1.5 bg-white p-2 rounded border border-teal-100'>
-                                        <CheckCircle2 className='w-3.5 h-3.5 text-teal-600 shrink-0' />
+                                    <div className='text-xs text-[var(--erp-indigo)] font-medium flex items-center gap-1.5 bg-white p-2 rounded border border-[#C7D2FE]'>
+                                        <CheckCircle2 className='w-3.5 h-3.5 text-[var(--erp-indigo)] shrink-0' />
                                         <span>Uploaded: <strong>{form.attachment.fileName}</strong> ({form.attachment.fileSize})</span>
                                     </div>
                                 )}
@@ -670,13 +670,13 @@ const FileRoomRepository = () => {
                             {/* 4-Tier Storage Coordinates */}
                             <div className='p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3'>
                                 <div className='flex items-center gap-1.5 text-xs font-bold text-slate-800 uppercase tracking-wider'>
-                                    <MapPin className='w-3.5 h-3.5 text-teal-600' />
+                                    <MapPin className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                                     Physical Storage Coordinates (Building &rarr; Room &rarr; Rack &rarr; Shelf &rarr; Box)
                                 </div>
 
                                 <div className='grid grid-cols-2 gap-3'>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-slate-600 mb-1'>Building</label>
+                                        <label className='block text-xs font-semibold text-slate-600 mb-1'>Building</label>
                                         <input
                                             type='text'
                                             value={form.storageLocation.building}
@@ -690,7 +690,7 @@ const FileRoomRepository = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-slate-600 mb-1'>Archive Room</label>
+                                        <label className='block text-xs font-semibold text-slate-600 mb-1'>Archive Room</label>
                                         <input
                                             type='text'
                                             value={form.storageLocation.room}
@@ -707,7 +707,7 @@ const FileRoomRepository = () => {
 
                                 <div className='grid grid-cols-3 gap-3'>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-slate-600 mb-1'>Cupboard / Rack *</label>
+                                        <label className='block text-xs font-semibold text-slate-600 mb-1'>Cupboard / Rack *</label>
                                         <input
                                             type='text'
                                             required
@@ -723,7 +723,7 @@ const FileRoomRepository = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-slate-600 mb-1'>Shelf Level *</label>
+                                        <label className='block text-xs font-semibold text-slate-600 mb-1'>Shelf Level *</label>
                                         <input
                                             type='text'
                                             required
@@ -739,7 +739,7 @@ const FileRoomRepository = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-slate-600 mb-1'>Box / Folder No. *</label>
+                                        <label className='block text-xs font-semibold text-slate-600 mb-1'>Box / Folder No. *</label>
                                         <input
                                             type='text'
                                             required
@@ -763,7 +763,7 @@ const FileRoomRepository = () => {
                                     <select
                                         value={form.retentionRule}
                                         onChange={(e) => setForm({ ...form, retentionRule: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Permanent Archival'>Permanent Archival</option>
                                         <option value='10 Years'>10 Years</option>
@@ -777,7 +777,7 @@ const FileRoomRepository = () => {
                                     <select
                                         value={form.designatedApproverRole}
                                         onChange={(e) => setForm({ ...form, designatedApproverRole: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='principal'>Principal</option>
                                         <option value='director'>Managing Director (MD)</option>
@@ -798,7 +798,7 @@ const FileRoomRepository = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Register &amp; Store File
                                 </button>
@@ -810,17 +810,17 @@ const FileRoomRepository = () => {
 
             {/* Rename / Change File Name Modal */}
             {renameModalFile && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
                                 <h3 className='text-sm font-bold text-slate-900'>Rename Physical File</h3>
-                                <span className='text-[11px] font-mono text-teal-700'>{renameModalFile.fileRefNo}</span>
+                                <span className='text-xs font-mono text-[var(--erp-indigo)]'>{renameModalFile.fileRefNo}</span>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setRenameModalFile(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -838,10 +838,10 @@ const FileRoomRepository = () => {
                                         setRenameError('')
                                     }}
                                     placeholder='Enter revised descriptive title'
-                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500'
+                                    className='w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                                 {renameError && (
-                                    <span className='text-[11px] text-rose-600 mt-1 block font-medium'>{renameError}</span>
+                                    <span className='text-xs text-rose-600 mt-1 block font-medium'>{renameError}</span>
                                 )}
                             </div>
 
@@ -855,7 +855,7 @@ const FileRoomRepository = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-3.5 py-1.5 font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white shadow-xs'
+                                    className='px-3.5 py-1.5 font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white shadow-xs'
                                 >
                                     Save Rename
                                 </button>
@@ -867,11 +867,11 @@ const FileRoomRepository = () => {
 
             {/* File Dossier Detail Modal */}
             {selectedFile && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className='text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded uppercase font-mono'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded uppercase font-mono'>
                                     {selectedFile.fileRefNo}
                                 </span>
                                 <h3 className='text-sm font-bold text-slate-900 mt-1'>{selectedFile.fileName}</h3>
@@ -879,7 +879,7 @@ const FileRoomRepository = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedFile(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -901,32 +901,32 @@ const FileRoomRepository = () => {
                                 </div>
                                 <div className='flex items-center justify-between'>
                                     <span className='text-slate-500'>Loan Policy:</span>
-                                    <span className='font-semibold text-teal-800'>{selectedFile.isReturnable || 'Returnable'}</span>
+                                    <span className='font-semibold text-[var(--erp-indigo)]'>{selectedFile.isReturnable || 'Returnable'}</span>
                                 </div>
                             </div>
 
                             {selectedFile.attachment && (
-                                <div className='p-3 bg-teal-50/60 rounded-xl border border-teal-100 flex items-center justify-between'>
+                                <div className='p-3 bg-[#EEF2FF]/60 rounded-xl border border-[#C7D2FE] flex items-center justify-between'>
                                     <div className='flex items-center gap-2'>
-                                        <Paperclip className='w-4 h-4 text-teal-600' />
+                                        <Paperclip className='w-4 h-4 text-[var(--erp-indigo)]' />
                                         <div>
                                             <span className='font-semibold text-teal-900 block'>{selectedFile.attachment.fileName}</span>
-                                            <span className='text-[10px] text-teal-700'>{selectedFile.attachment.fileSize} · Scanned Document</span>
+                                            <span className='text-xs text-[var(--erp-indigo)]'>{selectedFile.attachment.fileSize} · Scanned Document</span>
                                         </div>
                                     </div>
                                     <button
                                         type='button'
                                         onClick={() => toast.info(`Simulated preview of ${selectedFile.attachment.fileName}`)}
-                                        className='text-[11px] px-2.5 py-1 rounded bg-teal-600 text-white font-semibold hover:bg-teal-700'
+                                        className='text-xs px-2.5 py-1 rounded bg-[var(--erp-indigo)] text-white font-semibold hover:bg-[var(--erp-indigo-strong)]'
                                     >
                                         Preview
                                     </button>
                                 </div>
                             )}
 
-                            <div className='p-3 bg-teal-50/50 rounded-xl border border-teal-100 space-y-2'>
+                            <div className='p-3 bg-[#EEF2FF]/50 rounded-xl border border-[#C7D2FE] space-y-2'>
                                 <div className='text-xs font-bold text-teal-900 flex items-center gap-1.5'>
-                                    <MapPin className='w-3.5 h-3.5 text-teal-700' />
+                                    <MapPin className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                                     Physical Coordinates
                                 </div>
                                 <div className='grid grid-cols-2 gap-2 text-slate-700 font-mono'>
@@ -940,11 +940,11 @@ const FileRoomRepository = () => {
 
                             <div className='grid grid-cols-2 gap-3'>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Security Tier</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Security Tier</span>
                                     <span className='font-bold text-slate-800 block mt-0.5'>{selectedFile.confidentiality}</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Custody Status</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Custody Status</span>
                                     <div className='mt-0.5'>
                                         <StatusBadge status={selectedFile.currentLocationStatus} />
                                     </div>

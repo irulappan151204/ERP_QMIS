@@ -32,7 +32,7 @@ const SubmitAssignModal = ({ submitAssignModal, setSubmitAssignModal, assignment
     return (
         <div>
             {submitAssignModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center overflow-y-auto'>
                     <div
                         className="absolute inset-0 bg-black/40"
                         onClick={() => setSubmitAssignModal(false)}
@@ -46,36 +46,36 @@ const SubmitAssignModal = ({ submitAssignModal, setSubmitAssignModal, assignment
                         </div>
                         <div className=''>
                             <h3 className='text-2xl font-medium text-[#343338]'>Submit Assignment</h3>
-                            <p className='text-base text-[#515DEF] font-medium mt-4 flex items-center gap-x-2'>
-                                <MessageCircleCheck size={24} className='text-[#515DEF]' />
+                            <p className='text-base text-[var(--erp-indigo)] font-medium mt-4 flex items-center gap-x-2'>
+                                <MessageCircleCheck size={24} className='text-[var(--erp-indigo)]' />
                                 Upload your completed assignment file and click on submit button.
                             </p>
 
                             <div className='mt-6 flex flex-col gap-y-2'>
-                                <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Upload Your Answer ( Documents / Image ):</label>
+                                <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Upload Your Answer ( Documents / Image ):</label>
                                 <ProofUpload />
                             </div>
 
                             <div className='mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 text-sm p-4 border border-[#c9c7ce] rounded-lg'>
                                 <div className='flex flex-col gap-y-2'>
-                                    <span className='text-[#77767A]'>File Name</span>
+                                    <span className='text-[var(--erp-slate)]'>File Name</span>
                                     <span>Maths-Assignment</span>
                                 </div>
                                 <div className='flex flex-col gap-y-2'>
-                                    <span className='text-[#77767A]'>Size</span>
+                                    <span className='text-[var(--erp-slate)]'>Size</span>
                                     <span>851 Kb</span>
                                 </div>
                                 <div className='flex flex-col gap-y-2'>
-                                    <span className='text-[#77767A]'>Date</span>
+                                    <span className='text-[var(--erp-slate)]'>Date</span>
                                     <span>Updated: 15-sep-2025</span>
                                 </div>
                                 <div className='flex flex-col gap-y-2'>
-                                    <span className='text-[#77767A]'>Actions</span>
+                                    <span className='text-[var(--erp-slate)]'>Actions</span>
                                     <span className='flex items-center gap-x-6'>
                                         <button
                                             type='button'
                                             onClick={() => toast.info('Previewing Maths-Assignment')}
-                                            className='cursor-pointer text-slate-600 hover:text-indigo-600'
+                                            className='cursor-pointer text-slate-600 hover:text-[var(--erp-indigo)]'
                                             title='Preview'
                                         >
                                             <Eye size={16} />
@@ -83,7 +83,7 @@ const SubmitAssignModal = ({ submitAssignModal, setSubmitAssignModal, assignment
                                         <button
                                             type='button'
                                             onClick={() => toast.info('Downloading Maths-Assignment')}
-                                            className='cursor-pointer text-slate-600 hover:text-indigo-600'
+                                            className='cursor-pointer text-slate-600 hover:text-[var(--erp-indigo)]'
                                             title='Download'
                                         >
                                             <Download size={16} />
@@ -101,12 +101,12 @@ const SubmitAssignModal = ({ submitAssignModal, setSubmitAssignModal, assignment
                             </div>
 
                             <div className='mt-6 flex flex-col gap-y-2'>
-                                <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Additional Note (Optional):</label>
+                                <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Additional Note (Optional):</label>
                                 <textarea
                                     rows={4}
                                     value={additionalNote}
                                     onChange={(e) => setAdditionalNote(e.target.value)}
-                                    className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+                                    className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
                                     placeholder='Write any additional notes for your teacher'
                                 />
                             </div>
@@ -115,14 +115,14 @@ const SubmitAssignModal = ({ submitAssignModal, setSubmitAssignModal, assignment
                                 <button
                                     type='button'
                                     onClick={() => setSubmitAssignModal(false)}
-                                    className='bg-white text-slate-700 text-sm font-semibold text-center px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200 cursor-pointer w-full'
+                                    className='bg-white text-slate-700 text-sm font-semibold text-center px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors duration-200 cursor-pointer w-full'
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type='button'
                                     onClick={handleSubmit}
-                                    className='bg-[#515DEF] text-white text-sm text-center px-4 py-2.5 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer w-full'
+                                    className='bg-[var(--erp-indigo)] text-white text-sm text-center px-4 py-2.5 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer w-full'
                                 >
                                     Submit
                                 </button>

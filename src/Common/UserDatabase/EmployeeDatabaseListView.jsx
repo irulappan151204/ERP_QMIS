@@ -101,7 +101,7 @@ const EmployeeDatabaseListView = ({
             {/* Quick KPI Count Strip */}
             <div className='grid grid-cols-2 sm:grid-cols-4 gap-3'>
                 <div className='bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3'>
-                    <div className='p-2 bg-indigo-50 text-indigo-600 rounded-xl'>
+                    <div className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl'>
                         <Users size={18} />
                     </div>
                     <div>
@@ -119,21 +119,21 @@ const EmployeeDatabaseListView = ({
                     </div>
                 </div>
                 <div className='bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3'>
-                    <div className='p-2 bg-blue-50 text-blue-600 rounded-xl'>
+                    <div className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl'>
                         <Briefcase size={18} />
                     </div>
                     <div>
                         <div className='text-xs text-slate-500 font-medium'>Teaching Faculty</div>
-                        <div className='text-lg font-bold text-blue-700'>{teachingCount}</div>
+                        <div className='text-lg font-bold text-[var(--erp-indigo)]'>{teachingCount}</div>
                     </div>
                 </div>
                 <div className='bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3'>
-                    <div className='p-2 bg-purple-50 text-purple-600 rounded-xl'>
+                    <div className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl'>
                         <UserX size={18} />
                     </div>
                     <div>
                         <div className='text-xs text-slate-500 font-medium'>Specialized Depts</div>
-                        <div className='text-lg font-bold text-purple-700'>{otherDeptCount}</div>
+                        <div className='text-lg font-bold text-[var(--erp-indigo)]'>{otherDeptCount}</div>
                     </div>
                 </div>
             </div>
@@ -155,7 +155,7 @@ const EmployeeDatabaseListView = ({
                                 placeholder='Search by Name, Employee ID, or Designation...'
                                 className={`${inputClass} pl-9`}
                             />
-                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
 
@@ -240,8 +240,8 @@ const EmployeeDatabaseListView = ({
             {/* Compact Teacher Directory Table */}
             <div className='bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden'>
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-[11px] uppercase bg-slate-50/90 text-slate-600 font-semibold border-b border-slate-200/80 tracking-wider'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs uppercase bg-slate-50/90 text-slate-600 font-semibold border-b border-slate-200/80 tracking-wider'>
                             <tr>
                                 <th scope='col' className='px-4 py-3 text-center w-14'>Profile Photo</th>
                                 <th scope='col' className='px-4 py-3'>Name</th>
@@ -277,7 +277,7 @@ const EmployeeDatabaseListView = ({
                                         <td className='px-4 py-3'>
                                             <Link
                                                 to={`${routeBase}/view/${teacher.id}`}
-                                                className='font-semibold text-slate-900 hover:text-indigo-600 transition-colors'
+                                                className='font-semibold text-slate-900 hover:text-[var(--erp-indigo)] transition-colors'
                                             >
                                                 {teacher.name}
                                             </Link>
@@ -319,7 +319,7 @@ const EmployeeDatabaseListView = ({
                                                     teacher.attendanceValue >= 95
                                                         ? 'bg-emerald-50 text-emerald-700'
                                                         : teacher.attendanceValue >= 90
-                                                        ? 'bg-blue-50 text-blue-700'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         : 'bg-amber-50 text-amber-700'
                                                 }`}
                                             >
@@ -331,7 +331,7 @@ const EmployeeDatabaseListView = ({
                                         <td className='px-4 py-3 text-right'>
                                             <Link
                                                 to={`${routeBase}/view/${teacher.id}`}
-                                                className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#3F46C7] bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer'
+                                                className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#3F46C7] bg-[#EEF2FF] hover:bg-[#EEF2FF] rounded-lg transition-colors cursor-pointer'
                                             >
                                                 <Eye size={14} />
                                                 View Profile

@@ -155,7 +155,7 @@ const makeBusIcon = (busLabel) =>
         border:3px solid white;
         box-shadow: 0 4px 16px rgba(81,93,239,0.55), 0 0 0 6px rgba(81,93,239,0.18);
         font-size:22px;
-      ">🚌</div>
+      ">BUS</div>
       <div style="
         background:#515DEF;
         color:white;
@@ -203,22 +203,22 @@ export default function BusTrackingMap({
     const remainingCoords = routeCoords.slice(busIndex)
     const progressWidth = `${Math.min(100, Math.round((busIndex / Math.max(routeCoords.length - 1, 1)) * 100))}%`
 
-    const startIcon = useMemo(() => makeStopIcon('#22c55e', '📍 Pickup Point'), [])
-    const endIcon = useMemo(() => makeStopIcon('#f59e0b', '🏫 Destination'), [])
+    const startIcon = useMemo(() => makeStopIcon('#22c55e', 'Pickup Point'), [])
+    const endIcon = useMemo(() => makeStopIcon('#f59e0b', 'Destination'), [])
     const busIcon = useMemo(() => makeBusIcon(busLabel), [busLabel])
 
     const phoneHref = driverContact.startsWith('+') ? `tel:${driverContact}` : `tel:+91${driverContact}`
 
     return (
         <div className='flex flex-col'>
-            <div className='flex items-center justify-between flex-wrap gap-3 px-4 py-3 border-b border-[#f2f4f7]'>
+            <div className='flex items-center justify-between flex-wrap gap-3 px-4 py-3 border-b border-[var(--erp-line)]'>
                 <div className='flex items-center gap-3'>
-                    <div className='bg-[#515DEF] p-2 rounded-xl'>
-                        <span className='text-white text-xl'>🚌</span>
+                    <div className='bg-[var(--erp-indigo)] p-2 rounded-xl'>
+                        <span className='text-white text-xl'>BUS</span>
                     </div>
                     <div>
-                        <p className='text-[#0C1E5B] font-semibold text-base leading-tight'>{routeName}</p>
-                        <p className='text-[#667085] text-xs'>
+                        <p className='text-[var(--erp-ink)] font-semibold text-base leading-tight'>{routeName}</p>
+                        <p className='text-[var(--erp-slate)] text-xs'>
                             Vehicle: {vehicleNumber} &nbsp;·&nbsp; Driver: {driverName}
                         </p>
                     </div>
@@ -235,12 +235,12 @@ export default function BusTrackingMap({
                         <span className='text-emerald-700 text-xs font-semibold'>Call Driver</span>
                     </a>
 
-                    <div className='flex items-center gap-2 bg-[#EDEEF5] rounded-full px-3 py-1.5'>
+                    <div className='flex items-center gap-2 bg-[var(--erp-canvas)] rounded-full px-3 py-1.5'>
                         <span className='relative flex h-2.5 w-2.5'>
                             <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75' />
                             <span className='relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500' />
                         </span>
-                        <span className='text-[#0C1E5B] text-xs font-semibold tracking-wide'>LIVE</span>
+                        <span className='text-[var(--erp-ink)] text-xs font-semibold tracking-wide'>LIVE</span>
                     </div>
                 </div>
             </div>
@@ -271,21 +271,21 @@ export default function BusTrackingMap({
 
                     <Marker position={startPoint} icon={startIcon}>
                         <Popup>
-                            <div className='text-sm font-semibold'>📍 Pickup Point</div>
+                            <div className='text-sm font-semibold'>Pickup Point</div>
                             <div className='text-xs text-gray-500 mt-1'>{startLocation}</div>
                         </Popup>
                     </Marker>
 
                     <Marker position={endPoint} icon={endIcon}>
                         <Popup>
-                            <div className='text-sm font-semibold'>🏫 {endLocation}</div>
+                            <div className='text-sm font-semibold'>{endLocation}</div>
                             <div className='text-xs text-gray-500 mt-1'>{endSubtitle}</div>
                         </Popup>
                     </Marker>
 
                     <Marker position={busPosition} icon={busIcon}>
                         <Popup>
-                            <div className='text-sm font-semibold'>🚌 {busLabel} (Current Location)</div>
+                            <div className='text-sm font-semibold'>{busLabel} (Current Location)</div>
                             <div className='text-xs text-gray-500 mt-1'>En route to {endLocation}</div>
                             <div className='text-xs text-emerald-600 font-medium mt-1'>
                                 ETA: {stats.eta} · {stats.distanceLeft} away
@@ -295,45 +295,45 @@ export default function BusTrackingMap({
                 </MapContainer>
             </div>
 
-            <div className='px-4 py-4 border-t border-[#f2f4f7]'>
+            <div className='px-4 py-4 border-t border-[var(--erp-line)]'>
                 <div className='flex items-center gap-4 mb-4'>
                     <div className='flex-1 min-w-0'>
-                        <p className='text-[#667085] text-[10px] uppercase tracking-widest mb-0.5'>From</p>
-                        <p className='text-[#0C1E5B] font-semibold text-sm truncate'>{startLocation}</p>
-                        <p className='text-[#667085] text-[11px]'>{startSubtitle}</p>
+                        <p className='text-[var(--erp-slate)] text-xs uppercase tracking-widest mb-0.5'>From</p>
+                        <p className='text-[var(--erp-ink)] font-semibold text-sm truncate'>{startLocation}</p>
+                        <p className='text-[var(--erp-slate)] text-xs'>{startSubtitle}</p>
                     </div>
 
                     <div className='flex flex-col items-center gap-1.5 shrink-0'>
                         <div className='w-28 sm:w-40 relative'>
-                            <div className='h-1.5 bg-[#EDEEF5] rounded-full w-full' />
-                            <div className='h-1.5 bg-[#515DEF] rounded-full absolute top-0 left-0' style={{ width: progressWidth }} />
+                            <div className='h-1.5 bg-[var(--erp-canvas)] rounded-full w-full' />
+                            <div className='h-1.5 bg-[var(--erp-indigo)] rounded-full absolute top-0 left-0' style={{ width: progressWidth }} />
                             <div
-                                className='absolute top-1/2 -translate-y-1/2 -translate-x-1/2 bg-[#515DEF] border-2 border-white rounded-full w-4 h-4 shadow-md shadow-[#515DEF]/50'
+                                className='absolute top-1/2 -translate-y-1/2 -translate-x-1/2 bg-[var(--erp-indigo)] border-2 border-white rounded-full w-4 h-4 shadow-md shadow-[var(--erp-indigo)]/50'
                                 style={{ left: progressWidth }}
                             />
                         </div>
-                        <p className='text-[#515DEF] text-[10px] font-semibold'>{stats.distanceLeft} left</p>
+                        <p className='text-[var(--erp-indigo)] text-xs font-semibold'>{stats.distanceLeft} left</p>
                     </div>
 
                     <div className='flex-1 min-w-0 text-right'>
-                        <p className='text-[#667085] text-[10px] uppercase tracking-widest mb-0.5'>To</p>
-                        <p className='text-[#0C1E5B] font-semibold text-sm truncate'>{endLocation}</p>
-                        <p className='text-[#667085] text-[11px]'>{endSubtitle}</p>
+                        <p className='text-[var(--erp-slate)] text-xs uppercase tracking-widest mb-0.5'>To</p>
+                        <p className='text-[var(--erp-ink)] font-semibold text-sm truncate'>{endLocation}</p>
+                        <p className='text-[var(--erp-slate)] text-xs'>{endSubtitle}</p>
                     </div>
                 </div>
 
-                <div className='grid grid-cols-3 gap-3 pt-3 border-t border-[#f2f4f7]'>
+                <div className='grid grid-cols-3 gap-3 pt-3 border-t border-[var(--erp-line)]'>
                     <div className='text-center'>
-                        <p className='text-[#515DEF] font-bold text-base'>{stats.progress}</p>
-                        <p className='text-[#667085] text-[11px]'>Route Done</p>
+                        <p className='text-[var(--erp-indigo)] font-bold text-base'>{stats.progress}</p>
+                        <p className='text-[var(--erp-slate)] text-xs'>Route Done</p>
                     </div>
-                    <div className='text-center border-x border-[#f2f4f7]'>
+                    <div className='text-center border-x border-[var(--erp-line)]'>
                         <p className='text-emerald-500 font-bold text-base'>{stats.eta}</p>
-                        <p className='text-[#667085] text-[11px]'>ETA</p>
+                        <p className='text-[var(--erp-slate)] text-xs'>ETA</p>
                     </div>
                     <div className='text-center'>
                         <p className='text-amber-500 font-bold text-base'>{stats.speed}</p>
-                        <p className='text-[#667085] text-[11px]'>Speed</p>
+                        <p className='text-[var(--erp-slate)] text-xs'>Speed</p>
                     </div>
                 </div>
             </div>

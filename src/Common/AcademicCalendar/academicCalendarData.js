@@ -4,23 +4,23 @@ export const ACADEMIC_EVENT_TYPES = {
     holiday: {
         key: 'holiday',
         label: 'Holiday',
-        color: '#DC2626',
-        soft: '#FEE2E2',
-        border: '#FECACA',
+        color: '#C43D4D',
+        soft: '#FDECEF',
+        border: '#F3B8C2',
     },
     exam: {
         key: 'exam',
         label: 'Exam Timeline',
-        color: '#515DEF',
-        soft: '#EEF0FF',
-        border: '#C7CBFF',
+        color: '#3F46C7',
+        soft: '#EEF2FF',
+        border: '#C7D2FE',
     },
     event: {
         key: 'event',
         label: 'Event',
-        color: '#059669',
-        soft: '#D1FAE5',
-        border: '#A7F3D0',
+        color: '#047857',
+        soft: '#EAF7EF',
+        border: '#B7E4C7',
     },
 }
 
@@ -178,6 +178,7 @@ export const addCustomCalendarItem = (item) => {
     const existing = loadCustomItems()
     const newItem = {
         id: `custom-evt-${Date.now()}`,
+        isCustom: true,
         ...item,
     }
     const updated = [newItem, ...existing]
@@ -187,6 +188,28 @@ export const addCustomCalendarItem = (item) => {
         /* ignore storage quota or access errors */
     }
     return newItem
+}
+
+export const updateCustomCalendarItem = (id, patch) => {
+    const existing = loadCustomItems()
+    const updated = existing.map((item) => (item.id === id ? { ...item, ...patch, isCustom: true } : item))
+    try {
+        sessionStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(updated))
+    } catch {
+        /* ignore */
+    }
+    return updated.find((item) => item.id === id) || null
+}
+
+export const deleteCustomCalendarItem = (id) => {
+    const existing = loadCustomItems()
+    const updated = existing.filter((item) => item.id !== id)
+    try {
+        sessionStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(updated))
+    } catch {
+        /* ignore */
+    }
+    return updated
 }
 
 /** Static holidays/exams/events plus Cultural, Sports & Competition activities plus custom items. */

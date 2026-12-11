@@ -72,16 +72,16 @@ const AddClassDetails = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>Class Information</h2>
-                <p className='text-sm text-[#667085] mt-1'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Class Information</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>
                     Selected class and sections feed Mark Entry and student assignment dropdowns.
                 </p>
                 <ClassInfo form={form} teachers={teachers} onChange={updateForm} />
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-6'>
-                <h2 className='text-xl font-semibold text-black'>Section(s) Information</h2>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-6'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Section(s) Information</h2>
                 <SectionInfo
                     sections={sections}
                     onChangeSection={updateSection}
@@ -96,14 +96,14 @@ const AddClassDetails = () => {
                 <button
                     type='button'
                     onClick={handleDiscard}
-                    className='bg-white text-[#515DEF] text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white hover:border-[#515DEF] transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-white text-[var(--erp-indigo)] text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white hover:border-[var(--erp-indigo)] transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Discard Changes
                 </button>
                 <button
                     type='button'
                     onClick={handleSave}
-                    className='bg-[#515DEF] text-white text-sm text-center px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-[var(--erp-indigo)] text-white text-sm text-center px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Save Changes
                 </button>

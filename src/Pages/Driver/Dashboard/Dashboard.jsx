@@ -143,7 +143,7 @@ const Dashboard = () => {
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                            <span className="p-2 rounded-xl bg-indigo-50 text-[#515DEF]">
+                            <span className="p-2 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)]">
                                 <Bus className="w-6 h-6" />
                             </span>
                             <div>
@@ -153,7 +153,7 @@ const Dashboard = () => {
                                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                                         Bus #04 • TN-09-AB-4521
                                     </span>
-                                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-[#515DEF] border border-indigo-100">
+                                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]">
                                         Route 5 — North Campus
                                     </span>
                                 </div>
@@ -166,7 +166,7 @@ const Dashboard = () => {
 
                     <div className="flex items-center gap-3">
                         <div className="text-right hidden sm:block">
-                            <div className="text-xs text-slate-400 font-medium">GPS Tracking</div>
+                            <div className="text-xs text-slate-500 font-medium">GPS Tracking</div>
                             <div className="text-xs font-bold text-emerald-600 flex items-center justify-end gap-1">
                                 <Radio className="w-3.5 h-3.5 animate-pulse" /> Live Telemetry
                             </div>
@@ -175,7 +175,7 @@ const Dashboard = () => {
                         <button
                             type="button"
                             onClick={handleToggleDuty}
-                            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition-all shadow-sm ${
+                            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition-colors shadow-sm ${
                                 isDutyActive
                                     ? 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
                                     : 'bg-emerald-600 text-white hover:bg-emerald-700'
@@ -198,13 +198,13 @@ const Dashboard = () => {
 
                 {/* Duty Broadcast Banner */}
                 <div className={`mt-4 px-4 py-2.5 rounded-xl text-xs flex items-center justify-between border ${
-                    isDutyActive ? 'bg-indigo-50/70 border-indigo-100 text-indigo-900' : 'bg-slate-100 border-slate-200 text-slate-700'
+                    isDutyActive ? 'bg-[#EEF2FF]/70 border-[#C7D2FE] text-[var(--erp-indigo)]' : 'bg-slate-100 border-slate-200 text-slate-700'
                 }`}>
                     <div className="flex items-center gap-2">
-                        <Activity className={`w-4 h-4 ${isDutyActive ? 'text-indigo-600 animate-pulse' : 'text-slate-400'}`} />
+                        <Activity className={`w-4 h-4 ${isDutyActive ? 'text-[var(--erp-indigo)] animate-pulse' : 'text-slate-500'}`} />
                         <span><strong>Operational Status:</strong> {dutyMessage}</span>
                     </div>
-                    <span className="text-[11px] font-mono text-slate-500">
+                    <span className="text-xs font-mono text-slate-500">
                         Today: {new Date().toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}
                     </span>
                 </div>
@@ -215,30 +215,30 @@ const Dashboard = () => {
                 {/* Tile 1: Route & Next Stop */}
                 <Link
                     to="/driver/my-route/route-details"
-                    className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group"
+                    className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex flex-col justify-between group"
                 >
                     <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium text-slate-500 uppercase tracking-wider group-hover:text-blue-600 transition-colors">Active Location</span>
-                        <span className="p-2 rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <span className="text-xs font-medium text-slate-500 uppercase tracking-wider group-hover:text-[var(--erp-indigo)] transition-colors">Active Location</span>
+                        <span className="p-2 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors">
                             <Navigation className="w-4 h-4" />
                         </span>
                     </div>
                     <div className="mt-2">
-                        <div className="text-sm font-bold text-slate-800 line-clamp-1 group-hover:text-blue-600 transition-colors">{stops[currentStopIdx]?.name || 'School Campus'}</div>
-                        <div className="text-xs text-blue-600 font-medium mt-0.5">
+                        <div className="text-sm font-bold text-slate-800 line-clamp-1 group-hover:text-[var(--erp-indigo)] transition-colors">{stops[currentStopIdx]?.name || 'School Campus'}</div>
+                        <div className="text-xs text-[var(--erp-indigo)] font-medium mt-0.5">
                             {stops[currentStopIdx]?.status === 'Destination' ? 'Destination Reached' : `Stop ${currentStopIdx + 1} of ${stops.length}`}
                         </div>
                     </div>
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between items-center">
+                    <div className="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-500 flex justify-between items-center">
                         <span>Speed: <strong className="text-slate-700">{speed} km/h</strong></span>
-                        <span className="text-blue-600 font-semibold group-hover:underline flex items-center gap-0.5">View Route <ChevronRight className="w-3 h-3" /></span>
+                        <span className="text-[var(--erp-indigo)] font-semibold group-hover:underline flex items-center gap-0.5">View Route <ChevronRight className="w-3 h-3" /></span>
                     </div>
                 </Link>
 
                 {/* Tile 2: Student Boarding Quick Count */}
                 <Link
                     to="/driver/student-attendance"
-                    className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between group"
+                    className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-md hover:border-emerald-300 transition-colors flex flex-col justify-between group"
                 >
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-medium text-slate-500 uppercase tracking-wider group-hover:text-emerald-600 transition-colors">Student Boarding</span>
@@ -251,12 +251,12 @@ const Dashboard = () => {
                             {totalBoarded} <span className="text-xs font-normal text-slate-500">/ {totalExpected} Boarded</span>
                         </div>
                         <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2">
-                            <div className="bg-emerald-500 h-1.5 rounded-full transition-all duration-500" style={{ width: `${boardingPct}%` }} />
+                            <div className="bg-emerald-500 h-1.5 rounded-full transition-[width] duration-500" style={{ width: `${boardingPct}%` }} />
                         </div>
                     </div>
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between items-center">
+                    <div className="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-500 flex justify-between items-center">
                         <span>Pending: <strong className="text-amber-600">{totalExpected - totalBoarded}</strong></span>
-                        <span className="text-[#515DEF] font-semibold group-hover:underline flex items-center gap-0.5">
+                        <span className="text-[var(--erp-indigo)] font-semibold group-hover:underline flex items-center gap-0.5">
                             Full Register <ChevronRight className="w-3 h-3" />
                         </span>
                     </div>
@@ -265,11 +265,11 @@ const Dashboard = () => {
                 {/* Tile 3: Vehicle Health & Inspection */}
                 <Link
                     to="/driver/vehicle-management/vehicle-health-status"
-                    className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-md hover:border-purple-300 transition-all flex flex-col justify-between group"
+                    className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-md hover:border-[var(--erp-indigo)] transition-colors flex flex-col justify-between group"
                 >
                     <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium text-slate-500 uppercase tracking-wider group-hover:text-purple-600 transition-colors">Vehicle Health</span>
-                        <span className="p-2 rounded-xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <span className="text-xs font-medium text-slate-500 uppercase tracking-wider group-hover:text-[var(--erp-indigo)] transition-colors">Vehicle Health</span>
+                        <span className="p-2 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors">
                             <Gauge className="w-4 h-4" />
                         </span>
                     </div>
@@ -281,16 +281,16 @@ const Dashboard = () => {
                             Odometer: <strong className="text-slate-700">48,210 KM</strong>
                         </div>
                     </div>
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between items-center">
+                    <div className="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-500 flex justify-between items-center">
                         <span>Tire: <strong className="text-slate-700">34 PSI</strong></span>
-                        <span className="text-purple-600 font-semibold group-hover:underline flex items-center gap-0.5">Check Status <ChevronRight className="w-3 h-3" /></span>
+                        <span className="text-[var(--erp-indigo)] font-semibold group-hover:underline flex items-center gap-0.5">Check Status <ChevronRight className="w-3 h-3" /></span>
                     </div>
                 </Link>
 
                 {/* Tile 4: Fuel Log & Tank */}
                 <Link
                     to="/driver/fuel-request"
-                    className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between group"
+                    className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-md hover:border-amber-300 transition-colors flex flex-col justify-between group"
                 >
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-medium text-slate-500 uppercase tracking-wider group-hover:text-amber-600 transition-colors">Fuel Level</span>
@@ -306,9 +306,9 @@ const Dashboard = () => {
                             Range: ~380 KM remaining
                         </div>
                     </div>
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between items-center">
+                    <div className="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-500 flex justify-between items-center">
                         <span>Voucher: <strong className="text-amber-600">1 Pending</strong></span>
-                        <span className="text-[#515DEF] font-semibold group-hover:underline flex items-center gap-0.5">
+                        <span className="text-[var(--erp-indigo)] font-semibold group-hover:underline flex items-center gap-0.5">
                             Fuel History <ChevronRight className="w-3 h-3" />
                         </span>
                     </div>
@@ -324,7 +324,7 @@ const Dashboard = () => {
                         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                             <div>
                                 <h2 className="text-base font-bold text-slate-800 flex items-center gap-2">
-                                    <MapPin className="w-4 h-4 text-[#515DEF]" />
+                                    <MapPin className="w-4 h-4 text-[var(--erp-indigo)]" />
                                     Live Route Stops &amp; Progress (Route 5)
                                 </h2>
                                 <p className="text-xs text-slate-500 mt-0.5">
@@ -335,10 +335,10 @@ const Dashboard = () => {
                                 type="button"
                                 onClick={handleAdvanceStop}
                                 disabled={currentStopIdx >= stops.length - 1}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
                                     currentStopIdx >= stops.length - 1
-                                        ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                                        : 'bg-[#515DEF] text-white hover:bg-indigo-600 shadow-xs'
+                                        ? 'bg-slate-100 text-slate-500 cursor-not-allowed'
+                                        : 'bg-[var(--erp-indigo)] text-white hover:bg-[var(--erp-indigo-strong)] shadow-xs'
                                 }`}
                             >
                                 Advance to Next Stop
@@ -356,9 +356,9 @@ const Dashboard = () => {
                                 return (
                                     <div
                                         key={stop.id}
-                                        className={`relative flex items-start gap-4 p-3.5 rounded-xl transition-all border ${
+                                        className={`relative flex items-start gap-4 p-3.5 rounded-xl transition-colors border ${
                                             isCurrent
-                                                ? 'bg-indigo-50/60 border-indigo-200 shadow-xs'
+                                                ? 'bg-[#EEF2FF]/60 border-[#C7D2FE] shadow-xs'
                                                 : isDone
                                                 ? 'bg-slate-50/60 border-slate-100 opacity-90'
                                                 : 'bg-white border-slate-100'
@@ -371,11 +371,11 @@ const Dashboard = () => {
                                                     isDone
                                                         ? 'bg-emerald-500 text-white'
                                                         : isCurrent
-                                                        ? 'bg-[#515DEF] text-white ring-4 ring-indigo-100 animate-pulse'
+                                                        ? 'bg-[var(--erp-indigo)] text-white ring-4 ring-[#C7D2FE] animate-pulse'
                                                         : 'bg-slate-200 text-slate-600'
                                                 }`}
                                             >
-                                                {isDone ? '✓' : idx + 1}
+                                                {isDone ? 'Done' : idx + 1}
                                             </div>
                                             {idx < stops.length - 1 && (
                                                 <div className={`w-0.5 h-8 mt-1.5 ${isDone ? 'bg-emerald-300' : 'bg-slate-200'}`} />
@@ -388,7 +388,7 @@ const Dashboard = () => {
                                                 <h3 className="text-sm font-bold text-slate-800">
                                                     {stop.name}
                                                     {isCurrent && (
-                                                        <span className="ml-2 px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-600 text-white uppercase tracking-wider">
+                                                        <span className="ml-2 px-2 py-0.5 rounded text-xs font-bold bg-[var(--erp-indigo)] text-white uppercase tracking-wider">
                                                             Current Stop
                                                         </span>
                                                     )}
@@ -411,7 +411,7 @@ const Dashboard = () => {
                                                     )}
                                                 </span>
                                                 <span className={`font-semibold ${
-                                                    isDone ? 'text-emerald-600' : isCurrent ? 'text-indigo-600' : 'text-slate-400'
+                                                    isDone ? 'text-emerald-600' : isCurrent ? 'text-[var(--erp-indigo)]' : 'text-slate-500'
                                                 }`}>
                                                     {stop.status} {stop.actualTime !== '—' && `(${stop.actualTime})`}
                                                 </span>
@@ -437,7 +437,7 @@ const Dashboard = () => {
                             </div>
                             <Link
                                 to="/driver/attendance-management/student-attendance"
-                                className="text-xs font-bold text-[#515DEF] hover:underline flex items-center gap-1"
+                                className="text-xs font-bold text-[var(--erp-indigo)] hover:underline flex items-center gap-1"
                             >
                                 Open Full Attendance <ChevronRight className="w-3.5 h-3.5" />
                             </Link>
@@ -450,7 +450,7 @@ const Dashboard = () => {
                                     <div
                                         key={student.id}
                                         onClick={() => handleToggleStudent(student.id)}
-                                        className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
+                                        className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-colors ${
                                             isBoarded
                                                 ? 'bg-emerald-50/70 border-emerald-200 hover:bg-emerald-100/60'
                                                 : 'bg-amber-50/50 border-amber-200 hover:bg-amber-100/60'
@@ -464,17 +464,17 @@ const Dashboard = () => {
                                             </div>
                                             <div>
                                                 <div className="text-xs font-bold text-slate-800">{student.name}</div>
-                                                <div className="text-[11px] text-slate-500">{student.class}</div>
+                                                <div className="text-xs text-slate-500">{student.class}</div>
                                             </div>
                                         </div>
 
                                         <div className="text-right">
-                                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                            <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                                                 isBoarded ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
                                             }`}>
                                                 {student.status}
                                             </span>
-                                            <div className="text-[10px] text-slate-400 mt-0.5">{student.time}</div>
+                                            <div className="text-xs text-slate-500 mt-0.5">{student.time}</div>
                                         </div>
                                     </div>
                                 )
@@ -492,7 +492,7 @@ const Dashboard = () => {
                                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                                 Pre-Trip Vehicle Inspection
                             </h2>
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800">
                                 Passed
                             </span>
                         </div>
@@ -528,7 +528,7 @@ const Dashboard = () => {
                             <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                             <div>
                                 <strong className="font-bold">Next Maintenance Due:</strong>
-                                <p className="text-[11px] text-amber-800 mt-0.5">
+                                <p className="text-xs text-amber-800 mt-0.5">
                                     50,000 KM Periodic Service scheduled in 1,790 KM. Fitness Certificate valid until Nov 2026.
                                 </p>
                             </div>
@@ -536,7 +536,7 @@ const Dashboard = () => {
 
                         <Link
                             to="/driver/vehicle-management/vehicle-health-status/add"
-                            className="w-full py-2 px-3 rounded-xl border border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100/60 text-[#515DEF] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                            className="w-full py-2 px-3 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]/50 hover:bg-[#EEF2FF]/60 text-[var(--erp-indigo)] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                         >
                             <Wrench className="w-3.5 h-3.5" /> Log Vehicle Health Check
                         </Link>
@@ -549,7 +549,7 @@ const Dashboard = () => {
                                 <Fuel className="w-4 h-4 text-amber-600" />
                                 Fuel Log &amp; Requisitions
                             </h2>
-                            <Link to="/driver/fuel-request" className="text-xs font-semibold text-[#515DEF] hover:underline">
+                            <Link to="/driver/fuel-request" className="text-xs font-semibold text-[var(--erp-indigo)] hover:underline">
                                 View All
                             </Link>
                         </div>
@@ -558,11 +558,11 @@ const Dashboard = () => {
                             <div className="p-3 rounded-xl border border-slate-100 bg-slate-50/70">
                                 <div className="flex items-center justify-between">
                                     <span className="font-bold text-slate-800">Pending Request (FR-001)</span>
-                                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
+                                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800">
                                         Pending Approval
                                     </span>
                                 </div>
-                                <div className="text-[11px] text-slate-500 mt-1 flex justify-between">
+                                <div className="text-xs text-slate-500 mt-1 flex justify-between">
                                     <span>Quantity: <strong>60 Litres</strong></span>
                                     <span>Odometer: 45,250 KM</span>
                                 </div>
@@ -571,11 +571,11 @@ const Dashboard = () => {
                             <div className="p-3 rounded-xl border border-slate-100 bg-slate-50/70">
                                 <div className="flex items-center justify-between">
                                     <span className="font-bold text-slate-800">Last Refueled (FR-002)</span>
-                                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800">
                                         Approved &amp; Filled
                                     </span>
                                 </div>
-                                <div className="text-[11px] text-slate-500 mt-1 flex justify-between">
+                                <div className="text-xs text-slate-500 mt-1 flex justify-between">
                                     <span>45 Litres • ₹4,275</span>
                                     <span>Date: 28-07-2025</span>
                                 </div>
@@ -596,33 +596,33 @@ const Dashboard = () => {
                         <div className="grid grid-cols-1 gap-2 text-xs">
                             <Link
                                 to="/driver/my-route/route-stops"
-                                className="p-2.5 rounded-xl border border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/30 flex items-center justify-between transition-colors group"
+                                className="p-2.5 rounded-xl border border-slate-100 hover:border-[#C7D2FE] hover:bg-[#EEF2FF]/30 flex items-center justify-between transition-colors group"
                             >
-                                <span className="font-medium text-slate-700 group-hover:text-indigo-600">
+                                <span className="font-medium text-slate-700 group-hover:text-[var(--erp-indigo)]">
                                     View Full Route Stops &amp; Timetable
                                 </span>
-                                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600" />
+                                <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[var(--erp-indigo)]" />
                             </Link>
                             <Link
                                 to="/driver/vehicle-management/vehicle-details"
-                                className="p-2.5 rounded-xl border border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/30 flex items-center justify-between transition-colors group"
+                                className="p-2.5 rounded-xl border border-slate-100 hover:border-[#C7D2FE] hover:bg-[#EEF2FF]/30 flex items-center justify-between transition-colors group"
                             >
-                                <span className="font-medium text-slate-700 group-hover:text-indigo-600">
+                                <span className="font-medium text-slate-700 group-hover:text-[var(--erp-indigo)]">
                                     Vehicle Registration &amp; Insurance Details
                                 </span>
-                                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600" />
+                                <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[var(--erp-indigo)]" />
                             </Link>
                             <Link
                                 to="/driver/maintenance-request/add"
-                                className="p-2.5 rounded-xl border border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/30 flex items-center justify-between transition-colors group"
+                                className="p-2.5 rounded-xl border border-slate-100 hover:border-[#C7D2FE] hover:bg-[#EEF2FF]/30 flex items-center justify-between transition-colors group"
                             >
-                                <span className="font-medium text-slate-700 group-hover:text-indigo-600">
+                                <span className="font-medium text-slate-700 group-hover:text-[var(--erp-indigo)]">
                                     Report Mechanical Issue / Breakdown
                                 </span>
-                                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600" />
+                                <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[var(--erp-indigo)]" />
                             </Link>
                             <Link
-                                to="/driver/department-ticketing"
+                                to="/driver/escalation-management/add-escalation"
                                 className="p-2.5 rounded-xl border border-rose-100 hover:bg-rose-50/50 flex items-center justify-between transition-colors group"
                             >
                                 <span className="font-bold text-rose-700 flex items-center gap-1.5">

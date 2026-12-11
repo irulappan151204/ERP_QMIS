@@ -120,20 +120,20 @@ const FileRoomMovementLogs = () => {
                 <div>
                     <div className='flex items-center gap-1.5'>
                         <span
-                            className={`px-2 py-0.5 rounded text-[11px] font-bold ${
+                            className={`px-2 py-0.5 rounded text-xs font-bold ${
                                 row.action === 'CHECKED_OUT'
-                                    ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                     : row.action === 'RETURNED'
                                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                     : row.action === 'REGISTERED'
-                                    ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                     : 'bg-amber-50 text-amber-700 border border-amber-200'
                             }`}
                         >
                             {row.action}
                         </span>
                     </div>
-                    <span className='font-mono text-[11px] text-slate-400 block mt-1'>
+                    <span className='font-mono text-xs text-slate-500 block mt-1'>
                         {row.timestamp.replace('T', ' ').slice(0, 16)}
                     </span>
                 </div>
@@ -146,7 +146,7 @@ const FileRoomMovementLogs = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.fileName}</div>
-                    <div className='font-mono text-[11px] text-teal-700 font-semibold mt-0.5'>{row.fileRefNo}</div>
+                    <div className='font-mono text-xs text-[var(--erp-indigo)] font-semibold mt-0.5'>{row.fileRefNo}</div>
                 </div>
             ),
         },
@@ -157,7 +157,7 @@ const FileRoomMovementLogs = () => {
             render: (row) => (
                 <div className='font-mono text-xs text-slate-700 max-w-sm'>
                     <div className='bg-slate-50 p-2 rounded-lg border border-slate-100 flex items-center gap-1.5'>
-                        <MapPin className='w-3 h-3 text-slate-400 shrink-0' />
+                        <MapPin className='w-3 h-3 text-slate-500 shrink-0' />
                         <span className='line-clamp-2'>{row.movementPath}</span>
                     </div>
                 </div>
@@ -170,7 +170,7 @@ const FileRoomMovementLogs = () => {
             render: (row) => (
                 <div className='text-xs'>
                     <div className='font-semibold text-slate-800'>{row.recipientName}</div>
-                    <div className='text-[11px] text-slate-400 mt-0.5'>Handled by: {row.actorName}</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Handled by: {row.actorName}</div>
                 </div>
             ),
         },
@@ -188,7 +188,7 @@ const FileRoomMovementLogs = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <History className='w-4 h-4' />
                             Immutable Custody Audit Trail
                         </div>
@@ -223,13 +223,13 @@ const FileRoomMovementLogs = () => {
                 </div>
 
                 <div className='relative w-full md:w-72'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search barcode, file, or recipient...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>

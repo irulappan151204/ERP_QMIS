@@ -98,7 +98,7 @@ const ViewRequest = () => {
                 </p>
                 <Link
                     to='/transport-manager/request-approvals'
-                    className='inline-flex items-center gap-2 px-5 py-2.5 bg-[#515DEF] text-white rounded-lg hover:bg-opacity-90 font-medium text-sm'
+                    className='inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--erp-indigo)] text-white rounded-lg hover:bg-opacity-90 font-medium text-sm'
                 >
                     <ArrowLeft className='w-4 h-4' />
                     Back to Request Approvals
@@ -161,7 +161,7 @@ const ViewRequest = () => {
                             <button
                                 type='button'
                                 onClick={handleInProcess}
-                                className='inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors cursor-pointer'
+                                className='inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[var(--erp-indigo)] bg-[#EEF2FF] border border-[#C7D2FE] rounded-lg hover:bg-[#EEF2FF] transition-colors cursor-pointer'
                             >
                                 <Clock className='w-4 h-4' />
                                 Mark In-Process
@@ -196,7 +196,7 @@ const ViewRequest = () => {
                         onClick={() => setToastMessage('')}
                         className='text-emerald-700 hover:text-emerald-900 font-bold ml-4'
                     >
-                        ✕
+                        ×
                     </button>
                 </div>
             )}
@@ -236,7 +236,7 @@ const ViewRequest = () => {
                     {/* Primary Vehicle & Driver Card */}
                     <div className='bg-white p-6 rounded-2xl shadow-sm'>
                         <h3 className='text-base font-semibold text-gray-900 mb-4 flex items-center gap-2'>
-                            <Truck className='w-5 h-5 text-[#515DEF]' />
+                            <Truck className='w-5 h-5 text-[var(--erp-indigo)]' />
                             Vehicle & Personnel Details
                         </h3>
                         <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm'>
@@ -411,11 +411,11 @@ const ViewRequest = () => {
                             Lifecycle & Audit Trail
                         </h3>
 
-                        <ol className='relative border-s border-gray-200 ml-3 space-y-6 text-sm'>
+                        <ol className='relative border-s border-[var(--erp-line)] ml-3 space-y-6 text-sm'>
                             {/* Step 1: Created */}
                             <li className='ms-6'>
-                                <span className='absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -start-3 ring-8 ring-white'>
-                                    <CheckCircle className='w-3.5 h-3.5 text-blue-600' />
+                                <span className='absolute flex items-center justify-center w-6 h-6 bg-[#EEF2FF] rounded-full -start-3 ring-8 ring-white'>
+                                    <CheckCircle className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                                 </span>
                                 <h4 className='font-semibold text-gray-900 text-sm'>
                                     Request Submitted
@@ -483,7 +483,7 @@ const ViewRequest = () => {
 
             {/* Approval Modal */}
             {showApproveModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-xl'>
                         <h3 className='text-lg font-bold text-gray-900 mb-2'>
                             Approve Request {request.requestId || request.id}
@@ -500,7 +500,7 @@ const ViewRequest = () => {
                                 onChange={(e) => setApproveRemarks(e.target.value)}
                                 rows={3}
                                 placeholder='e.g. Approved. Proceed with authorized vendor...'
-                                className='w-full text-sm p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#515DEF]'
+                                className='w-full text-sm p-3 border border-[var(--erp-line)] rounded-lg focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             />
                         </div>
                         <div className='flex justify-end gap-3'>

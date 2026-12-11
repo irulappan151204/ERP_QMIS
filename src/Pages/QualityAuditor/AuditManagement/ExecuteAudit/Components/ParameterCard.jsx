@@ -6,14 +6,14 @@ import InlineObservationCard from './InlineObservationCard'
 import { getParameterVisualStatus, isNonCompliant, getRatingLabel, parseRating } from '../executeAuditData'
 
 const STATUS_STYLES = {
-    passed: { dot: 'bg-[#4CAF50]', ring: 'ring-[#4CAF5033]', label: 'Passed', emoji: '🟢' },
-    critical: { dot: 'bg-[#FF0000]', ring: 'ring-[#FF000033]', label: 'Critical', emoji: '🔴' },
-    high: { dot: 'bg-[#FF9800]', ring: 'ring-[#FF980033]', label: 'High', emoji: '🟠' },
-    medium: { dot: 'bg-[#FFC107]', ring: 'ring-[#FFC10733]', label: 'Medium', emoji: '🟡' },
-    failed: { dot: 'bg-[#FF0000]', ring: 'ring-[#FF000033]', label: 'Failed', emoji: '🔴' },
-    error: { dot: 'bg-[#FF9800]', ring: 'ring-[#FF980033]', label: 'Error', emoji: '🟠' },
-    partial: { dot: 'bg-[#FFC107]', ring: 'ring-[#FFC10733]', label: 'Partial', emoji: '🟡' },
-    pending: { dot: 'bg-[#D9D9D9]', ring: 'ring-[#EDEEF5]', label: 'Pending', emoji: '⚪' },
+    passed: { dot: 'bg-[#047857]', ring: 'ring-[#4CAF5033]', label: 'Passed', emoji: '' },
+    critical: { dot: 'bg-[#DC2626]', ring: 'ring-[#FF000033]', label: 'Critical', emoji: '' },
+    high: { dot: 'bg-[#FF9800]', ring: 'ring-[#FF980033]', label: 'High', emoji: '' },
+    medium: { dot: 'bg-[#FFC107]', ring: 'ring-[#FFC10733]', label: 'Medium', emoji: '' },
+    failed: { dot: 'bg-[#DC2626]', ring: 'ring-[#FF000033]', label: 'Failed', emoji: '' },
+    error: { dot: 'bg-[#FF9800]', ring: 'ring-[#FF980033]', label: 'Error', emoji: '' },
+    partial: { dot: 'bg-[#FFC107]', ring: 'ring-[#FFC10733]', label: 'Partial', emoji: '' },
+    pending: { dot: 'bg-[var(--erp-line-strong)]', ring: 'ring-[var(--erp-canvas)]', label: 'Pending', emoji: '' },
 }
 
 const ParameterCard = ({
@@ -38,12 +38,12 @@ const ParameterCard = ({
 
     return (
         <div
-            className={`rounded-xl border p-4 transition-all duration-300 ${
+            className={`rounded-xl border p-4 transition-colors duration-300 ${
                 nonCompliant
                     ? 'border-[#FF000033] bg-[#FF000004] shadow-sm'
                     : visualStatus === 'passed'
                       ? 'border-[#4CAF5033] bg-white'
-                      : 'border-[#EDEEF5] bg-white hover:border-[#515DEF]/30'
+                      : 'border-[var(--erp-canvas)] bg-white hover:border-[var(--erp-indigo)]/30'
             }`}
         >
             <div className='flex items-start gap-3'>
@@ -54,15 +54,15 @@ const ParameterCard = ({
                 <div className='flex-1 min-w-0'>
                     <div className='flex flex-wrap items-start justify-between gap-2 mb-3'>
                         <div>
-                            <h4 className={`text-sm font-semibold ${nonCompliant ? 'text-[#FF0000]' : 'text-[#1E1E1E]'}`}>
+                            <h4 className={`text-sm font-semibold ${nonCompliant ? 'text-[#DC2626]' : 'text-[var(--erp-ink)]'}`}>
                                 {parameter.label}
                             </h4>
-                            <span className='text-[10px] text-[#808080] uppercase tracking-wide'>{statusLabel}</span>
+                            <span className='text-xs text-slate-600 uppercase tracking-wide'>{statusLabel}</span>
                         </div>
                         <button
                             type='button'
                             onClick={() => onOpenSop(parameter.referenceSop)}
-                            className='inline-flex items-center gap-1 text-xs text-[#515DEF] hover:underline cursor-pointer font-medium shrink-0'
+                            className='inline-flex items-center gap-1 text-xs text-[var(--erp-indigo)] hover:underline cursor-pointer font-medium shrink-0'
                         >
                             {parameter.referenceSop}
                             <ExternalLink size={12} />
@@ -73,15 +73,15 @@ const ParameterCard = ({
                         <ResponseControl parameter={parameter} value={value} onChange={onChange} />
                     </div>
 
-                    <div className='flex flex-col lg:flex-row lg:items-center gap-3 pt-3 border-t border-[#F2F4F7]'>
+                    <div className='flex flex-col lg:flex-row lg:items-center gap-3 pt-3 border-t border-[var(--erp-line)]'>
                         <div className='flex items-center gap-2 flex-1 min-w-0'>
-                            <MessageSquare size={14} className='text-[#808080] shrink-0' />
+                            <MessageSquare size={14} className='text-slate-600 shrink-0' />
                             <input
                                 type='text'
                                 value={value.comments}
                                 onChange={(e) => update('comments', e.target.value)}
                                 placeholder='Add comment...'
-                                className='text-sm text-[#1E1E1E] border-0 bg-[#F5F6FA] rounded-lg px-3 py-2 w-full outline-none focus:ring-1 focus:ring-[#515DEF]/30'
+                                className='text-sm text-[var(--erp-ink)] border-0 bg-[var(--erp-canvas)] rounded-lg px-3 py-2 w-full outline-none focus:ring-1 focus:ring-[var(--erp-indigo)]/30'
                             />
                         </div>
                         <EvidenceUploader

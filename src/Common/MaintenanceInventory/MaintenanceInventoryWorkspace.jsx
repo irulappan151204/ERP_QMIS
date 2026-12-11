@@ -213,15 +213,15 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
     return (
         <div className="space-y-6 pb-12">
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-amber-50 via-orange-50 to-sky-50 border border-amber-200 p-6 rounded-2xl shadow-xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[var(--erp-paper)] border border-[var(--erp-line)] p-6 rounded-2xl shadow-2xs">
                 <div>
-                    <div className="flex items-center gap-2">
-                        <span className="p-2 bg-amber-600 text-white rounded-xl shadow-xs">
+                    <div className="flex items-center gap-3">
+                        <span className="p-2.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-xl">
                             <Wrench className="w-6 h-6" />
                         </span>
                         <div>
-                            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Maintenance Spares & Consumables Stock Control</h1>
-                            <p className="text-xs text-slate-600 mt-0.5">
+                            <h1 className="text-2xl font-bold text-[var(--erp-ink)] tracking-tight">Maintenance Spares & Consumables Stock Control</h1>
+                            <p className="text-xs text-[var(--erp-slate)] mt-0.5">
                                 Trade-Specific Consumables, Minimum Buffer Thresholds, Work Order Consumption (`WO-2026-XXXX`) & Replenishment
                             </p>
                         </div>
@@ -232,7 +232,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
                     <button
                         type="button"
                         onClick={() => setActiveTab('low-stock-assistant')}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-xl shadow-xs transition"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-sm font-semibold rounded-xl transition cursor-pointer"
                     >
                         <AlertTriangle className="w-4 h-4" /> Reorder Assistant ({lowStockAlerts + criticalOutages})
                     </button>
@@ -330,7 +330,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
             {/* Filter Bar */}
             <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200">
                 <div className="relative w-full md:w-80">
-                    <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                    <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
                     <input
                         type="text"
                         placeholder="Search spare parts, racks, trade, supplier..."
@@ -365,7 +365,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
                             <option value="Critical">Critical Zero Stock</option>
                         </select>
                     </label>
-                    <span className="text-xs text-slate-400">|</span>
+                    <span className="text-xs text-slate-500">|</span>
                     <span className="text-xs font-semibold text-slate-500">
                         <strong>{filteredItems.length}</strong> items
                     </span>
@@ -376,7 +376,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
             {activeTab === 'inventory' && (
                 <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs border-collapse">
+                        <table className="w-full text-left text-xs border-collapse tabular-nums">
                             <thead>
                                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
                                     <th className="py-3.5 px-4">Item ID</th>
@@ -399,7 +399,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
                                             <td className="py-3.5 px-4 font-mono font-bold text-amber-800">{item.id}</td>
                                             <td className="py-3.5 px-4">
                                                 <p className="font-semibold text-slate-900">{item.name}</p>
-                                                <p className="text-[11px] text-slate-400">Restocked: {item.lastRestocked || 'Recent'}</p>
+                                                <p className="text-xs text-slate-500">Restocked: {item.lastRestocked || 'Recent'}</p>
                                             </td>
                                             <td className="py-3.5 px-4 text-slate-600">{item.category}</td>
                                             <td className="py-3.5 px-4 font-bold text-slate-900 text-sm">
@@ -415,7 +415,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
                                                 {item.location}
                                             </td>
                                             <td className="py-3.5 px-4">
-                                                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold ${
+                                                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold ${
                                                     isZero
                                                         ? 'bg-rose-50 text-rose-700 border border-rose-200'
                                                         : isLow
@@ -440,7 +440,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
                                                     onClick={() => { setSelectedItem(item); setShowStockOutModal(true) }}
                                                     className={`px-2.5 py-1 text-xs font-semibold rounded-md transition ${
                                                         isZero
-                                                            ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                                            ? 'bg-slate-100 text-slate-500 cursor-not-allowed'
                                                             : 'text-amber-700 bg-amber-50 hover:bg-amber-100'
                                                     }`}
                                                     title="Issue to Work Order"
@@ -477,7 +477,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
             {activeTab === 'movements' && (
                 <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs border-collapse">
+                        <table className="w-full text-left text-xs border-collapse tabular-nums">
                             <thead>
                                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
                                     <th className="py-3.5 px-4">Movement ID</th>
@@ -499,7 +499,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
                                             <td className="py-3.5 px-4 font-mono font-bold text-slate-800">{mov.id}</td>
                                             <td className="py-3.5 px-4 text-slate-500 font-mono">{mov.date}</td>
                                             <td className="py-3.5 px-4">
-                                                <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[11px] font-bold ${
+                                                <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-bold ${
                                                     isInward ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
                                                 }`}>
                                                     {isInward ? '+ Inward' : '- Outward (WO)'}
@@ -511,7 +511,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
                                             }`}>
                                                 {isInward ? `+${mov.qty}` : `-${mov.qty}`}
                                             </td>
-                                            <td className="py-3.5 px-4 font-mono font-bold text-sky-800">{mov.refNo}</td>
+                                            <td className="py-3.5 px-4 font-mono font-bold text-[var(--erp-indigo)]">{mov.refNo}</td>
                                             <td className="py-3.5 px-4 text-slate-700">{mov.technician}</td>
                                             <td className="py-3.5 px-4 text-slate-600">{mov.destination}</td>
                                             <td className="py-3.5 px-4 text-slate-500 italic max-w-xs truncate">{mov.remarks}</td>
@@ -594,7 +594,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
 
             {/* MODAL 1: Stock In Replenishment */}
             {showStockInModal && selectedItem && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-emerald-900">Log Stock-In: {selectedItem.name}</h3>
                         <p className="text-xs text-slate-500">Current available stock: <strong>{selectedItem.available} {selectedItem.unit}</strong></p>
@@ -672,7 +672,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
 
             {/* MODAL 2: Issue to Work Order (Stock Out) */}
             {showStockOutModal && selectedItem && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-amber-900">Issue Parts to Work Order: {selectedItem.name}</h3>
                         <p className="text-xs text-slate-500">Available Stock: <strong>{selectedItem.available} {selectedItem.unit}</strong></p>
@@ -751,7 +751,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
 
             {/* MODAL 3: Update Threshold */}
             {showThresholdModal && selectedItem && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-slate-900">Adjust Stock Threshold: {selectedItem.name}</h3>
                         <form onSubmit={handleUpdateThreshold} className="space-y-4">
@@ -785,7 +785,7 @@ export default function MaintenanceInventoryWorkspace({ roleOverride = null }) {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-lg shadow-xs"
+                                    className="px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-xs"
                                 >
                                     Save Threshold
                                 </button>

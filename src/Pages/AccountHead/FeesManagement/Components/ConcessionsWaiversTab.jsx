@@ -25,13 +25,13 @@ import {
 import { useFinance } from '../../financeDomain/FinanceContext'
 import { formatCurrency } from '../../financeDomain/financeHelpers'
 
-const thClass = 'px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'
-const tdClass = 'px-2 py-4 text-[#667085]'
+const thClass = 'px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'
+const tdClass = 'px-2 py-4 text-[var(--erp-slate)]'
 
 const ICON_TONES = {
-    info: 'bg-[#515DEF1A] text-[#515DEF]',
-    success: 'bg-[#4CAF501A] text-[#4CAF50]',
-    danger: 'bg-[#FF57221A] text-[#FF5722]',
+    info: 'bg-[#EEF2FF] text-[var(--erp-indigo)]',
+    success: 'bg-[#EAF7EF] text-[#047857]',
+    danger: 'bg-[#FDECEF] text-[#DC2626]',
 }
 
 const SUMMARY_ICONS = {
@@ -45,8 +45,8 @@ const Panel = ({ title, subtitle, children, action, className = '' }) => (
     <div className={`bg-white rounded-2xl shadow-md p-4 h-full ${className}`}>
         <div className='flex justify-between items-start gap-3 mb-4'>
             <div>
-                <h3 className='text-base font-semibold text-[#1E1E1E]'>{title}</h3>
-                {subtitle && <p className='text-xs text-[#667085] mt-0.5'>{subtitle}</p>}
+                <h3 className='text-base font-semibold text-[var(--erp-ink)]'>{title}</h3>
+                {subtitle && <p className='text-xs text-[var(--erp-slate)] mt-0.5'>{subtitle}</p>}
             </div>
             {action}
         </div>
@@ -68,7 +68,7 @@ const ConcessionsWaiversTab = () => {
             student: student?.name ?? 'Student',
             studentId: student?.admissionNo ?? item.studentId,
             className: student ? `${student.className}-${student.section}` : '—',
-            avatarColor: 'bg-[#515DEF]',
+            avatarColor: 'bg-[var(--erp-indigo)]',
             concessionType: item.type,
             feeHead: category?.name || item.feeCategoryId,
             originalAmount: formatCurrency(summary?.totalFee || 0),
@@ -178,28 +178,28 @@ const ConcessionsWaiversTab = () => {
                 {CONCESSIONS_SUMMARY.map((card) => {
                     const Icon = SUMMARY_ICONS[card.label] ?? Wallet
                     return (
-                        <div key={card.label} className='bg-white rounded-2xl shadow-md p-4'>
+                        <div key={card.label} className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                             <div className='flex items-start justify-between gap-2 mb-3'>
                                 <div className={`p-2 rounded-xl ${ICON_TONES[card.iconTone]}`}>
                                     <Icon size={18} />
                                 </div>
                                 {card.trend && (
-                                    <span className='inline-flex items-center gap-1 text-xs font-semibold text-[#4CAF50] bg-[#4CAF501A] px-2 py-0.5 rounded-full'>
+                                    <span className='inline-flex items-center gap-1 text-xs font-semibold text-[#047857] bg-[#EAF7EF] px-2 py-0.5 rounded-full'>
                                         <TrendingUp size={12} />
                                         {card.trend}
                                     </span>
                                 )}
                                 {card.badge && (
-                                    <span className='text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FF57221A] text-[#FF5722]'>
+                                    <span className='text-xs font-semibold px-2 py-0.5 rounded-full bg-[#FDECEF] text-[#DC2626]'>
                                         {card.badge}
                                     </span>
                                 )}
                             </div>
-                            <p className='text-xs text-[#808080]'>{card.label}</p>
-                            <p className='text-xl font-semibold text-[#1E1E1E] mt-1'>{card.value}</p>
+                            <p className='text-xs text-slate-600'>{card.label}</p>
+                            <p className='text-xl font-semibold text-[var(--erp-ink)] mt-1'>{card.value}</p>
                             {card.sub && (
                                 <p className={`text-xs mt-1 ${
-                                    card.subTone === 'danger' ? 'text-[#FF5722] font-medium' : 'text-[#667085]'
+                                    card.subTone === 'danger' ? 'text-[#DC2626] font-medium' : 'text-[var(--erp-slate)]'
                                 }`}>
                                     {card.sub}
                                 </p>
@@ -219,41 +219,41 @@ const ConcessionsWaiversTab = () => {
                     <div className='space-y-2 mt-2'>
                         {CONCESSION_DISTRIBUTION.map((item) => (
                             <div key={item.name} className='flex items-center justify-between text-sm'>
-                                <div className='flex items-center gap-2 text-[#667085]'>
+                                <div className='flex items-center gap-2 text-[var(--erp-slate)]'>
                                     <span className='size-2.5 rounded-full shrink-0' style={{ backgroundColor: item.color }} />
                                     {item.name}
                                 </div>
-                                <span className='font-semibold text-[#1E1E1E]'>{item.amount}</span>
+                                <span className='font-semibold text-[var(--erp-ink)]'>{item.amount}</span>
                             </div>
                         ))}
                     </div>
                 </Panel>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-col xl:flex-row xl:items-start xl:justify-between gap-4 mb-4'>
                     <div>
-                        <h3 className='text-base font-semibold text-[#1E1E1E]'>Concessions Register</h3>
-                        <p className='text-xs text-[#667085] mt-0.5'>
+                        <h3 className='text-base font-semibold text-[var(--erp-ink)]'>Concessions Register</h3>
+                        <p className='text-xs text-[var(--erp-slate)] mt-0.5'>
                             Real-time view of all approved and pending fee deductions.
                         </p>
                     </div>
                     <div className='flex flex-wrap items-center gap-3'>
-                        <select className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[130px]'>
+                        <select className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[130px]'>
                             {CONCESSION_TYPES.map((type) => (
                                 <option key={type} value={type}>{type}</option>
                             ))}
                         </select>
                         <button
                             type='button'
-                            className='size-10 flex items-center justify-center border border-[#D9D9D9] rounded-md text-[#667085] hover:text-[#515DEF] hover:border-[#515DEF] transition-colors cursor-pointer'
+                            className='size-10 flex items-center justify-center border border-[var(--erp-line-strong)] rounded-xl text-[var(--erp-slate)] hover:text-[var(--erp-indigo)] hover:border-[var(--erp-indigo)] transition-colors cursor-pointer'
                             aria-label='Refresh register'
                         >
                             <RefreshCw size={16} />
                         </button>
                         <button
                             type='button'
-                            className='size-10 flex items-center justify-center border border-[#D9D9D9] rounded-md text-[#667085] hover:text-[#515DEF] hover:border-[#515DEF] transition-colors cursor-pointer'
+                            className='size-10 flex items-center justify-center border border-[var(--erp-line-strong)] rounded-xl text-[var(--erp-slate)] hover:text-[var(--erp-indigo)] hover:border-[var(--erp-indigo)] transition-colors cursor-pointer'
                             aria-label='More options'
                         >
                             <MoreVertical size={16} />
@@ -262,8 +262,8 @@ const ConcessionsWaiversTab = () => {
                 </div>
 
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Student Details</th>
                                 <th className={thClass}>Concession Type</th>
@@ -277,14 +277,14 @@ const ConcessionsWaiversTab = () => {
                         </thead>
                         <tbody>
                             {concessionRows.map((row) => (
-                                <tr key={row.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
+                                <tr key={row.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
                                     <td className={`${tdClass} rounded-s-lg`}>
                                         <div className='flex items-center gap-3'>
                                             <div className={`size-9 rounded-full ${row.avatarColor} text-white text-xs font-semibold flex items-center justify-center shrink-0 overflow-hidden`}>
                                                 {row.student.split(' ').map((part) => part[0]).join('').slice(0, 2)}
                                             </div>
                                             <div>
-                                                <p className='font-medium text-[#1E1E1E]'>{row.student}</p>
+                                                <p className='font-medium text-[var(--erp-ink)]'>{row.student}</p>
                                                 <p className='text-xs'>{row.studentId} · {row.className}</p>
                                             </div>
                                         </div>
@@ -292,15 +292,15 @@ const ConcessionsWaiversTab = () => {
                                     <td className={tdClass}>{row.concessionType}</td>
                                     <td className={tdClass}>{row.feeHead}</td>
                                     <td className={tdClass}>
-                                        <p className='font-medium text-[#1E1E1E]'>{row.originalAmount}</p>
-                                        <p className='text-xs text-[#FF5722]'>-{row.deduction}</p>
+                                        <p className='font-medium text-[var(--erp-ink)]'>{row.originalAmount}</p>
+                                        <p className='text-xs text-[#DC2626]'>-{row.deduction}</p>
                                     </td>
                                     <td className={tdClass}>
                                         <span className={`px-2 py-1 rounded-lg text-xs font-semibold ${concessionDedBadgeColor[row.dedTone]}`}>
                                             {row.dedPercent}
                                         </span>
                                     </td>
-                                    <td className={`${tdClass} font-semibold text-[#1E1E1E]`}>{row.netFee}</td>
+                                    <td className={`${tdClass} font-semibold text-[var(--erp-ink)]`}>{row.netFee}</td>
                                     <td className={tdClass}>
                                         <span className={`px-2 py-1 rounded-lg text-xs font-semibold ${concessionStatusBadgeColor[row.status]}`}>
                                             {row.status}
@@ -310,7 +310,7 @@ const ConcessionsWaiversTab = () => {
                                         <button
                                             type='button'
                                             onClick={() => openDetails(row)}
-                                            className='p-1.5 rounded-md hover:bg-[#EDEEF5] text-[#667085] hover:text-[#515DEF] cursor-pointer'
+                                            className='p-1.5 rounded-md hover:bg-[var(--erp-canvas)] text-[var(--erp-slate)] hover:text-[var(--erp-indigo)] cursor-pointer'
                                             aria-label='View concession details'
                                         >
                                             <Pencil size={16} />
@@ -323,9 +323,9 @@ const ConcessionsWaiversTab = () => {
                 </div>
 
                 <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-4 pt-2'>
-                    <p className='text-sm text-[#667085]'>Showing 1 to 3 of 87 records</p>
+                    <p className='text-sm text-[var(--erp-slate)]'>Showing 1 to 3 of 87 records</p>
                     <div className='flex items-center gap-2'>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-md border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-xl border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                             <ChevronLeft size={16} />
                         </button>
                         {[1, 2, 3].map((page) => (
@@ -334,14 +334,14 @@ const ConcessionsWaiversTab = () => {
                                 type='button'
                                 className={`size-8 flex items-center justify-center rounded-md text-sm font-medium cursor-pointer transition-colors ${
                                     page === 1
-                                        ? 'bg-[#515DEF] text-white'
-                                        : 'border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white'
+                                        ? 'bg-[var(--erp-indigo)] text-white'
+                                        : 'border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white'
                                 }`}
                             >
                                 {page}
                             </button>
                         ))}
-                        <button type='button' className='size-8 flex items-center justify-center rounded-md border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-xl border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                             <ChevronRight size={16} />
                         </button>
                     </div>

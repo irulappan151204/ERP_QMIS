@@ -15,8 +15,8 @@ import {
     filterHealthStatusRecords,
 } from './vehicleHealthStatusData'
 
-const thClass = 'px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'
-const tdClass = 'px-2 py-4 text-[#667085]'
+const thClass = 'px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'
+const tdClass = 'px-2 py-4 text-[var(--erp-slate)]'
 
 const VehicleHealthStatus = () => {
     const { role } = useAuth()
@@ -53,19 +53,19 @@ const VehicleHealthStatus = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center md:flex-row flex-col gap-y-4'>
                     <button
                         type='button'
                         onClick={clearFilters}
-                        className='bg-[#515DEF] text-white uppercase text-sm px-6 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors cursor-pointer'
                     >
                         Clear Filters
                     </button>
                     <select
                         value={period}
                         onChange={(event) => setPeriod(event.target.value)}
-                        className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full md:max-w-xs'
+                        className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full md:max-w-xs'
                     >
                         <option value=''>From Beginning</option>
                         <option value='month'>This Month</option>
@@ -75,23 +75,23 @@ const VehicleHealthStatus = () => {
 
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='health-search' className='text-base font-medium text-[#808080]'>Search</label>
+                        <label htmlFor='health-search' className='text-sm font-medium text-slate-600'>Search</label>
                         <input
                             id='health-search'
                             type='text'
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder='Vehicle, remarks, odometer...'
-                            className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='vehicle-filter' className='text-base font-medium text-[#808080]'>Vehicle Number</label>
+                        <label htmlFor='vehicle-filter' className='text-sm font-medium text-slate-600'>Vehicle Number</label>
                         <select
                             id='vehicle-filter'
                             value={vehicleNumber}
                             onChange={(event) => setVehicleNumber(event.target.value)}
-                            className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             {VEHICLE_NUMBERS.map((number) => (
@@ -100,12 +100,12 @@ const VehicleHealthStatus = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='engine-filter' className='text-base font-medium text-[#808080]'>Engine Status</label>
+                        <label htmlFor='engine-filter' className='text-sm font-medium text-slate-600'>Engine Status</label>
                         <select
                             id='engine-filter'
                             value={engineStatus}
                             onChange={(event) => setEngineStatus(event.target.value)}
-                            className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             {CONDITION_OPTIONS.map((option) => (
@@ -114,12 +114,12 @@ const VehicleHealthStatus = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='tyre-filter' className='text-base font-medium text-[#808080]'>Tyre Condition</label>
+                        <label htmlFor='tyre-filter' className='text-sm font-medium text-slate-600'>Tyre Condition</label>
                         <select
                             id='tyre-filter'
                             value={tyreCondition}
                             onChange={(event) => setTyreCondition(event.target.value)}
-                            className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             {CONDITION_OPTIONS.map((option) => (
@@ -128,7 +128,7 @@ const VehicleHealthStatus = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>Last Service From</label>
+                        <label className='text-sm font-medium text-slate-600'>Last Service From</label>
                         <div className='relative w-full'>
                             <DatePicker
                                 selected={fromDate}
@@ -138,13 +138,13 @@ const VehicleHealthStatus = () => {
                                 scrollableMonthYearDropdown
                                 dateFormat='dd-MM-yyyy'
                                 placeholderText='Select date'
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>Last Service To</label>
+                        <label className='text-sm font-medium text-slate-600'>Last Service To</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={toDate}
@@ -154,26 +154,26 @@ const VehicleHealthStatus = () => {
                                 scrollableMonthYearDropdown
                                 dateFormat='dd-MM-yyyy'
                                 placeholderText='Select date'
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4'>
                     <div>
-                        <h2 className='text-xl font-semibold text-black'>Vehicle Health Status</h2>
-                        <p className='text-sm text-[#667085] mt-1'>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Vehicle Health Status</h2>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>
                             Track vehicle condition, service dates, and health metrics
                         </p>
                     </div>
                     <div className='flex flex-wrap items-center gap-2'>
                         <NavLink
                             to='/driver/vehicle-management/vehicle-health-status/add'
-                            className='inline-flex items-center justify-center gap-2 bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all cursor-pointer'
+                            className='inline-flex items-center justify-center gap-2 bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer'
                         >
                             <Plus size={16} />
                             Add Health Status
@@ -181,7 +181,7 @@ const VehicleHealthStatus = () => {
                         <button
                             type='button'
                             onClick={() => setExportModal(true)}
-                            className='inline-flex items-center gap-2 bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all cursor-pointer'
+                            className='inline-flex items-center gap-2 bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer'
                         >
                             <Download size={16} />
                             Export
@@ -190,17 +190,17 @@ const VehicleHealthStatus = () => {
                 </div>
 
                 <div className='flex gap-x-2 items-center mb-4'>
-                    <select className='px-2 py-1.5 bg-white text-[#515DEF] border border-[#515DEF] rounded-md text-sm'>
+                    <select className='px-2 py-1.5 bg-white text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl text-sm'>
                         <option value='10'>10</option>
                         <option value='20'>20</option>
                         <option value='30'>30</option>
                     </select>
-                    <span className='text-sm text-[#515DEF]'>Entries Per Page</span>
+                    <span className='text-sm text-[var(--erp-indigo)]'>Entries Per Page</span>
                 </div>
 
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left min-w-[1100px]'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left min-w-[1100px] tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Vehicle Number</th>
                                 <th className={thClass}>Last Service Date</th>
@@ -217,14 +217,14 @@ const VehicleHealthStatus = () => {
                         <tbody>
                             {filteredRecords.length === 0 ? (
                                 <tr>
-                                    <td colSpan={10} className='px-2 py-8 text-center text-[#667085]'>
+                                    <td colSpan={10} className='px-2 py-8 text-center text-[var(--erp-slate)]'>
                                         No health status records found for the selected filters.
                                     </td>
                                 </tr>
                             ) : (
                                 filteredRecords.map((record) => (
-                                    <tr key={record.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                        <td className={`${tdClass} rounded-s-lg font-medium text-[#1E1E1E]`}>
+                                    <tr key={record.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                        <td className={`${tdClass} rounded-s-lg font-medium text-[var(--erp-ink)]`}>
                                             {record.vehicleNumber}
                                         </td>
                                         <td className={tdClass}>{record.lastServiceDate}</td>
@@ -238,16 +238,16 @@ const VehicleHealthStatus = () => {
                                             {record.remarks}
                                         </td>
                                         <td className={`${tdClass} rounded-e-lg text-center`}>
-                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-black' />}>
+                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-[var(--erp-ink)]' />}>
                                                 <NavLink
                                                     to={`/driver/vehicle-management/vehicle-health-status/view/${record.id}`}
-                                                    className='block w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                                                    className='block w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                                                 >
                                                     View
                                                 </NavLink>
                                                 <NavLink
                                                     to={`/driver/vehicle-management/vehicle-health-status/edit/${record.id}`}
-                                                    className='block w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                                                    className='block w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                                                 >
                                                     Edit
                                                 </NavLink>
@@ -255,7 +255,7 @@ const VehicleHealthStatus = () => {
                                                     <button
                                                         type='button'
                                                         onClick={() => setDeleteRequestModal(true)}
-                                                        className='w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer'
+                                                        className='w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer'
                                                     >
                                                         Delete
                                                     </button>
@@ -270,17 +270,17 @@ const VehicleHealthStatus = () => {
                 </div>
 
                 <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-4 pt-2'>
-                    <p className='text-sm text-[#515DEF]'>
+                    <p className='text-sm text-[var(--erp-indigo)]'>
                         Showing 1 to {filteredRecords.length} of {filteredRecords.length} entries
                     </p>
                     <div className='flex items-center gap-2'>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                             <ChevronLeft size={16} />
                         </button>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-full bg-[#515DEF] text-white text-sm font-medium cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-full bg-[var(--erp-indigo)] text-white text-sm font-medium cursor-pointer'>
                             1
                         </button>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                             <ChevronRight size={16} />
                         </button>
                     </div>

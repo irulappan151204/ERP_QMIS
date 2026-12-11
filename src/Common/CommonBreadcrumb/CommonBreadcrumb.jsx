@@ -30,7 +30,7 @@ const CommonBreadcrumb = () => {
 
                     return (
                         <li key={`${crumb.label}-${index}`} className="flex items-center gap-x-2">
-                            <ChevronRight size={14} className="shrink-0 text-slate-400" strokeWidth={2} />
+                            <ChevronRight size={14} className="shrink-0 text-slate-500" strokeWidth={2} />
                             {crumb.to && !isLast ? (
                                 <Link
                                     to={crumb.to}

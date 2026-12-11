@@ -62,14 +62,14 @@ const getStatusBadge = (status) => {
         case 'Draft':
             return { label: 'Draft', bg: 'bg-slate-100 text-slate-700 border-slate-200' }
         case 'Assigned':
-            return { label: 'Assigned', bg: 'bg-indigo-50 text-indigo-700 border-indigo-200' }
+            return { label: 'Assigned', bg: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' }
         case 'Acknowledged':
-            return { label: 'Acknowledged', bg: 'bg-cyan-50 text-cyan-700 border-cyan-200' }
+            return { label: 'Acknowledged', bg: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' }
         case 'In Progress':
-            return { label: 'In Progress', bg: 'bg-blue-50 text-blue-700 border-blue-200' }
+            return { label: 'In Progress', bg: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' }
         case 'Submitted':
         case 'Submitted for Verification':
-            return { label: 'Submitted', bg: 'bg-purple-50 text-purple-700 border-purple-200' }
+            return { label: 'Submitted', bg: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' }
         case 'Completed':
         case 'Closed':
             return { label: 'Completed', bg: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
@@ -92,7 +92,7 @@ const getPriorityBadge = (priority) => {
         case 'High':
             return { label: 'High', bg: 'bg-amber-50 text-amber-700 border-amber-200' }
         case 'Medium':
-            return { label: 'Medium', bg: 'bg-blue-50 text-blue-700 border-blue-200' }
+            return { label: 'Medium', bg: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' }
         case 'Low':
             return { label: 'Low', bg: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
         default:
@@ -254,7 +254,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
     }
 
     return (
-        <div className="min-h-screen bg-slate-50/60 p-4 md:p-6 lg:p-8 space-y-6">
+        <div className="p-4 md:p-6 lg:p-8 space-y-6">
             {/* Banner Notification */}
             {bannerMessage && (
                 <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl shadow-sm animate-fade-in">
@@ -275,7 +275,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                 <div>
                     <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
+                        <div className="p-2.5 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl">
                             <ClipboardList className="w-6 h-6" />
                         </div>
                         <div>
@@ -290,7 +290,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                 <div className="flex items-center gap-3">
                     <button
                         onClick={() => setIsCreateOpen(true)}
-                        className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium shadow-sm transition active:scale-[0.98]"
+                        className="flex items-center gap-2 px-5 py-2.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl font-medium shadow-sm transition active:scale-[0.98]"
                     >
                         <Plus className="w-4 h-4" />
                         <span>Create Task</span>
@@ -305,9 +305,9 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                     <div>
                         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Tasks</p>
                         <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.totalTasks}</p>
-                        <span className="text-xs text-slate-400">All registered tasks</span>
+                        <span className="text-xs text-slate-500">All registered tasks</span>
                     </div>
-                    <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center">
                         <Layers className="w-6 h-6" />
                     </div>
                 </div>
@@ -317,9 +317,9 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                     <div>
                         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Received Tasks</p>
                         <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.receivedTasks}</p>
-                        <span className="text-xs text-slate-400">Assigned to you or your team</span>
+                        <span className="text-xs text-slate-500">Assigned to you or your team</span>
                     </div>
-                    <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center">
                         <Inbox className="w-6 h-6" />
                     </div>
                 </div>
@@ -329,7 +329,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                     <div>
                         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Created Tasks</p>
                         <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.createdTasks}</p>
-                        <span className="text-xs text-slate-400">Delegated by you</span>
+                        <span className="text-xs text-slate-500">Delegated by you</span>
                     </div>
                     <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                         <ArrowUpRight className="w-6 h-6" />
@@ -341,7 +341,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                     <div>
                         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Overdue Tasks</p>
                         <p className={`text-2xl font-bold mt-1 ${kpis.overdueTasks > 0 ? 'text-rose-600' : 'text-slate-900'}`}>{kpis.overdueTasks}</p>
-                        <span className="text-xs text-slate-400">Past target deadline</span>
+                        <span className="text-xs text-slate-500">Past target deadline</span>
                     </div>
                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${kpis.overdueTasks > 0 ? 'bg-rose-100 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
                         <AlertTriangle className="w-6 h-6" />
@@ -358,7 +358,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                             onClick={() => setActiveTab('received')}
                             className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
                                 activeTab === 'received'
-                                    ? 'bg-blue-600 text-white shadow-sm'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                             }`}
                         >
@@ -377,7 +377,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                             onClick={() => setActiveTab('created')}
                             className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
                                 activeTab === 'created'
-                                    ? 'bg-blue-600 text-white shadow-sm'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                             }`}
                         >
@@ -393,7 +393,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                         </button>
                     </div>
 
-                    <div className="text-xs text-slate-400 hidden sm:block">
+                    <div className="text-xs text-slate-500 hidden sm:block">
                         Showing {filteredTasks.length} of {activeTaskList.length} tasks
                     </div>
                 </div>
@@ -402,13 +402,13 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                 <div className="p-4 bg-slate-50/70 border-b border-slate-200 flex flex-wrap items-center gap-3">
                     {/* Search */}
                     <div className="relative flex-1 min-w-[200px] max-w-xs">
-                        <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                             type="text"
                             placeholder="Search tasks..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-800 placeholder-slate-400"
+                            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] focus:border-transparent text-slate-800 placeholder-slate-400"
                         />
                     </div>
 
@@ -417,7 +417,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                         <select
                             value={filterDepartment}
                             onChange={(e) => setFilterDepartment(e.target.value)}
-                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700"
+                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-700"
                         >
                             <option value="">All Departments</option>
                             {ENTERPRISE_DEPARTMENTS.map((d) => (
@@ -435,7 +435,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                             placeholder="Filter by staff..."
                             value={filterStaff}
                             onChange={(e) => setFilterStaff(e.target.value)}
-                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 placeholder-slate-400"
+                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-700 placeholder-slate-400"
                         />
                     </div>
 
@@ -444,7 +444,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                         <select
                             value={filterStatus}
                             onChange={(e) => setFilterStatus(e.target.value)}
-                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700"
+                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-700"
                         >
                             <option value="">All Statuses</option>
                             <option value="Draft">Draft</option>
@@ -463,7 +463,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                         <select
                             value={filterPriority}
                             onChange={(e) => setFilterPriority(e.target.value)}
-                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700"
+                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-700"
                         >
                             <option value="">All Priorities</option>
                             <option value="Low">Low</option>
@@ -479,7 +479,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                             type="date"
                             value={filterDueDate}
                             onChange={(e) => setFilterDueDate(e.target.value)}
-                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700"
+                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-700"
                         />
                     </div>
 
@@ -497,9 +497,9 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
 
                 {/* Task Table */}
                 <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse">
+                    <table className="w-full text-left border-collapse tabular-nums">
                         <thead>
-                            <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                            <tr className="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                                 <th className="py-3 px-4">Task Title</th>
                                 <th className="py-3 px-4">Assigned To</th>
                                 <th className="py-3 px-4">Department</th>
@@ -513,10 +513,10 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                         <tbody className="divide-y divide-slate-100 text-xs">
                             {filteredTasks.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className="py-12 text-center text-slate-400">
+                                    <td colSpan={8} className="py-12 text-center text-slate-500">
                                         <ClipboardList className="w-10 h-10 mx-auto text-slate-300 mb-2" />
                                         <p className="font-medium text-slate-600">No tasks found</p>
-                                        <p className="text-xs text-slate-400 mt-1">
+                                        <p className="text-xs text-slate-500 mt-1">
                                             {hasActiveFilters
                                                 ? 'Try clearing your filters to see more tasks.'
                                                 : activeTab === 'created'
@@ -540,19 +540,19 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                                         <tr
                                             key={task.id}
                                             onClick={() => handleViewTask(task)}
-                                            className="hover:bg-blue-50/40 cursor-pointer transition group"
+                                            className="hover:bg-[#EEF2FF]/40 cursor-pointer transition group"
                                         >
                                             {/* Task Title */}
                                             <td className="py-3.5 px-4 max-w-xs">
                                                 <div className="flex items-start gap-2">
                                                     <div>
-                                                        <div className="font-semibold text-slate-900 group-hover:text-blue-600 transition flex items-center gap-1.5">
+                                                        <div className="font-semibold text-slate-900 group-hover:text-[var(--erp-indigo)] transition flex items-center gap-1.5">
                                                             <span>{task.title}</span>
-                                                            <span className="text-[10px] text-slate-400 font-mono">
+                                                            <span className="text-xs text-slate-500 font-mono">
                                                                 #{task.id}
                                                             </span>
                                                         </div>
-                                                        <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                                                        <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
                                                             {task.instructions || task.description || 'No instructions provided.'}
                                                         </p>
                                                     </div>
@@ -565,9 +565,9 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                                                     {task.scope === 'Entire Team' ? (
                                                         <Users className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                                                     ) : task.scope === 'Department' ? (
-                                                        <Building2 className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                                                        <Building2 className="w-3.5 h-3.5 text-[var(--erp-indigo)] shrink-0" />
                                                     ) : (
-                                                        <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                                                        <User className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                                                     )}
                                                     <span className="font-medium truncate max-w-[150px]">
                                                         {displayAssignee}
@@ -583,7 +583,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                                             {/* Priority */}
                                             <td className="py-3.5 px-4">
                                                 <span
-                                                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${priorityBadge.bg}`}
+                                                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${priorityBadge.bg}`}
                                                 >
                                                     {priorityBadge.label}
                                                 </span>
@@ -594,7 +594,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                                                 <div className="flex items-center gap-1.5">
                                                     <Clock
                                                         className={`w-3.5 h-3.5 ${
-                                                            overdue ? 'text-rose-500' : 'text-slate-400'
+                                                            overdue ? 'text-rose-500' : 'text-slate-500'
                                                         }`}
                                                     />
                                                     <span
@@ -605,7 +605,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                                                         {task.dueDate || '—'}
                                                     </span>
                                                     {overdue && (
-                                                        <span className="text-[10px] bg-rose-100 text-rose-700 font-bold px-1.5 py-0.2 rounded">
+                                                        <span className="text-xs bg-rose-100 text-rose-700 font-bold px-1.5 py-0.2 rounded">
                                                             Overdue
                                                         </span>
                                                     )}
@@ -615,7 +615,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                                             {/* Status */}
                                             <td className="py-3.5 px-4">
                                                 <span
-                                                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusBadge.bg}`}
+                                                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${statusBadge.bg}`}
                                                 >
                                                     {statusBadge.label}
                                                 </span>
@@ -637,7 +637,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                                                     <button
                                                         onClick={() => handleViewTask(task)}
                                                         title="View Task Details"
-                                                        className="p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition"
+                                                        className="p-1.5 text-slate-600 hover:text-[var(--erp-indigo)] hover:bg-[#EEF2FF] rounded-lg transition"
                                                     >
                                                         <Eye className="w-4 h-4" />
                                                     </button>
@@ -645,7 +645,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                                                     <button
                                                         onClick={(e) => handleOpenStatusModal(task, e)}
                                                         title="Update Status"
-                                                        className="px-2 py-1 text-[11px] font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition"
+                                                        className="px-2 py-1 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition"
                                                     >
                                                         Status
                                                     </button>
@@ -654,7 +654,7 @@ export default function EnterpriseTaskWorkspace({ defaultTab = 'received', initi
                                                         <button
                                                             onClick={(e) => handleOpenEditModal(task, e)}
                                                             title="Edit Task"
-                                                            className="p-1.5 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
+                                                            className="p-1.5 text-slate-600 hover:text-[var(--erp-indigo)] hover:bg-[#EEF2FF] rounded-lg transition"
                                                         >
                                                             <Edit3 className="w-4 h-4" />
                                                         </button>
@@ -849,7 +849,7 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in overflow-y-auto">
             <div className="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
                 {/* Modal Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/50">
@@ -861,7 +861,7 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition"
+                        className="p-2 text-slate-500 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition"
                     >
                         <X className="w-5 h-5" />
                     </button>
@@ -878,8 +878,8 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
 
                     {/* Section A — Task Information */}
                     <div className="space-y-4">
-                        <div className="flex items-center gap-2 text-slate-900 font-bold uppercase tracking-wider text-[11px] pb-1 border-b border-slate-100">
-                            <FileText className="w-4 h-4 text-blue-600" />
+                        <div className="flex items-center gap-2 text-slate-900 font-bold uppercase tracking-wider text-xs pb-1 border-b border-slate-100">
+                            <FileText className="w-4 h-4 text-[var(--erp-indigo)]" />
                             <span>Section A — Task Information</span>
                         </div>
 
@@ -892,7 +892,7 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                                 placeholder="e.g. Grade 10 Model Examination Blueprint Moderation"
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
-                                className="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                                className="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800"
                             />
                         </div>
 
@@ -908,7 +908,7 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                                         setDepartment(e.target.value)
                                         setSelectedStaffIds([])
                                     }}
-                                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800"
                                 >
                                     {ENTERPRISE_DEPARTMENTS.map((d) => (
                                         <option key={d.id} value={d.name}>
@@ -927,7 +927,7 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                                     type="date"
                                     value={dueDate}
                                     onChange={(e) => setDueDate(e.target.value)}
-                                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800"
                                 />
                             </div>
 
@@ -939,7 +939,7 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                                 <select
                                     value={priority}
                                     onChange={(e) => setPriority(e.target.value)}
-                                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 font-semibold"
+                                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800 font-semibold"
                                 >
                                     <option value="Low">Low</option>
                                     <option value="Medium">Medium</option>
@@ -952,8 +952,8 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
 
                     {/* Section B — Individual Staff Assignment */}
                     <div className="space-y-4">
-                        <div className="flex items-center gap-2 text-slate-900 font-bold uppercase tracking-wider text-[11px] pb-1 border-b border-slate-100">
-                            <User className="w-4 h-4 text-blue-600" />
+                        <div className="flex items-center gap-2 text-slate-900 font-bold uppercase tracking-wider text-xs pb-1 border-b border-slate-100">
+                            <User className="w-4 h-4 text-[var(--erp-indigo)]" />
                             <span>Section B — Individual Staff Assignment</span>
                         </div>
 
@@ -962,27 +962,27 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                                 <span className="font-semibold text-slate-800">
                                     Select Staff Member ({departmentStaff.length} available in {department})
                                 </span>
-                                <span className="text-[11px] text-blue-600 font-semibold">
+                                <span className="text-xs text-[var(--erp-indigo)] font-semibold">
                                     Individual assignment only
                                 </span>
                             </div>
 
                             {/* Search within department staff */}
                             <div className="relative">
-                                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                                <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                                 <input
                                     type="text"
                                     placeholder="Search staff by name or designation..."
                                     value={staffSearchQuery}
                                     onChange={(e) => setStaffSearchQuery(e.target.value)}
-                                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800"
                                 />
                             </div>
 
                             {/* Staff list with checkboxes */}
                             <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
                                 {filteredStaff.length === 0 ? (
-                                    <p className="text-slate-400 text-center py-3">No matching staff found.</p>
+                                    <p className="text-slate-500 text-center py-3">No matching staff found.</p>
                                 ) : (
                                     filteredStaff.map((emp) => {
                                         const isChecked = selectedStaffIds.includes(emp.id)
@@ -991,7 +991,7 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                                                 key={emp.id}
                                                 className={`flex items-center justify-between p-2 rounded-lg border cursor-pointer transition ${
                                                     isChecked
-                                                        ? 'bg-blue-50/60 border-blue-300'
+                                                        ? 'bg-[#EEF2FF]/60 border-[#C7D2FE]'
                                                         : 'bg-white border-slate-200 hover:bg-slate-100/60'
                                                 }`}
                                             >
@@ -1000,16 +1000,16 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                                                         type="checkbox"
                                                         checked={isChecked}
                                                         onChange={() => handleToggleStaff(emp.id)}
-                                                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                                        className="rounded border-slate-300 text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)]"
                                                     />
                                                     <div>
                                                         <p className="font-semibold text-slate-800">{emp.name}</p>
-                                                        <p className="text-[10px] text-slate-500">
+                                                        <p className="text-xs text-slate-500">
                                                             {emp.designation || emp.roleLabel || emp.roleKey} • #{emp.id}
                                                         </p>
                                                     </div>
                                                 </div>
-                                                <span className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">
+                                                <span className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">
                                                     {emp.category || 'Staff'}
                                                 </span>
                                             </label>
@@ -1017,7 +1017,7 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                                     })
                                 )}
                             </div>
-                            <div className="text-[11px] text-slate-500 font-medium">
+                            <div className="text-xs text-slate-500 font-medium">
                                 Selected: {selectedStaffIds.length} staff member{selectedStaffIds.length !== 1 ? 's' : ''}
                             </div>
                         </div>
@@ -1025,8 +1025,8 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
 
                     {/* Section C — Detailed Instructions */}
                     <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-slate-900 font-bold uppercase tracking-wider text-[11px] pb-1 border-b border-slate-100">
-                            <FileText className="w-4 h-4 text-blue-600" />
+                        <div className="flex items-center gap-2 text-slate-900 font-bold uppercase tracking-wider text-xs pb-1 border-b border-slate-100">
+                            <FileText className="w-4 h-4 text-[var(--erp-indigo)]" />
                             <span>Section C — Detailed Instructions <span className="text-rose-500">*</span></span>
                         </div>
                         <textarea
@@ -1034,7 +1034,7 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                             placeholder="Describe the task, expected outcome, required actions, and any additional instructions..."
                             value={instructions}
                             onChange={(e) => setInstructions(e.target.value)}
-                            className="w-full p-3 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 placeholder-slate-400 font-sans"
+                            className="w-full p-3 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800 placeholder-slate-400 font-sans"
                         />
                     </div>
                 </div>
@@ -1063,7 +1063,7 @@ function CreateTaskModal({ onClose, onSuccess, activeRole, currentUserId, curren
                             type="button"
                             onClick={() => handleSubmit(false)}
                             disabled={isSubmitting}
-                            className="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition active:scale-[0.98]"
+                            className="px-5 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-sm transition active:scale-[0.98]"
                         >
                             {isSubmitting ? 'Creating...' : 'Create Task'}
                         </button>
@@ -1183,7 +1183,7 @@ function TaskDetailsModal({
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in overflow-y-auto">
             <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
                 {/* Header */}
                 <div className="p-6 border-b border-slate-200 bg-slate-50/40">
@@ -1193,14 +1193,14 @@ function TaskDetailsModal({
                                 <span className="font-mono text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-lg border border-slate-200">
                                     {task.id}
                                 </span>
-                                <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${priorityBadge.bg}`}>
+                                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${priorityBadge.bg}`}>
                                     {priorityBadge.label} Priority
                                 </span>
-                                <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${statusBadge.bg}`}>
+                                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${statusBadge.bg}`}>
                                     {statusBadge.label}
                                 </span>
                                 {overdue && (
-                                    <span className="text-[11px] font-bold px-2 py-0.5 bg-rose-100 text-rose-700 rounded-full border border-rose-200">
+                                    <span className="text-xs font-bold px-2 py-0.5 bg-rose-100 text-rose-700 rounded-full border border-rose-200">
                                         Overdue
                                     </span>
                                 )}
@@ -1209,7 +1209,7 @@ function TaskDetailsModal({
                         </div>
                         <button
                             onClick={onClose}
-                            className="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition"
+                            className="p-2 text-slate-500 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition"
                         >
                             <X className="w-5 h-5" />
                         </button>
@@ -1221,7 +1221,7 @@ function TaskDetailsModal({
                             onClick={() => setSubTab('overview')}
                             className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition ${
                                 subTab === 'overview'
-                                    ? 'bg-blue-600 text-white shadow-sm'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                             }`}
                         >
@@ -1232,7 +1232,7 @@ function TaskDetailsModal({
                             onClick={() => setSubTab('history')}
                             className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition ${
                                 subTab === 'history'
-                                    ? 'bg-blue-600 text-white shadow-sm'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                             }`}
                         >
@@ -1243,7 +1243,7 @@ function TaskDetailsModal({
                             onClick={() => setSubTab('comments')}
                             className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition ${
                                 subTab === 'comments'
-                                    ? 'bg-blue-600 text-white shadow-sm'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                             }`}
                         >
@@ -1261,25 +1261,25 @@ function TaskDetailsModal({
                             {/* Metadata Grid */}
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200">
                                 <div>
-                                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Department</span>
+                                    <span className="text-xs uppercase font-bold text-slate-500 block">Department</span>
                                     <span className="font-semibold text-slate-800 text-xs mt-0.5 block">
                                         {task.department || task.assignedDepartment || 'General'}
                                     </span>
                                 </div>
                                 <div>
-                                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Assignment Scope</span>
+                                    <span className="text-xs uppercase font-bold text-slate-500 block">Assignment Scope</span>
                                     <span className="font-semibold text-slate-800 text-xs mt-0.5 block">
                                         {task.scope || 'Individual'}
                                     </span>
                                 </div>
                                 <div>
-                                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Created By</span>
+                                    <span className="text-xs uppercase font-bold text-slate-500 block">Created By</span>
                                     <span className="font-semibold text-slate-800 text-xs mt-0.5 block">
                                         {task.assignedBy || 'Admin'}
                                     </span>
                                 </div>
                                 <div>
-                                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Due Date</span>
+                                    <span className="text-xs uppercase font-bold text-slate-500 block">Due Date</span>
                                     <span className={`font-semibold text-xs mt-0.5 block ${overdue ? 'text-rose-600 font-bold' : 'text-slate-800'}`}>
                                         {task.dueDate || '—'}
                                     </span>
@@ -1288,7 +1288,7 @@ function TaskDetailsModal({
 
                             {/* Assigned Staff Members */}
                             <div className="space-y-1.5">
-                                <span className="font-bold text-slate-800 uppercase tracking-wider text-[11px] block">
+                                <span className="font-bold text-slate-800 uppercase tracking-wider text-xs block">
                                     Assigned Staff Members
                                 </span>
                                 <div className="flex flex-wrap items-center gap-1.5">
@@ -1297,7 +1297,7 @@ function TaskDetailsModal({
                                             key={idx}
                                             className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-slate-200 rounded-lg text-slate-700 font-medium"
                                         >
-                                            <User className="w-3.5 h-3.5 text-blue-500" />
+                                            <User className="w-3.5 h-3.5 text-[var(--erp-indigo)]" />
                                             <span>{name}</span>
                                         </span>
                                     ))}
@@ -1306,7 +1306,7 @@ function TaskDetailsModal({
 
                             {/* Detailed Instructions */}
                             <div className="space-y-1.5">
-                                <span className="font-bold text-slate-800 uppercase tracking-wider text-[11px] block">
+                                <span className="font-bold text-slate-800 uppercase tracking-wider text-xs block">
                                     Detailed Instructions
                                 </span>
                                 <div className="p-4 bg-white border border-slate-200 rounded-xl whitespace-pre-wrap text-slate-700 leading-relaxed font-sans">
@@ -1316,21 +1316,21 @@ function TaskDetailsModal({
 
                             {/* Completion Evidence if present */}
                             {task.completionEvidence && (
-                                <div className="p-4 bg-purple-50/50 border border-purple-200 rounded-xl space-y-2">
+                                <div className="p-4 bg-[#EEF2FF]/50 border border-[#C7D2FE] rounded-xl space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="font-bold text-purple-900 text-xs flex items-center gap-1.5">
-                                            <Paperclip className="w-4 h-4 text-purple-600" />
+                                        <span className="font-bold text-[var(--erp-indigo)] text-xs flex items-center gap-1.5">
+                                            <Paperclip className="w-4 h-4 text-[var(--erp-indigo)]" />
                                             Submitted Completion Evidence
                                         </span>
-                                        <span className="text-[10px] text-purple-600 font-medium">
+                                        <span className="text-xs text-[var(--erp-indigo)] font-medium">
                                             {task.completionEvidence.submittedAt}
                                         </span>
                                     </div>
-                                    <p className="text-slate-700 bg-white p-3 rounded-lg border border-purple-100">
+                                    <p className="text-slate-700 bg-white p-3 rounded-lg border border-[#C7D2FE]">
                                         {task.completionEvidence.text}
                                     </p>
                                     {task.completionEvidence.fileUrl && (
-                                        <div className="flex items-center gap-2 text-blue-600 text-[11px] font-semibold">
+                                        <div className="flex items-center gap-2 text-[var(--erp-indigo)] text-xs font-semibold">
                                             <FileText className="w-4 h-4" />
                                             <span>{task.completionEvidence.fileUrl}</span>
                                         </div>
@@ -1346,7 +1346,7 @@ function TaskDetailsModal({
                                             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                                             Manager Review Feedback
                                         </span>
-                                        <span className="text-[10px] text-emerald-600 font-medium">
+                                        <span className="text-xs text-emerald-600 font-medium">
                                             {task.managerFeedback.reviewedAt}
                                         </span>
                                     </div>
@@ -1358,14 +1358,14 @@ function TaskDetailsModal({
 
                             {/* Action Sub-Prompts for Submit / Cancel / Reject */}
                             {actionPrompt === 'submit' && (
-                                <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl space-y-3">
-                                    <span className="font-bold text-blue-900 block">Submit Task with Deliverables / Evidence</span>
+                                <div className="p-4 bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl space-y-3">
+                                    <span className="font-bold text-[var(--erp-indigo)] block">Submit Task with Deliverables / Evidence</span>
                                     <textarea
                                         rows={3}
                                         placeholder="Describe what was accomplished, deliverables completed, or attach file details..."
                                         value={evidenceNote}
                                         onChange={(e) => setEvidenceNote(e.target.value)}
-                                        className="w-full p-2.5 text-xs bg-white border border-blue-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                                        className="w-full p-2.5 text-xs bg-white border border-[#C7D2FE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800"
                                     />
                                     <div className="flex items-center justify-end gap-2">
                                         <button
@@ -1377,7 +1377,7 @@ function TaskDetailsModal({
                                         <button
                                             onClick={handleSubmitEvidence}
                                             disabled={!evidenceNote.trim() || isSubmittingAction}
-                                            className="px-4 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm"
+                                            className="px-4 py-1.5 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-sm"
                                         >
                                             Confirm Submission
                                         </button>
@@ -1386,26 +1386,28 @@ function TaskDetailsModal({
                             )}
 
                             {actionPrompt === 'reject' && (
-                                <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl space-y-3">
-                                    <span className="font-bold text-orange-900 block">Reject Submission / Request Rework</span>
+                                <div className="p-4 bg-rose-50/70 border border-rose-200 rounded-xl space-y-3">
+                                    <span className="font-bold text-rose-900 block">Reject Submission / Request Rework</span>
                                     <textarea
                                         rows={3}
                                         placeholder="State specific issues found or required corrections..."
                                         value={actionRemark}
                                         onChange={(e) => setActionRemark(e.target.value)}
-                                        className="w-full p-2.5 text-xs bg-white border border-orange-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 text-slate-800"
+                                        className="w-full p-2.5 text-xs bg-white border border-rose-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500/30 text-[var(--erp-ink)]"
                                     />
                                     <div className="flex items-center justify-end gap-2">
                                         <button
+                                            type="button"
                                             onClick={() => setActionPrompt(null)}
-                                            className="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
+                                            className="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
                                         >
                                             Cancel
                                         </button>
                                         <button
+                                            type="button"
                                             onClick={handleReject}
                                             disabled={!actionRemark.trim() || isSubmittingAction}
-                                            className="px-4 py-1.5 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 rounded-lg shadow-sm"
+                                            className="px-4 py-1.5 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-xs cursor-pointer"
                                         >
                                             Confirm Rejection
                                         </button>
@@ -1446,30 +1448,30 @@ function TaskDetailsModal({
                     {/* TAB 2: AUDIT TRAIL */}
                     {subTab === 'history' && (
                         <div className="space-y-3">
-                            <span className="text-[11px] font-bold text-slate-800 uppercase tracking-wider block">
+                            <span className="text-xs font-bold text-slate-800 uppercase tracking-wider block">
                                 Chronological Activity History
                             </span>
                             <div className="space-y-3 relative before:absolute before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
                                 {(task.statusHistory || []).map((h, i) => (
                                     <div key={h.id || i} className="relative pl-9 flex flex-col">
-                                        <div className="absolute left-2.5 top-1.5 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white ring-2 ring-blue-100" />
+                                        <div className="absolute left-2.5 top-1.5 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--erp-indigo)] border-2 border-white ring-2 ring-[#C7D2FE]" />
                                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                                             <div className="flex items-center justify-between">
                                                 <span className="font-bold text-slate-900 text-xs">
                                                     {h.actor || 'Authority'}
                                                 </span>
-                                                <span className="text-[10px] text-slate-400 font-mono">
+                                                <span className="text-xs text-slate-500 font-mono">
                                                     {h.timestamp}
                                                 </span>
                                             </div>
                                             <div className="flex items-center gap-2 mt-1">
-                                                <span className="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-mono">
+                                                <span className="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-mono">
                                                     {h.action || 'STATUS_CHANGED'}
                                                 </span>
                                                 <span className="text-slate-600 text-xs">
                                                     {h.previousStatus && h.newStatus ? (
                                                         <span>
-                                                            <strong className="text-slate-700">{h.previousStatus}</strong> &rarr; <strong className="text-blue-600">{h.newStatus}</strong>
+                                                            <strong className="text-slate-700">{h.previousStatus}</strong> &rarr; <strong className="text-[var(--erp-indigo)]">{h.newStatus}</strong>
                                                         </span>
                                                     ) : (
                                                         h.remarks
@@ -1477,7 +1479,7 @@ function TaskDetailsModal({
                                                 </span>
                                             </div>
                                             {h.remarks && h.previousStatus && (
-                                                <p className="text-[11px] text-slate-600 mt-1 italic">
+                                                <p className="text-xs text-slate-600 mt-1 italic">
                                                     "{h.remarks}"
                                                 </p>
                                             )}
@@ -1491,14 +1493,14 @@ function TaskDetailsModal({
                     {/* TAB 3: DISCUSSION / COMMENTS */}
                     {subTab === 'comments' && (
                         <div className="space-y-4">
-                            <span className="text-[11px] font-bold text-slate-800 uppercase tracking-wider block">
+                            <span className="text-xs font-bold text-slate-800 uppercase tracking-wider block">
                                 Task Discussion & Clarifications Thread
                             </span>
 
                             {/* Comments List */}
                             <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
                                 {!task.comments || task.comments.length === 0 ? (
-                                    <p className="text-slate-400 text-center py-6">
+                                    <p className="text-slate-500 text-center py-6">
                                         No comments posted yet. Ask a question or post an update below.
                                     </p>
                                 ) : (
@@ -1507,11 +1509,11 @@ function TaskDetailsModal({
                                             <div className="flex items-center justify-between">
                                                 <div className="flex items-center gap-1.5">
                                                     <span className="font-bold text-slate-800">{comm.authorName}</span>
-                                                    <span className="text-[10px] bg-slate-200 text-slate-600 px-1.5 py-0.2 rounded uppercase font-semibold">
+                                                    <span className="text-xs bg-slate-200 text-slate-600 px-1.5 py-0.2 rounded uppercase font-semibold">
                                                         {comm.authorRole}
                                                     </span>
                                                 </div>
-                                                <span className="text-[10px] text-slate-400 font-mono">
+                                                <span className="text-xs text-slate-500 font-mono">
                                                     {comm.timestamp}
                                                 </span>
                                             </div>
@@ -1528,12 +1530,12 @@ function TaskDetailsModal({
                                     placeholder="Write a clarification or task update..."
                                     value={commentText}
                                     onChange={(e) => setCommentText(e.target.value)}
-                                    className="flex-1 px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                                    className="flex-1 px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800"
                                 />
                                 <button
                                     type="submit"
                                     disabled={!commentText.trim()}
-                                    className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-xl font-bold transition"
+                                    className="flex items-center gap-1.5 px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] disabled:opacity-50 text-white rounded-xl font-bold transition"
                                 >
                                     <Send className="w-3.5 h-3.5" />
                                     <span>Send</span>
@@ -1555,7 +1557,7 @@ function TaskDetailsModal({
                             <button
                                 onClick={handleAcknowledge}
                                 disabled={isSubmittingAction}
-                                className="px-3.5 py-1.5 text-xs font-bold text-cyan-700 bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 rounded-xl transition"
+                                className="px-3.5 py-1.5 text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] hover:bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl transition"
                             >
                                 Acknowledge Task
                             </button>
@@ -1565,7 +1567,7 @@ function TaskDetailsModal({
                             <button
                                 onClick={handleStart}
                                 disabled={isSubmittingAction}
-                                className="px-4 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition"
+                                className="px-4 py-1.5 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-sm transition"
                             >
                                 Start Working
                             </button>
@@ -1576,7 +1578,7 @@ function TaskDetailsModal({
                                 <button
                                     onClick={() => setActionPrompt('submit')}
                                     disabled={isSubmittingAction}
-                                    className="px-4 py-1.5 text-xs font-bold text-white bg-purple-600 hover:bg-purple-700 rounded-xl shadow-sm transition"
+                                    className="px-4 py-1.5 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-sm transition"
                                 >
                                     Submit Deliverables
                                 </button>
@@ -1656,14 +1658,14 @@ function UpdateStatusModal({ task, onClose, onUpdated, currentUserName }) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in overflow-y-auto">
             <div className="bg-white w-full max-w-md rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
                 <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
                     <div>
                         <h3 className="text-sm font-bold text-slate-900">Update Task Status</h3>
-                        <p className="text-[11px] text-slate-500">#{task.id} — {task.title}</p>
+                        <p className="text-xs text-slate-500">#{task.id} — {task.title}</p>
                     </div>
-                    <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <button onClick={onClose} className="p-1.5 text-slate-500 hover:text-slate-600 rounded-lg">
                         <X className="w-4 h-4" />
                     </button>
                 </div>
@@ -1679,7 +1681,7 @@ function UpdateStatusModal({ task, onClose, onUpdated, currentUserName }) {
                                 if (s === 'Completed') setProgress(100)
                                 else if (s === 'In Progress' && progress === 0) setProgress(30)
                             }}
-                            className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 font-semibold"
+                            className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800 font-semibold"
                         >
                             <option value="Draft">Draft</option>
                             <option value="Assigned">Assigned</option>
@@ -1715,7 +1717,7 @@ function UpdateStatusModal({ task, onClose, onUpdated, currentUserName }) {
                             placeholder="Add execution note or remarks for audit history..."
                             value={remark}
                             onChange={(e) => setRemark(e.target.value)}
-                            className="w-full p-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                            className="w-full p-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800"
                         />
                     </div>
                 </div>
@@ -1730,7 +1732,7 @@ function UpdateStatusModal({ task, onClose, onUpdated, currentUserName }) {
                     <button
                         onClick={handleSave}
                         disabled={isSaving}
-                        className="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition"
+                        className="px-5 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-sm transition"
                     >
                         {isSaving ? 'Saving...' : 'Update Status'}
                     </button>
@@ -1770,14 +1772,14 @@ function EditTaskModal({ task, onClose, onUpdated, currentUserName }) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in overflow-y-auto">
             <div className="bg-white w-full max-w-lg rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
                 <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
                     <div>
                         <h3 className="text-sm font-bold text-slate-900">Edit Task Directive</h3>
-                        <p className="text-[11px] text-slate-500">#{task.id}</p>
+                        <p className="text-xs text-slate-500">#{task.id}</p>
                     </div>
-                    <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <button onClick={onClose} className="p-1.5 text-slate-500 hover:text-slate-600 rounded-lg">
                         <X className="w-4 h-4" />
                     </button>
                 </div>
@@ -1789,7 +1791,7 @@ function EditTaskModal({ task, onClose, onUpdated, currentUserName }) {
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 font-medium"
+                            className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800 font-medium"
                         />
                     </div>
 
@@ -1800,7 +1802,7 @@ function EditTaskModal({ task, onClose, onUpdated, currentUserName }) {
                                 type="date"
                                 value={dueDate}
                                 onChange={(e) => setDueDate(e.target.value)}
-                                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800"
                             />
                         </div>
                         <div>
@@ -1808,7 +1810,7 @@ function EditTaskModal({ task, onClose, onUpdated, currentUserName }) {
                             <select
                                 value={priority}
                                 onChange={(e) => setPriority(e.target.value)}
-                                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 font-semibold"
+                                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800 font-semibold"
                             >
                                 <option value="Low">Low</option>
                                 <option value="Medium">Medium</option>
@@ -1824,7 +1826,7 @@ function EditTaskModal({ task, onClose, onUpdated, currentUserName }) {
                             rows={4}
                             value={instructions}
                             onChange={(e) => setInstructions(e.target.value)}
-                            className="w-full p-3 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                            className="w-full p-3 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)] text-slate-800"
                         />
                     </div>
                 </div>
@@ -1839,7 +1841,7 @@ function EditTaskModal({ task, onClose, onUpdated, currentUserName }) {
                     <button
                         onClick={handleSave}
                         disabled={isSaving || !title.trim()}
-                        className="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition"
+                        className="px-5 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-sm transition"
                     >
                         {isSaving ? 'Saving...' : 'Save Changes'}
                     </button>

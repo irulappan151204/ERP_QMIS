@@ -307,15 +307,15 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
     return (
         <div className="space-y-6 pb-12">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-100 p-6 rounded-2xl shadow-xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[var(--erp-paper)] border border-[var(--erp-line)] p-6 rounded-2xl shadow-2xs">
                 <div>
-                    <div className="flex items-center gap-2">
-                        <span className="p-2 bg-sky-600 text-white rounded-xl shadow-xs">
+                    <div className="flex items-center gap-3">
+                        <span className="p-2.5 bg-[var(--erp-indigo-soft)] text-[var(--erp-indigo)] border border-[#C7D2FE] rounded-xl">
                             <ShoppingCart className="w-6 h-6" />
                         </span>
                         <div>
-                            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Commercial Procurement & Purchase Orders</h1>
-                            <p className="text-xs text-slate-600 mt-0.5">
+                            <h1 className="text-2xl font-bold text-[var(--erp-ink)] tracking-tight">Commercial Procurement & Purchase Orders</h1>
+                            <p className="text-xs text-[var(--erp-slate)] mt-0.5">
                                 External Supplier Purchasing, RFQs, 3-Vendor Quotation Matrices, Multi-Tier Financial Approvals & GRN Reconciliation
                             </p>
                         </div>
@@ -326,7 +326,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                     <button
                         type="button"
                         onClick={() => setShowIndentModal(true)}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold rounded-xl shadow-xs transition"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-sm font-semibold rounded-xl transition cursor-pointer"
                     >
                         <Plus className="w-4 h-4" /> New Purchase Indent
                     </button>
@@ -415,7 +415,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                             onClick={() => setActiveTab(tab.id)}
                             className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-xl transition-colors whitespace-nowrap ${
                                 isCurrent
-                                    ? 'bg-white border-t-2 border-l border-r border-sky-600 text-sky-800 shadow-xs'
+                                    ? 'bg-white border-t-2 border-l border-r border-[var(--erp-indigo)] text-[var(--erp-indigo)] shadow-xs'
                                     : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
                             }`}
                         >
@@ -428,13 +428,13 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
             {/* Filter Bar */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200">
                 <div className="relative w-full sm:w-80">
-                    <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                    <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
                     <input
                         type="text"
                         placeholder="Search by title, PO#, vendor, dept..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]"
                     />
                 </div>
                 <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -452,7 +452,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                             <option value="Low">Low</option>
                         </select>
                     </label>
-                    <span className="text-xs text-slate-400">|</span>
+                    <span className="text-xs text-slate-500">|</span>
                     <span className="text-xs font-semibold text-slate-500">
                         Showing <strong>{filteredRequests.length}</strong> records
                     </span>
@@ -468,34 +468,34 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                     <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col">
                         <div className="flex items-center justify-between mb-3">
                             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">1. Indent & RFQ Stage</h3>
-                            <span className="bg-sky-100 text-sky-800 text-xs font-bold px-2 py-0.5 rounded-full">
+                            <span className="bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-bold px-2 py-0.5 rounded-full">
                                 {requests.filter((r) => ['INDENT_SUBMITTED', 'QUOTATIONS_RECEIVED'].includes(r.stage)).length}
                             </span>
                         </div>
                         <div className="space-y-3 flex-1 overflow-y-auto">
                             {requests.filter((r) => ['INDENT_SUBMITTED', 'QUOTATIONS_RECEIVED'].includes(r.stage)).map((req) => (
-                                <div key={req.id} className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-sky-300 transition space-y-2">
+                                <div key={req.id} className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-[var(--erp-indigo)] transition space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-[11px] font-mono font-bold text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">{req.id}</span>
-                                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${req.priority === 'Urgent' ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'}`}>
+                                        <span className="text-xs font-mono font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-1.5 py-0.5 rounded">{req.id}</span>
+                                        <span className={`text-xs font-bold px-2 py-0.5 rounded ${req.priority === 'Urgent' ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'}`}>
                                             {req.priority}
                                         </span>
                                     </div>
                                     <h4 className="text-xs font-bold text-slate-900 line-clamp-1">{req.title}</h4>
-                                    <p className="text-[11px] text-slate-500">Dept: <strong>{req.department}</strong></p>
+                                    <p className="text-xs text-slate-500">Dept: <strong>{req.department}</strong></p>
                                     <p className="text-xs font-bold text-slate-800">₹{req.estimatedCost.toLocaleString('en-IN')}</p>
                                     <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
                                         <button
                                             type="button"
                                             onClick={() => handleOpenDrawer(req)}
-                                            className="text-xs font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1"
+                                            className="text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] flex items-center gap-1"
                                         >
                                             <Eye className="w-3.5 h-3.5" /> View
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => { setSelectedRequest(req); setShowQuoteModal(true) }}
-                                            className="text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 px-2.5 py-1 rounded-md"
+                                            className="text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] px-2.5 py-1 rounded-md"
                                         >
                                             Add Quotes
                                         </button>
@@ -517,13 +517,13 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                             {requests.filter((r) => ['QUOTATIONS_RECEIVED', 'HOD_APPROVED', 'FINANCE_APPROVED'].includes(r.stage)).map((req) => (
                                 <div key={req.id} className="bg-white p-4 rounded-xl border border-amber-200 shadow-xs space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-[11px] font-mono font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded">{req.id}</span>
-                                        <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">
+                                        <span className="text-xs font-mono font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded">{req.id}</span>
+                                        <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">
                                             {req.stage.replace('_', ' ')}
                                         </span>
                                     </div>
                                     <h4 className="text-xs font-bold text-slate-900 line-clamp-1">{req.title}</h4>
-                                    <p className="text-[11px] text-slate-500">L1 Vendor: <strong>{req.selectedVendor || 'Comparing'}</strong></p>
+                                    <p className="text-xs text-slate-500">L1 Vendor: <strong>{req.selectedVendor || 'Comparing'}</strong></p>
                                     <p className="text-xs font-bold text-slate-800">₹{req.estimatedCost.toLocaleString('en-IN')}</p>
                                     <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
                                         <button
@@ -556,24 +556,24 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                     </div>
 
                     {/* Stage 3: PO Issued & In-Transit */}
-                    <div className="bg-blue-50/50 rounded-2xl p-4 border border-blue-200 flex flex-col">
+                    <div className="bg-[#EEF2FF]/50 rounded-2xl p-4 border border-[#C7D2FE] flex flex-col">
                         <div className="flex items-center justify-between mb-3">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-900">3. Issued & Dispatched</h3>
-                            <span className="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-0.5 rounded-full">
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--erp-indigo)]">3. Issued & Dispatched</h3>
+                            <span className="bg-[#EEF2FF] text-[var(--erp-indigo)] text-xs font-bold px-2 py-0.5 rounded-full">
                                 {requests.filter((r) => ['PO_ISSUED', 'DISPATCHED'].includes(r.stage)).length}
                             </span>
                         </div>
                         <div className="space-y-3 flex-1 overflow-y-auto">
                             {requests.filter((r) => ['PO_ISSUED', 'DISPATCHED'].includes(r.stage)).map((req) => (
-                                <div key={req.id} className="bg-white p-4 rounded-xl border border-blue-200 shadow-xs space-y-2">
+                                <div key={req.id} className="bg-white p-4 rounded-xl border border-[#C7D2FE] shadow-xs space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-[11px] font-mono font-bold text-blue-800 bg-blue-50 px-1.5 py-0.5 rounded">{req.poNumber || req.id}</span>
-                                        <span className="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">
+                                        <span className="text-xs font-mono font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-1.5 py-0.5 rounded">{req.poNumber || req.id}</span>
+                                        <span className="text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded">
                                             {req.stage === 'DISPATCHED' ? 'In Transit' : 'PO Issued'}
                                         </span>
                                     </div>
                                     <h4 className="text-xs font-bold text-slate-900 line-clamp-1">{req.title}</h4>
-                                    <p className="text-[11px] text-slate-500">Carrier: <strong>{req.carrierName || 'Awaiting Dispatch'}</strong></p>
+                                    <p className="text-xs text-slate-500">Carrier: <strong>{req.carrierName || 'Awaiting Dispatch'}</strong></p>
                                     <p className="text-xs font-bold text-slate-800">₹{req.estimatedCost.toLocaleString('en-IN')}</p>
                                     <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
                                         <button
@@ -587,7 +587,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                             <button
                                                 type="button"
                                                 onClick={() => { setSelectedRequest(req); setShowDispatchModal(true) }}
-                                                className="text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded"
+                                                className="text-xs font-bold bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white px-2.5 py-1 rounded"
                                             >
                                                 Dispatch
                                             </button>
@@ -618,13 +618,13 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                             {requests.filter((r) => r.stage === 'GRN_VERIFIED').map((req) => (
                                 <div key={req.id} className="bg-white p-4 rounded-xl border border-emerald-200 shadow-xs space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-[11px] font-mono font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">{req.poNumber}</span>
-                                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded flex items-center gap-1">
+                                        <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">{req.poNumber}</span>
+                                        <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded flex items-center gap-1">
                                             <CheckCircle2 className="w-3 h-3" /> Matched
                                         </span>
                                     </div>
                                     <h4 className="text-xs font-bold text-slate-900 line-clamp-1">{req.title}</h4>
-                                    <p className="text-[11px] text-slate-500">GRN: <strong>{req.grn?.grnNumber}</strong> ({req.grn?.receivedDate})</p>
+                                    <p className="text-xs text-slate-500">GRN: <strong>{req.grn?.grnNumber}</strong> ({req.grn?.receivedDate})</p>
                                     <p className="text-xs font-bold text-slate-800">₹{req.estimatedCost.toLocaleString('en-IN')}</p>
                                     <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
                                         <button
@@ -634,7 +634,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                         >
                                             View Audit Report
                                         </button>
-                                        <span className="text-[11px] text-slate-400 font-mono">100% Stocked</span>
+                                        <span className="text-xs text-slate-500 font-mono">100% Stocked</span>
                                     </div>
                                 </div>
                             ))}
@@ -647,7 +647,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
             {activeTab === 'purchase-orders' && (
                 <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs border-collapse">
+                        <table className="w-full text-left text-xs border-collapse tabular-nums">
                             <thead>
                                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
                                     <th className="py-3.5 px-4">PO Number</th>
@@ -663,8 +663,8 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                             <tbody className="divide-y divide-slate-100">
                                 {filteredRequests.map((req) => (
                                     <tr key={req.id} className="hover:bg-slate-50/80 transition">
-                                        <td className="py-3.5 px-4 font-mono font-bold text-sky-800">
-                                            {req.poNumber || <span className="text-slate-400 italic font-normal">Pending Issuance</span>}
+                                        <td className="py-3.5 px-4 font-mono font-bold text-[var(--erp-indigo)]">
+                                            {req.poNumber || <span className="text-slate-500 italic font-normal">Pending Issuance</span>}
                                         </td>
                                         <td className="py-3.5 px-4 font-mono text-slate-500">{req.id}</td>
                                         <td className="py-3.5 px-4 font-semibold text-slate-800 max-w-xs truncate">{req.title}</td>
@@ -672,11 +672,11 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                         <td className="py-3.5 px-4 font-medium text-slate-700">{req.selectedVendor || 'TBD'}</td>
                                         <td className="py-3.5 px-4 font-bold text-slate-900">₹{req.estimatedCost.toLocaleString('en-IN')}</td>
                                         <td className="py-3.5 px-4">
-                                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold ${
+                                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold ${
                                                 req.stage === 'GRN_VERIFIED'
                                                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                     : req.stage === 'DISPATCHED'
-                                                    ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                     : req.stage === 'REJECTED'
                                                     ? 'bg-rose-50 text-rose-700 border border-rose-200'
                                                     : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -688,7 +688,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                             <button
                                                 type="button"
                                                 onClick={() => handleOpenDrawer(req)}
-                                                className="px-2.5 py-1 text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-md transition"
+                                                className="px-2.5 py-1 text-xs font-semibold text-[var(--erp-indigo)] bg-[#EEF2FF] hover:bg-[#EEF2FF] rounded-md transition"
                                             >
                                                 View
                                             </button>
@@ -719,7 +719,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <span className="font-mono text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded">{req.id}</span>
+                                        <span className="font-mono text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded">{req.id}</span>
                                         <h3 className="text-sm font-bold text-slate-900">{req.title}</h3>
                                     </div>
                                     <p className="text-xs text-slate-500 mt-0.5">Department: <strong>{req.department}</strong> | Budget: <strong>₹{req.estimatedCost.toLocaleString('en-IN')}</strong></p>
@@ -727,7 +727,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                 <button
                                     type="button"
                                     onClick={() => { setSelectedRequest(req); setShowQuoteModal(true) }}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white rounded-lg shadow-xs"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg shadow-xs"
                                 >
                                     <Plus className="w-3.5 h-3.5" /> Add Quotation Bid
                                 </button>
@@ -745,8 +745,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                         }`}
                                     >
                                         {quote.isL1 && (
-                                            <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider bg-emerald-600 text-white px-2 py-0.5 rounded-full">
-                                                ★ L1 Recommended
+                                            <span className="absolute top-3 right-3 text-xs font-bold uppercase tracking-wider bg-emerald-600 text-white px-2 py-0.5 rounded-full"> L1 Recommended
                                             </span>
                                         )}
                                         <h4 className="text-xs font-bold text-slate-900">{quote.vendor}</h4>
@@ -754,7 +753,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                         <div className="text-xs text-slate-600 mt-2 space-y-1">
                                             <p>Delivery: <strong>{quote.deliveryDays} business days</strong></p>
                                             <p>Warranty: <strong>{quote.warrantyYears} Years Onsite</strong></p>
-                                            {quote.notes && <p className="italic text-slate-500 text-[11px] mt-1">"{quote.notes}"</p>}
+                                            {quote.notes && <p className="italic text-slate-500 text-xs mt-1">"{quote.notes}"</p>}
                                         </div>
                                     </div>
                                 ))}
@@ -773,9 +772,9 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                             <div key={req.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col md:flex-row md:items-center justify-between gap-4">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
-                                        <span className="font-mono text-xs font-bold text-sky-800">{req.poNumber || req.id}</span>
-                                        <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${
-                                            req.stage === 'GRN_VERIFIED' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'
+                                        <span className="font-mono text-xs font-bold text-[var(--erp-indigo)]">{req.poNumber || req.id}</span>
+                                        <span className={`text-xs font-bold px-2 py-0.5 rounded ${
+                                            req.stage === 'GRN_VERIFIED' ? 'bg-emerald-100 text-emerald-800' : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                         }`}>
                                             {req.stage === 'GRN_VERIFIED' ? 'Delivered & Accepted' : 'In Transit'}
                                         </span>
@@ -813,17 +812,16 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                         <div key={v.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
                             <div className="flex items-center justify-between">
                                 <span className="font-mono text-xs font-bold text-slate-500">{v.id}</span>
-                                <span className="text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded">
-                                    ★ {v.rating} / 5.0
+                                <span className="text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded"> {v.rating} / 5.0
                                 </span>
                             </div>
                             <h4 className="text-sm font-bold text-slate-900">{v.name}</h4>
-                            <p className="text-xs font-medium text-sky-700">{v.category}</p>
+                            <p className="text-xs font-medium text-[var(--erp-indigo)]">{v.category}</p>
                             <div className="text-xs text-slate-600 space-y-1 pt-2 border-t border-slate-100">
                                 <p>Contact: <strong>{v.contactPerson}</strong> ({v.phone})</p>
                                 <p>GSTIN: <span className="font-mono text-slate-800">{v.gstin}</span></p>
                                 <p>Payment Terms: <strong>{v.paymentTerms}</strong></p>
-                                <p className="text-[11px] text-slate-400 truncate">{v.address}</p>
+                                <p className="text-xs text-slate-500 truncate">{v.address}</p>
                             </div>
                         </div>
                     ))}
@@ -874,7 +872,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                 <button
                                     type="button"
                                     onClick={() => { setDrawerOpen(false); setShowPoPrintModal(true) }}
-                                    className="px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-lg shadow-xs transition flex items-center gap-1.5"
+                                    className="px-4 py-2 text-xs font-semibold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-xs transition flex items-center gap-1.5"
                                 >
                                     <Printer className="w-3.5 h-3.5" /> Printable PO
                                 </button>
@@ -886,7 +884,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
 
             {/* MODAL 1: Create Purchase Indent */}
             {showIndentModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-slate-900">Create New Purchase Indent (RFQ)</h3>
                         <form onSubmit={handleCreateIndent} className="space-y-4">
@@ -898,7 +896,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                     placeholder="e.g. Science Lab Digital Microscopes (Batch of 5)"
                                     value={indentForm.title}
                                     onChange={(e) => setIndentForm({ ...indentForm, title: e.target.value })}
-                                    className="w-full text-xs p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500"
+                                    className="w-full text-xs p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[var(--erp-indigo)]"
                                 />
                             </div>
                             <div className="grid grid-cols-2 gap-3">
@@ -983,7 +981,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-lg shadow-xs"
+                                    className="px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-xs"
                                 >
                                     Submit Indent for Quotations
                                 </button>
@@ -995,7 +993,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
 
             {/* MODAL 2: Add Quotation */}
             {showQuoteModal && selectedRequest && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-slate-900">Submit Vendor Quotation for {selectedRequest.id}</h3>
                         <form onSubmit={handleAddQuote} className="space-y-4">
@@ -1053,7 +1051,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-lg shadow-xs"
+                                    className="px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-xs"
                                 >
                                     Submit Quotation
                                 </button>
@@ -1065,7 +1063,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
 
             {/* MODAL 3: Approve Workflow */}
             {showApproveModal && selectedRequest && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-slate-900">Authorize Purchase: {selectedRequest.id}</h3>
                         <p className="text-xs text-slate-500">
@@ -1116,7 +1114,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
 
             {/* MODAL 4: Reject Workflow */}
             {showRejectModal && selectedRequest && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-rose-700">Reject Purchase: {selectedRequest.id}</h3>
                         <p className="text-xs text-slate-500">
@@ -1156,7 +1154,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
 
             {/* MODAL 5: Dispatch Logistics */}
             {showDispatchModal && selectedRequest && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-slate-900">Mark Dispatched: {selectedRequest.poNumber || selectedRequest.id}</h3>
                         <form onSubmit={handleDispatch} className="space-y-4">
@@ -1200,7 +1198,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs"
+                                    className="px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-xs"
                                 >
                                     Save Dispatch Details
                                 </button>
@@ -1212,7 +1210,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
 
             {/* MODAL 6: GRN 3-Way Match */}
             {showGrnModal && selectedRequest && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
                         <h3 className="text-lg font-bold text-slate-900">Goods Receipt Note (GRN) 3-Way Reconciliation</h3>
                         <p className="text-xs text-slate-500">
@@ -1282,7 +1280,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
 
             {/* MODAL 7: Printable Official PO Voucher */}
             {showPoPrintModal && selectedRequest && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
                     <div className="bg-white rounded-2xl max-w-2xl w-full p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
                         <div className="border-b-2 border-slate-800 pb-4 flex justify-between items-start">
                             <div>
@@ -1301,13 +1299,13 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
 
                         <div className="grid grid-cols-2 gap-6 text-xs">
                             <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                                <h4 className="font-bold text-slate-700 uppercase tracking-wider text-[11px] mb-2">Vendor Details</h4>
+                                <h4 className="font-bold text-slate-700 uppercase tracking-wider text-xs mb-2">Vendor Details</h4>
                                 <p className="font-bold text-slate-900">{selectedRequest.selectedVendor || 'TBD'}</p>
                                 <p className="text-slate-600">GSTIN: {selectedRequest.vendorGstin || '07AAAAA1234A1Z5'}</p>
                                 <p className="text-slate-600">Payment: {selectedRequest.paymentTerms || 'Net 30 Days'}</p>
                             </div>
                             <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                                <h4 className="font-bold text-slate-700 uppercase tracking-wider text-[11px] mb-2">Ship To / Billing</h4>
+                                <h4 className="font-bold text-slate-700 uppercase tracking-wider text-xs mb-2">Ship To / Billing</h4>
                                 <p className="font-bold text-slate-900">Department: {selectedRequest.department}</p>
                                 <p className="text-slate-600">Attn: {selectedRequest.requestedBy}</p>
                                 <p className="text-slate-600">Central Receiving Dock 01</p>
@@ -1315,7 +1313,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                         </div>
 
                         <div className="border border-slate-200 rounded-xl overflow-hidden">
-                            <table className="w-full text-xs text-left">
+                            <table className="w-full text-xs text-left tabular-nums">
                                 <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
                                     <tr>
                                         <th className="py-2.5 px-3">Item Description</th>
@@ -1352,7 +1350,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                         <div className="pt-6 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
                             <div>
                                 <p className="font-semibold text-slate-800">Authorized Signatory</p>
-                                <p className="italic text-[11px]">Finance Controller / Joint Director</p>
+                                <p className="italic text-xs">Finance Controller / Joint Director</p>
                             </div>
                             <div className="flex gap-2">
                                 <button
@@ -1365,7 +1363,7 @@ export default function PurchaseWorkflowWorkspace({ roleOverride = null }) {
                                 <button
                                     type="button"
                                     onClick={() => { window.print(); setShowPoPrintModal(false) }}
-                                    className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg shadow-xs flex items-center gap-1.5"
+                                    className="px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-xs flex items-center gap-1.5 cursor-pointer"
                                 >
                                     <Printer className="w-3.5 h-3.5" /> Print PO Document
                                 </button>

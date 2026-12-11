@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react'
+import React, { useState, useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
     CalendarCheck,
     Clock,
@@ -28,7 +29,6 @@ import {
     ShieldCheck,
     FileSpreadsheet,
     CalendarX,
-    Sparkles,
     RefreshCw,
     Cpu,
 } from 'lucide-react'
@@ -95,9 +95,9 @@ const getAttendanceStatusBadge = (status) => {
         case 'Early Departure':
             return { label: 'Early Departure', bg: 'bg-orange-50 text-orange-700 border-orange-200' }
         case 'Half-Day':
-            return { label: 'Half-Day', bg: 'bg-blue-50 text-blue-700 border-blue-200' }
+            return { label: 'Half-Day', bg: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' }
         case 'On Leave':
-            return { label: 'On Leave', bg: 'bg-purple-50 text-purple-700 border-purple-200' }
+            return { label: 'On Leave', bg: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]' }
         case 'Absent':
             return { label: 'Absent', bg: 'bg-rose-50 text-rose-700 border-rose-200' }
         default:
@@ -138,42 +138,36 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
     const currentUserName = authName || currentEmployee?.name || roleLabel
 
     // Permission flags
+    const cleanRole = activeRole.replace(/[-_\s]/g, '')
     const isFullAccessRole = FULL_ACCESS_MANAGEMENT_ROLES.includes(activeRole)
+    const isAcademicClassAttendanceRole = ['teacher', 'coordinator', 'principal', 'admin', 'superadmin'].includes(cleanRole)
     const isDeptHead = [
         'coordinator',
-        'stationery-store-manager',
-        'transport-manager',
-        'account-head',
-        'it-support-manager',
-        'gatekeeper-manager',
-        'housekeeping-manager',
-        'maintenance-manager',
+        'stationerystoremanager',
+        'transportmanager',
+        'accounthead',
+        'itsupportmanager',
+        'gatekeepermanager',
+        'housekeepingmanager',
         'maintenancemanager',
-        'canteen-manager'
-    ].includes(activeRole)
+        'canteenmanager'
+    ].includes(cleanRole)
 
-    const hasReceivedLeavesAccess = isFullAccessRole || isDeptHead || activeRole === 'teacher'
+    const hasReceivedLeavesAccess = isFullAccessRole || isDeptHead || cleanRole === 'teacher'
     const isManagementOrHR = isFullAccessRole || isDeptHead
     const canManagePolicies = canUserManagePolicies(activeRole)
-    const canApproveOrReject = activeRole === 'hr' || activeRole === 'super-admin' || activeRole === 'teacher'
+    const canApproveOrReject = cleanRole === 'hr' || cleanRole === 'superadmin' || cleanRole === 'teacher'
 
-    // Resolve initial active tab based on defaultTab prop
-    const getInitialTab = () => {
-        if (isStudentOrParent) return defaultTab === 'my-attendance' ? 'my-attendance' : 'my-leave'
-        if (defaultTab === 'my-leaves' || defaultTab === 'my-leave') return 'my-leave'
-        if (defaultTab === 'received-leaves' || defaultTab === 'leave-management') return hasReceivedLeavesAccess ? 'leave-management' : 'my-leave'
-        if (defaultTab === 'my-attendance') return 'my-attendance'
-        if (defaultTab === 'attendance' || defaultTab === 'staff-attendance') return isManagementOrHR ? 'attendance' : 'my-attendance'
-        if (defaultTab === 'records') return isManagementOrHR ? 'attendance' : 'my-attendance'
-        if (defaultTab === 'policies' || defaultTab === 'configuration') return canManagePolicies ? 'policies' : 'overview'
-        return 'overview'
+    const [searchParams, setSearchParams] = useSearchParams()
+    const urlTab = searchParams.get('tab')
+
+    const handleTabChange = (nextTab) => {
+        setSearchParams((prev) => {
+            const next = new URLSearchParams(prev)
+            next.set('tab', nextTab)
+            return next
+        }, { replace: true })
     }
-
-    const [activeTab, setActiveTab] = useState(getInitialTab)
-
-    useEffect(() => {
-        setActiveTab(getInitialTab())
-    }, [defaultTab, isManagementOrHR, canManagePolicies, hasReceivedLeavesAccess])
     const [refreshKey, setRefreshKey] = useState(0)
     const [bannerMessage, setBannerMessage] = useState('')
 
@@ -253,7 +247,8 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
         if (isManagementOrHR) {
             const tabs = [
                 { id: 'overview', label: 'Overview', icon: Layers },
-                { id: 'class-attendance', label: 'Student Attendance', icon: Users },
+                ...(isAcademicClassAttendanceRole ? [{ id: 'class-attendance', label: 'Student Attendance', icon: Users }] : []),
+                { id: 'my-attendance', label: 'My Attendance', icon: Clock },
                 { id: 'my-leave', label: 'My Leave', icon: UserCheck },
                 { id: 'attendance', label: 'Attendance', icon: CalendarCheck },
                 { id: 'leave-management', label: 'Leave Management', icon: FileText }
@@ -261,22 +256,41 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
             if (canManagePolicies) {
                 tabs.push({ id: 'policies', label: 'Leave Policies', icon: Sliders })
             }
-            if (['admin', 'super-admin', 'superadmin', 'principal', 'hr', 'coordinator'].includes(activeRole)) {
+            if (['admin', 'superadmin', 'principal', 'hr', 'coordinator'].includes(cleanRole)) {
                 tabs.push({ id: 'biometric-devices', label: 'Biometric Devices', icon: Cpu })
             }
             return tabs
         } else {
             return [
                 { id: 'overview', label: 'Overview', icon: Layers },
-                { id: 'class-attendance', label: 'Student Attendance', icon: Users },
+                ...(isAcademicClassAttendanceRole ? [{ id: 'class-attendance', label: 'Student Attendance', icon: Users }] : []),
                 { id: 'my-attendance', label: 'My Attendance', icon: Clock },
                 { id: 'my-leave', label: 'My Leave', icon: FileText }
             ]
         }
-    }, [isManagementOrHR, canManagePolicies, isStudentOrParent, activeRole])
+    }, [isManagementOrHR, isAcademicClassAttendanceRole, canManagePolicies, isStudentOrParent, activeRole, cleanRole])
+
+    const activeTab = useMemo(() => {
+        if (urlTab && availableTabs.some((t) => t.id === urlTab)) return urlTab
+        const aliasMap = {
+            'my-leaves': 'my-leave',
+            'received-leaves': 'leave-management',
+            'staff-attendance': 'attendance',
+            configuration: 'policies',
+            records:
+                typeof window !== 'undefined' && window.location.pathname.includes('my-attendance')
+                    ? 'my-attendance'
+                    : isManagementOrHR
+                      ? 'attendance'
+                      : 'my-attendance',
+        }
+        const preferred = aliasMap[urlTab] || aliasMap[defaultTab] || defaultTab
+        if (preferred && availableTabs.some((t) => t.id === preferred)) return preferred
+        return availableTabs[0]?.id || 'overview'
+    }, [urlTab, defaultTab, availableTabs, isManagementOrHR])
 
     return (
-        <div className="min-h-screen bg-slate-50/60 p-4 md:p-6 lg:p-8 space-y-6">
+        <div className="space-y-6">
             {/* Banner Alert */}
             {bannerMessage && (
                 <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl shadow-sm animate-fade-in">
@@ -293,7 +307,7 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
             {/* Page Header */}
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                 <div className="flex items-center gap-3">
-                    <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
+                    <div className="p-2.5 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-xl">
                         <CalendarCheck className="w-6 h-6" />
                     </div>
                     <div>
@@ -310,7 +324,7 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                     {/* Apply for Leave Button (Available to all employees) */}
                     <button
                         onClick={() => setIsApplyModalOpen(true)}
-                        className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium shadow-sm transition active:scale-[0.98]"
+                        className="flex items-center gap-2 px-5 py-2.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl font-medium shadow-sm transition active:scale-[0.98]"
                     >
                         <Plus className="w-4 h-4" />
                         <span>Apply for Leave</span>
@@ -319,9 +333,9 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                     {canManagePolicies && (
                         <button
                             onClick={() => setIsCarryForwardModalOpen(true)}
-                            className="flex items-center gap-1.5 px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl font-medium text-xs transition"
+                            className="flex items-center gap-1.5 px-4 py-2.5 bg-[#EEF2FF] hover:bg-[#E0E7FF] text-[var(--erp-indigo)] border border-[#C7D2FE] rounded-xl font-medium text-xs transition cursor-pointer"
                         >
-                            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                            <RefreshCw className="w-3.5 h-3.5 text-[var(--erp-indigo)]" />
                             <span>Run Carry-Forward</span>
                         </button>
                     )}
@@ -337,9 +351,9 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                             <div>
                                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Staff</p>
                                 <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.totalStaff}</p>
-                                <span className="text-xs text-slate-400">Authorized personnel</span>
+                                <span className="text-xs text-slate-500">Authorized personnel</span>
                             </div>
-                            <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <div className="w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center">
                                 <Users className="w-6 h-6" />
                             </div>
                         </div>
@@ -349,7 +363,7 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                             <div>
                                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Present Today</p>
                                 <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.presentToday}</p>
-                                <span className="text-xs text-slate-400">Active checked-in staff</span>
+                                <span className="text-xs text-slate-500">Active checked-in staff</span>
                             </div>
                             <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                                 <UserCheck className="w-6 h-6" />
@@ -361,9 +375,9 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                             <div>
                                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">On Leave Today</p>
                                 <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.onLeaveToday}</p>
-                                <span className="text-xs text-slate-400">Approved leave absence</span>
+                                <span className="text-xs text-slate-500">Approved leave absence</span>
                             </div>
-                            <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                            <div className="w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center">
                                 <CalendarX className="w-6 h-6" />
                             </div>
                         </div>
@@ -375,7 +389,7 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                                 <p className={`text-2xl font-bold mt-1 ${kpis.pendingLeaveApprovals > 0 ? 'text-amber-600' : 'text-slate-900'}`}>
                                     {kpis.pendingLeaveApprovals}
                                 </p>
-                                <span className="text-xs text-slate-400">Action required</span>
+                                <span className="text-xs text-slate-500">Action required</span>
                             </div>
                             <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${kpis.pendingLeaveApprovals > 0 ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-600'}`}>
                                 <Clock className="w-6 h-6" />
@@ -389,7 +403,7 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                             <div>
                                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Present Days</p>
                                 <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.presentDays}</p>
-                                <span className="text-xs text-slate-400">This month</span>
+                                <span className="text-xs text-slate-500">This month</span>
                             </div>
                             <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                                 <CalendarCheck className="w-6 h-6" />
@@ -400,10 +414,10 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
                             <div>
                                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Leave Balance</p>
-                                <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.leaveBalance} <span className="text-xs font-normal text-slate-400">days</span></p>
-                                <span className="text-xs text-slate-400">Total available statutory</span>
+                                <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.leaveBalance} <span className="text-xs font-normal text-slate-500">days</span></p>
+                                <span className="text-xs text-slate-500">Total available statutory</span>
                             </div>
-                            <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <div className="w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center">
                                 <FileText className="w-6 h-6" />
                             </div>
                         </div>
@@ -413,7 +427,7 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                             <div>
                                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending Requests</p>
                                 <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.pendingLeaveRequests}</p>
-                                <span className="text-xs text-slate-400">Under review</span>
+                                <span className="text-xs text-slate-500">Under review</span>
                             </div>
                             <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
                                 <Clock className="w-6 h-6" />
@@ -424,10 +438,10 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
                             <div>
                                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Approved Leave</p>
-                                <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.approvedLeaveDays} <span className="text-xs font-normal text-slate-400">days</span></p>
-                                <span className="text-xs text-slate-400">This academic year</span>
+                                <p className="text-2xl font-bold text-slate-900 mt-1">{kpis.approvedLeaveDays} <span className="text-xs font-normal text-slate-500">days</span></p>
+                                <span className="text-xs text-slate-500">This academic year</span>
                             </div>
-                            <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                            <div className="w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center">
                                 <CheckCircle2 className="w-6 h-6" />
                             </div>
                         </div>
@@ -446,16 +460,16 @@ export default function AttendanceAndLeaveWorkspace({ defaultTab = 'overview', r
                             return (
                                 <button
                                     key={tab.id}
-                                    onClick={() => setActiveTab(tab.id)}
+                                    onClick={() => handleTabChange(tab.id)}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition ${active
-                                            ? 'bg-blue-600 text-white shadow-sm'
+                                            ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                                         }`}
                                 >
                                     <Icon className="w-4 h-4" />
                                     <span>{tab.label}</span>
                                     {tab.id === 'leave-management' && kpis.pendingLeaveApprovals > 0 && (
-                                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${active ? 'bg-blue-500 text-white' : 'bg-amber-100 text-amber-700'}`}>
+                                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${active ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-700'}`}>
                                             {kpis.pendingLeaveApprovals}
                                         </span>
                                     )}
@@ -697,7 +711,7 @@ function OverviewSection({
                     </h2>
                     <button
                         onClick={onApply}
-                        className="text-xs text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1"
+                        className="text-xs text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] font-semibold flex items-center gap-1"
                     >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Apply Leave</span>
@@ -706,17 +720,17 @@ function OverviewSection({
                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
                     {(employeeBalance?.categories || []).map((cat) => (
                         <div key={cat.code} className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                            <div className="flex items-center justify-between text-[11px] font-bold text-slate-700">
+                            <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                                 <span>{cat.name}</span>
-                                <span className="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded font-mono">
+                                <span className="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded font-mono">
                                     {cat.code}
                                 </span>
                             </div>
                             <div className="mt-2 flex items-baseline gap-1">
                                 <span className="text-2xl font-bold text-slate-900">{cat.availableBalance}</span>
-                                <span className="text-[10px] text-slate-400">/ {cat.annualAllocation} days</span>
+                                <span className="text-xs text-slate-500">/ {cat.annualAllocation} days</span>
                             </div>
-                            <div className="mt-1 flex items-center justify-between text-[10px] text-slate-500">
+                            <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
                                 <span>Used: {cat.used}</span>
                                 {cat.pending > 0 && <span className="text-amber-600 font-semibold">Pending: {cat.pending}</span>}
                             </div>
@@ -730,12 +744,12 @@ function OverviewSection({
                 <div className="space-y-3">
                     <div className="flex items-center justify-between">
                         <h2 className="text-sm font-bold text-slate-900">Pending Leave Approvals ({authorizedLeaveRequests.filter(r => r.status === 'Pending').length})</h2>
-                        <span className="text-[11px] text-slate-400">Subordinate requests awaiting review</span>
+                        <span className="text-xs text-slate-500">Subordinate requests awaiting review</span>
                     </div>
 
                     <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                        <table className="w-full text-left text-xs divide-y divide-slate-200">
-                            <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-[10px]">
+                        <table className="w-full text-left text-xs divide-y divide-slate-200 tabular-nums">
+                            <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-xs">
                                 <tr>
                                     <th className="py-2.5 px-3">Employee</th>
                                     <th className="py-2.5 px-3">Department</th>
@@ -748,7 +762,7 @@ function OverviewSection({
                             <tbody className="divide-y divide-slate-100 bg-white">
                                 {authorizedLeaveRequests.filter((r) => r.status === 'Pending').length === 0 ? (
                                     <tr>
-                                        <td colSpan={6} className="py-8 text-center text-slate-400">
+                                        <td colSpan={6} className="py-8 text-center text-slate-500">
                                             No pending leave requests requiring your review.
                                         </td>
                                     </tr>
@@ -772,7 +786,7 @@ function OverviewSection({
                                                 <td className="py-2.5 px-3 text-right">
                                                     <button
                                                         onClick={() => onReview(req)}
-                                                        className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm transition"
+                                                        className="px-3 py-1 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg font-bold text-xs shadow-sm transition"
                                                     >
                                                         Review
                                                     </button>
@@ -790,11 +804,11 @@ function OverviewSection({
             <div className="space-y-3">
                 <div className="flex items-center justify-between">
                     <h2 className="text-sm font-bold text-slate-900">Your Recent Leave Applications</h2>
-                    <span className="text-[11px] text-slate-400">Showing last 4 submissions</span>
+                    <span className="text-xs text-slate-500">Showing last 4 submissions</span>
                 </div>
                 <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                    <table className="w-full text-left text-xs divide-y divide-slate-200">
-                        <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-[10px]">
+                    <table className="w-full text-left text-xs divide-y divide-slate-200 tabular-nums">
+                        <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-xs">
                             <tr>
                                 <th className="py-2.5 px-3">Leave Type</th>
                                 <th className="py-2.5 px-3">Dates</th>
@@ -807,7 +821,7 @@ function OverviewSection({
                         <tbody className="divide-y divide-slate-100 bg-white">
                             {myLeaveRequests.length === 0 ? (
                                 <tr>
-                                    <td colSpan={6} className="py-6 text-center text-slate-400">
+                                    <td colSpan={6} className="py-6 text-center text-slate-500">
                                         No recent leave requests found.
                                     </td>
                                 </tr>
@@ -825,7 +839,7 @@ function OverviewSection({
                                             <td className="py-2.5 px-3 font-medium text-slate-800">{req.totalDays}</td>
                                             <td className="py-2.5 px-3 text-slate-500">{req.appliedOn}</td>
                                             <td className="py-2.5 px-3">
-                                                <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${b.bg}`}>
+                                                <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold border ${b.bg}`}>
                                                     {b.label}
                                                 </span>
                                             </td>
@@ -855,7 +869,7 @@ function MyAttendanceView({ currentEmployee, attendanceRecords, onRequestRegular
             <div className="flex items-center justify-between">
                 <div>
                     <h2 className="text-sm font-bold text-slate-900">My Attendance Records</h2>
-                    <p className="text-slate-500 text-[11px]">Monthly shift logs, punch timings, and status tracking.</p>
+                    <p className="text-slate-500 text-xs">Monthly shift logs, punch timings, and status tracking.</p>
                 </div>
                 <button
                     onClick={() => onRequestRegularization(myRecords[0] || null)}
@@ -867,8 +881,8 @@ function MyAttendanceView({ currentEmployee, attendanceRecords, onRequestRegular
             </div>
 
             <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                <table className="w-full text-left divide-y divide-slate-200">
-                    <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-[10px]">
+                <table className="w-full text-left divide-y divide-slate-200 tabular-nums">
+                    <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-xs">
                         <tr>
                             <th className="py-2.5 px-3">Date</th>
                             <th className="py-2.5 px-3">Shift</th>
@@ -882,7 +896,7 @@ function MyAttendanceView({ currentEmployee, attendanceRecords, onRequestRegular
                     <tbody className="divide-y divide-slate-100 bg-white">
                         {myRecords.length === 0 ? (
                             <tr>
-                                <td colSpan={7} className="py-8 text-center text-slate-400">
+                                <td colSpan={7} className="py-8 text-center text-slate-500">
                                     No attendance records found for this period.
                                 </td>
                             </tr>
@@ -897,7 +911,7 @@ function MyAttendanceView({ currentEmployee, attendanceRecords, onRequestRegular
                                         <td className="py-2.5 px-3 font-mono text-slate-700">{r.checkOutTime || '—'}</td>
                                         <td className="py-2.5 px-3 text-slate-600">{r.duration || '—'}</td>
                                         <td className="py-2.5 px-3">
-                                            <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${b.bg}`}>
+                                            <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold border ${b.bg}`}>
                                                 {b.label}
                                             </span>
                                         </td>
@@ -930,7 +944,7 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
                         <h2 className="text-sm font-bold text-slate-900">
                             {isParent ? 'Student Absence & Leave Requests' : 'Available Statutory Leave Balance'}
                         </h2>
-                        <p className="text-slate-500 text-[11px]">
+                        <p className="text-slate-500 text-xs">
                             {isParent
                                 ? `Student: ${currentEmployee?.name || 'Student'} • Directed to Assigned Class Teacher`
                                 : `Academic Year: ${CURRENT_ACADEMIC_YEAR} (${currentEmployee?.category || 'General'} Policy)`}
@@ -938,7 +952,7 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
                     </div>
                     <button
                         onClick={onApply}
-                        className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition shadow-sm"
+                        className="flex items-center gap-1.5 px-4 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl font-bold transition shadow-sm"
                     >
                         <Plus className="w-4 h-4" />
                         <span>{isParent ? 'Submit Child Leave Application' : 'Apply for Leave'}</span>
@@ -949,61 +963,61 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
                     {isParent ? (
                         <>
                             <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                <span className="font-bold text-slate-800 text-[11px] block">Term Working Days</span>
+                                <span className="font-bold text-slate-800 text-xs block">Term Working Days</span>
                                 <div className="mt-1 flex items-baseline gap-1">
                                     <span className="text-2xl font-black text-slate-800">22</span>
-                                    <span className="text-[10px] text-slate-400">days</span>
+                                    <span className="text-xs text-slate-500">days</span>
                                 </div>
-                                <div className="mt-1 text-[10px] text-slate-500">Scheduled Sessions</div>
+                                <div className="mt-1 text-xs text-slate-500">Scheduled Sessions</div>
                             </div>
                             <div className="bg-emerald-50/50 p-3 rounded-xl border border-emerald-200">
-                                <span className="font-bold text-emerald-800 text-[11px] block">Present Days</span>
+                                <span className="font-bold text-emerald-800 text-xs block">Present Days</span>
                                 <div className="mt-1 flex items-baseline gap-1">
                                     <span className="text-2xl font-black text-emerald-700">19</span>
-                                    <span className="text-[10px] text-emerald-600">days</span>
+                                    <span className="text-xs text-emerald-600">days</span>
                                 </div>
-                                <div className="mt-1 text-[10px] text-emerald-600 font-semibold">Attended</div>
+                                <div className="mt-1 text-xs text-emerald-600 font-semibold">Attended</div>
                             </div>
-                            <div className="bg-blue-50/50 p-3 rounded-xl border border-blue-200">
-                                <span className="font-bold text-blue-800 text-[11px] block">Approved Leaves</span>
+                            <div className="bg-[#EEF2FF]/50 p-3 rounded-xl border border-[#C7D2FE]">
+                                <span className="font-bold text-[var(--erp-indigo)] text-xs block">Approved Leaves</span>
                                 <div className="mt-1 flex items-baseline gap-1">
-                                    <span className="text-2xl font-black text-blue-700">{myLeaveRequests.filter(r => r.status === 'Approved').length || 2}</span>
-                                    <span className="text-[10px] text-blue-600">requests</span>
+                                    <span className="text-2xl font-black text-[var(--erp-indigo)]">{myLeaveRequests.filter(r => r.status === 'Approved').length || 2}</span>
+                                    <span className="text-xs text-[var(--erp-indigo)]">requests</span>
                                 </div>
-                                <div className="mt-1 text-[10px] text-blue-600 font-semibold">Excused Absence</div>
+                                <div className="mt-1 text-xs text-[var(--erp-indigo)] font-semibold">Excused Absence</div>
                             </div>
                             <div className="bg-amber-50/50 p-3 rounded-xl border border-amber-200">
-                                <span className="font-bold text-amber-800 text-[11px] block">Pending Review</span>
+                                <span className="font-bold text-amber-800 text-xs block">Pending Review</span>
                                 <div className="mt-1 flex items-baseline gap-1">
                                     <span className="text-2xl font-black text-amber-700">{myLeaveRequests.filter(r => r.status === 'Pending').length}</span>
-                                    <span className="text-[10px] text-amber-600">requests</span>
+                                    <span className="text-xs text-amber-600">requests</span>
                                 </div>
-                                <div className="mt-1 text-[10px] text-amber-600 font-semibold">Teacher Awaiting</div>
+                                <div className="mt-1 text-xs text-amber-600 font-semibold">Teacher Awaiting</div>
                             </div>
-                            <div className="bg-purple-50/50 p-3 rounded-xl border border-purple-200">
-                                <span className="font-bold text-purple-800 text-[11px] block">Attendance Rate</span>
+                            <div className="bg-[#EEF2FF]/50 p-3 rounded-xl border border-[#C7D2FE]">
+                                <span className="font-bold text-[var(--erp-indigo)] text-xs block">Attendance Rate</span>
                                 <div className="mt-1 flex items-baseline gap-1">
-                                    <span className="text-2xl font-black text-purple-700">86.4%</span>
+                                    <span className="text-2xl font-black text-[var(--erp-indigo)]">86.4%</span>
                                 </div>
-                                <div className="mt-1 text-[10px] text-purple-600 font-semibold">CBSE Minimum: 75%</div>
+                                <div className="mt-1 text-xs text-[var(--erp-indigo)] font-semibold">CBSE Minimum: 75%</div>
                             </div>
                             <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                <span className="font-bold text-slate-800 text-[11px] block">Approving Authority</span>
+                                <span className="font-bold text-slate-800 text-xs block">Approving Authority</span>
                                 <div className="mt-1">
                                     <span className="text-xs font-bold text-slate-800 block">Class Mentor</span>
-                                    <span className="text-[10px] text-slate-500">Mr. Ravi (Grade 10)</span>
+                                    <span className="text-xs text-slate-500">Mr. Ravi (Grade 10)</span>
                                 </div>
                             </div>
                         </>
                     ) : (
                         (employeeBalance?.categories || []).map((cat) => (
                             <div key={cat.code} className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                <span className="font-bold text-slate-800 text-[11px] block">{cat.name}</span>
+                                <span className="font-bold text-slate-800 text-xs block">{cat.name}</span>
                                 <div className="mt-1 flex items-baseline gap-1">
-                                    <span className="text-2xl font-bold text-blue-600">{cat.availableBalance}</span>
-                                    <span className="text-[10px] text-slate-400">/ {cat.annualAllocation} days</span>
+                                    <span className="text-2xl font-bold text-[var(--erp-indigo)]">{cat.availableBalance}</span>
+                                    <span className="text-xs text-slate-500">/ {cat.annualAllocation} days</span>
                                 </div>
-                                <div className="mt-1 text-[10px] text-slate-500 flex justify-between">
+                                <div className="mt-1 text-xs text-slate-500 flex justify-between">
                                     <span>Used: {cat.used}</span>
                                     {cat.carryForwardAllowed && (
                                         <span className="text-emerald-600 font-semibold">CF Cap: {cat.maxCarryForward}</span>
@@ -1020,7 +1034,7 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
                 <button
                     onClick={() => setSubSection('applications')}
                     className={`px-3 py-1.5 rounded-lg font-bold text-xs transition ${subSection === 'applications'
-                            ? 'bg-blue-600 text-white shadow-sm'
+                            ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                             : 'text-slate-600 hover:bg-slate-100'
                         }`}
                 >
@@ -1029,7 +1043,7 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
                 <button
                     onClick={() => setSubSection('ledger')}
                     className={`px-3 py-1.5 rounded-lg font-bold text-xs transition ${subSection === 'ledger'
-                            ? 'bg-blue-600 text-white shadow-sm'
+                            ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                             : 'text-slate-600 hover:bg-slate-100'
                         }`}
                 >
@@ -1039,8 +1053,8 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
 
             {subSection === 'applications' && (
                 <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                    <table className="w-full text-left divide-y divide-slate-200 text-xs">
-                        <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-[10px]">
+                    <table className="w-full text-left divide-y divide-slate-200 text-xs tabular-nums">
+                        <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-xs">
                             <tr>
                                 <th className="py-2.5 px-3">Ref ID</th>
                                 <th className="py-2.5 px-3">Leave Type</th>
@@ -1055,7 +1069,7 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
                         <tbody className="divide-y divide-slate-100 bg-white">
                             {myLeaveRequests.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className="py-8 text-center text-slate-400">
+                                    <td colSpan={8} className="py-8 text-center text-slate-500">
                                         No leave requests submitted yet.
                                     </td>
                                 </tr>
@@ -1075,7 +1089,7 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
                                             <td className="py-2.5 px-3 font-semibold text-slate-900">{req.totalDays}</td>
                                             <td className="py-2.5 px-3 text-slate-500 max-w-xs truncate">{req.reason}</td>
                                             <td className="py-2.5 px-3">
-                                                <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${b.bg}`}>
+                                                <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold border ${b.bg}`}>
                                                     {b.label}
                                                 </span>
                                             </td>
@@ -1086,7 +1100,7 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
                                                 {canCancel && (
                                                     <button
                                                         onClick={() => onCancelRequest(req.id)}
-                                                        className="text-rose-600 hover:text-rose-800 text-[11px] font-bold"
+                                                        className="text-rose-600 hover:text-rose-800 text-xs font-bold"
                                                     >
                                                         Cancel
                                                     </button>
@@ -1103,8 +1117,8 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
 
             {subSection === 'ledger' && (
                 <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                    <table className="w-full text-left divide-y divide-slate-200 text-xs">
-                        <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-[10px]">
+                    <table className="w-full text-left divide-y divide-slate-200 text-xs tabular-nums">
+                        <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-xs">
                             <tr>
                                 <th className="py-2.5 px-3">Date / Time</th>
                                 <th className="py-2.5 px-3">Transaction Type</th>
@@ -1119,14 +1133,14 @@ function MyLeaveView({ currentEmployee, employeeBalance, myLeaveRequests, onAppl
                         <tbody className="divide-y divide-slate-100 bg-white">
                             {ledger.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className="py-8 text-center text-slate-400">
+                                    <td colSpan={8} className="py-8 text-center text-slate-500">
                                         No ledger transactions recorded yet.
                                     </td>
                                 </tr>
                             ) : (
                                 ledger.map((tx) => (
                                     <tr key={tx.id} className="hover:bg-slate-50">
-                                        <td className="py-2.5 px-3 text-slate-500 font-mono text-[11px]">{tx.timestamp}</td>
+                                        <td className="py-2.5 px-3 text-slate-500 font-mono text-xs">{tx.timestamp}</td>
                                         <td className="py-2.5 px-3 font-semibold text-slate-800">{tx.transactionType}</td>
                                         <td className="py-2.5 px-3 text-slate-700 font-mono">{tx.leaveTypeCode}</td>
                                         <td className="py-2.5 px-3 text-emerald-600 font-bold">
@@ -1176,13 +1190,13 @@ function ManagementAttendanceView({ authorizedAttendance, onCorrectRecord, onMar
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 className="text-sm font-bold text-slate-900">Organization Attendance Ledger</h2>
-                    <p className="text-slate-500 text-[11px]">Real-time shift tracking across authorized departments.</p>
+                    <p className="text-slate-500 text-xs">Real-time shift tracking across authorized departments.</p>
                 </div>
                 {onMarkManualAttendance && (
                     <button
                         type="button"
                         onClick={onMarkManualAttendance}
-                        className="flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs transition-colors shadow-sm cursor-pointer"
+                        className="flex items-center gap-1.5 px-3.5 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl font-bold text-xs transition-colors shadow-sm cursor-pointer"
                     >
                         <Plus className="w-4 h-4" />
                         Mark Manual Attendance
@@ -1193,13 +1207,13 @@ function ManagementAttendanceView({ authorizedAttendance, onCorrectRecord, onMar
             {/* Filters */}
             <div className="flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
                 <div className="relative min-w-[200px] flex-1 max-w-xs">
-                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                         type="text"
                         placeholder="Search employee..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]"
                     />
                 </div>
 
@@ -1247,8 +1261,8 @@ function ManagementAttendanceView({ authorizedAttendance, onCorrectRecord, onMar
 
             {/* Attendance Table */}
             <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                <table className="w-full text-left divide-y divide-slate-200 text-xs">
-                    <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-[10px]">
+                <table className="w-full text-left divide-y divide-slate-200 text-xs tabular-nums">
+                    <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-xs">
                         <tr>
                             <th className="py-2.5 px-3">Employee</th>
                             <th className="py-2.5 px-3">Department</th>
@@ -1263,7 +1277,7 @@ function ManagementAttendanceView({ authorizedAttendance, onCorrectRecord, onMar
                     <tbody className="divide-y divide-slate-100 bg-white">
                         {filtered.length === 0 ? (
                             <tr>
-                                <td colSpan={8} className="py-8 text-center text-slate-400">
+                                <td colSpan={8} className="py-8 text-center text-slate-500">
                                     No attendance records found matching filters.
                                 </td>
                             </tr>
@@ -1274,7 +1288,7 @@ function ManagementAttendanceView({ authorizedAttendance, onCorrectRecord, onMar
                                     <tr key={i} className="hover:bg-slate-50">
                                         <td className="py-2.5 px-3 font-semibold text-slate-800">
                                             <div>{r.employeeName}</div>
-                                            <span className="text-[10px] text-slate-400 font-mono">#{r.employeeId}</span>
+                                            <span className="text-xs text-slate-500 font-mono">#{r.employeeId}</span>
                                         </td>
                                         <td className="py-2.5 px-3 text-slate-600">{r.department}</td>
                                         <td className="py-2.5 px-3 text-slate-600">{r.shiftName || 'Standard Shift'}</td>
@@ -1282,14 +1296,14 @@ function ManagementAttendanceView({ authorizedAttendance, onCorrectRecord, onMar
                                         <td className="py-2.5 px-3 font-mono text-slate-700">{r.checkOutTime || '—'}</td>
                                         <td className="py-2.5 px-3 text-slate-600">{r.duration || '—'}</td>
                                         <td className="py-2.5 px-3">
-                                            <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${b.bg}`}>
+                                            <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold border ${b.bg}`}>
                                                 {b.label}
                                             </span>
                                         </td>
                                         <td className="py-2.5 px-3 text-right">
                                             <button
                                                 onClick={() => onCorrectRecord(r)}
-                                                className="text-blue-600 hover:text-blue-800 font-bold text-[11px]"
+                                                className="text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] font-bold text-xs"
                                             >
                                                 Override / Correct
                                             </button>
@@ -1346,7 +1360,7 @@ function ManagementLeaveView({
                     <button
                         onClick={() => setSubSection('requests')}
                         className={`px-3 py-1.5 rounded-lg font-bold text-xs transition ${subSection === 'requests'
-                                ? 'bg-blue-600 text-white shadow-sm'
+                                ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                 : 'text-slate-600 hover:bg-slate-100'
                             }`}
                     >
@@ -1355,7 +1369,7 @@ function ManagementLeaveView({
                     <button
                         onClick={() => setSubSection('my-requests')}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold text-xs transition ${subSection === 'my-requests'
-                                ? 'bg-blue-600 text-white shadow-sm'
+                                ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                 : 'text-slate-600 hover:bg-slate-100'
                             }`}
                     >
@@ -1365,7 +1379,7 @@ function ManagementLeaveView({
                     <button
                         onClick={() => setSubSection('balances')}
                         className={`px-3 py-1.5 rounded-lg font-bold text-xs transition ${subSection === 'balances'
-                                ? 'bg-blue-600 text-white shadow-sm'
+                                ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                 : 'text-slate-600 hover:bg-slate-100'
                             }`}
                     >
@@ -1374,7 +1388,7 @@ function ManagementLeaveView({
                     <button
                         onClick={() => setSubSection('calendar')}
                         className={`px-3 py-1.5 rounded-lg font-bold text-xs transition ${subSection === 'calendar'
-                                ? 'bg-blue-600 text-white shadow-sm'
+                                ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                                 : 'text-slate-600 hover:bg-slate-100'
                             }`}
                     >
@@ -1386,7 +1400,7 @@ function ManagementLeaveView({
                     {subSection === 'my-requests' && (
                         <button
                             onClick={onApply}
-                            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-sm transition"
+                            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl font-bold shadow-sm transition"
                         >
                             <Plus className="w-3.5 h-3.5" />
                             <span>Apply for Leave / Permission</span>
@@ -1395,7 +1409,7 @@ function ManagementLeaveView({
                     {canManagePolicies && subSection === 'balances' && (
                         <button
                             onClick={onAdjustBalance}
-                            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-sm transition"
+                            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl font-bold shadow-sm transition"
                         >
                             <Plus className="w-3.5 h-3.5" />
                             <span>Adjust Staff Balance</span>
@@ -1413,14 +1427,14 @@ function ManagementLeaveView({
                                 <span className="font-bold text-slate-800 text-xs">
                                     Your Statutory Leave Balances ({currentEmployee?.name} • {currentEmployee?.roleLabel || currentEmployee?.designation})
                                 </span>
-                                <span className="text-[10px] text-slate-500 font-medium">Academic Year 2026-2027</span>
+                                <span className="text-xs text-slate-500 font-medium">Academic Year 2026-2027</span>
                             </div>
                             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
                                 {(employeeBalance.categories || []).map((cat) => (
                                     <div key={cat.code} className="bg-white p-2.5 rounded-lg border border-slate-200 text-center">
-                                        <span className="text-[10px] font-bold text-slate-500 block truncate">{cat.name}</span>
-                                        <span className="text-lg font-bold text-blue-600 block mt-0.5">{cat.availableBalance}</span>
-                                        <span className="text-[9px] text-slate-400">Used: {cat.used}</span>
+                                        <span className="text-xs font-bold text-slate-500 block truncate">{cat.name}</span>
+                                        <span className="text-lg font-bold text-[var(--erp-indigo)] block mt-0.5">{cat.availableBalance}</span>
+                                        <span className="text-[9px] text-slate-500">Used: {cat.used}</span>
                                     </div>
                                 ))}
                             </div>
@@ -1429,8 +1443,8 @@ function ManagementLeaveView({
 
                     {/* Applications Table */}
                     <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                        <table className="w-full text-left divide-y divide-slate-200 text-xs">
-                            <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-[10px]">
+                        <table className="w-full text-left divide-y divide-slate-200 text-xs tabular-nums">
+                            <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-xs">
                                 <tr>
                                     <th className="py-2.5 px-3">Leave Type</th>
                                     <th className="py-2.5 px-3">Dates</th>
@@ -1444,7 +1458,7 @@ function ManagementLeaveView({
                             <tbody className="divide-y divide-slate-100 bg-white">
                                 {myLeaveRequests.length === 0 ? (
                                     <tr>
-                                        <td colSpan={7} className="py-8 text-center text-slate-400">
+                                        <td colSpan={7} className="py-8 text-center text-slate-500">
                                             You haven't submitted any leave or permission requests yet.
                                         </td>
                                     </tr>
@@ -1472,7 +1486,7 @@ function ManagementLeaveView({
                                                 </td>
                                                 <td className="py-2.5 px-3 text-slate-500">{req.appliedOn}</td>
                                                 <td className="py-2.5 px-3">
-                                                    <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${b.bg}`}>
+                                                    <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold border ${b.bg}`}>
                                                         {b.label}
                                                     </span>
                                                 </td>
@@ -1488,7 +1502,7 @@ function ManagementLeaveView({
                                                             Cancel
                                                         </button>
                                                     ) : (
-                                                        <span className="text-slate-400">—</span>
+                                                        <span className="text-slate-500">—</span>
                                                     )}
                                                 </td>
                                             </tr>
@@ -1505,14 +1519,14 @@ function ManagementLeaveView({
                 <div className="space-y-3">
                     {/* View-Only Transparency Notice for Non-HR Roles */}
                     {!canApproveOrReject && (
-                        <div className="p-3 bg-blue-50/80 border border-blue-200 text-blue-900 rounded-xl flex items-center justify-between gap-2 text-xs">
+                        <div className="p-3 bg-[#EEF2FF]/80 border border-[#C7D2FE] text-[var(--erp-indigo)] rounded-xl flex items-center justify-between gap-2 text-xs">
                             <div className="flex items-center gap-2">
-                                <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
+                                <ShieldCheck className="w-4 h-4 text-[var(--erp-indigo)] shrink-0" />
                                 <span>
                                     <strong>View-Only Transparency:</strong> Department heads, PRM, and leadership have full visibility over subordinate requests and attendance rosters. Final decision authority (Accept / Reject) is centrally executed by Human Resources (HR).
                                 </span>
                             </div>
-                            <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-bold text-[10px] uppercase tracking-wider shrink-0">
+                            <span className="px-2 py-0.5 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-full font-bold text-xs uppercase tracking-wider shrink-0">
                                 View Only
                             </span>
                         </div>
@@ -1526,7 +1540,7 @@ function ManagementLeaveView({
                                     <strong>Class Teacher Review Queue:</strong> You are authorized to review, approve, and reject leave applications submitted by students in your class. Approved leaves will automatically update class attendance roster.
                                 </span>
                             </div>
-                            <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full font-bold text-[10px] uppercase tracking-wider shrink-0">
+                            <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full font-bold text-xs uppercase tracking-wider shrink-0">
                                 Teacher Authority
                             </span>
                         </div>
@@ -1535,13 +1549,13 @@ function ManagementLeaveView({
                     {/* Filter bar */}
                     <div className="flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
                         <div className="relative min-w-[200px] flex-1 max-w-xs">
-                            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 placeholder="Search by name or department..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]"
                             />
                         </div>
 
@@ -1560,8 +1574,8 @@ function ManagementLeaveView({
 
                     {/* Table */}
                     <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                        <table className="w-full text-left divide-y divide-slate-200 text-xs">
-                            <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-[10px]">
+                        <table className="w-full text-left divide-y divide-slate-200 text-xs tabular-nums">
+                            <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-xs">
                                 <tr>
                                     <th className="py-2.5 px-3">Employee</th>
                                     <th className="py-2.5 px-3">Department</th>
@@ -1576,7 +1590,7 @@ function ManagementLeaveView({
                             <tbody className="divide-y divide-slate-100 bg-white">
                                 {filteredRequests.length === 0 ? (
                                     <tr>
-                                        <td colSpan={8} className="py-8 text-center text-slate-400">
+                                        <td colSpan={8} className="py-8 text-center text-slate-500">
                                             No leave requests found matching filters.
                                         </td>
                                     </tr>
@@ -1588,7 +1602,7 @@ function ManagementLeaveView({
                                             <tr key={req.id} className="hover:bg-slate-50">
                                                 <td className="py-2.5 px-3 font-semibold text-slate-800">
                                                     <div>{req.employeeName}</div>
-                                                    <span className="text-[10px] text-slate-400 font-mono">#{req.employeeId}</span>
+                                                    <span className="text-xs text-slate-500 font-mono">#{req.employeeId}</span>
                                                 </td>
                                                 <td className="py-2.5 px-3 text-slate-600">{req.department}</td>
                                                 <td className="py-2.5 px-3 font-semibold text-slate-800">
@@ -1608,7 +1622,7 @@ function ManagementLeaveView({
                                                     {isPerm ? `${req.permissionHours || 2}h` : `${req.totalDays}d`}
                                                 </td>
                                                 <td className="py-2.5 px-3">
-                                                    <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${b.bg}`}>
+                                                    <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold border ${b.bg}`}>
                                                         {b.label}
                                                     </span>
                                                 </td>
@@ -1617,14 +1631,14 @@ function ManagementLeaveView({
                                                     {canApproveOrReject ? (
                                                         <button
                                                             onClick={() => onReview(req)}
-                                                            className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm transition"
+                                                            className="px-3 py-1 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-lg font-bold text-xs shadow-sm transition"
                                                         >
                                                             Review & Decide
                                                         </button>
                                                     ) : (
                                                         <button
                                                             onClick={() => onReview(req)}
-                                                            className="inline-flex items-center gap-1 px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-[11px] transition"
+                                                            className="inline-flex items-center gap-1 px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-xs transition"
                                                         >
                                                             <Eye className="w-3.5 h-3.5 text-slate-500" />
                                                             <span>View Details</span>
@@ -1643,8 +1657,8 @@ function ManagementLeaveView({
 
             {subSection === 'balances' && (
                 <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                    <table className="w-full text-left divide-y divide-slate-200 text-xs">
-                        <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-[10px]">
+                    <table className="w-full text-left divide-y divide-slate-200 text-xs tabular-nums">
+                        <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-xs">
                             <tr>
                                 <th className="py-2.5 px-3">Employee</th>
                                 <th className="py-2.5 px-3">Category</th>
@@ -1666,14 +1680,14 @@ function ManagementLeaveView({
                                     <tr key={emp.id} className="hover:bg-slate-50">
                                         <td className="py-2.5 px-3">
                                             <div className="font-semibold text-slate-800">{emp.name}</div>
-                                            <span className="text-[10px] text-slate-400 font-mono">#{emp.id} • {emp.department}</span>
+                                            <span className="text-xs text-slate-500 font-mono">#{emp.id} • {emp.department}</span>
                                         </td>
                                         <td className="py-2.5 px-3 font-medium text-slate-700">{emp.category}</td>
                                         <td className="py-2.5 px-3 font-semibold text-slate-800">{cl} days</td>
                                         <td className="py-2.5 px-3 font-semibold text-slate-800">{sl} days</td>
                                         <td className="py-2.5 px-3 font-semibold text-slate-800">{el} days</td>
                                         <td className="py-2.5 px-3 font-semibold text-slate-800">{ml} days</td>
-                                        <td className="py-2.5 px-3 font-bold text-blue-600">{bal.summary.availableBalance} days</td>
+                                        <td className="py-2.5 px-3 font-bold text-[var(--erp-indigo)]">{bal.summary.availableBalance} days</td>
                                     </tr>
                                 )
                             })}
@@ -1686,23 +1700,23 @@ function ManagementLeaveView({
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
                     <div className="flex items-center justify-between">
                         <h3 className="font-bold text-slate-800 text-sm">Monthly Approved Leave Calendar</h3>
-                        <span className="text-[11px] text-slate-500">October - November 2026</span>
+                        <span className="text-xs text-slate-500">October - November 2026</span>
                     </div>
                     <div className="space-y-2">
                         {leaveRequests.filter(r => r.status === 'Approved').map(req => (
                             <div key={req.id} className="p-3 bg-white border border-slate-200 rounded-lg flex items-center justify-between">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
+                                    <div className="w-9 h-9 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center font-bold">
                                         {req.totalDays}d
                                     </div>
                                     <div>
                                         <p className="font-bold text-slate-800">{req.employeeName} ({req.department})</p>
-                                        <p className="text-[11px] text-slate-500">
+                                        <p className="text-xs text-slate-500">
                                             {req.leaveCategory || req.leaveType} • {req.fromDate} to {req.toDate}
                                         </p>
                                     </div>
                                 </div>
-                                <span className="text-[11px] bg-emerald-50 text-emerald-700 font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">
+                                <span className="text-xs bg-emerald-50 text-emerald-700 font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">
                                     Approved
                                 </span>
                             </div>
@@ -1726,16 +1740,16 @@ function LeavePoliciesSection({ hrPolicies, onEditPolicyCategory, onRunCarryForw
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 className="text-sm font-bold text-slate-900">Centralized HR Leave Policies</h2>
-                    <p className="text-slate-500 text-[11px]">
+                    <p className="text-slate-500 text-xs">
                         Configure entitlements, carry-forward caps, notice periods, and statutory rules.
                     </p>
                 </div>
                 <div className="flex items-center gap-2">
                     <button
                         onClick={onRunCarryForward}
-                        className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-sm"
+                        className="flex items-center gap-1.5 px-3.5 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white rounded-xl font-bold shadow-2xs transition cursor-pointer"
                     >
-                        <Sparkles className="w-3.5 h-3.5" />
+                        <RefreshCw className="w-3.5 h-3.5" />
                         <span>Execute Carry-Forward</span>
                     </button>
                 </div>
@@ -1746,7 +1760,7 @@ function LeavePoliciesSection({ hrPolicies, onEditPolicyCategory, onRunCarryForw
                 <button
                     onClick={() => setPolicyTab('Academic')}
                     className={`px-4 py-2 rounded-xl font-bold text-xs transition ${policyTab === 'Academic'
-                            ? 'bg-blue-600 text-white shadow-sm'
+                            ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                             : 'text-slate-600 hover:bg-slate-100'
                         }`}
                 >
@@ -1755,7 +1769,7 @@ function LeavePoliciesSection({ hrPolicies, onEditPolicyCategory, onRunCarryForw
                 <button
                     onClick={() => setPolicyTab('Non-Academic')}
                     className={`px-4 py-2 rounded-xl font-bold text-xs transition ${policyTab === 'Non-Academic'
-                            ? 'bg-blue-600 text-white shadow-sm'
+                            ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
                             : 'text-slate-600 hover:bg-slate-100'
                         }`}
                 >
@@ -1767,7 +1781,7 @@ function LeavePoliciesSection({ hrPolicies, onEditPolicyCategory, onRunCarryForw
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h3 className="font-bold text-slate-800 text-sm">{currentPolicy.categoryName}</h3>
-                    <p className="text-slate-500 text-[11px] mt-0.5">{currentPolicy.applicableTo}</p>
+                    <p className="text-slate-500 text-xs mt-0.5">{currentPolicy.applicableTo}</p>
                 </div>
                 <div className="flex items-center gap-3 text-slate-600 font-medium">
                     <span>Effective: <strong>{currentPolicy.effectiveDate}</strong></span>
@@ -1781,14 +1795,14 @@ function LeavePoliciesSection({ hrPolicies, onEditPolicyCategory, onRunCarryForw
                     <div key={cat.code} className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
                         <div className="flex items-center justify-between">
                             <span className="font-bold text-slate-900 text-sm">{cat.name}</span>
-                            <span className="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-mono font-bold">
+                            <span className="text-xs bg-[#EEF2FF] text-[var(--erp-indigo)] px-2 py-0.5 rounded font-mono font-bold">
                                 {cat.code}
                             </span>
                         </div>
 
-                        <p className="text-slate-500 text-[11px] line-clamp-2">{cat.description}</p>
+                        <p className="text-slate-500 text-xs line-clamp-2">{cat.description}</p>
 
-                        <div className="space-y-1.5 pt-2 border-t border-slate-100 text-[11px]">
+                        <div className="space-y-1.5 pt-2 border-t border-slate-100 text-xs">
                             <div className="flex justify-between">
                                 <span className="text-slate-500">Annual Entitlement:</span>
                                 <span className="font-bold text-slate-800">{cat.annualEntitlement} days</span>
@@ -1799,7 +1813,7 @@ function LeavePoliciesSection({ hrPolicies, onEditPolicyCategory, onRunCarryForw
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-slate-500">Carry-Forward:</span>
-                                <span className={`font-bold ${cat.carryForwardAllowed ? 'text-emerald-600' : 'text-slate-400'}`}>
+                                <span className={`font-bold ${cat.carryForwardAllowed ? 'text-emerald-600' : 'text-slate-500'}`}>
                                     {cat.carryForwardAllowed ? `Enabled (Max ${cat.maxCarryForward}d)` : 'Disabled'}
                                 </span>
                             </div>
@@ -1815,7 +1829,7 @@ function LeavePoliciesSection({ hrPolicies, onEditPolicyCategory, onRunCarryForw
 
                         <button
                             onClick={() => onEditPolicyCategory(cat, policyTab)}
-                            className="w-full mt-2 py-1.5 bg-slate-50 hover:bg-slate-100 text-blue-600 font-bold rounded-lg border border-slate-200 text-xs transition"
+                            className="w-full mt-2 py-1.5 bg-slate-50 hover:bg-slate-100 text-[var(--erp-indigo)] font-bold rounded-lg border border-slate-200 text-xs transition"
                         >
                             Edit Policy Rules
                         </button>
@@ -1975,7 +1989,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in overflow-y-auto">
             <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
                 <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
                     <div>
@@ -1988,7 +2002,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                 : 'Statutory working-day calculation & entitlement verification.'}
                         </p>
                     </div>
-                    <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <button onClick={onClose} className="p-1.5 text-slate-500 hover:text-slate-600 rounded-lg">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -2010,7 +2024,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                 if (leaveTypeCode === 'PERM') setLeaveTypeCode('CL')
                             }}
                             className={`flex-1 py-1.5 rounded-lg font-bold text-xs transition ${requestType === 'LEAVE'
-                                    ? 'bg-white text-blue-600 shadow-sm'
+                                    ? 'bg-white text-[var(--erp-indigo)] shadow-sm'
                                     : 'text-slate-600 hover:text-slate-900'
                                 }`}
                         >
@@ -2023,7 +2037,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                 setLeaveTypeCode('PERM')
                             }}
                             className={`flex-1 py-1.5 rounded-lg font-bold text-xs transition ${requestType === 'PERMISSION'
-                                    ? 'bg-white text-blue-600 shadow-sm'
+                                    ? 'bg-white text-[var(--erp-indigo)] shadow-sm'
                                     : 'text-slate-600 hover:text-slate-900'
                                 }`}
                         >
@@ -2037,7 +2051,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                             <select
                                 value={selectedEmpId}
                                 onChange={(e) => setSelectedEmpId(e.target.value)}
-                                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500"
+                                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)]"
                             >
                                 {ENTERPRISE_EMPLOYEES.map((e) => (
                                     <option key={e.id} value={e.id}>
@@ -2057,7 +2071,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                     type="date"
                                     value={permissionDate}
                                     onChange={(e) => setPermissionDate(e.target.value)}
-                                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500"
+                                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)]"
                                 />
                             </div>
 
@@ -2067,7 +2081,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                     <select
                                         value={permissionSession}
                                         onChange={(e) => setPermissionSession(e.target.value)}
-                                        className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 font-medium"
+                                        className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)] font-medium"
                                     >
                                         <option value="Morning Session (08:30 AM - 10:30 AM)">Morning (Late Entry: 08:30 - 10:30 AM)</option>
                                         <option value="Mid-Day Session (11:30 AM - 01:30 PM)">Mid-Day (Interim Exit: 11:30 - 01:30 PM)</option>
@@ -2080,7 +2094,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                     <select
                                         value={permissionHours}
                                         onChange={(e) => setPermissionHours(e.target.value)}
-                                        className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 font-bold"
+                                        className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)] font-bold"
                                     >
                                         <option value="1">1 Hour</option>
                                         <option value="1.5">1.5 Hours</option>
@@ -2092,7 +2106,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                             <div className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-amber-200 text-amber-900">
                                 <div>
                                     <span className="font-bold text-xs block">Short Permission Allowance</span>
-                                    <span className="text-[10px] text-slate-500">2 permissions allowed per month • 0 leave days deducted</span>
+                                    <span className="text-xs text-slate-500">2 permissions allowed per month • 0 leave days deducted</span>
                                 </div>
                                 <span className="text-base font-bold text-amber-700">{permissionHours} Hours</span>
                             </div>
@@ -2105,7 +2119,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                 <select
                                     value={leaveTypeCode}
                                     onChange={(e) => handleLeaveTypeChange(e.target.value)}
-                                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 font-semibold"
+                                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)] font-semibold"
                                 >
                                     {balance.categories.map((c) => (
                                         <option key={c.code} value={c.code}>
@@ -2113,8 +2127,8 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                         </option>
                                     ))}
                                 </select>
-                                <div className="mt-1 text-[11px] text-slate-500">
-                                    Available Balance: <strong className="text-blue-600">{selectedCat?.availableBalance || 0} days</strong>
+                                <div className="mt-1 text-xs text-slate-500">
+                                    Available Balance: <strong className="text-[var(--erp-indigo)]">{selectedCat?.availableBalance || 0} days</strong>
                                 </div>
                             </div>
 
@@ -2125,7 +2139,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                         type="date"
                                         value={startDate}
                                         onChange={(e) => setStartDate(e.target.value)}
-                                        className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500"
+                                        className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)]"
                                     />
                                 </div>
                                 <div>
@@ -2134,7 +2148,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                         type="date"
                                         value={endDate}
                                         onChange={(e) => setEndDate(e.target.value)}
-                                        className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500"
+                                        className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)]"
                                     />
                                 </div>
                             </div>
@@ -2142,9 +2156,9 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                             <div className="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200">
                                 <div>
                                     <span className="font-bold text-slate-800 text-xs block">Computed Working Days</span>
-                                    <span className="text-[10px] text-slate-500">Sundays & school holidays excluded automatically</span>
+                                    <span className="text-xs text-slate-500">Sundays & school holidays excluded automatically</span>
                                 </div>
-                                <span className="text-xl font-bold text-blue-600">
+                                <span className="text-xl font-bold text-[var(--erp-indigo)]">
                                     {calculatedWorkingDays} <span className="text-xs font-normal text-slate-500">day{calculatedWorkingDays !== 1 ? 's' : ''}</span>
                                 </span>
                             </div>
@@ -2154,7 +2168,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                                     type="checkbox"
                                     checked={isHalfDay}
                                     onChange={(e) => setIsHalfDay(e.target.checked)}
-                                    className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                    className="rounded border-slate-300 text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)]"
                                 />
                                 <span className="font-semibold text-slate-700">Apply as Half Day (0.5 day)</span>
                             </label>
@@ -2174,7 +2188,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                             }
                             value={reason}
                             onChange={(e) => setReason(e.target.value)}
-                            className="w-full p-3 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500"
+                            className="w-full p-3 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)]"
                         />
                     </div>
 
@@ -2182,20 +2196,20 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                     <div>
                         <label className="block text-slate-700 font-semibold mb-1">Designated Request Approver *</label>
                         <div className="flex items-center gap-2.5 p-3 bg-slate-50 border border-slate-200 rounded-xl">
-                            <ShieldCheck className={`w-4 h-4 shrink-0 ${isStudentUser ? 'text-blue-600' : 'text-emerald-600'}`} />
+                            <ShieldCheck className={`w-4 h-4 shrink-0 ${isStudentUser ? 'text-[var(--erp-indigo)]' : 'text-emerald-600'}`} />
                             <div className="flex-1">
                                 <span className="font-bold text-xs text-slate-900 block">
                                     {isStudentUser ? designatedApprover : 'Human Resources Department'}
                                 </span>
-                                <span className="text-[10px] text-slate-500">
+                                <span className="text-xs text-slate-500">
                                     {isStudentUser
                                         ? 'Designated Class Approver: Class Teacher (Grade 10-A)'
                                         : 'Centralized sanction authority: Sunita Deshmukh (Head of HR)'}
                                 </span>
                             </div>
-                            <span className={`px-2 py-0.5 border rounded text-[10px] font-bold uppercase tracking-wider ${
+                            <span className={`px-2 py-0.5 border rounded text-xs font-bold uppercase tracking-wider ${
                                 isStudentUser
-                                    ? 'bg-blue-100 text-blue-800 border-blue-200'
+                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]'
                                     : 'bg-emerald-100 text-emerald-800 border-emerald-200'
                             }`}>
                                 {isStudentUser ? 'Class Teacher' : 'Only HR'}
@@ -2214,7 +2228,7 @@ function ApplyLeaveModal({ currentEmployee, employeeBalance, isHR, onClose, onSu
                         <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition"
+                            className="px-5 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-sm transition"
                         >
                             {isSubmitting
                                 ? 'Submitting...'
@@ -2267,7 +2281,7 @@ function ReviewLeaveModal({ request, approverName, isHR = false, userRole, onClo
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in overflow-y-auto">
             <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
                 <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
                     <div>
@@ -2275,9 +2289,9 @@ function ReviewLeaveModal({ request, approverName, isHR = false, userRole, onClo
                             <h2 className="text-base font-bold text-slate-900">
                                 {canDecide ? 'Review & Sanction Leave Application' : 'Leave Application Details'}
                             </h2>
-                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                            <span className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
                                 canDecide
-                                    ? (isTeacherRole && isStudentLeave ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800')
+                                    ? (isTeacherRole && isStudentLeave ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]' : 'bg-emerald-100 text-emerald-800')
                                     : 'bg-slate-200 text-slate-700'
                             }`}>
                                 {canDecide ? (isTeacherRole && isStudentLeave ? 'Teacher Decision Authority' : 'HR Decision Authority') : 'View Only'}
@@ -2285,7 +2299,7 @@ function ReviewLeaveModal({ request, approverName, isHR = false, userRole, onClo
                         </div>
                         <p className="text-xs text-slate-500 mt-0.5">Ref #{request.id} • Submitted by {request.employeeName}</p>
                     </div>
-                    <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <button onClick={onClose} className="p-1.5 text-slate-500 hover:text-slate-600 rounded-lg">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -2299,8 +2313,8 @@ function ReviewLeaveModal({ request, approverName, isHR = false, userRole, onClo
                     )}
 
                     {!canDecide && (
-                        <div className="p-3 bg-blue-50 border border-blue-200 text-blue-900 rounded-xl flex items-center gap-2">
-                            <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
+                        <div className="p-3 bg-[#EEF2FF] border border-[#C7D2FE] text-[var(--erp-indigo)] rounded-xl flex items-center gap-2">
+                            <ShieldCheck className="w-4 h-4 text-[var(--erp-indigo)] shrink-0" />
                             <span>
                                 <strong>View-Only Mode:</strong> Department heads, PRM, and leadership have read-only visibility. As per institutional policy, final decision to accept or reject is made exclusively by Human Resources (HR).
                             </span>
@@ -2311,32 +2325,32 @@ function ReviewLeaveModal({ request, approverName, isHR = false, userRole, onClo
                     <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
                         <div className="grid grid-cols-2 gap-2 text-slate-700">
                             <div>
-                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Department</span>
+                                <span className="text-xs uppercase font-bold text-slate-500 block">Department</span>
                                 <span className="font-semibold">{request.department}</span>
                             </div>
                             <div>
-                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Leave Category</span>
-                                <span className="font-semibold text-blue-600">
+                                <span className="text-xs uppercase font-bold text-slate-500 block">Leave Category</span>
+                                <span className="font-semibold text-[var(--erp-indigo)]">
                                     {request.leaveCategory || request.leaveType}
                                     {isPerm && ' (Short Absence)'}
                                 </span>
                             </div>
                             <div>
-                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Dates</span>
+                                <span className="text-xs uppercase font-bold text-slate-500 block">Dates</span>
                                 <span className="font-semibold">{request.fromDate} {request.toDate && request.toDate !== request.fromDate ? `to ${request.toDate}` : ''}</span>
                             </div>
                             <div>
-                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Duration</span>
+                                <span className="text-xs uppercase font-bold text-slate-500 block">Duration</span>
                                 <span className="font-bold text-slate-900">
                                     {isPerm ? `${request.permissionHours || 2} Hours (${request.permissionSession || 'Morning'})` : `${request.totalDays} Day${request.totalDays !== 1 ? 's' : ''}`}
                                 </span>
                             </div>
                             <div>
-                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Applied Date</span>
+                                <span className="text-xs uppercase font-bold text-slate-500 block">Applied Date</span>
                                 <span className="font-semibold">{request.appliedOn || request.appliedDate || '—'}</span>
                             </div>
                             <div>
-                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Designated Approver</span>
+                                <span className="text-xs uppercase font-bold text-slate-500 block">Designated Approver</span>
                                 <span className="font-semibold text-emerald-700">
                                     {request.approver || (isStudentLeave ? 'Class Teacher (Mr. Ravi)' : 'Human Resources (HR)')}
                                 </span>
@@ -2344,7 +2358,7 @@ function ReviewLeaveModal({ request, approverName, isHR = false, userRole, onClo
                         </div>
 
                         <div className="pt-2 border-t border-slate-200">
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block">Employee Reason / Purpose</span>
+                            <span className="text-xs uppercase font-bold text-slate-500 block">Employee Reason / Purpose</span>
                             <p className="text-slate-800 mt-1 bg-white p-2.5 rounded-lg border border-slate-200 font-medium">
                                 {request.reason || 'No detailed reason provided.'}
                             </p>
@@ -2352,7 +2366,7 @@ function ReviewLeaveModal({ request, approverName, isHR = false, userRole, onClo
 
                         {(request.approverRemarks || request.reviewRemarks) && (
                             <div className="pt-2 border-t border-slate-200">
-                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Decision Remarks</span>
+                                <span className="text-xs uppercase font-bold text-slate-500 block">Decision Remarks</span>
                                 <p className="text-slate-700 mt-1 bg-white p-2.5 rounded-lg border border-slate-200 italic">
                                     "{request.approverRemarks || request.reviewRemarks}"
                                 </p>
@@ -2362,13 +2376,13 @@ function ReviewLeaveModal({ request, approverName, isHR = false, userRole, onClo
 
                     {/* Employee Current Balance Snapshot */}
                     <div>
-                        <span className="text-[11px] font-bold text-slate-800 uppercase tracking-wider block mb-1">
+                        <span className="text-xs font-bold text-slate-800 uppercase tracking-wider block mb-1">
                             Applicant Leave Balance Snapshot
                         </span>
                         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                             {balance.categories.slice(0, 4).map((c) => (
                                 <div key={c.code} className="p-2 bg-slate-50 rounded-lg border border-slate-200 text-center">
-                                    <span className="text-[10px] text-slate-500 block truncate">{c.name}</span>
+                                    <span className="text-xs text-slate-500 block truncate">{c.name}</span>
                                     <span className="font-bold text-slate-800 text-sm mt-0.5 block">{c.availableBalance}</span>
                                 </div>
                             ))}
@@ -2385,7 +2399,7 @@ function ReviewLeaveModal({ request, approverName, isHR = false, userRole, onClo
                                 placeholder="Add sanction notes or mandatory rejection rationale..."
                                 value={remarks}
                                 onChange={(e) => setRemarks(e.target.value)}
-                                className="w-full p-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500"
+                                className="w-full p-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[var(--erp-indigo)]"
                             />
                         </div>
                     )}
@@ -2417,7 +2431,7 @@ function ReviewLeaveModal({ request, approverName, isHR = false, userRole, onClo
                             </button>
                         </div>
                     ) : (
-                        <span className="text-[11px] text-slate-500 font-medium">
+                        <span className="text-xs text-slate-500 font-medium">
                             Only HR can approve or reject
                         </span>
                     )}
@@ -2461,14 +2475,14 @@ function AdjustBalanceModal({ performedBy, onClose, onSuccess }) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in overflow-y-auto">
             <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
                 <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
                     <div>
                         <h3 className="text-sm font-bold text-slate-900">Adjust Employee Leave Balance</h3>
-                        <p className="text-[11px] text-slate-500">HR Administrative ledger credit/debit.</p>
+                        <p className="text-xs text-slate-500">HR Administrative ledger credit/debit.</p>
                     </div>
-                    <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <button onClick={onClose} className="p-1.5 text-slate-500 hover:text-slate-600 rounded-lg">
                         <X className="w-4 h-4" />
                     </button>
                 </div>
@@ -2553,7 +2567,7 @@ function AdjustBalanceModal({ performedBy, onClose, onSuccess }) {
                     </button>
                     <button
                         onClick={handleSave}
-                        className="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm"
+                        className="px-5 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-sm"
                     >
                         Save Ledger Adjustment
                     </button>
@@ -2584,14 +2598,14 @@ function CarryForwardModal({ performedBy, onClose, onSuccess }) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in overflow-y-auto">
             <div className="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
                 <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
                     <div>
                         <h2 className="text-base font-bold text-slate-900">Year-End Leave Carry-Forward Execution</h2>
                         <p className="text-xs text-slate-500">Preview eligible carry-forward & expiry according to statutory policy caps.</p>
                     </div>
-                    <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <button onClick={onClose} className="p-1.5 text-slate-500 hover:text-slate-600 rounded-lg">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -2599,7 +2613,7 @@ function CarryForwardModal({ performedBy, onClose, onSuccess }) {
                 <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
                     <div className="flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
                         <div>
-                            <label className="block text-[10px] uppercase font-bold text-slate-400">Staff Category</label>
+                            <label className="block text-xs uppercase font-bold text-slate-500">Staff Category</label>
                             <select
                                 value={staffCategory}
                                 onChange={(e) => setStaffCategory(e.target.value)}
@@ -2611,21 +2625,21 @@ function CarryForwardModal({ performedBy, onClose, onSuccess }) {
                         </div>
 
                         <div>
-                            <label className="block text-[10px] uppercase font-bold text-slate-400">Source Cycle</label>
+                            <label className="block text-xs uppercase font-bold text-slate-500">Source Cycle</label>
                             <span className="font-bold text-slate-800 text-xs">{sourceYear}</span>
                         </div>
 
-                        <div className="text-slate-400 font-bold">&rarr;</div>
+                        <div className="text-slate-500 font-bold">&rarr;</div>
 
                         <div>
-                            <label className="block text-[10px] uppercase font-bold text-slate-400">Target Credit Cycle</label>
-                            <span className="font-bold text-blue-600 text-xs">{targetYear}</span>
+                            <label className="block text-xs uppercase font-bold text-slate-500">Target Credit Cycle</label>
+                            <span className="font-bold text-[var(--erp-indigo)] text-xs">{targetYear}</span>
                         </div>
                     </div>
 
                     <div className="border border-slate-200 rounded-xl overflow-x-auto max-h-64 overflow-y-auto">
-                        <table className="w-full text-left divide-y divide-slate-200 text-xs">
-                            <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-[10px] sticky top-0">
+                        <table className="w-full text-left divide-y divide-slate-200 text-xs tabular-nums">
+                            <thead className="bg-slate-50 font-semibold text-slate-500 uppercase text-xs sticky top-0">
                                 <tr>
                                     <th className="py-2.5 px-3">Employee</th>
                                     <th className="py-2.5 px-3">Leave Type</th>
@@ -2649,11 +2663,11 @@ function CarryForwardModal({ performedBy, onClose, onSuccess }) {
                                         <td className="py-2.5 px-3 font-bold text-rose-600">-{p.expiringDays}d</td>
                                         <td className="py-2.5 px-3">
                                             {p.alreadyProcessed ? (
-                                                <span className="text-[10px] bg-slate-100 text-slate-600 font-bold px-1.5 py-0.5 rounded">
+                                                <span className="text-xs bg-slate-100 text-slate-600 font-bold px-1.5 py-0.5 rounded">
                                                     Processed
                                                 </span>
                                             ) : (
-                                                <span className="text-[10px] bg-blue-50 text-blue-700 font-bold px-1.5 py-0.5 rounded">
+                                                <span className="text-xs bg-[#EEF2FF] text-[var(--erp-indigo)] font-bold px-1.5 py-0.5 rounded">
                                                     Ready
                                                 </span>
                                             )}
@@ -2672,7 +2686,7 @@ function CarryForwardModal({ performedBy, onClose, onSuccess }) {
                     <button
                         onClick={handleExecute}
                         disabled={isExecuting}
-                        className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition"
+                        className="px-5 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-sm transition"
                     >
                         {isExecuting ? 'Processing...' : 'Confirm & Execute Carry-Forward'}
                     </button>
@@ -2712,14 +2726,14 @@ function EditPolicyModal({ category, policyType, performedBy, onClose, onSuccess
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in overflow-y-auto">
             <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
                 <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
                     <div>
                         <h3 className="text-sm font-bold text-slate-900">Edit {category.name} ({category.code})</h3>
-                        <p className="text-[11px] text-slate-500">{policyType} Staff Policy</p>
+                        <p className="text-xs text-slate-500">{policyType} Staff Policy</p>
                     </div>
-                    <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <button onClick={onClose} className="p-1.5 text-slate-500 hover:text-slate-600 rounded-lg">
                         <X className="w-4 h-4" />
                     </button>
                 </div>
@@ -2753,7 +2767,7 @@ function EditPolicyModal({ category, policyType, performedBy, onClose, onSuccess
                                 type="checkbox"
                                 checked={cfAllowed}
                                 onChange={(e) => setCfAllowed(e.target.checked)}
-                                className="rounded border-slate-300 text-blue-600"
+                                className="rounded border-slate-300 text-[var(--erp-indigo)]"
                             />
                             <span className="font-semibold text-slate-800">Carry-Forward Enabled</span>
                         </label>
@@ -2787,7 +2801,7 @@ function EditPolicyModal({ category, policyType, performedBy, onClose, onSuccess
                                     type="checkbox"
                                     checked={docRequired}
                                     onChange={(e) => setDocRequired(e.target.checked)}
-                                    className="rounded border-slate-300 text-blue-600"
+                                    className="rounded border-slate-300 text-[var(--erp-indigo)]"
                                 />
                                 <span className="font-semibold text-slate-800">Doctor Note Req.</span>
                             </label>
@@ -2801,7 +2815,7 @@ function EditPolicyModal({ category, policyType, performedBy, onClose, onSuccess
                     </button>
                     <button
                         onClick={handleSave}
-                        className="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm"
+                        className="px-5 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-sm"
                     >
                         Save Policy Changes
                     </button>
@@ -2870,7 +2884,7 @@ function AttendanceCorrectionModal({ record, currentEmployee, isManagement, perf
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in overflow-y-auto">
             <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
                 <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
                     <div>
@@ -2879,7 +2893,7 @@ function AttendanceCorrectionModal({ record, currentEmployee, isManagement, perf
                                 ? (record ? 'Admin Attendance Override' : 'Mark Manual Employee Attendance')
                                 : 'Request Attendance Regularization'}
                         </h3>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-xs text-slate-500">
                             {record
                                 ? `${record.employeeName || 'Employee'} (${record.date})`
                                 : isManagement
@@ -2887,7 +2901,7 @@ function AttendanceCorrectionModal({ record, currentEmployee, isManagement, perf
                                 : currentEmployee?.name || 'Staff Member'}
                         </p>
                     </div>
-                    <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <button onClick={onClose} className="p-1.5 text-slate-500 hover:text-slate-600 rounded-lg">
                         <X className="w-4 h-4" />
                     </button>
                 </div>
@@ -2987,7 +3001,7 @@ function AttendanceCorrectionModal({ record, currentEmployee, isManagement, perf
                     </button>
                     <button
                         onClick={handleSave}
-                        className="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm"
+                        className="px-5 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-sm"
                     >
                         {isManagement ? 'Confirm Attendance Override' : 'Submit Regularization'}
                     </button>

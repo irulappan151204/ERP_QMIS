@@ -200,7 +200,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                 // Cross-module sync with FinanceContext state
                 syncHostelFeeToFinanceContext(payload)
 
-                toast.success(`✓ Bed ${formData.bedNumber} in Room ${formData.roomNumber} assigned to ${formData.studentName || formData.studentId}! Fee invoice FH-HSTL generated.`)
+                toast.success(`Bed ${formData.bedNumber} in Room ${formData.roomNumber} assigned to ${formData.studentName || formData.studentId}! Fee invoice FH-HSTL generated.`)
                 setEnrolModalOpen(false)
                 setRefreshKey((k) => k + 1)
             } else {
@@ -223,7 +223,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
             })
 
             if (res.success) {
-                toast.success(`✓ Bed ${selectedEnrolmentForVacate.bedNumber} vacated successfully. Bed returned to available pool.`)
+                toast.success(`Bed ${selectedEnrolmentForVacate.bedNumber} vacated successfully. Bed returned to available pool.`)
                 setVacateModalOpen(false)
                 setSelectedEnrolmentForVacate(null)
                 setRefreshKey((k) => k + 1)
@@ -258,7 +258,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
             <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
                 <div>
                     <h1 className='text-2xl font-bold text-slate-900 flex items-center gap-2.5'>
-                        <Bed className='text-[#515DEF]' size={28} />
+                        <Bed className='text-[var(--erp-indigo)]' size={28} />
                         Hostel Accommodation & Bed Management
                     </h1>
                     <p className='text-sm text-slate-500 mt-1'>
@@ -277,7 +277,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                     <button
                         type='button'
                         onClick={() => setEnrolModalOpen(true)}
-                        className='inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#515DEF] rounded-lg hover:bg-indigo-700 shadow-sm cursor-pointer'
+                        className='inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[var(--erp-indigo)] rounded-lg hover:bg-[var(--erp-indigo-strong)] shadow-sm cursor-pointer'
                     >
                         <Plus size={18} />
                         Enrol New Resident
@@ -288,35 +288,35 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
             {/* Occupancy KPI Cards */}
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4'>
                 <div className='bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4'>
-                    <div className='w-12 h-12 rounded-xl bg-indigo-50 text-[#515DEF] flex items-center justify-center font-bold'>
+                    <div className='w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center font-bold'>
                         <Building size={24} />
                     </div>
                     <div>
                         <span className='text-xs font-semibold text-slate-500 uppercase block'>Total Blocks</span>
                         <span className='text-2xl font-bold text-slate-900'>{occupancyStats.totalBlocks} Blocks</span>
-                        <span className='text-xs text-slate-400 block mt-0.5'>Boys & Girls Wings</span>
+                        <span className='text-xs text-slate-500 block mt-0.5'>Boys & Girls Wings</span>
                     </div>
                 </div>
 
                 <div className='bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4'>
-                    <div className='w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold'>
+                    <div className='w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center font-bold'>
                         <Bed size={24} />
                     </div>
                     <div>
                         <span className='text-xs font-semibold text-slate-500 uppercase block'>Total Capacity</span>
                         <span className='text-2xl font-bold text-slate-900'>{occupancyStats.totalBeds} Beds</span>
-                        <span className='text-xs text-slate-400 block mt-0.5'>{occupancyStats.totalRooms} Registered Rooms</span>
+                        <span className='text-xs text-slate-500 block mt-0.5'>{occupancyStats.totalRooms} Registered Rooms</span>
                     </div>
                 </div>
 
                 <div className='bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4'>
-                    <div className='w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold'>
+                    <div className='w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center font-bold'>
                         <Users size={24} />
                     </div>
                     <div>
                         <span className='text-xs font-semibold text-slate-500 uppercase block'>Occupied Beds</span>
-                        <span className='text-2xl font-bold text-purple-700'>{occupancyStats.occupiedBeds} Boarders</span>
-                        <span className='text-xs text-slate-400 block mt-0.5'>Active Enrolments</span>
+                        <span className='text-2xl font-bold text-[var(--erp-indigo)]'>{occupancyStats.occupiedBeds} Boarders</span>
+                        <span className='text-xs text-slate-500 block mt-0.5'>Active Enrolments</span>
                     </div>
                 </div>
 
@@ -327,7 +327,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                     <div>
                         <span className='text-xs font-semibold text-slate-500 uppercase block'>Available Beds</span>
                         <span className='text-2xl font-bold text-emerald-600'>{occupancyStats.availableBeds} Vacant</span>
-                        <span className='text-xs text-slate-400 block mt-0.5'>Ready for Allocation</span>
+                        <span className='text-xs text-slate-500 block mt-0.5'>Ready for Allocation</span>
                     </div>
                 </div>
 
@@ -338,7 +338,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                     <div>
                         <span className='text-xs font-semibold text-slate-500 uppercase block'>Occupancy Rate</span>
                         <span className='text-2xl font-bold text-amber-600'>{occupancyStats.rate}%</span>
-                        <span className='text-xs text-slate-400 block mt-0.5'>Current Utilization</span>
+                        <span className='text-xs text-slate-500 block mt-0.5'>Current Utilization</span>
                     </div>
                 </div>
             </div>
@@ -349,7 +349,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                     <button
                         type='button'
                         onClick={() => setActiveTab('overview')}
-                        className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'overview' ? 'bg-[#515DEF] text-white' : 'text-slate-600 hover:bg-slate-50'}`}
+                        className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'overview' ? 'bg-[var(--erp-indigo)] text-white' : 'text-slate-600 hover:bg-slate-50'}`}
                     >
                         <Building size={16} />
                         Blocks Overview
@@ -357,7 +357,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                     <button
                         type='button'
                         onClick={() => setActiveTab('matrix')}
-                        className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'matrix' ? 'bg-[#515DEF] text-white' : 'text-slate-600 hover:bg-slate-50'}`}
+                        className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'matrix' ? 'bg-[var(--erp-indigo)] text-white' : 'text-slate-600 hover:bg-slate-50'}`}
                     >
                         <Bed size={16} />
                         Room & Bed Matrix
@@ -365,7 +365,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                     <button
                         type='button'
                         onClick={() => setActiveTab('residents')}
-                        className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'residents' ? 'bg-[#515DEF] text-white' : 'text-slate-600 hover:bg-slate-50'}`}
+                        className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'residents' ? 'bg-[var(--erp-indigo)] text-white' : 'text-slate-600 hover:bg-slate-50'}`}
                     >
                         <Users size={16} />
                         Active Residents Register ({enrolments.filter(e => e.status === 'Active').length})
@@ -373,7 +373,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                     <button
                         type='button'
                         onClick={() => setActiveTab('audit')}
-                        className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'audit' ? 'bg-[#515DEF] text-white' : 'text-slate-600 hover:bg-slate-50'}`}
+                        className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'audit' ? 'bg-[var(--erp-indigo)] text-white' : 'text-slate-600 hover:bg-slate-50'}`}
                     >
                         <Receipt size={16} />
                         Central Fee Invoices (FH-HSTL)
@@ -391,13 +391,13 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                 const pct = Math.round((occupied / capacity) * 100)
 
                                 return (
-                                    <div key={blk.id} className='p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-slate-50 transition-all'>
+                                    <div key={blk.id} className='p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-slate-50 transition-colors'>
                                         <div className='flex items-center justify-between mb-4'>
                                             <div>
                                                 <h3 className='text-lg font-bold text-slate-900'>{blk.name}</h3>
                                                 <p className='text-xs text-slate-500'>Warden: {blk.wardenName} ({blk.wardenContact})</p>
                                             </div>
-                                            <span className={`px-3 py-1 rounded-full text-xs font-bold ${blk.gender === 'Boys' ? 'bg-blue-100 text-blue-800' : 'bg-pink-100 text-pink-800'}`}>
+                                            <span className={`px-3 py-1 rounded-full text-xs font-bold ${blk.gender === 'Boys' ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]' : 'bg-pink-100 text-pink-800'}`}>
                                                 {blk.gender} Hostel
                                             </span>
                                         </div>
@@ -408,21 +408,21 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                                 <span>{pct}% Full</span>
                                             </div>
                                             <div className='w-full h-2.5 bg-slate-200 rounded-full overflow-hidden'>
-                                                <div className='h-full bg-[#515DEF] rounded-full' style={{ width: `${Math.min(100, pct)}%` }}></div>
+                                                <div className='h-full bg-[var(--erp-indigo)] rounded-full' style={{ width: `${Math.min(100, pct)}%` }}></div>
                                             </div>
                                         </div>
 
                                         <div className='grid grid-cols-1 sm:grid-cols-3 gap-3 text-center'>
                                             <div className='p-2.5 bg-white rounded-xl border border-slate-200'>
-                                                <span className='text-xs text-slate-400 block uppercase'>Rooms</span>
+                                                <span className='text-xs text-slate-500 block uppercase'>Rooms</span>
                                                 <span className='text-base font-bold text-slate-800'>{blk.totalRooms || 20}</span>
                                             </div>
                                             <div className='p-2.5 bg-white rounded-xl border border-slate-200'>
-                                                <span className='text-xs text-slate-400 block uppercase'>Occupied</span>
-                                                <span className='text-base font-bold text-purple-700'>{occupied}</span>
+                                                <span className='text-xs text-slate-500 block uppercase'>Occupied</span>
+                                                <span className='text-base font-bold text-[var(--erp-indigo)]'>{occupied}</span>
                                             </div>
                                             <div className='p-2.5 bg-white rounded-xl border border-slate-200'>
-                                                <span className='text-xs text-slate-400 block uppercase'>Available</span>
+                                                <span className='text-xs text-slate-500 block uppercase'>Available</span>
                                                 <span className='text-base font-bold text-emerald-600'>{Math.max(0, capacity - occupied)}</span>
                                             </div>
                                         </div>
@@ -434,7 +434,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                                     setFormData(prev => ({ ...prev, hostelBlockId: blk.id }))
                                                     setEnrolModalOpen(true)
                                                 }}
-                                                className='text-xs font-bold text-[#515DEF] hover:underline flex items-center gap-1 cursor-pointer'
+                                                className='text-xs font-bold text-[var(--erp-indigo)] hover:underline flex items-center gap-1 cursor-pointer'
                                             >
                                                 + Allocate Bed in {blk.gender === 'Boys' ? 'Boys' : 'Girls'} Wing
                                             </button>
@@ -456,7 +456,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                     Available Bed
                                 </span>
                                 <span className='flex items-center gap-1.5'>
-                                    <span className='w-3 h-3 rounded-full bg-[#515DEF]'></span>
+                                    <span className='w-3 h-3 rounded-full bg-[var(--erp-indigo)]'></span>
                                     Occupied Bed
                                 </span>
                             </div>
@@ -494,11 +494,11 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                                             setEnrolModalOpen(true)
                                                         }
                                                     }}
-                                                    className={`p-3 rounded-xl border text-center transition-all cursor-pointer ${isOccupied ? 'bg-indigo-50/70 border-indigo-200 text-indigo-900' : 'bg-emerald-50/70 border-emerald-200 text-emerald-900 hover:bg-emerald-100'}`}
+                                                    className={`p-3 rounded-xl border text-center transition-colors cursor-pointer ${isOccupied ? 'bg-[#EEF2FF]/70 border-[#C7D2FE] text-[var(--erp-indigo)]' : 'bg-emerald-50/70 border-emerald-200 text-emerald-900 hover:bg-emerald-100'}`}
                                                 >
                                                     <Bed size={20} className='mx-auto mb-1' />
                                                     <span className='text-xs font-bold block'>Bed {bed.bedNumber}</span>
-                                                    <span className='text-[10px] block mt-0.5 truncate' title={bed.studentName || 'Available'}>
+                                                    <span className='text-xs block mt-0.5 truncate' title={bed.studentName || 'Available'}>
                                                         {isOccupied ? bed.studentName || 'Resident' : 'Vacant'}
                                                     </span>
                                                 </button>
@@ -517,13 +517,13 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                         {/* Search and Filters */}
                         <div className='flex flex-wrap items-center justify-between gap-4'>
                             <div className='relative w-full sm:w-80'>
-                                <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' />
+                                <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500' />
                                 <input
                                     type='text'
                                     placeholder='Search by student name, ID or room...'
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className='w-full pl-9 pr-4 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500'
+                                    className='w-full pl-9 pr-4 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 />
                             </div>
 
@@ -542,7 +542,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
 
                         {/* Table */}
                         <div className='overflow-x-auto border border-slate-200 rounded-xl'>
-                            <table className='w-full text-left text-sm'>
+                            <table className='w-full text-left text-sm tabular-nums'>
                                 <thead className='bg-slate-50 text-slate-700 font-semibold text-xs border-b border-slate-200'>
                                     <tr>
                                         <th className='px-4 py-3'>Student Name & ID</th>
@@ -558,7 +558,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                 <tbody className='divide-y divide-slate-100'>
                                     {filteredResidents.length === 0 ? (
                                         <tr>
-                                            <td colSpan={8} className='px-4 py-8 text-center text-slate-400'>
+                                            <td colSpan={8} className='px-4 py-8 text-center text-slate-500'>
                                                 No hostel residents matching the criteria.
                                             </td>
                                         </tr>
@@ -567,7 +567,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                             <tr key={enr.id} className='hover:bg-slate-50/50'>
                                                 <td className='px-4 py-3'>
                                                     <span className='font-bold text-slate-900 block'>{enr.studentName || 'Student'}</span>
-                                                    <span className='text-xs text-slate-400 font-mono'>{enr.studentId}</span>
+                                                    <span className='text-xs text-slate-500 font-mono'>{enr.studentId}</span>
                                                 </td>
                                                 <td className='px-4 py-3 text-slate-600'>
                                                     {enr.grade} - {enr.section}
@@ -616,20 +616,20 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                 {/* Tab 4: Fee Invoices Audit */}
                 {activeTab === 'audit' && (
                     <div className='p-4 space-y-4'>
-                        <div className='p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 flex items-center justify-between'>
+                        <div className='p-4 rounded-xl bg-[#EEF2FF]/60 border border-[#C7D2FE] flex items-center justify-between'>
                             <div>
-                                <span className='text-xs font-bold text-indigo-900 uppercase block'>Cross-Module Finance Integration Status</span>
-                                <p className='text-xs text-indigo-800 mt-0.5'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] uppercase block'>Cross-Module Finance Integration Status</span>
+                                <p className='text-xs text-[var(--erp-indigo)] mt-0.5'>
                                     Hostel bed allocations automatically generate pending fee invoices with head <code className='font-mono font-bold'>FH-HSTL</code> in Central Fee Service and sync installments into FinanceContext state.
                                 </p>
                             </div>
-                            <span className='px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white'>
+                            <span className='px-3 py-1 rounded-full text-xs font-bold bg-[var(--erp-indigo)] text-white'>
                                 100% In-Sync
                             </span>
                         </div>
 
                         <div className='overflow-x-auto border border-slate-200 rounded-xl'>
-                            <table className='w-full text-left text-sm'>
+                            <table className='w-full text-left text-sm tabular-nums'>
                                 <thead className='bg-slate-50 text-slate-700 font-semibold text-xs border-b border-slate-200'>
                                     <tr>
                                         <th className='px-4 py-3'>Invoice Number</th>
@@ -644,14 +644,14 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                 <tbody className='divide-y divide-slate-100'>
                                     {feeInvoices.length === 0 ? (
                                         <tr>
-                                            <td colSpan={7} className='px-4 py-8 text-center text-slate-400'>
+                                            <td colSpan={7} className='px-4 py-8 text-center text-slate-500'>
                                                 No hostel fee invoices found in central ledger.
                                             </td>
                                         </tr>
                                     ) : (
                                         feeInvoices.map((inv) => (
                                             <tr key={inv.id} className='hover:bg-slate-50/50'>
-                                                <td className='px-4 py-3 font-mono font-bold text-indigo-700'>{inv.invoiceNumber}</td>
+                                                <td className='px-4 py-3 font-mono font-bold text-[var(--erp-indigo)]'>{inv.invoiceNumber}</td>
                                                 <td className='px-4 py-3 font-mono text-xs'>{inv.studentId}</td>
                                                 <td className='px-4 py-3 text-slate-800'>{inv.feeHeadName || 'Hostel & Boarding Fee'}</td>
                                                 <td className='px-4 py-3 font-bold text-slate-900'>₹{Number(inv.totalAmount).toLocaleString('en-IN')}</td>
@@ -674,17 +674,17 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
 
             {/* Enrolment Modal */}
             {enrolModalOpen && (
-                <div className='fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 space-y-5 animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-lg font-bold text-slate-900 flex items-center gap-2'>
-                                <Bed size={20} className='text-[#515DEF]' />
+                                <Bed size={20} className='text-[var(--erp-indigo)]' />
                                 Allocate Hostel Bed & Generate Fee
                             </h3>
                             <button
                                 type='button'
                                 onClick={() => setEnrolModalOpen(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:bg-slate-100'
                             >
                                 <X size={20} />
                             </button>
@@ -707,7 +707,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                             gender: stu?.gender || 'Male'
                                         }))
                                     }}
-                                    className='w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500'
+                                    className='w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-[var(--erp-indigo)]'
                                 >
                                     <option value=''>-- Select Student --</option>
                                     {schoolStudents.map((s) => (
@@ -754,7 +754,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                     <select
                                         value={formData.bedNumber}
                                         onChange={(e) => setFormData(prev => ({ ...prev, bedNumber: e.target.value }))}
-                                        className='w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-indigo-700'
+                                        className='w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-[var(--erp-indigo)]'
                                     >
                                         <option value='B1'>Bed B1</option>
                                         <option value='B2'>Bed B2</option>
@@ -793,8 +793,8 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                 </div>
                             </div>
 
-                            <div className='p-3.5 bg-indigo-50 border border-indigo-200 rounded-xl text-xs text-indigo-900 flex items-start gap-2'>
-                                <ShieldAlert size={18} className='text-indigo-600 shrink-0 mt-0.5' />
+                            <div className='p-3.5 bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl text-xs text-[var(--erp-indigo)] flex items-start gap-2'>
+                                <ShieldAlert size={18} className='text-[var(--erp-indigo)] shrink-0 mt-0.5' />
                                 <div>
                                     <span className='font-bold uppercase block'>Automated Fee Invoicing Policy</span>
                                     <span>
@@ -813,7 +813,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-5 py-2 text-sm font-bold text-white bg-[#515DEF] hover:bg-indigo-700 rounded-lg shadow-sm cursor-pointer'
+                                    className='px-5 py-2 text-sm font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-lg shadow-sm cursor-pointer'
                                 >
                                     Confirm Bed Allocation
                                 </button>
@@ -825,7 +825,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
 
             {/* Vacate Bed Modal */}
             {vacateModalOpen && selectedEnrolmentForVacate && (
-                <div className='fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-5 animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-lg font-bold text-rose-700 flex items-center gap-2'>
@@ -835,7 +835,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                             <button
                                 type='button'
                                 onClick={() => setVacateModalOpen(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:bg-slate-100'
                             >
                                 <X size={20} />
                             </button>
@@ -893,7 +893,7 @@ const HostelManagementWorkspace = ({ roleOverride }) => {
                                     id='cautionRefund'
                                     checked={vacateData.refundCautionDeposit}
                                     onChange={(e) => setVacateData(prev => ({ ...prev, refundCautionDeposit: e.target.checked }))}
-                                    className='rounded text-indigo-600'
+                                    className='rounded text-[var(--erp-indigo)]'
                                 />
                                 <label htmlFor='cautionRefund' className='text-xs font-semibold text-slate-700'>
                                     Issue Caution Deposit Refund Recommendation to Finance

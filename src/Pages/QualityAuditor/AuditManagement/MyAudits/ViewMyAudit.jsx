@@ -5,8 +5,8 @@ import { getAuditById, priorityBadgeColor, statusBadgeColor } from './myAuditsDa
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E]'>{value || '—'}</span>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)]'>{value || '—'}</span>
     </div>
 )
 
@@ -21,12 +21,12 @@ const ViewMyAudit = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/quality-auditor/audit-management/my-audits')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Audit record not found.
                 </div>
             </section>
@@ -38,17 +38,17 @@ const ViewMyAudit = () => {
             <button
                 type='button'
                 onClick={() => navigate('/quality-auditor/audit-management/my-audits')}
-                className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
             >
                 <ArrowLeft size={18} />
                 Back to list
             </button>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-wrap items-start justify-between gap-3'>
                     <div>
-                        <h1 className='text-2xl font-semibold text-black'>{record.auditName}</h1>
-                        <p className='text-sm text-[#667085] mt-1'>{record.auditId}</p>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{record.auditName}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>{record.auditId}</p>
                     </div>
                     <div className='flex gap-2 flex-wrap'>
                         <span className={`px-3 py-1.5 rounded-lg text-sm font-semibold ${priorityBadgeColor[record.priority]}`}>
@@ -61,8 +61,8 @@ const ViewMyAudit = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black mb-6'>Audit Details</h2>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-6'>Audit Details</h2>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <Field label='Audit ID' value={record.auditId} />
                     <Field label='Audit Name' value={record.auditName} />

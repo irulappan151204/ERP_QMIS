@@ -200,7 +200,11 @@ class ApiClient {
       }
 
       if (!res.ok) {
-        const errMsg = parsedBody?.error || parsedBody?.message || `HTTP ${res.status}: ${res.statusText}`;
+        const rawError = parsedBody?.error;
+        const errMsg =
+          (typeof rawError === 'string' ? rawError : rawError?.message) ||
+          parsedBody?.message ||
+          `HTTP ${res.status}: ${res.statusText}`;
         return createErrorResponse(errMsg, parsedBody?.data || null);
       }
 
@@ -294,6 +298,6 @@ class ApiClient {
 
 export const apiClient = new ApiClient({
   baseUrl: (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL) || '',
-  useMock: (typeof import.meta !== 'undefined' && import.meta.env?.VITE_USE_MOCK !== 'false') || true,
+  useMock: typeof import.meta !== 'undefined' && import.meta.env?.VITE_USE_MOCK === 'false' ? false : true,
   defaultDelayMs: 0,
 });

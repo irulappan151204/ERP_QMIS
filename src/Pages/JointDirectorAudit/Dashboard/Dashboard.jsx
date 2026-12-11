@@ -47,20 +47,20 @@ const KPI_ROUTES = {
 
 const Panel = ({ title, children, className = '' }) => (
     <div className={`bg-white rounded-2xl shadow-md p-4 h-full ${className}`}>
-        <h3 className='text-lg font-semibold text-black mb-4'>{title}</h3>
+        <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>{title}</h3>
         {children}
     </div>
 )
 
 const Widget = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4 h-full'>
-        <h3 className='text-lg font-semibold text-black mb-4'>{title}</h3>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 h-full'>
+        <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>{title}</h3>
         <div className='relative overflow-x-auto'>{children}</div>
     </div>
 )
 
-const thClass = 'px-2 py-3 text-[#0C1E5B] font-medium uppercase text-xs'
-const tdClass = 'px-2 py-3 text-[#667085] text-sm'
+const thClass = 'px-2 py-3 text-[var(--erp-ink)] font-medium uppercase text-xs'
+const tdClass = 'px-2 py-3 text-[var(--erp-slate)] text-sm'
 
 const Dashboard = () => {
     const navigate = useNavigate()
@@ -173,14 +173,14 @@ const Dashboard = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex items-center gap-3'>
-                    <div className='p-2.5 rounded-xl bg-[#515DEF]/10 text-[#515DEF]'>
+                    <div className='p-2.5 rounded-xl bg-[var(--erp-indigo)]/10 text-[var(--erp-indigo)]'>
                         <LayoutDashboard size={22} />
                     </div>
                     <div>
-                        <h2 className='text-xl font-semibold text-black'>Joint Director — Audit Dashboard</h2>
-                        <p className='text-sm text-[#667085] mt-0.5'>Audit planning overview, compliance tracking, and critical findings at a glance.</p>
+                        <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Joint Director — Audit Dashboard</h2>
+                        <p className='text-sm text-[var(--erp-slate)] mt-0.5'>Audit planning overview, compliance tracking, and critical findings at a glance.</p>
                     </div>
                 </div>
             </div>
@@ -193,19 +193,19 @@ const Dashboard = () => {
                         <Link
                             key={card.label}
                             to={route}
-                            className='bg-white rounded-2xl shadow-md p-4 hover:shadow-lg hover:border-indigo-200 border border-transparent transition-all group'
+                            className='bg-white rounded-2xl shadow-xs p-4 hover:shadow-lg hover:border-[#C7D2FE] border border-transparent transition-colors group'
                         >
                             <div className='flex items-start justify-between gap-2'>
                                 <div className='min-w-0'>
-                                    <p className='text-xs text-[#808080] group-hover:text-indigo-600 transition-colors'>{card.label}</p>
-                                    <p className='text-xl font-semibold text-[#1E1E1E] mt-1'>{card.value}</p>
-                                    <p className='text-xs text-[#667085] mt-1'>{card.sub}</p>
+                                    <p className='text-xs text-slate-600 group-hover:text-[var(--erp-indigo)] transition-colors'>{card.label}</p>
+                                    <p className='text-xl font-semibold text-[var(--erp-ink)] mt-1'>{card.value}</p>
+                                    <p className='text-xs text-[var(--erp-slate)] mt-1'>{card.sub}</p>
                                 </div>
                                 <div className='flex flex-col items-end gap-2'>
-                                    <div className='p-2 rounded-xl bg-[#515DEF]/10 text-[#515DEF] shrink-0 group-hover:bg-[#515DEF] group-hover:text-white transition-colors'>
+                                    <div className='p-2 rounded-xl bg-[var(--erp-indigo)]/10 text-[var(--erp-indigo)] shrink-0 group-hover:bg-[var(--erp-indigo)] group-hover:text-white transition-colors'>
                                         <Icon size={18} />
                                     </div>
-                                    <ArrowUpRight size={14} className='text-slate-300 group-hover:text-indigo-500 transition-colors' />
+                                    <ArrowUpRight size={14} className='text-slate-300 group-hover:text-[var(--erp-indigo)] transition-colors' />
                                 </div>
                             </div>
                         </Link>
@@ -234,8 +234,8 @@ const Dashboard = () => {
 
             <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
                 <Widget title='Upcoming Audits'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Audit ID</th>
                                 <th className={thClass}>Audit Type</th>
@@ -245,8 +245,8 @@ const Dashboard = () => {
                         </thead>
                         <tbody>
                             {UPCOMING_AUDITS.map((row) => (
-                                <tr key={row.auditId} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg`}>{row.auditId}</td>
+                                <tr key={row.auditId} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg`}>{row.auditId}</td>
                                     <td className={tdClass}>{row.auditType}</td>
                                     <td className={tdClass}>{row.department}</td>
                                     <td className={`${tdClass} rounded-e-lg`}>{row.scheduledDate}</td>
@@ -257,8 +257,8 @@ const Dashboard = () => {
                 </Widget>
 
                 <Widget title='Critical Findings'>
-                    <table className='w-full text-sm text-left'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Finding ID</th>
                                 <th className={thClass}>Department</th>
@@ -267,8 +267,8 @@ const Dashboard = () => {
                         </thead>
                         <tbody>
                             {CRITICAL_FINDINGS.map((row) => (
-                                <tr key={row.findingId} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                    <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg`}>{row.findingId}</td>
+                                <tr key={row.findingId} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                    <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg`}>{row.findingId}</td>
                                     <td className={tdClass}>{row.department}</td>
                                     <td className={`${tdClass} rounded-e-lg`}>
                                         <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${severityBadgeColor[row.severity]}`}>
@@ -283,8 +283,8 @@ const Dashboard = () => {
             </div>
 
             <Widget title='Compliance Summary'>
-                <table className='w-full text-sm text-left'>
-                    <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                <table className='w-full text-sm text-left tabular-nums'>
+                    <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                         <tr>
                             <th className={`${thClass} rounded-s-lg`}>Department</th>
                             <th className={`${thClass} rounded-e-lg`}>Compliance %</th>
@@ -292,17 +292,17 @@ const Dashboard = () => {
                     </thead>
                     <tbody>
                         {COMPLIANCE_SUMMARY.map((row) => (
-                            <tr key={row.department} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                <td className={`${tdClass} font-medium text-[#1E1E1E] rounded-s-lg`}>{row.department}</td>
+                            <tr key={row.department} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                <td className={`${tdClass} font-medium text-[var(--erp-ink)] rounded-s-lg`}>{row.department}</td>
                                 <td className={`${tdClass} rounded-e-lg`}>
                                     <div className='flex items-center gap-3'>
-                                        <div className='flex-1 h-2 bg-[#EDEEF5] rounded-full overflow-hidden max-w-[200px]'>
+                                        <div className='flex-1 h-2 bg-[var(--erp-canvas)] rounded-full overflow-hidden max-w-[200px]'>
                                             <div
-                                                className='h-full bg-[#515DEF] rounded-full'
+                                                className='h-full bg-[var(--erp-indigo)] rounded-full'
                                                 style={{ width: `${row.compliance}%` }}
                                             />
                                         </div>
-                                        <span className='font-semibold text-[#1E1E1E]'>{row.compliance}%</span>
+                                        <span className='font-semibold text-[var(--erp-ink)]'>{row.compliance}%</span>
                                     </div>
                                 </td>
                             </tr>

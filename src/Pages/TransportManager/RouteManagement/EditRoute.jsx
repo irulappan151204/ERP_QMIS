@@ -19,7 +19,7 @@ const EditRoute = () => {
     if (!route) {
         return (
             <section>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Route not found or could not be loaded.
                 </div>
                 <div className='flex sm:justify-end justify-center gap-x-4 mt-6'>
@@ -36,14 +36,14 @@ const EditRoute = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
-                <h2 className='text-xl font-semibold text-black'>Route Details Information</h2>
-                <p className='text-sm text-[#667085] mt-1'>Editing {route.id} — {route.routeName}</p>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Route Details Information</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>Editing {route.id} — {route.routeName}</p>
                 <RouteDetailsForm route={route} />
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-6'>
-                <h2 className='text-xl font-semibold text-black'>Add Stops</h2>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-6'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Add Stops</h2>
                 {route.stops.map((stop, index) => (
                     <StopDetailsForm key={`${route.id}-stop-${index}`} stop={stop} index={index} />
                 ))}

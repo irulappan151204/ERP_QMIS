@@ -112,12 +112,12 @@ const RequestApprovals = () => {
     return (
         <section className='space-y-6 pb-12'>
             {/* Filter Section */}
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
                     <button
                         type='button'
                         onClick={handleClearFilters}
-                        className='inline-flex items-center gap-2 bg-[#515DEF] text-white uppercase text-xs font-semibold px-4 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer shadow-sm'
+                        className='inline-flex items-center gap-2 bg-[var(--erp-indigo)] text-white uppercase text-xs font-semibold px-4 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer shadow-sm'
                     >
                         <RotateCcw size={14} />
                         Clear Filters
@@ -138,7 +138,7 @@ const RequestApprovals = () => {
                                 setCurrentPage(1)
                             }}
                             placeholder='ID, purpose, department...'
-                            className='text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                            className='text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
 
@@ -150,7 +150,7 @@ const RequestApprovals = () => {
                                 setTypeFilter(e.target.value)
                                 setCurrentPage(1)
                             }}
-                            className='text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                            className='text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             <option value=''>All Types</option>
                             {REQUEST_TYPES.map((type) => (
@@ -169,7 +169,7 @@ const RequestApprovals = () => {
                                 setStatusFilter(e.target.value)
                                 setCurrentPage(1)
                             }}
-                            className='text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                            className='text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             <option value=''>All Statuses</option>
                             <option value='pending'>Pending</option>
@@ -191,7 +191,7 @@ const RequestApprovals = () => {
                                 placeholderText='Start Date'
                                 showMonthYearDropdown
                                 scrollableMonthYearDropdown
-                                className='w-full text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                className='w-full text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={15}
@@ -213,7 +213,7 @@ const RequestApprovals = () => {
                                 placeholderText='End Date'
                                 showMonthYearDropdown
                                 scrollableMonthYearDropdown
-                                className='w-full text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                className='w-full text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={15}
@@ -225,7 +225,7 @@ const RequestApprovals = () => {
             </div>
 
             {/* List Table Card */}
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
                     <div>
                         <h2 className='text-xl font-bold text-gray-900'>Request Approvals List</h2>
@@ -236,7 +236,7 @@ const RequestApprovals = () => {
                     <button
                         type='button'
                         onClick={() => setExportModal(true)}
-                        className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2 font-medium shadow-sm'
+                        className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer flex items-center gap-x-2 font-medium shadow-sm'
                     >
                         <Download size={16} />
                         Export
@@ -250,7 +250,7 @@ const RequestApprovals = () => {
                             setEntriesPerPage(Number(e.target.value))
                             setCurrentPage(1)
                         }}
-                        className='px-2.5 py-1 text-sm bg-white text-[#515DEF] border border-[#515DEF] rounded-md font-medium'
+                        className='px-2.5 py-1 text-sm bg-white text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl font-medium'
                     >
                         <option value='10'>10</option>
                         <option value='20'>20</option>
@@ -261,18 +261,18 @@ const RequestApprovals = () => {
                 </div>
 
                 <div className='relative overflow-x-auto rounded-lg border border-gray-100'>
-                    <table className='w-full text-sm text-left rtl:text-right'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr className='rounded-lg'>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase rounded-s-lg'>Request ID</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Request Type</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Request Date</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Purpose</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Amount</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Requested By</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Department</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase'>Status</th>
-                                <th className='px-3 py-3.5 text-[#0C1E5B] font-semibold uppercase text-center rounded-e-lg'>Actions</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase rounded-s-lg'>Request ID</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Request Type</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Request Date</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Purpose</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Amount</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Requested By</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Department</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase'>Status</th>
+                                <th className='px-3 py-3.5 text-[var(--erp-ink)] font-semibold uppercase text-center rounded-e-lg'>Actions</th>
                             </tr>
                         </thead>
                         <tbody className='divide-y divide-gray-100'>
@@ -286,9 +286,9 @@ const RequestApprovals = () => {
                                 paginatedRequests.map((request) => (
                                     <tr
                                         key={request.requestId}
-                                        className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7] rounded-lg transition-colors'
+                                        className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50 rounded-lg transition-colors'
                                     >
-                                        <td className='px-3 py-4 font-semibold text-[#1E1E1E] rounded-s-lg whitespace-nowrap'>
+                                        <td className='px-3 py-4 font-semibold text-[var(--erp-ink)] rounded-s-lg whitespace-nowrap'>
                                             {request.requestId}
                                         </td>
                                         <td className='px-3 py-4 whitespace-nowrap'>
@@ -299,7 +299,7 @@ const RequestApprovals = () => {
                                             </span>
                                         </td>
                                         <td className='px-3 py-4 whitespace-nowrap'>{request.requestDate}</td>
-                                        <td className='px-3 py-4 font-medium text-[#1E1E1E] max-w-xs truncate' title={request.purpose}>
+                                        <td className='px-3 py-4 font-medium text-[var(--erp-ink)] max-w-xs truncate' title={request.purpose}>
                                             {request.purpose}
                                         </td>
                                         <td className='px-3 py-4 whitespace-nowrap'>
@@ -315,7 +315,7 @@ const RequestApprovals = () => {
                                                     )}
                                                 </>
                                             ) : (
-                                                <span className='text-[#808080]'>—</span>
+                                                <span className='text-slate-600'>—</span>
                                             )}
                                         </td>
                                         <td className='px-3 py-4 whitespace-nowrap'>{request.requestedBy}</td>
@@ -328,10 +328,10 @@ const RequestApprovals = () => {
                                             </span>
                                         </td>
                                         <td className='px-3 py-4 text-center rounded-e-lg whitespace-nowrap'>
-                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-black' />}>
+                                            <Dropdown buttonContent={<EllipsisIcon size={16} className='text-[var(--erp-ink)]' />}>
                                                 <NavLink
                                                     to={`/joint-director/request-approvals/view-request?requestId=${request.requestId}`}
-                                                    className='w-full text-left p-2 hover:bg-[#515DEF] hover:text-white rounded cursor-pointer block text-sm'
+                                                    className='w-full text-left p-2 hover:bg-[var(--erp-indigo)] hover:text-white rounded cursor-pointer block text-sm'
                                                 >
                                                     View Details
                                                 </NavLink>
@@ -365,7 +365,7 @@ const RequestApprovals = () => {
 
             {/* Pagination */}
             <div className='flex justify-between items-center px-4 mt-4'>
-                <p className='text-sm font-medium text-[#515DEF]'>
+                <p className='text-sm font-medium text-[var(--erp-indigo)]'>
                     Showing {paginatedRequests.length === 0 ? 0 : (currentPage - 1) * entriesPerPage + 1} to{' '}
                     {Math.min(currentPage * entriesPerPage, filteredRequests.length)} of {filteredRequests.length} entries
                 </p>
@@ -374,18 +374,18 @@ const RequestApprovals = () => {
                         type='button'
                         disabled={currentPage <= 1}
                         onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                        className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'
+                        className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'
                     >
                         <ChevronLeft size={16} />
                     </button>
-                    <span className='size-8 flex justify-center items-center p-2 bg-[#515DEF] text-white border border-[#515DEF] rounded-full text-xs font-semibold'>
+                    <span className='size-8 flex justify-center items-center p-2 bg-[var(--erp-indigo)] text-white border border-[var(--erp-indigo)] rounded-full text-xs font-semibold'>
                         {currentPage}
                     </span>
                     <button
                         type='button'
                         disabled={currentPage >= totalPages}
                         onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-                        className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'
+                        className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'
                     >
                         <ChevronRight size={16} />
                     </button>

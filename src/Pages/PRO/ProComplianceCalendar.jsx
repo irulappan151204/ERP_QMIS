@@ -136,7 +136,7 @@ const ProComplianceCalendar = () => {
             required: true,
             render: (row) => (
                 <div className='flex items-center gap-2'>
-                    <CalendarIcon className='w-4 h-4 text-slate-400' />
+                    <CalendarIcon className='w-4 h-4 text-slate-500' />
                     <span className='font-mono font-medium text-slate-900'>{row.date}</span>
                 </div>
             ),
@@ -149,7 +149,7 @@ const ProComplianceCalendar = () => {
                 <div>
                     <div className='font-semibold text-slate-900'>{row.title}</div>
                     <div className='text-xs text-slate-500 flex items-center gap-2 mt-0.5'>
-                        <span className='bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded text-[11px]'>{row.type}</span>
+                        <span className='bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded text-xs'>{row.type}</span>
                         <span>{row.department}</span>
                     </div>
                 </div>
@@ -188,7 +188,7 @@ const ProComplianceCalendar = () => {
                     <button
                         type='button'
                         onClick={() => handleToggleStatus(row.id)}
-                        className='text-xs px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100 font-semibold transition-colors'
+                        className='text-xs px-2.5 py-1 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] font-semibold transition-colors'
                     >
                         {row.status === 'Complied & Closed' || row.status === 'Completed' ? 'Re-open' : 'Mark Complied'}
                     </button>
@@ -210,7 +210,7 @@ const ProComplianceCalendar = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <Building2 className='w-4 h-4' />
                             Statutory &amp; Regulatory Compliance
                         </div>
@@ -233,7 +233,7 @@ const ProComplianceCalendar = () => {
                         <button
                             type='button'
                             onClick={() => setShowAddModal(true)}
-                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Add Compliance Event
@@ -242,8 +242,8 @@ const ProComplianceCalendar = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -284,7 +284,7 @@ const ProComplianceCalendar = () => {
                             onClick={() => setCategoryFilter(cat)}
                             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                                 categoryFilter === cat
-                                    ? 'bg-teal-700 text-white shadow-xs'
+                                    ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                     : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
                             }`}
                         >
@@ -294,13 +294,13 @@ const ProComplianceCalendar = () => {
                 </div>
 
                 <div className='relative w-full md:w-64'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search compliance items...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500 focus:border-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)] focus:border-[var(--erp-indigo)]'
                     />
                 </div>
             </div>
@@ -323,14 +323,14 @@ const ProComplianceCalendar = () => {
 
             {/* Add Event Modal */}
             {showAddModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-4 border-b border-slate-100'>
                             <h3 className='text-base font-bold text-slate-900'>Add Statutory Compliance Deadline</h3>
                             <button
                                 type='button'
                                 onClick={() => setShowAddModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -344,7 +344,7 @@ const ProComplianceCalendar = () => {
                                     value={newEvent.title}
                                     onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
                                     placeholder='e.g. CBSE Affiliation Extension Report Submission'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -356,7 +356,7 @@ const ProComplianceCalendar = () => {
                                         required
                                         value={newEvent.date}
                                         onChange={(e) => setNewEvent({ ...newEvent, date: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -364,7 +364,7 @@ const ProComplianceCalendar = () => {
                                     <select
                                         value={newEvent.type}
                                         onChange={(e) => setNewEvent({ ...newEvent, type: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Correspondence'>Correspondence</option>
                                         <option value='Permit Renewal'>Permit Renewal</option>
@@ -383,7 +383,7 @@ const ProComplianceCalendar = () => {
                                         value={newEvent.department}
                                         onChange={(e) => setNewEvent({ ...newEvent, department: e.target.value })}
                                         placeholder='e.g. CBSE Regional Office'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -391,7 +391,7 @@ const ProComplianceCalendar = () => {
                                     <select
                                         value={newEvent.priority}
                                         onChange={(e) => setNewEvent({ ...newEvent, priority: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Normal'>Normal</option>
                                         <option value='Urgent'>Urgent</option>
@@ -407,7 +407,7 @@ const ProComplianceCalendar = () => {
                                     value={newEvent.notes}
                                     onChange={(e) => setNewEvent({ ...newEvent, notes: e.target.value })}
                                     placeholder='Enter details, required documentation, or reference links...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -421,7 +421,7 @@ const ProComplianceCalendar = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Save Compliance Event
                                 </button>
@@ -433,51 +433,51 @@ const ProComplianceCalendar = () => {
 
             {/* Event Detail Modal */}
             {selectedEvent && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <h3 className='text-sm font-bold text-slate-900'>Compliance Obligation Details</h3>
                             <button
                                 type='button'
                                 onClick={() => setSelectedEvent(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
                         </div>
                         <div className='mt-4 space-y-3 text-xs'>
                             <div>
-                                <span className='text-slate-400 block text-[11px] font-medium'>Milestone / Title</span>
+                                <span className='text-slate-500 block text-xs font-medium'>Milestone / Title</span>
                                 <span className='text-slate-900 font-bold text-sm'>{selectedEvent.title}</span>
                             </div>
                             <div className='grid grid-cols-2 gap-2'>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Due Date</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Due Date</span>
                                     <span className='font-mono font-semibold text-slate-800'>{selectedEvent.date}</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Category</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Category</span>
                                     <span className='font-semibold text-slate-800'>{selectedEvent.type}</span>
                                 </div>
                             </div>
                             <div>
-                                <span className='text-slate-400 block text-[11px] font-medium'>Authority / Department</span>
+                                <span className='text-slate-500 block text-xs font-medium'>Authority / Department</span>
                                 <span className='text-slate-800 font-medium'>{selectedEvent.department}</span>
                             </div>
                             <div className='grid grid-cols-2 gap-2'>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Urgency</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Urgency</span>
                                     <span className='font-bold text-rose-700'>{selectedEvent.priority}</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Status</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Status</span>
                                     <StatusBadge status={selectedEvent.status} />
                                 </div>
                             </div>
                             {selectedEvent.refId && (
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>System Linkage Ref</span>
-                                    <span className='font-mono text-[11px] text-teal-700 bg-teal-50 px-2 py-0.5 rounded'>
+                                    <span className='text-slate-500 block text-xs font-medium'>System Linkage Ref</span>
+                                    <span className='font-mono text-xs text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded'>
                                         {selectedEvent.refId}
                                     </span>
                                 </div>

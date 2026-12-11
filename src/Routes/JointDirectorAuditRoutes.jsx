@@ -11,7 +11,7 @@ import AuditMonitoringList from '../Pages/JointDirectorAudit/AuditMonitoring/Aud
 import ViewAuditMonitoring from '../Pages/JointDirectorAudit/AuditMonitoring/ViewAuditMonitoring'
 import FindingsComplianceList from '../Pages/JointDirectorAudit/FindingsCompliance/FindingsComplianceList'
 import ViewFinding from '../Pages/JointDirectorAudit/FindingsCompliance/ViewFinding'
-import UniversalReportsAnalyticsWorkspace from '../Common/ReportsAnalytics/UniversalReportsAnalyticsWorkspace'
+import { UniversalReportsAnalyticsWorkspace } from './LazySharedWorkspaces'
 import { TaskManagementRoutes } from '../Common/TaskManagement/TaskManagementRoutes'
 import ViewEmployeeProfile from '../Pages/JointDirectorAudit/EmployeeManagement/ViewEmployeeProfile'
 import RequestApprovals from '../Pages/JointDirectorAudit/RequestApprovals/RequestApprovals'

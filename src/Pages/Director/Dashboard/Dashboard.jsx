@@ -39,7 +39,7 @@ const Dashboard = () => {
                         <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                             Managing Director Command Center
                         </h1>
-                        <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                        <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                             Supreme Oversight
                         </span>
                     </div>
@@ -65,7 +65,7 @@ const Dashboard = () => {
                     change='+4.2%'
                     isPositive={true}
                     context='Main Campus & City Wing combined'
-                    to='/director/students/student-details'
+                    to='/director/user-management/student-database'
                 />
                 <EnterpriseKpiCard
                     title='Faculty & Staff Strength'
@@ -73,7 +73,7 @@ const Dashboard = () => {
                     change='98.4%'
                     isPositive={true}
                     context='High institutional retention rate'
-                    to='/director/human-resource/teachers-list'
+                    to='/director/user-management/employee-database'
                 />
                 <EnterpriseKpiCard
                     title='Average Daily Attendance'
@@ -81,7 +81,7 @@ const Dashboard = () => {
                     change='+1.1%'
                     isPositive={true}
                     context='Biometric ESSL SilkBio verified'
-                    to='/director/attendance/student'
+                    to='/director/attendance-and-leave'
                 />
                 <EnterpriseKpiCard
                     title='Annual Fee Realization'
@@ -89,7 +89,7 @@ const Dashboard = () => {
                     change='₹18.4 Cr'
                     isPositive={true}
                     context='Term 1 & Term 2 target achieved'
-                    to='/director/finance-accounts/fee-collection'
+                    to='/director/request-approvals'
                 />
             </div>
 
@@ -164,10 +164,10 @@ const Dashboard = () => {
                 <div className='rounded-[1.25rem] border border-slate-200/80 bg-white p-5 shadow-xs'>
                     <div className='flex items-center justify-between border-b border-slate-100 pb-3 mb-3'>
                         <div className='flex items-center gap-2'>
-                            <FileCheck size={16} className='text-blue-600' />
+                            <FileCheck size={16} className='text-[var(--erp-indigo)]' />
                             <h3 className='text-sm font-semibold text-slate-900'>Executive Capex Approvals (&gt; ₹10,000)</h3>
                         </div>
-                        <span className='rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700'>
+                        <span className='rounded-full bg-[#EEF2FF] px-2 py-0.5 text-xs font-semibold text-[var(--erp-indigo)]'>
                             MD Threshold
                         </span>
                     </div>
@@ -181,11 +181,11 @@ const Dashboard = () => {
                             <div key={req.title} className='flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs'>
                                 <div>
                                     <p className='font-semibold text-slate-800'>{req.title}</p>
-                                    <p className='text-slate-400 mt-0.5'>{req.dept}</p>
+                                    <p className='text-slate-500 mt-0.5'>{req.dept}</p>
                                 </div>
                                 <div className='text-right'>
                                     <p className='font-bold text-slate-900'>{req.amount}</p>
-                                    <span className='text-[10px] text-blue-600 font-semibold cursor-pointer hover:underline'>Authorize</span>
+                                    <span className='text-xs text-[var(--erp-indigo)] font-semibold cursor-pointer hover:underline'>Authorize</span>
                                 </div>
                             </div>
                         ))}
@@ -198,7 +198,7 @@ const Dashboard = () => {
                             <ShieldCheck size={16} className='text-emerald-600' />
                             <h3 className='text-sm font-semibold text-slate-900'>Quality Audit ATR Clearance Health</h3>
                         </div>
-                        <NavLink to='/joint-director-audit/dashboard' className='text-xs font-semibold text-blue-600 hover:underline'>
+                        <NavLink to='/joint-director-audit/dashboard' className='text-xs font-semibold text-[var(--erp-indigo)] hover:underline'>
                             Audit Portal
                         </NavLink>
                     </div>
@@ -213,7 +213,7 @@ const Dashboard = () => {
                                 <p className='font-semibold text-slate-800'>Super Admin System Audit Trail</p>
                                 <p className='text-slate-500 mt-0.5'>Immutable ledger of user login sessions, report exports, and DSR unlock events.</p>
                             </div>
-                            <NavLink to='/super-admin/audit-logs' className='inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1 font-semibold text-blue-700 hover:bg-blue-100'>
+                            <NavLink to='/director/audit-observations' className='inline-flex items-center gap-1 rounded-lg bg-[#EEF2FF] px-2.5 py-1 font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF]'>
                                 Inspect Logs <ArrowRight size={12} />
                             </NavLink>
                         </div>

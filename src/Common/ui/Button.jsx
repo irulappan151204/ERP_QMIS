@@ -39,7 +39,7 @@ const Button = forwardRef(({
     }
 
     const sizeStyles = {
-        xs: 'px-2.5 py-1 text-[11px] gap-1 rounded-lg',
+        xs: 'px-2.5 py-1 text-xs gap-1 rounded-lg',
         sm: 'px-3 py-1.5 text-xs gap-1.5 rounded-lg',
         md: 'px-4 py-2 text-xs gap-1.5 rounded-xl',
         lg: 'px-5 py-2.5 text-sm gap-2 rounded-xl',
@@ -48,7 +48,7 @@ const Button = forwardRef(({
     }
 
     const baseClasses =
-        'inline-flex items-center justify-center font-semibold transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none'
+        'inline-flex items-center justify-center font-semibold transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none'
 
     const resolvedClasses = [
         baseClasses,

@@ -147,7 +147,7 @@ const RefundsManagementTab = () => {
 
             const res = await feeService.requestRefund(payload)
             if (res.success) {
-                toast.success(`✓ Refund request for ₹${Number(formData.refundAmount).toLocaleString('en-IN')} initiated! Forwarded for Accounts Verification.`)
+                toast.success(`Refund request for ₹${Number(formData.refundAmount).toLocaleString('en-IN')} initiated! Forwarded for Accounts Verification.`)
                 setIsCreateModalOpen(false)
                 setRefreshKey(k => k + 1)
             }
@@ -166,7 +166,7 @@ const RefundsManagementTab = () => {
                 remarks: approvalNotes,
             })
             if (res.success) {
-                toast.success(`✓ Refund status updated to "${nextStatus}"!`)
+                toast.success(`Refund status updated to "${nextStatus}"!`)
                 setIsProcessModalOpen(false)
                 setSelectedRefund(null)
                 setRefreshKey(k => k + 1)
@@ -193,7 +193,7 @@ const RefundsManagementTab = () => {
             })
 
             if (res.success) {
-                toast.success(`✓ Refund of ₹${Number(selectedRefund.refundAmount).toLocaleString('en-IN')} successfully disbursed! Payment voucher ${voucherNumber} generated.`)
+                toast.success(`Refund of ₹${Number(selectedRefund.refundAmount).toLocaleString('en-IN')} successfully disbursed! Payment voucher ${voucherNumber} generated.`)
                 setIsDisburseModalOpen(false)
                 setSelectedRefund(null)
                 setRefreshKey(k => k + 1)
@@ -268,13 +268,13 @@ const RefundsManagementTab = () => {
             {/* Top KPI Cards */}
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
                 <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-4'>
-                    <div className='w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold'>
+                    <div className='w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center font-bold'>
                         <RotateCcw size={24} />
                     </div>
                     <div>
                         <span className='text-xs font-semibold text-slate-500 uppercase block'>Total Applications</span>
                         <span className='text-2xl font-bold text-slate-900'>{kpis.total} Requests</span>
-                        <span className='text-xs text-slate-400 block mt-0.5'>Lifetime Lodged</span>
+                        <span className='text-xs text-slate-500 block mt-0.5'>Lifetime Lodged</span>
                     </div>
                 </div>
 
@@ -285,18 +285,18 @@ const RefundsManagementTab = () => {
                     <div>
                         <span className='text-xs font-semibold text-slate-500 uppercase block'>Accounts Verification</span>
                         <span className='text-2xl font-bold text-amber-700'>{kpis.pendingAccounts} Pending</span>
-                        <span className='text-xs text-slate-400 block mt-0.5'>Audit Clearance Queue</span>
+                        <span className='text-xs text-slate-500 block mt-0.5'>Audit Clearance Queue</span>
                     </div>
                 </div>
 
                 <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-4'>
-                    <div className='w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold'>
+                    <div className='w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center font-bold'>
                         <ShieldCheck size={24} />
                     </div>
                     <div>
                         <span className='text-xs font-semibold text-slate-500 uppercase block'>JD Sanction Queue</span>
-                        <span className='text-2xl font-bold text-purple-700'>{kpis.pendingJd} Awaiting</span>
-                        <span className='text-xs text-slate-400 block mt-0.5'>Executive Sign-Off</span>
+                        <span className='text-2xl font-bold text-[var(--erp-indigo)]'>{kpis.pendingJd} Awaiting</span>
+                        <span className='text-xs text-slate-500 block mt-0.5'>Executive Sign-Off</span>
                     </div>
                 </div>
 
@@ -307,7 +307,7 @@ const RefundsManagementTab = () => {
                     <div>
                         <span className='text-xs font-semibold text-slate-500 uppercase block'>Total Disbursed</span>
                         <span className='text-2xl font-bold text-emerald-700'>₹{Number(kpis.totalDisbursedAmount).toLocaleString('en-IN')}</span>
-                        <span className='text-xs text-slate-400 block mt-0.5'>{kpis.disbursedCount} Vouchers Released</span>
+                        <span className='text-xs text-slate-500 block mt-0.5'>{kpis.disbursedCount} Vouchers Released</span>
                     </div>
                 </div>
             </div>
@@ -316,13 +316,13 @@ const RefundsManagementTab = () => {
             <div className='flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-xs'>
                 <div className='flex items-center gap-3 flex-wrap'>
                     <div className='relative w-full sm:w-72'>
-                        <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' />
+                        <Search size={16} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500' />
                         <input
                             type='text'
                             placeholder='Search by student, ID or voucher...'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className='w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500'
+                            className='w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
 
@@ -356,7 +356,7 @@ const RefundsManagementTab = () => {
                 <button
                     type='button'
                     onClick={() => setIsCreateModalOpen(true)}
-                    className='inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl shadow-xs transition-colors cursor-pointer'
                 >
                     <Plus size={16} />
                     Initiate Refund Request
@@ -366,8 +366,8 @@ const RefundsManagementTab = () => {
             {/* Refunds Table */}
             <div className='overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs'>
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-left text-xs'>
-                        <thead className='bg-slate-50/75 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider'>
+                    <table className='w-full text-left text-xs tabular-nums'>
+                        <thead className='bg-slate-50/75 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider'>
                             <tr>
                                 <th className='py-3.5 px-4'>Request / Voucher #</th>
                                 <th className='py-3.5 px-4'>Student Details</th>
@@ -381,7 +381,7 @@ const RefundsManagementTab = () => {
                         <tbody className='divide-y divide-slate-100 text-slate-700'>
                             {filteredRefunds.length === 0 ? (
                                 <tr>
-                                    <td colSpan={7} className='py-8 px-4 text-center text-slate-400'>
+                                    <td colSpan={7} className='py-8 px-4 text-center text-slate-500'>
                                         No refund applications matching the search criteria.
                                     </td>
                                 </tr>
@@ -396,16 +396,16 @@ const RefundsManagementTab = () => {
                                     return (
                                         <tr key={ref.id} className='hover:bg-slate-50/60 transition-colors'>
                                             <td className='py-3.5 px-4'>
-                                                <span className='font-mono font-bold text-indigo-700 block'>{ref.refundVoucherNumber || ref.id}</span>
-                                                <span className='text-[10px] text-slate-400 font-mono'>Ref: {ref.id}</span>
+                                                <span className='font-mono font-bold text-[var(--erp-indigo)] block'>{ref.refundVoucherNumber || ref.id}</span>
+                                                <span className='text-xs text-slate-500 font-mono'>Ref: {ref.id}</span>
                                             </td>
                                             <td className='py-3.5 px-4'>
                                                 <span className='font-bold text-slate-900 block'>{ref.studentName}</span>
-                                                <span className='text-[11px] text-slate-400 font-mono'>{ref.studentId}</span>
+                                                <span className='text-xs text-slate-500 font-mono'>{ref.studentId}</span>
                                             </td>
                                             <td className='py-3.5 px-4'>
                                                 <span className='font-semibold text-slate-800 block'>{ref.refundCategory}</span>
-                                                <span className='text-[10px] text-slate-500'>Receipt: {ref.paymentReceiptId || 'REC-DIRECT'}</span>
+                                                <span className='text-xs text-slate-500'>Receipt: {ref.paymentReceiptId || 'REC-DIRECT'}</span>
                                             </td>
                                             <td className='py-3.5 px-4 text-right font-extrabold text-sm text-slate-900'>
                                                 ₹{Number(ref.refundAmount).toLocaleString('en-IN')}
@@ -414,18 +414,18 @@ const RefundsManagementTab = () => {
                                                 <span className='text-xs font-medium text-slate-800 block'>
                                                     {ref.beneficiaryBankDetails?.bankName || 'Direct Credit'}
                                                 </span>
-                                                <span className='text-[10px] text-slate-500 font-mono'>
+                                                <span className='text-xs text-slate-500 font-mono'>
                                                     {ref.beneficiaryBankDetails?.accountNumber ? `A/C: ${ref.beneficiaryBankDetails.accountNumber}` : 'Online Ref'}
                                                 </span>
                                             </td>
                                             <td className='py-3.5 px-4 text-center'>
-                                                <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                                                <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
                                                     isDisbursed ? 'bg-emerald-100 text-emerald-800' :
-                                                    isApproved ? 'bg-indigo-100 text-indigo-800' :
-                                                    isPendingJd ? 'bg-purple-100 text-purple-800' :
+                                                    isApproved ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]' :
+                                                    isPendingJd ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]' :
                                                     isPendingAcc ? 'bg-amber-100 text-amber-800' :
                                                     isRejected ? 'bg-rose-100 text-rose-800' :
-                                                    'bg-blue-100 text-blue-800'
+                                                    'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                 }`}>
                                                     {ref.status}
                                                 </span>
@@ -451,7 +451,7 @@ const RefundsManagementTab = () => {
                                                                 setSelectedRefund(ref)
                                                                 setIsProcessModalOpen(true)
                                                             }}
-                                                            className='px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-50 text-purple-700 hover:bg-purple-100 cursor-pointer'
+                                                            className='px-2.5 py-1 text-xs font-bold rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] cursor-pointer'
                                                         >
                                                             JD Sanction →
                                                         </button>
@@ -492,14 +492,14 @@ const RefundsManagementTab = () => {
 
             {/* MODAL: Initiate New Refund Request */}
             {isCreateModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs overflow-y-auto'>
                     <div className='bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4 animate-in zoom-in-95'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900 flex items-center gap-2'>
-                                <RotateCcw size={18} className='text-indigo-600' />
+                                <RotateCcw size={18} className='text-[var(--erp-indigo)]' />
                                 Initiate Fee Refund Request
                             </h3>
-                            <button type='button' onClick={() => setIsCreateModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button type='button' onClick={() => setIsCreateModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={20} />
                             </button>
                         </div>
@@ -578,13 +578,13 @@ const RefundsManagementTab = () => {
                                         max={formData.paidAmount}
                                         value={formData.refundAmount}
                                         onChange={(e) => setFormData(prev => ({ ...prev, refundAmount: Number(e.target.value) }))}
-                                        className='w-full rounded-xl border border-slate-200 p-2 font-bold text-indigo-700 text-sm'
+                                        className='w-full rounded-xl border border-slate-200 p-2 font-bold text-[var(--erp-indigo)] text-sm'
                                     />
                                 </div>
                             </div>
 
                             <div className='p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2'>
-                                <span className='font-bold text-slate-800 block text-[11px] uppercase'>Beneficiary Direct Credit Coordinates</span>
+                                <span className='font-bold text-slate-800 block text-xs uppercase'>Beneficiary Direct Credit Coordinates</span>
                                 <div className='grid grid-cols-2 gap-2'>
                                     <input
                                         type='text'
@@ -632,7 +632,7 @@ const RefundsManagementTab = () => {
                                 <button type='button' onClick={() => setIsCreateModalOpen(false)} className='px-4 py-2 font-semibold text-slate-600'>
                                     Cancel
                                 </button>
-                                <button type='submit' className='px-4 py-2 font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl cursor-pointer shadow-xs'>
+                                <button type='submit' className='px-4 py-2 font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl cursor-pointer shadow-xs'>
                                     Submit for Verification
                                 </button>
                             </div>
@@ -643,14 +643,14 @@ const RefundsManagementTab = () => {
 
             {/* MODAL: Review & Advance Stage */}
             {isProcessModalOpen && selectedRefund && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs overflow-y-auto'>
                     <div className='bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900 flex items-center gap-2'>
-                                <ShieldCheck size={18} className='text-purple-600' />
+                                <ShieldCheck size={18} className='text-[var(--erp-indigo)]' />
                                 Multi-Department Verification & Approval
                             </h3>
-                            <button type='button' onClick={() => setIsProcessModalOpen(false)} className='text-slate-400'>
+                            <button type='button' onClick={() => setIsProcessModalOpen(false)} className='text-slate-500'>
                                 <X size={20} />
                             </button>
                         </div>
@@ -661,8 +661,8 @@ const RefundsManagementTab = () => {
                             <span className='block text-slate-500 italic mt-1'>"{selectedRefund.reason}"</span>
                         </div>
 
-                        <div className='space-y-1.5 p-3 rounded-xl bg-indigo-50/60 border border-indigo-100 text-xs text-indigo-950'>
-                            <span className='font-bold block uppercase text-[10px]'>Clearance Checklist</span>
+                        <div className='space-y-1.5 p-3 rounded-xl bg-[#EEF2FF]/60 border border-[#C7D2FE] text-xs text-indigo-950'>
+                            <span className='font-bold block uppercase text-xs'>Clearance Checklist</span>
                             <div className='flex items-center gap-2'><Check size={14} className='text-emerald-600' /> Library Dues Cleared</div>
                             <div className='flex items-center gap-2'><Check size={14} className='text-emerald-600' /> Hostel / Boarding Bed Vacated & Cleared</div>
                             <div className='flex items-center gap-2'><Check size={14} className='text-emerald-600' /> Science & IT Lab Inventory Returned</div>
@@ -694,7 +694,7 @@ const RefundsManagementTab = () => {
                                     <button
                                         type='button'
                                         onClick={() => handleAdvanceStage(selectedRefund, REFUND_STATUS.PENDING_JD)}
-                                        className='px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl cursor-pointer shadow-xs'
+                                        className='px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl cursor-pointer shadow-xs'
                                     >
                                         Verify & Forward to JD →
                                     </button>
@@ -703,10 +703,9 @@ const RefundsManagementTab = () => {
                                     <button
                                         type='button'
                                         onClick={() => handleAdvanceStage(selectedRefund, REFUND_STATUS.APPROVED)}
-                                        className='px-4 py-2 text-xs font-bold text-white bg-purple-600 hover:bg-purple-700 rounded-xl cursor-pointer shadow-xs'
+                                        className='px-4 py-2 text-xs font-bold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] rounded-xl cursor-pointer shadow-xs'
                                     >
-                                        Sanction Approved ✓
-                                    </button>
+                                        Sanction Approved </button>
                                 )}
                             </div>
                         </div>
@@ -716,14 +715,14 @@ const RefundsManagementTab = () => {
 
             {/* MODAL: Disburse Refund Payment */}
             {isDisburseModalOpen && selectedRefund && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs overflow-y-auto'>
                     <div className='bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-emerald-800 flex items-center gap-2'>
                                 <DollarSign size={20} className='text-emerald-600' />
                                 Disburse Refund & Issue Payment Voucher
                             </h3>
-                            <button type='button' onClick={() => setIsDisburseModalOpen(false)} className='text-slate-400'>
+                            <button type='button' onClick={() => setIsDisburseModalOpen(false)} className='text-slate-500'>
                                 <X size={20} />
                             </button>
                         </div>
@@ -779,7 +778,7 @@ const RefundsManagementTab = () => {
                             )}
 
                             {disburseData.disbursementMode === 'Credit Note / Fee Adjustment' && (
-                                <div className='p-3 bg-blue-50 border border-blue-200 rounded-xl text-blue-900'>
+                                <div className='p-3 bg-[#EEF2FF] border border-[#C7D2FE] rounded-xl text-[var(--erp-indigo)]'>
                                     <span className='font-bold block'>Credit Adjustment Policy</span>
                                     <span>Credit note of ₹{Number(selectedRefund.refundAmount).toLocaleString('en-IN')} will be credited against the student's next academic term fee installment.</span>
                                 </div>

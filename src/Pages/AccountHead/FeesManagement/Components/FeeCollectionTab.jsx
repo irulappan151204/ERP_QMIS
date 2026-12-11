@@ -294,7 +294,7 @@ const FeeCollectionTab = () => {
                     {row.children.map((c) => (
                         <span key={c.id} className='inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--erp-canvas)] text-xs font-medium text-[var(--erp-slate)] border border-[var(--erp-line)]'>
                             <span>{c.studentName}</span>
-                            <span className='text-[10px] text-[var(--erp-muted)]'>({c.gradeSection})</span>
+                            <span className='text-xs text-[var(--erp-muted)]'>({c.gradeSection})</span>
                         </span>
                     ))}
                 </div>
@@ -407,7 +407,7 @@ const FeeCollectionTab = () => {
                                             key={c.id}
                                             type='button'
                                             onClick={() => selectStudent(c.rawStudent)}
-                                            className='inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[var(--erp-indigo)] text-white text-xs font-semibold hover:opacity-90 cursor-pointer shadow-xs'
+                                            className='inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[var(--erp-indigo)] text-white text-xs font-semibold hover:bg-[var(--erp-indigo-strong)] cursor-pointer shadow-xs'
                                             title={`Collect fees for ${c.studentName}`}
                                         >
                                             <Wallet size={12} />
@@ -423,12 +423,12 @@ const FeeCollectionTab = () => {
 
             {activeStudent && (
                 <>
-                    <div className='flex items-center justify-between p-3.5 bg-indigo-50/70 border border-indigo-200 rounded-xl'>
+                    <div className='flex items-center justify-between p-3.5 bg-[#EEF2FF]/70 border border-[#C7D2FE] rounded-xl'>
                         <div className='flex items-center gap-2'>
                             <button
                                 type='button'
                                 onClick={() => selectStudent(null)}
-                                className='inline-flex items-center gap-1 text-xs font-semibold text-[var(--erp-indigo)] bg-white px-2.5 py-1.5 rounded-lg border border-indigo-200 hover:bg-indigo-50 cursor-pointer shadow-xs'
+                                className='inline-flex items-center gap-1 text-xs font-semibold text-[var(--erp-indigo)] bg-white px-2.5 py-1.5 rounded-lg border border-[#C7D2FE] hover:bg-[#EEF2FF] cursor-pointer shadow-xs'
                             >
                                 <ArrowLeft size={13} />
                                 <span>Back to All Students & Families</span>
@@ -453,7 +453,7 @@ const FeeCollectionTab = () => {
                     <StudentFeeSummary summary={summary} />
 
                     <div className='flex flex-wrap gap-2'>
-                        <button type='button' onClick={() => setHistoryOpen(true)} className='inline-flex items-center gap-2 text-sm border border-[#515DEF] text-[#515DEF] px-4 py-2 rounded-md cursor-pointer hover:bg-indigo-50'>
+                        <button type='button' onClick={() => setHistoryOpen(true)} className='inline-flex items-center gap-2 text-sm border border-[var(--erp-indigo)] text-[var(--erp-indigo)] px-4 py-2 rounded-xl cursor-pointer hover:bg-[#EEF2FF]'>
                             <History size={16} /> Payment History
                         </button>
                         <button type='button' disabled title='Payment links require a connected payment gateway.' className='inline-flex items-center gap-2 rounded-md border border-[var(--erp-line-strong)] px-4 py-2 text-sm text-[var(--erp-muted)] opacity-60'>
@@ -463,7 +463,7 @@ const FeeCollectionTab = () => {
 
                     {grouped.map((group) => (
                         <div key={group.label} className='space-y-3'>
-                            <h3 className='text-base font-semibold text-[#1E1E1E]'>{group.label}</h3>
+                            <h3 className='text-base font-semibold text-[var(--erp-ink)]'>{group.label}</h3>
                             <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
                                 {group.items.map((item) => (
                                     <div key={item.id} className='space-y-2'>
@@ -481,9 +481,9 @@ const FeeCollectionTab = () => {
                                                     value={waiverReason}
                                                     onChange={(event) => setWaiverReason(event.target.value)}
                                                     placeholder='Fine waiver reason'
-                                                    className='flex-1 text-sm border border-[#D9D9D9] rounded-md px-3 py-2'
+                                                    className='flex-1 text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2'
                                                 />
-                                                <button type='button' onClick={() => handleWaive(item.id)} className='text-sm text-[#515DEF] border border-[#515DEF] px-3 py-2 rounded-md cursor-pointer'>
+                                                <button type='button' onClick={() => handleWaive(item.id)} className='text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] px-3 py-2 rounded-xl cursor-pointer'>
                                                     Waive fine
                                                 </button>
                                             </div>
@@ -494,16 +494,16 @@ const FeeCollectionTab = () => {
                         </div>
                     ))}
 
-                    <div className='sticky bottom-3 bg-white rounded-2xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border border-[var(--erp-line)]'>
-                        <div className='text-sm text-[#667085] space-y-0.5'>
+                    <div className='sticky bottom-3 bg-white rounded-2xl shadow-xs p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border border-[var(--erp-line)]'>
+                        <div className='text-sm text-[var(--erp-slate)] space-y-0.5'>
                             <p>Selected net {formatCurrency(Math.max(0, totalAmount - lateFee))} · Late fee {formatCurrency(lateFee)}</p>
-                            <p className='text-lg font-semibold text-[#1E1E1E]'>Total Amount {formatCurrency(totalAmount)}</p>
+                            <p className='text-lg font-semibold text-[var(--erp-ink)]'>Total Amount {formatCurrency(totalAmount)}</p>
                         </div>
                         <button
                             type='button'
                             disabled={!totalAmount}
                             onClick={() => setPaymentOpen(true)}
-                            className='inline-flex items-center justify-center gap-2 bg-[#515DEF] text-white px-5 py-2.5 rounded-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#434dbd]'
+                            className='inline-flex items-center justify-center gap-2 bg-[var(--erp-indigo)] text-white px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--erp-indigo-strong)]'
                         >
                             <Wallet size={16} /> Pay / Collect
                         </button>

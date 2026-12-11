@@ -164,7 +164,7 @@ const busIcon = L.divIcon({
         border:3px solid white;
         box-shadow: 0 4px 16px rgba(81,93,239,0.55), 0 0 0 6px rgba(81,93,239,0.18);
         font-size:22px;
-      ">🚌</div>
+      ">BUS</div>
       <div style="
         background:#515DEF;
         color:white;
@@ -181,8 +181,8 @@ const busIcon = L.divIcon({
     iconAnchor: [22, 22],
 });
 
-const startIcon = makeStopIcon("#22c55e", "📍 Pickup Point");
-const endIcon = makeStopIcon("#f59e0b", "🏫 Queen Mira School");
+const startIcon = makeStopIcon("#22c55e", "Pickup Point");
+const endIcon = makeStopIcon("#f59e0b", "Queen Mira School");
 
 // ─── Fit Bounds Helper ─────────────────────────────────────────────────────────
 function FitBounds({ coords }) {
@@ -205,14 +205,14 @@ export default function BusTrackingMap() {
         <div className="flex flex-col">
 
             {/* ── Top Info Bar ── */}
-            <div className="flex items-center justify-between flex-wrap gap-3 px-4 py-3 border-b border-[#f2f4f7]">
+            <div className="flex items-center justify-between flex-wrap gap-3 px-4 py-3 border-b border-[var(--erp-line)]">
                 <div className="flex items-center gap-3">
-                    <div className="bg-[#515DEF] p-2 rounded-xl">
-                        <span className="text-white text-xl">🚌</span>
+                    <div className="bg-[var(--erp-indigo)] p-2 rounded-xl">
+                        <span className="text-white text-xl">BUS</span>
                     </div>
                     <div>
-                        <p className="text-[#0C1E5B] font-semibold text-base leading-tight">Bus Route — Morning Pick-up</p>
-                        <p className="text-[#667085] text-xs">Vehicle: TN 59 AB 1234 &nbsp;·&nbsp; Driver: Rajan M.</p>
+                        <p className="text-[var(--erp-ink)] font-semibold text-base leading-tight">Bus Route — Morning Pick-up</p>
+                        <p className="text-[var(--erp-slate)] text-xs">Vehicle: TN 59 AB 1234 &nbsp;·&nbsp; Driver: Rajan M.</p>
                     </div>
                 </div>
 
@@ -229,12 +229,12 @@ export default function BusTrackingMap() {
                     </a>
 
                     {/* Live badge */}
-                    <div className="flex items-center gap-2 bg-[#EDEEF5] rounded-full px-3 py-1.5">
+                    <div className="flex items-center gap-2 bg-[var(--erp-canvas)] rounded-full px-3 py-1.5">
                         <span className="relative flex h-2.5 w-2.5">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                         </span>
-                        <span className="text-[#0C1E5B] text-xs font-semibold tracking-wide">LIVE</span>
+                        <span className="text-[var(--erp-ink)] text-xs font-semibold tracking-wide">LIVE</span>
                     </div>
                 </div>
             </div>
@@ -270,7 +270,7 @@ export default function BusTrackingMap() {
                     {/* START marker */}
                     <Marker position={START_POINT} icon={startIcon}>
                         <Popup>
-                            <div className="text-sm font-semibold">📍 Pickup Point</div>
+                            <div className="text-sm font-semibold">Pickup Point</div>
                             <div className="text-xs text-gray-500 mt-1">Palanganatham, Madurai</div>
                             <div className="text-xs text-gray-500">Lat: {START_POINT[0].toFixed(4)}, Lng: {START_POINT[1].toFixed(4)}</div>
                         </Popup>
@@ -279,7 +279,7 @@ export default function BusTrackingMap() {
                     {/* END marker */}
                     <Marker position={END_POINT} icon={endIcon}>
                         <Popup>
-                            <div className="text-sm font-semibold">🏫 Queen Mira International School</div>
+                            <div className="text-sm font-semibold">Queen Mira International School</div>
                             <div className="text-xs text-gray-500 mt-1">Kochadai, Madurai — 625 019</div>
                             <div className="text-xs text-gray-500">Lat: {END_POINT[0].toFixed(4)}, Lng: {END_POINT[1].toFixed(4)}</div>
                         </Popup>
@@ -288,7 +288,7 @@ export default function BusTrackingMap() {
                     {/* BUS marker */}
                     <Marker position={BUS_POSITION} icon={busIcon}>
                         <Popup>
-                            <div className="text-sm font-semibold">🚌 Bus-001 (Current Location)</div>
+                            <div className="text-sm font-semibold">Bus-001 (Current Location)</div>
                             <div className="text-xs text-gray-500 mt-1">En route to Queen Mira School</div>
                             <div className="text-xs text-emerald-600 font-medium mt-1">ETA: {STATS.eta} · {STATS.distanceLeft} away</div>
                         </Popup>
@@ -297,51 +297,51 @@ export default function BusTrackingMap() {
             </div>
 
             {/* ── Bottom Journey Panel ── */}
-            <div className="px-4 py-4 border-t border-[#f2f4f7]">
+            <div className="px-4 py-4 border-t border-[var(--erp-line)]">
 
                 {/* Journey strip */}
                 <div className="flex items-center gap-4 mb-4">
                     {/* Start */}
                     <div className="flex-1 min-w-0">
-                        <p className="text-[#667085] text-[10px] uppercase tracking-widest mb-0.5">From</p>
-                        <p className="text-[#0C1E5B] font-semibold text-sm truncate">Palanganatham</p>
-                        <p className="text-[#667085] text-[11px]">Pickup Point</p>
+                        <p className="text-[var(--erp-slate)] text-xs uppercase tracking-widest mb-0.5">From</p>
+                        <p className="text-[var(--erp-ink)] font-semibold text-sm truncate">Palanganatham</p>
+                        <p className="text-[var(--erp-slate)] text-xs">Pickup Point</p>
                     </div>
 
                     {/* Progress line */}
                     <div className="flex flex-col items-center gap-1.5 shrink-0">
                         <div className="w-28 sm:w-40 relative">
-                            <div className="h-1.5 bg-[#EDEEF5] rounded-full w-full" />
-                            <div className="h-1.5 bg-[#515DEF] rounded-full absolute top-0 left-0" style={{ width: "55%" }} />
+                            <div className="h-1.5 bg-[var(--erp-canvas)] rounded-full w-full" />
+                            <div className="h-1.5 bg-[var(--erp-indigo)] rounded-full absolute top-0 left-0" style={{ width: "55%" }} />
                             <div
-                                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 bg-[#515DEF] border-2 border-white rounded-full w-4 h-4 shadow-md shadow-[#515DEF]/50"
+                                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 bg-[var(--erp-indigo)] border-2 border-white rounded-full w-4 h-4 shadow-md shadow-[var(--erp-indigo)]/50"
                                 style={{ left: "55%" }}
                             />
                         </div>
-                        <p className="text-[#515DEF] text-[10px] font-semibold">{STATS.distanceLeft} left</p>
+                        <p className="text-[var(--erp-indigo)] text-xs font-semibold">{STATS.distanceLeft} left</p>
                     </div>
 
                     {/* End */}
                     <div className="flex-1 min-w-0 text-right">
-                        <p className="text-[#667085] text-[10px] uppercase tracking-widest mb-0.5">To</p>
-                        <p className="text-[#0C1E5B] font-semibold text-sm truncate">Queen Mira School</p>
-                        <p className="text-[#667085] text-[11px]">Kochadai, Madurai</p>
+                        <p className="text-[var(--erp-slate)] text-xs uppercase tracking-widest mb-0.5">To</p>
+                        <p className="text-[var(--erp-ink)] font-semibold text-sm truncate">Queen Mira School</p>
+                        <p className="text-[var(--erp-slate)] text-xs">Kochadai, Madurai</p>
                     </div>
                 </div>
 
                 {/* Stats row */}
-                <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[#f2f4f7]">
+                <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[var(--erp-line)]">
                     <div className="text-center">
-                        <p className="text-[#515DEF] font-bold text-base">{STATS.progress}</p>
-                        <p className="text-[#667085] text-[11px]">Route Done</p>
+                        <p className="text-[var(--erp-indigo)] font-bold text-base">{STATS.progress}</p>
+                        <p className="text-[var(--erp-slate)] text-xs">Route Done</p>
                     </div>
-                    <div className="text-center border-x border-[#f2f4f7]">
+                    <div className="text-center border-x border-[var(--erp-line)]">
                         <p className="text-emerald-500 font-bold text-base">{STATS.eta}</p>
-                        <p className="text-[#667085] text-[11px]">ETA</p>
+                        <p className="text-[var(--erp-slate)] text-xs">ETA</p>
                     </div>
                     <div className="text-center">
                         <p className="text-amber-500 font-bold text-base">{STATS.speed}</p>
-                        <p className="text-[#667085] text-[11px]">Speed</p>
+                        <p className="text-[var(--erp-slate)] text-xs">Speed</p>
                     </div>
                 </div>
             </div>

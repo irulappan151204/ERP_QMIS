@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react'
+import React, { useState, useMemo } from 'react'
+import { useParams, useSearchParams } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { exportDataset } from '../ui/exportUtils'
 import {
@@ -77,25 +78,35 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
     const activeRole = roleOverride || authRole || 'stationery-store-manager'
     const roleLabel = getProfileLabel(activeRole)
 
-    // Role Capabilities
-    const isExecutiveOrAdmin = ['director', 'principal', 'super-admin', 'admin'].includes(activeRole)
-    const isStoreManager = ['stationery-store-manager', 'admin', 'super-admin'].includes(activeRole)
-    const isAccounts = ['account-head', 'director', 'admin'].includes(activeRole)
+    // Role Capabilities (normalize hyphenated/compact role keys)
+    const normalizedRole = String(activeRole || '').toLowerCase().replace(/[-_\s]/g, '')
+    const isExecutiveOrAdmin = ['director', 'principal', 'superadmin', 'admin'].includes(normalizedRole)
+    const isStoreManager = ['stationerystoremanager', 'admin', 'superadmin'].includes(normalizedRole)
+    const isAccounts = ['accounthead', 'director', 'admin'].includes(normalizedRole)
     const isDepartmentHead = [
-        'stationery-store-manager',
-        'transport-manager',
-        'it-support-manager',
-        'gatekeeper-manager',
-        'housekeeping-manager',
-        'maintenance-manager',
+        'stationerystoremanager',
+        'transportmanager',
+        'itsupportmanager',
+        'gatekeepermanager',
+        'housekeepingmanager',
         'maintenancemanager',
-        'canteen-manager',
+        'canteenmanager',
         'coordinator',
-        'account-head'
-    ].includes(activeRole)
+        'accounthead'
+    ].includes(normalizedRole)
 
     // Active Tab & Feedback State
-    const [activeTab, setActiveTab] = useState(defaultTab)
+    const { tab: routeTab } = useParams()
+    const [searchParams, setSearchParams] = useSearchParams()
+    const urlTab = searchParams.get('tab') || routeTab
+
+    const handleTabChange = (nextTab) => {
+        setSearchParams((prev) => {
+            const next = new URLSearchParams(prev)
+            next.set('tab', nextTab)
+            return next
+        }, { replace: true })
+    }
     const [actionMessage, setActionMessage] = useState('')
     const [refreshKey, setRefreshKey] = useState(0)
 
@@ -179,13 +190,11 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
         ]
     }, [isStoreManager, isExecutiveOrAdmin, isDepartmentHead])
 
-    useEffect(() => {
-        if (defaultTab && availableTabs.some((t) => t.id === defaultTab)) {
-            setActiveTab(defaultTab)
-        } else if (!availableTabs.some((t) => t.id === activeTab)) {
-            setActiveTab(availableTabs[0]?.id || 'inventory')
-        }
-    }, [defaultTab, availableTabs, activeTab])
+    const activeTab = useMemo(() => {
+        if (urlTab && availableTabs.some((t) => t.id === urlTab)) return urlTab
+        if (defaultTab && availableTabs.some((t) => t.id === defaultTab)) return defaultTab
+        return availableTabs[0]?.id || 'inventory'
+    }, [urlTab, defaultTab, availableTabs])
 
     // ==========================================
     // METRICS / KPIS
@@ -326,7 +335,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                 return cat
             })
             saveInventoryCatalog(updatedCatalog)
-            notify(`✓ Stock adjusted for ${selectedItemForAdjust.name || selectedItemForAdjust.itemName} (${delta > 0 ? '+' : ''}${delta} units)!`)
+            notify(`Stock adjusted for ${selectedItemForAdjust.name || selectedItemForAdjust.itemName} (${delta > 0 ? '+' : ''}${delta} units)!`)
             setIsAdjustModalOpen(false)
             setSelectedItemForAdjust(null)
             setRefreshKey((k) => k + 1)
@@ -365,7 +374,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                 return cat
             })
             saveInventoryCatalog(updatedCatalog)
-            notify(`✓ Transferred ${qty} units of ${targetItem.name || targetItem.itemName} to ${transferFormData.targetDepartment}!`)
+            notify(`Transferred ${qty} units of ${targetItem.name || targetItem.itemName} to ${transferFormData.targetDepartment}!`)
             setIsTransferModalOpen(false)
             setRefreshKey((k) => k + 1)
         } catch (err) {
@@ -397,7 +406,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                 targetReq.actualReturnDate = new Date().toLocaleDateString('en-GB')
                 saveMaterialRequisitions(allReqs)
             }
-            notify(`✓ Returnable item for requisition ${req.id} successfully checked in! Stock restored.`)
+            notify(`Returnable item for requisition ${req.id} successfully checked in! Stock restored.`)
             setRefreshKey((k) => k + 1)
         } catch (err) {
             toast.error(err.message || 'Error checking in returnable item.')
@@ -945,7 +954,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
     }
 
     return (
-        <div className='space-y-6 p-4 md:p-6 bg-slate-50/50 min-h-screen'>
+        <div className='space-y-6 p-4 md:p-6'>
             {/* Feedback Alert Toast */}
             {actionMessage && (
                 <div className='flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-semibold text-emerald-800 shadow-2xs'>
@@ -957,7 +966,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* Header: Title, Role Badge, Primary Action */}
             <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
                 <div className='flex items-center gap-3'>
-                    <div className='p-2.5 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 shadow-2xs'>
+                    <div className='p-2.5 rounded-2xl bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE] shadow-2xs'>
                         <Store size={22} />
                     </div>
                     <div>
@@ -965,7 +974,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             <h1 className='text-2xl font-bold tracking-tight text-slate-900'>
                                 Stores, Inventory & Procurement
                             </h1>
-                            <span className='rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-100'>
+                            <span className='rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                 {roleLabel}
                             </span>
                         </div>
@@ -978,7 +987,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                 <div className='flex items-center gap-2.5'>
                     <button
                         onClick={() => setIsRequisitionModalOpen(true)}
-                        className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition'
+                        className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition'
                     >
                         <Plus size={14} /> Request Product from Store
                     </button>
@@ -987,7 +996,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             onClick={() => setIsPOModalOpen(true)}
                             className='inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 transition'
                         >
-                            <FileText size={14} className='text-blue-600' /> Generate PO
+                            <FileText size={14} className='text-[var(--erp-indigo)]' /> Generate PO
                         </button>
                     )}
                 </div>
@@ -1002,22 +1011,22 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                         return (
                             <button
                                 key={tab.id}
-                                onClick={() => setActiveTab(tab.id)}
+                                onClick={() => handleTabChange(tab.id)}
                                 className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition whitespace-nowrap ${
                                     isActive
-                                        ? 'border-blue-600 text-blue-600'
+                                        ? 'border-[var(--erp-indigo)] text-[var(--erp-indigo)]'
                                         : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
                                 }`}
                             >
-                                <Icon size={14} className={isActive ? 'text-blue-600' : 'text-slate-400'} />
+                                <Icon size={14} className={isActive ? 'text-[var(--erp-indigo)]' : 'text-slate-500'} />
                                 <span>{tab.label}</span>
                                 {tab.id === 'requisitions' && kpis.pendingRequisitionsCount > 0 && (
-                                    <span className='rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.2'>
+                                    <span className='rounded-full bg-amber-100 text-amber-800 text-xs font-bold px-1.5 py-0.2'>
                                         {kpis.pendingRequisitionsCount}
                                     </span>
                                 )}
                                 {tab.id === 'inventory' && kpis.lowStockCount > 0 && (
-                                    <span className='rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold px-1.5 py-0.2'>
+                                    <span className='rounded-full bg-rose-100 text-rose-800 text-xs font-bold px-1.5 py-0.2'>
                                         {kpis.lowStockCount} low
                                     </span>
                                 )}
@@ -1034,14 +1043,14 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                 <div className='space-y-6'>
                     {/* 6 Enterprise KPI Cards */}
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'>
-                        <div className='rounded-[1.25rem] border border-blue-100 bg-[#E8F1FD]/60 p-4 shadow-2xs'>
+                        <div className='rounded-[1.25rem] border border-[#C7D2FE] bg-[#EEF2FF]/60 p-4 shadow-2xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-600'>Total SKUs</span>
-                                <Package size={16} className='text-blue-600' />
+                                <Package size={16} className='text-[var(--erp-indigo)]' />
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-slate-900'>{kpis.totalSkus}</span>
-                                <span className='text-[11px] font-medium text-blue-700'>Active Items</span>
+                                <span className='text-xs font-medium text-[var(--erp-indigo)]'>Active Items</span>
                             </div>
                         </div>
 
@@ -1052,7 +1061,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-rose-600'>{kpis.lowStockCount}</span>
-                                <span className='text-[11px] font-medium text-rose-700'>Needs Restock</span>
+                                <span className='text-xs font-medium text-rose-700'>Needs Restock</span>
                             </div>
                         </div>
 
@@ -1073,18 +1082,18 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-amber-700'>{kpis.pendingRequisitionsCount}</span>
-                                <span className='text-[11px] font-medium text-amber-800'>Awaiting Action</span>
+                                <span className='text-xs font-medium text-amber-800'>Awaiting Action</span>
                             </div>
                         </div>
 
                         <div className='rounded-[1.25rem] border border-slate-200/80 bg-white p-4 shadow-2xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-600'>Active POs</span>
-                                <FileText size={16} className='text-indigo-600' />
+                                <FileText size={16} className='text-[var(--erp-indigo)]' />
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-slate-900'>{kpis.activePOsCount}</span>
-                                <span className='text-[11px] font-medium text-indigo-700'>In Pipeline</span>
+                                <span className='text-xs font-medium text-[var(--erp-indigo)]'>In Pipeline</span>
                             </div>
                         </div>
 
@@ -1095,7 +1104,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             </div>
                             <div className='mt-2 flex items-baseline gap-2'>
                                 <span className='text-2xl font-bold text-emerald-700'>{kpis.completedGRNsCount}</span>
-                                <span className='text-[11px] font-medium text-emerald-800'>Verified Inward</span>
+                                <span className='text-xs font-medium text-emerald-800'>Verified Inward</span>
                             </div>
                         </div>
                     </div>
@@ -1110,16 +1119,16 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <p className='text-xs text-slate-500'>Items where current stock is equal to or below minimum threshold</p>
                                 </div>
                                 <button
-                                    onClick={() => setActiveTab('requirements')}
-                                    className='text-xs font-semibold text-blue-600 hover:text-blue-700'
+                                    onClick={() => handleTabChange('requirements')}
+                                    className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'
                                 >
                                     View Restock RFQ →
                                 </button>
                             </div>
                             <div className='overflow-x-auto'>
-                                <table className='w-full text-left text-xs'>
+                                <table className='w-full text-left text-xs tabular-nums'>
                                     <thead>
-                                        <tr className='border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                        <tr className='border-b border-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                             <th className='py-2.5 px-3'>Item Code & Name</th>
                                             <th className='py-2.5 px-3'>Category</th>
                                             <th className='py-2.5 px-3 text-center'>Current Stock</th>
@@ -1162,7 +1171,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                             }))
                                                             setIsPOModalOpen(true)
                                                         }}
-                                                        className='rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100 transition'
+                                                        className='rounded-lg bg-[#EEF2FF] px-2.5 py-1 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition'
                                                     >
                                                         Procure +
                                                     </button>
@@ -1182,8 +1191,8 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <p className='text-xs text-slate-500'>Department requests awaiting dispatch</p>
                                 </div>
                                 <button
-                                    onClick={() => setActiveTab('requisitions')}
-                                    className='text-xs font-semibold text-blue-600 hover:text-blue-700'
+                                    onClick={() => handleTabChange('requisitions')}
+                                    className='text-xs font-semibold text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)]'
                                 >
                                     All ({requisitions.length})
                                 </button>
@@ -1193,11 +1202,11 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <div key={req.id} className='rounded-xl border border-slate-100 p-3 hover:bg-slate-50/70 transition'>
                                         <div className='flex items-center justify-between text-xs'>
                                             <span className='font-mono font-bold text-slate-900'>{req.id}</span>
-                                            <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                            <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                                                 req.status === 'Issued'
                                                     ? 'bg-emerald-50 text-emerald-700'
                                                     : req.status === 'Approved by HOD'
-                                                    ? 'bg-blue-50 text-blue-700'
+                                                    ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                     : 'bg-amber-50 text-amber-700'
                                             }`}>
                                                 {req.status}
@@ -1206,7 +1215,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         <div className='mt-1 text-xs text-slate-600 font-medium'>
                                             {req.requestingEmployeeName} • {req.department}
                                         </div>
-                                        <div className='mt-1 flex items-center justify-between text-[11px] text-slate-400'>
+                                        <div className='mt-1 flex items-center justify-between text-xs text-slate-500'>
                                             <span>{req.items.length} item(s)</span>
                                             <span>Required by: {req.requiredByDate}</span>
                                         </div>
@@ -1226,13 +1235,13 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                     {/* Filters & Actions Bar */}
                     <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-3'>
                         <div className='relative flex-1 min-w-[220px]'>
-                            <Search className='absolute left-3 top-2.5 text-slate-400' size={14} />
+                            <Search className='absolute left-3 top-2.5 text-slate-500' size={14} />
                             <input
                                 type='text'
                                 placeholder='Search SKU code, name, category, or storage rack...'
                                 value={inventorySearch}
                                 onChange={(e) => setInventorySearch(e.target.value)}
-                                className='w-full rounded-xl border border-slate-200 pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-hidden'
+                                className='w-full rounded-xl border border-slate-200 pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                             />
                         </div>
 
@@ -1240,7 +1249,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             <select
                                 value={inventoryCatFilter}
                                 onChange={(e) => setInventoryCatFilter(e.target.value)}
-                                className='rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-hidden'
+                                className='rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                             >
                                 <option value='ALL'>All Categories</option>
                                 <option value='Stationery & Printing'>Stationery & Printing</option>
@@ -1254,7 +1263,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             <select
                                 value={inventoryStockFilter}
                                 onChange={(e) => setInventoryStockFilter(e.target.value)}
-                                className='rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-hidden'
+                                className='rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                             >
                                 <option value='ALL'>All Stock Levels</option>
                                 <option value='LOW'>Low Stock Only</option>
@@ -1272,7 +1281,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <button
                                         type='button'
                                         onClick={() => setIsTransferModalOpen(true)}
-                                        className='inline-flex items-center gap-1 rounded-xl bg-purple-600 hover:bg-purple-700 px-3 py-1.5 text-xs font-semibold text-white shadow-2xs cursor-pointer'
+                                        className='inline-flex items-center gap-1 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs cursor-pointer'
                                     >
                                         <Truck size={13} /> Transfer Stock
                                     </button>
@@ -1285,7 +1294,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     setRequisitionMode('NEW_PRODUCT')
                                     setIsRequisitionModalOpen(true)
                                 }}
-                                className='inline-flex items-center gap-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 text-xs font-semibold text-white shadow-2xs'
+                                className='inline-flex items-center gap-1 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs'
                             >
                                 <Plus size={13} /> Request New Product
                             </button>
@@ -1297,7 +1306,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         setRequisitionMode('STOCK')
                                         setIsRequisitionModalOpen(true)
                                     }}
-                                    className='inline-flex items-center gap-1 rounded-xl bg-blue-600 hover:bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white shadow-2xs'
+                                    className='inline-flex items-center gap-1 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs'
                                 >
                                     Review Requisition ({reqFormData.selectedItems.length} items) →
                                 </button>
@@ -1311,23 +1320,23 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
 
                     {/* Consolidated Selection Tray */}
                     {selectedCatalogList.length > 0 && (
-                        <div className='rounded-2xl border-2 border-blue-500/80 bg-blue-50/40 p-4 shadow-md space-y-3'>
-                            <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-200/60 pb-2.5'>
+                        <div className='rounded-2xl border-2 border-[var(--erp-indigo)]/80 bg-[#EEF2FF]/40 p-4 shadow-2xs space-y-3'>
+                            <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#C7D2FE]/60 pb-2.5'>
                                 <div className='flex items-center gap-2'>
-                                    <span className='size-6 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center'>
+                                    <span className='size-6 rounded-full bg-[var(--erp-indigo)] text-white font-bold text-xs flex items-center justify-center'>
                                         {selectedCatalogList.length}
                                     </span>
                                     <h4 className='text-xs font-bold text-slate-900'>
                                         Multi-Product Procurement Selection Tray
                                     </h4>
-                                    <span className='text-[11px] text-slate-500'>
+                                    <span className='text-xs text-slate-500'>
                                         ({selectedCatalogItemsCount} units selected across {selectedCatalogList.length} products)
                                     </span>
                                 </div>
                                 <div className='flex items-center gap-3'>
                                     <div className='text-right'>
-                                        <span className='text-[11px] text-slate-500 mr-1.5'>Estimated Valuation:</span>
-                                        <span className='font-mono font-bold text-sm text-blue-900'>
+                                        <span className='text-xs text-slate-500 mr-1.5'>Estimated Valuation:</span>
+                                        <span className='font-mono font-bold text-sm text-[var(--erp-indigo)]'>
                                             ₹{selectedCatalogValuation.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </span>
                                     </div>
@@ -1341,7 +1350,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <button
                                         type='button'
                                         onClick={handleBatchAddToRequisition}
-                                        className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition'
+                                        className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] px-4 py-2 text-xs font-bold text-white shadow-sm transition'
                                     >
                                         <ShoppingCart size={14} /> Batch Add to Requisition ({selectedCatalogList.length}) →
                                     </button>
@@ -1349,9 +1358,9 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             </div>
 
                             {/* Consolidated Tray Items Table */}
-                            <div className='max-h-56 overflow-y-auto overflow-x-auto rounded-xl border border-blue-200 bg-white'>
-                                <table className='w-full text-left text-xs'>
-                                    <thead className='bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 sticky top-0'>
+                            <div className='max-h-56 overflow-y-auto overflow-x-auto rounded-xl border border-[#C7D2FE] bg-white'>
+                                <table className='w-full text-left text-xs tabular-nums'>
+                                    <thead className='bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 sticky top-0'>
                                         <tr>
                                             <th className='py-2 px-3'>Item Code</th>
                                             <th className='py-2 px-3'>Product Name</th>
@@ -1367,7 +1376,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                             <tr key={sel.itemCode} className='hover:bg-slate-50/60'>
                                                 <td className='py-1.5 px-3 font-mono font-semibold text-slate-800'>{sel.itemCode}</td>
                                                 <td className='py-1.5 px-3 font-semibold text-slate-900'>{sel.itemName}</td>
-                                                <td className='py-1.5 px-3 text-slate-500 text-[11px]'>{sel.category}</td>
+                                                <td className='py-1.5 px-3 text-slate-500 text-xs'>{sel.category}</td>
                                                 <td className='py-1.5 px-3 text-center'>
                                                     <div className='inline-flex items-center gap-1'>
                                                         <button
@@ -1391,7 +1400,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                         >
                                                             +
                                                         </button>
-                                                        <span className='text-[11px] text-slate-500 ml-1'>{sel.unit}</span>
+                                                        <span className='text-xs text-slate-500 ml-1'>{sel.unit}</span>
                                                     </div>
                                                 </td>
                                                 <td className='py-1.5 px-3 text-right font-mono text-slate-700'>₹{sel.unitPrice.toFixed(2)}</td>
@@ -1405,7 +1414,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                         className='size-6 rounded-lg text-rose-500 hover:bg-rose-50 inline-flex items-center justify-center'
                                                         title='Remove from tray'
                                                     >
-                                                        ✕
+                                                        ×
                                                     </button>
                                                 </td>
                                             </tr>
@@ -1416,10 +1425,10 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                             <td colSpan={3} className='py-2 px-3 text-slate-700'>
                                                 Consolidated Tray Totals ({selectedCatalogList.length} items)
                                             </td>
-                                            <td className='py-2 px-3 text-center text-blue-700 font-bold'>
+                                            <td className='py-2 px-3 text-center text-[var(--erp-indigo)] font-bold'>
                                                 {selectedCatalogItemsCount} units
                                             </td>
-                                            <td className='py-2 px-3 text-right text-slate-500 text-[11px]'>
+                                            <td className='py-2 px-3 text-right text-slate-500 text-xs'>
                                                 Total Valuation:
                                             </td>
                                             <td className='py-2 px-3 text-right font-mono font-bold text-slate-900'>
@@ -1436,9 +1445,9 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                     {/* Inventory Table with Multi-Product Row Select */}
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-3 text-center w-10'>
                                             <input
                                                 type='checkbox'
@@ -1471,7 +1480,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                         setSelectedCatalogMap(next)
                                                     }
                                                 }}
-                                                className='rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer'
+                                                className='rounded border-slate-300 text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)] cursor-pointer'
                                                 title='Select / Deselect all filtered items'
                                             />
                                         </th>
@@ -1493,20 +1502,20 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         const isOut = item.currentStock === 0
                                         const isSelected = Boolean(selectedCatalogMap[item.itemCode])
                                         return (
-                                            <tr key={item.itemCode} className={`hover:bg-slate-50/70 ${isSelected ? 'bg-blue-50/30' : ''}`}>
+                                            <tr key={item.itemCode} className={`hover:bg-slate-50/70 ${isSelected ? 'bg-[#EEF2FF]/30' : ''}`}>
                                                 <td className='py-3 px-3 text-center'>
                                                     <input
                                                         type='checkbox'
                                                         checked={isSelected}
                                                         onChange={() => toggleSelectCatalogItem(item)}
-                                                        className='rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer'
+                                                        className='rounded border-slate-300 text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)] cursor-pointer'
                                                         title={`Select ${item.name || item.itemName}`}
                                                     />
                                                 </td>
                                                 <td className='py-3 px-4 font-mono font-bold text-slate-900'>{item.itemCode}</td>
                                                 <td className='py-3 px-4'>
                                                     <div className='font-semibold text-slate-900'>{item.name || item.itemName}</div>
-                                                    <div className='text-[11px] text-slate-400'>UOM: {item.unit || item.uom}</div>
+                                                    <div className='text-xs text-slate-500'>UOM: {item.unit || item.uom}</div>
                                                 </td>
                                                 <td className='py-3 px-4 text-slate-600'>{item.category}</td>
                                                 <td className='py-3 px-4 text-center font-bold text-slate-900'>
@@ -1521,7 +1530,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                 )}
                                                 <td className='py-3 px-4 text-slate-500'>{item.location}</td>
                                                 <td className='py-3 px-4 text-center'>
-                                                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                                    <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                                                         isOut
                                                             ? 'bg-rose-100 text-rose-800'
                                                             : isLow
@@ -1534,7 +1543,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                 <td className='py-3 px-4 text-right'>
                                                     {isSelected ? (
                                                         <div className='flex items-center gap-1.5 justify-end'>
-                                                            <div className='inline-flex items-center border border-blue-200 rounded-lg bg-white p-0.5 shadow-2xs'>
+                                                            <div className='inline-flex items-center border border-[#C7D2FE] rounded-lg bg-white p-0.5 shadow-2xs'>
                                                                 <button
                                                                     type='button'
                                                                     onClick={() => updateCatalogSelectionQty(item.itemCode, (selectedCatalogMap[item.itemCode].requestedQty || 1) - 1)}
@@ -1560,10 +1569,10 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                             <button
                                                                 type='button'
                                                                 onClick={() => removeCatalogSelectedItem(item.itemCode)}
-                                                                className='text-slate-400 hover:text-rose-600 p-1 text-xs'
+                                                                className='text-slate-500 hover:text-rose-600 p-1 text-xs'
                                                                 title='Deselect'
                                                             >
-                                                                ✕
+                                                                ×
                                                             </button>
                                                         </div>
                                                     ) : (
@@ -1571,7 +1580,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                             <button
                                                                 type='button'
                                                                 onClick={() => toggleSelectCatalogItem(item, 1)}
-                                                                className='inline-flex items-center gap-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 text-xs font-semibold transition shadow-2xs cursor-pointer'
+                                                                className='inline-flex items-center gap-1 rounded-lg bg-[#EEF2FF] hover:bg-[#EEF2FF] text-[var(--erp-indigo)] px-2.5 py-1 text-xs font-semibold transition shadow-2xs cursor-pointer'
                                                             >
                                                                 <CheckSquare size={12} /> Select
                                                             </button>
@@ -1611,13 +1620,13 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* ========================================================================= */}
             {/* TAB 3: REQUESTS & ISSUES                                                  */}
             {/* ========================================================================= */}
-            {activeTab === 'requisitions' && (
+            {(activeTab === 'requisitions' || activeTab === 'approvals') && (
                 <div className='space-y-4'>
                     <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
                         <div>
                             <div className='flex items-center gap-2'>
                                 <h2 className='text-sm font-semibold text-slate-900'>Internal Store Requests & Material Indents</h2>
-                                <span className='rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 border border-emerald-200'>
+                                <span className='rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200'>
                                     Internal Stock Movement · Zero Vendor Liability
                                 </span>
                             </div>
@@ -1657,7 +1666,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             </button>
                             <button
                                 onClick={() => setIsRequisitionModalOpen(true)}
-                                className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition cursor-pointer'
+                                className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                             >
                                 <Plus size={14} /> Raise Store Request
                             </button>
@@ -1666,9 +1675,9 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
 
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>Requisition ID</th>
                                         <th className='py-3 px-4'>Request Date</th>
                                         <th className='py-3 px-4'>Employee & Dept</th>
@@ -1691,12 +1700,12 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                             <td className='py-3 px-4 text-slate-500'>{req.requestDate}</td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-semibold text-slate-900'>{req.requestingEmployeeName}</div>
-                                                <div className='text-[11px] text-slate-400'>{req.department}</div>
+                                                <div className='text-xs text-slate-500'>{req.department}</div>
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='space-y-1'>
                                                     {req.items.map((it, idx) => (
-                                                        <div key={idx} className='text-slate-600 text-[11px]'>
+                                                        <div key={idx} className='text-slate-600 text-xs'>
                                                             • <span className='font-medium text-slate-900'>{it.itemName}</span>: {it.requestedQuantity} pcs
                                                         </div>
                                                     ))}
@@ -1704,20 +1713,20 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                             </td>
                                             <td className='py-3 px-4 text-slate-600'>{req.requiredByDate}</td>
                                             <td className='py-3 px-4'>
-                                                <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                                                <span className={`rounded px-1.5 py-0.5 text-xs font-bold ${
                                                     req.urgency === 'High' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-600'
                                                 }`}>
                                                     {req.urgency}
                                                 </span>
                                             </td>
                                             <td className='py-3 px-4 text-center'>
-                                                <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                                                     req.status === 'Ready to Collect'
                                                         ? 'bg-emerald-100 text-emerald-800 ring-1 ring-emerald-300'
                                                         : req.status === 'Issued' || req.status === 'Stock Issued' || req.status === 'Collected / Closed'
                                                         ? 'bg-emerald-50 text-emerald-700'
                                                         : req.status === 'Approved by HOD' || req.status === 'HOD Approved'
-                                                        ? 'bg-blue-50 text-blue-700'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         : req.status === 'Rejected by HOD' || req.status === 'Rejected'
                                                         ? 'bg-rose-50 text-rose-700'
                                                         : 'bg-amber-50 text-amber-700'
@@ -1725,8 +1734,8 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                     {req.status}
                                                 </span>
                                                 {req.status === 'Ready to Collect' && (
-                                                    <div className='text-[10px] text-emerald-700 font-semibold mt-0.5'>
-                                                        📍 {req.pickupLocation || 'Main Stores Desk'}
+                                                    <div className='text-xs text-emerald-700 font-semibold mt-0.5'>
+                                                        {req.pickupLocation || 'Main Stores Desk'}
                                                     </div>
                                                 )}
                                             </td>
@@ -1736,13 +1745,13 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                         <>
                                                             <button
                                                                 onClick={() => handleApproveRequisition(req.id, 'Approved')}
-                                                                className='rounded-lg bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100'
+                                                                className='rounded-lg bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-100'
                                                             >
                                                                 Approve
                                                             </button>
                                                             <button
                                                                 onClick={() => handleApproveRequisition(req.id, 'Rejected')}
-                                                                className='rounded-lg bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100'
+                                                                className='rounded-lg bg-rose-50 px-2 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100'
                                                             >
                                                                 Reject
                                                             </button>
@@ -1755,16 +1764,16 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                                     setSelectedReqForReady(req)
                                                                     setIsReadyModalOpen(true)
                                                                 }}
-                                                                className='rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700 shadow-2xs'
+                                                                className='rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700 shadow-2xs'
                                                             >
-                                                                Mark Ready to Collect 📦
+                                                                Mark Ready to Collect
                                                             </button>
                                                             <button
                                                                 onClick={() => {
                                                                     setSelectedReqForIssue(req)
                                                                     setIsIssueModalOpen(true)
                                                                 }}
-                                                                className='rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-700'
+                                                                className='rounded-lg bg-[var(--erp-indigo)] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                                             >
                                                                 Issue Stock →
                                                             </button>
@@ -1775,17 +1784,15 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                             {isStoreManager ? (
                                                                 <button
                                                                     onClick={() => handleMarkCollected(req.id, req.requestingEmployeeName)}
-                                                                    className='rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700'
+                                                                    className='rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700'
                                                                 >
-                                                                    Confirm Handover ✓
-                                                                </button>
+                                                                    Confirm Handover </button>
                                                             ) : (
                                                                 <button
                                                                     onClick={() => handleMarkCollected(req.id, authName || req.requestingEmployeeName)}
-                                                                    className='rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700'
+                                                                    className='rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700'
                                                                 >
-                                                                    Acknowledge Collection ✓
-                                                                </button>
+                                                                    Acknowledge Collection </button>
                                                             )}
                                                         </div>
                                                     )}
@@ -1795,12 +1802,12 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                                 <button
                                                                     type='button'
                                                                     onClick={() => handleReturnIssuedItem(req)}
-                                                                    className='rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100 cursor-pointer'
+                                                                    className='rounded-lg bg-[#EEF2FF] px-2.5 py-1 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] cursor-pointer'
                                                                 >
                                                                     Return Item / Check-In
                                                                 </button>
                                                             )}
-                                                            <span className='text-[11px] font-semibold text-emerald-600 flex items-center gap-1 justify-end'>
+                                                            <span className='text-xs font-semibold text-emerald-600 flex items-center gap-1 justify-end'>
                                                                 <Check size={12} /> {req.status === 'Returned & Checked In' ? 'Returned & Restocked' : 'Collected & Closed'}
                                                             </span>
                                                         </div>
@@ -1821,16 +1828,16 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* ========================================================================= */}
             {activeTab === 'requirements' && (
                 <div className='space-y-4'>
-                    <div className='rounded-2xl border border-blue-100 bg-[#E8F1FD]/40 p-4 shadow-xs flex items-center justify-between'>
+                    <div className='rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF]/40 p-4 shadow-xs flex items-center justify-between'>
                         <div>
                             <h3 className='text-sm font-bold text-blue-950'>Procurement Reorder Requirements & Quotation Analyzer</h3>
-                            <p className='text-xs text-blue-800'>
+                            <p className='text-xs text-[var(--erp-indigo)]'>
                                 Multi-vendor quote comparative engine identifies the lowest compliant bidder (L1) across registered vendors.
                             </p>
                         </div>
                         <button
                             onClick={() => setIsPOModalOpen(true)}
-                            className='rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700'
+                            className='rounded-xl bg-[var(--erp-indigo)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                         >
                             Draft PO for Lowest Bidders
                         </button>
@@ -1851,7 +1858,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 </div>
 
                                 <div className='rounded-xl border border-slate-100 bg-slate-50/50 p-3'>
-                                    <div className='text-[11px] font-semibold text-slate-700 mb-2'>
+                                    <div className='text-xs font-semibold text-slate-700 mb-2'>
                                         Multi-Vendor Comparative Quotes (L1 Lowest Bidder Highlighted):
                                     </div>
                                     <div className='space-y-1.5 text-xs'>
@@ -1888,7 +1895,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                             }))
                                             setIsPOModalOpen(true)
                                         }}
-                                        className='rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700'
+                                        className='rounded-xl bg-[var(--erp-indigo)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                     >
                                         Create PO for {item.itemCode}
                                     </button>
@@ -1908,7 +1915,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                         <div>
                             <div className='flex items-center gap-2'>
                                 <h2 className='text-sm font-semibold text-slate-900'>Commercial Purchase Orders (PO) & Vendor RFQs</h2>
-                                <span className='rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 border border-indigo-200'>
+                                <span className='rounded-full bg-[#EEF2FF] px-2 py-0.5 text-xs font-semibold text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                     External Commercial Procurement · Finance AP Linked
                                 </span>
                             </div>
@@ -1943,12 +1950,12 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 }}
                                 className='inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition shadow-2xs cursor-pointer'
                             >
-                                <Download size={13} className='text-indigo-600' /> Export POs
+                                <Download size={13} className='text-[var(--erp-indigo)]' /> Export POs
                             </button>
                             {(isStoreManager || isExecutiveOrAdmin) && (
                                 <button
                                     onClick={() => setIsPOModalOpen(true)}
-                                    className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer'
+                                    className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                                 >
                                     <Plus size={14} /> New Purchase Order
                                 </button>
@@ -1958,9 +1965,9 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
 
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>PO Number</th>
                                         <th className='py-3 px-4'>PO Date</th>
                                         <th className='py-3 px-4'>Vendor Details</th>
@@ -1978,7 +1985,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                             <td className='py-3 px-4 text-slate-500'>{po.poDate}</td>
                                             <td className='py-3 px-4'>
                                                 <div className='font-semibold text-slate-900'>{po.vendorName}</div>
-                                                <div className='text-[11px] text-slate-400'>GSTIN: {po.vendorGstin}</div>
+                                                <div className='text-xs text-slate-500'>GSTIN: {po.vendorGstin}</div>
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='text-slate-600'>
@@ -1990,13 +1997,13 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                             </td>
                                             <td className='py-3 px-4 text-slate-500'>{po.deliveryDueDate}</td>
                                             <td className='py-3 px-4 text-center'>
-                                                <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                                                     po.status === 'Completed'
                                                         ? 'bg-emerald-50 text-emerald-700'
                                                         : po.status === 'Dispatched'
-                                                        ? 'bg-indigo-50 text-indigo-700'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         : po.status === 'Approved'
-                                                        ? 'bg-blue-50 text-blue-700'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                         : po.status === 'Pending Approval'
                                                         ? 'bg-amber-50 text-amber-700'
                                                         : 'bg-slate-100 text-slate-700'
@@ -2008,14 +2015,14 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                 <div className='flex items-center justify-end gap-1.5'>
                                                     <button
                                                         onClick={() => setViewPODetail(po)}
-                                                        className='rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-200'
+                                                        className='rounded-lg bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200'
                                                     >
                                                         View Details
                                                     </button>
                                                     {po.status === 'Pending Approval' && (isExecutiveOrAdmin || isAccounts) && (
                                                         <button
                                                             onClick={() => handleApprovePO(po.poNumber || po.id, 'Approved')}
-                                                            className='rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700'
+                                                            className='rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700'
                                                         >
                                                             Approve PO
                                                         </button>
@@ -2023,7 +2030,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                     {po.status === 'Approved' && isStoreManager && (
                                                         <button
                                                             onClick={() => handleDispatchPO(po.poNumber || po.id)}
-                                                            className='rounded-lg bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-indigo-700'
+                                                            className='rounded-lg bg-[var(--erp-indigo)] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                                         >
                                                             Mark Dispatched
                                                         </button>
@@ -2031,7 +2038,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                     {(po.status === 'Dispatched' || po.status === 'Partially Received') && isStoreManager && (
                                                         <button
                                                             onClick={() => openGRNModalForPO(po)}
-                                                            className='rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-700'
+                                                            className='rounded-lg bg-[var(--erp-indigo)] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                                         >
                                                             Process GRN →
                                                         </button>
@@ -2079,9 +2086,9 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
 
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>GRN Number</th>
                                         <th className='py-3 px-4'>Receipt Date</th>
                                         <th className='py-3 px-4'>PO Number</th>
@@ -2097,16 +2104,16 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         <tr key={grn.grnNumber} className='hover:bg-slate-50/70'>
                                             <td className='py-3 px-4 font-mono font-bold text-slate-900'>{grn.grnNumber}</td>
                                             <td className='py-3 px-4 text-slate-500'>{grn.receiptDate}</td>
-                                            <td className='py-3 px-4 font-mono text-blue-600 font-semibold'>{grn.poNumber}</td>
+                                            <td className='py-3 px-4 font-mono text-[var(--erp-indigo)] font-semibold'>{grn.poNumber}</td>
                                             <td className='py-3 px-4 font-semibold text-slate-900'>{grn.vendorName}</td>
                                             <td className='py-3 px-4 text-slate-600'>
                                                 <div>Inv: {grn.invoiceNumber}</div>
-                                                <div className='text-[11px] text-slate-400'>DC: {grn.deliveryChallanNumber}</div>
+                                                <div className='text-xs text-slate-500'>DC: {grn.deliveryChallanNumber}</div>
                                             </td>
                                             <td className='py-3 px-4'>
                                                 <div className='space-y-1'>
                                                     {grn.items.map((it, idx) => (
-                                                        <div key={idx} className='text-[11px] text-slate-700'>
+                                                        <div key={idx} className='text-xs text-slate-700'>
                                                             • {it.itemName}: <span className='font-bold text-emerald-700'>{it.acceptedQuantity} accepted</span>
                                                             {it.damagedQuantity > 0 && <span className='text-rose-600 font-bold'> ({it.damagedQuantity} damaged)</span>}
                                                         </div>
@@ -2115,7 +2122,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                             </td>
                                             <td className='py-3 px-4 text-slate-500'>{grn.inspectionRemarks}</td>
                                             <td className='py-3 px-4 text-center'>
-                                                <span className='rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700'>
+                                                <span className='rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700'>
                                                     {grn.status}
                                                 </span>
                                             </td>
@@ -2143,7 +2150,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                         {(isStoreManager || isExecutiveOrAdmin) && (
                             <button
                                 onClick={() => setIsAddVendorModalOpen(true)}
-                                className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700'
+                                className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                             >
                                 <Plus size={14} /> Add New Vendor
                             </button>
@@ -2155,34 +2162,33 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             <div key={v.id} className='rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs space-y-3'>
                                 <div className='flex items-start justify-between'>
                                     <div>
-                                        <span className='font-mono text-xs font-bold text-blue-600'>{v.id}</span>
+                                        <span className='font-mono text-xs font-bold text-[var(--erp-indigo)]'>{v.id}</span>
                                         <h3 className='text-sm font-bold text-slate-900'>{v.name}</h3>
                                         <p className='text-xs text-slate-500'>{v.category}</p>
                                     </div>
-                                    <span className='rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700'>
-                                        ★ {v.rating}
+                                    <span className='rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700'> {v.rating}
                                     </span>
                                 </div>
 
                                 <div className='space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3'>
                                     <div className='flex items-center justify-between'>
-                                        <span className='text-slate-400'>Contact Person:</span>
+                                        <span className='text-slate-500'>Contact Person:</span>
                                         <span className='font-semibold text-slate-800'>{v.contactPerson}</span>
                                     </div>
                                     <div className='flex items-center justify-between'>
-                                        <span className='text-slate-400'>Phone:</span>
+                                        <span className='text-slate-500'>Phone:</span>
                                         <span className='text-slate-800'>{v.phone}</span>
                                     </div>
                                     <div className='flex items-center justify-between'>
-                                        <span className='text-slate-400'>Email:</span>
-                                        <span className='text-blue-600'>{v.email}</span>
+                                        <span className='text-slate-500'>Email:</span>
+                                        <span className='text-[var(--erp-indigo)]'>{v.email}</span>
                                     </div>
                                     <div className='flex items-center justify-between'>
-                                        <span className='text-slate-400'>GSTIN:</span>
+                                        <span className='text-slate-500'>GSTIN:</span>
                                         <span className='font-mono font-medium text-slate-800'>{v.gstin}</span>
                                     </div>
                                     <div className='flex items-center justify-between'>
-                                        <span className='text-slate-400'>Payment Terms:</span>
+                                        <span className='text-slate-500'>Payment Terms:</span>
                                         <span className='font-semibold text-slate-800'>{v.paymentTerms}</span>
                                     </div>
                                 </div>
@@ -2221,7 +2227,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             <div className='space-y-2 text-xs'>
                                 <div className='flex items-center justify-between p-2 rounded-lg bg-slate-50'>
                                     <span className='text-slate-700 font-medium'>Returnable Assets Issued</span>
-                                    <span className='font-bold text-indigo-700'>
+                                    <span className='font-bold text-[var(--erp-indigo)]'>
                                         {stockIssues.filter((s) => s.isReturnable).length} issues
                                     </span>
                                 </div>
@@ -2286,7 +2292,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     onClick={() => handleOpenAuditModal('GIVE')}
                                     className='inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs'
                                 >
-                                    <ArrowUpRight size={14} className='text-blue-600' /> + Given to Audit
+                                    <ArrowUpRight size={14} className='text-[var(--erp-indigo)]' /> + Given to Audit
                                 </button>
                             </div>
                         )}
@@ -2295,23 +2301,23 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                     {/* KPI Cards */}
                     <div className='grid grid-cols-1 sm:grid-cols-4 gap-3'>
                         <div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs'>
-                            <p className='text-[11px] font-semibold text-slate-400 uppercase tracking-wider'>Total Audit Records</p>
+                            <p className='text-xs font-semibold text-slate-500 uppercase tracking-wider'>Total Audit Records</p>
                             <p className='text-xl font-bold text-slate-900 mt-1'>{auditQuantities.length}</p>
                         </div>
-                        <div className='rounded-2xl border border-blue-100 bg-blue-50/30 p-4 shadow-xs'>
-                            <p className='text-[11px] font-semibold text-blue-600 uppercase tracking-wider'>Total Given to Audit</p>
-                            <p className='text-xl font-bold text-blue-700 mt-1'>
+                        <div className='rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF]/30 p-4 shadow-xs'>
+                            <p className='text-xs font-semibold text-[var(--erp-indigo)] uppercase tracking-wider'>Total Given to Audit</p>
+                            <p className='text-xl font-bold text-[var(--erp-indigo)] mt-1'>
                                 {auditQuantities.filter((a) => a.actionType === 'Given').reduce((s, a) => s + a.quantity, 0)} units
                             </p>
                         </div>
                         <div className='rounded-2xl border border-emerald-100 bg-emerald-50/30 p-4 shadow-xs'>
-                            <p className='text-[11px] font-semibold text-emerald-600 uppercase tracking-wider'>Received & Reconciled</p>
+                            <p className='text-xs font-semibold text-emerald-600 uppercase tracking-wider'>Received & Reconciled</p>
                             <p className='text-xl font-bold text-emerald-700 mt-1'>
                                 {auditQuantities.filter((a) => a.actionType === 'Receiving' || a.status === 'Received & Reconciled').reduce((s, a) => s + a.quantity, 0)} units
                             </p>
                         </div>
                         <div className='rounded-2xl border border-amber-100 bg-amber-50/30 p-4 shadow-xs'>
-                            <p className='text-[11px] font-semibold text-amber-600 uppercase tracking-wider'>Pending Receiving</p>
+                            <p className='text-xs font-semibold text-amber-600 uppercase tracking-wider'>Pending Receiving</p>
                             <p className='text-xl font-bold text-amber-700 mt-1'>
                                 {auditQuantities.filter((a) => a.status === 'Pending Receiving' || a.status === 'Given to Audit').reduce((s, a) => s + a.quantity, 0)} units
                             </p>
@@ -2321,9 +2327,9 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                     {/* Audit Quantities Register Table */}
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>Record ID</th>
                                         <th className='py-3 px-4'>Audit Reference</th>
                                         <th className='py-3 px-4'>Item Description</th>
@@ -2342,17 +2348,17 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         return (
                                             <tr key={row.id} className='hover:bg-slate-50/70'>
                                                 <td className='py-3 px-4 font-mono font-bold text-slate-900'>{row.id}</td>
-                                                <td className='py-3 px-4 font-mono text-blue-600 font-semibold'>{row.auditRef}</td>
+                                                <td className='py-3 px-4 font-mono text-[var(--erp-indigo)] font-semibold'>{row.auditRef}</td>
                                                 <td className='py-3 px-4'>
                                                     <div className='font-semibold text-slate-800'>{row.itemName}</div>
-                                                    <div className='text-[11px] text-slate-400 font-mono'>{row.itemCode}</div>
+                                                    <div className='text-xs text-slate-500 font-mono'>{row.itemCode}</div>
                                                 </td>
                                                 <td className='py-3 px-4 text-slate-600'>{row.auditedBy}</td>
                                                 <td className='py-3 px-4 text-center'>
-                                                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                                                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                                                         row.actionType === 'Receiving'
                                                             ? 'bg-emerald-100 text-emerald-800'
-                                                            : 'bg-blue-100 text-blue-800'
+                                                            : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                     }`}>
                                                         {row.actionType === 'Receiving' ? <ArrowDownRight size={11} /> : <ArrowUpRight size={11} />}
                                                         {row.actionType}
@@ -2362,7 +2368,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                     {row.quantity}
                                                 </td>
                                                 <td className='py-3 px-4 text-center'>
-                                                    <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-bold ${
+                                                    <span className={`inline-flex px-2 py-0.5 rounded text-xs font-bold ${
                                                         row.status === 'Received & Reconciled'
                                                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                             : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -2381,7 +2387,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                             <Check size={12} /> Receive Stock
                                                         </button>
                                                     ) : (
-                                                        <span className='text-[11px] text-slate-400 font-medium'>Reconciled</span>
+                                                        <span className='text-xs text-slate-500 font-medium'>Reconciled</span>
                                                     )}
                                                 </td>
                                             </tr>
@@ -2410,9 +2416,9 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
 
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>GR Pass #</th>
                                         <th className='py-3 px-4'>Date & Time</th>
                                         <th className='py-3 px-4'>Supplier Name</th>
@@ -2429,17 +2435,17 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         const hasStoreKeeper = Boolean(pass.signatories?.storeKeeper?.name)
                                         return (
                                             <tr key={pass.id} className='hover:bg-slate-50/70'>
-                                                <td className='py-3 px-4 font-mono font-bold text-blue-700'>{pass.grNo}</td>
+                                                <td className='py-3 px-4 font-mono font-bold text-[var(--erp-indigo)]'>{pass.grNo}</td>
                                                 <td className='py-3 px-4 text-slate-500 whitespace-nowrap'>{pass.date} {pass.time} {pass.timePeriod}</td>
                                                 <td className='py-3 px-4 font-semibold text-slate-800'>{pass.supplierName}</td>
                                                 <td className='py-3 px-4'>
                                                     <div className='font-mono text-slate-700'>{pass.poNo}</div>
-                                                    <div className='text-[11px] text-slate-400'>Inv: {pass.invoiceNo}</div>
+                                                    <div className='text-xs text-slate-500'>Inv: {pass.invoiceNo}</div>
                                                 </td>
                                                 <td className='py-3 px-4 font-mono text-slate-600'>{pass.vehicleNo || '—'}</td>
                                                 <td className='py-3 px-4'>
                                                     <div className='font-semibold text-slate-800'>{pass.materials?.length || 0} item lines</div>
-                                                    <div className='text-[11px] text-slate-500'>
+                                                    <div className='text-xs text-slate-500'>
                                                         {pass.materials?.map((m) => `${m.description} (${m.quantity})`).join(', ')}
                                                     </div>
                                                 </td>
@@ -2454,11 +2460,11 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                     )}
                                                 </td>
                                                 <td className='py-3 px-4 text-center'>
-                                                    <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-bold ${
+                                                    <span className={`inline-flex px-2 py-0.5 rounded text-xs font-bold ${
                                                         pass.status === 'Approved'
                                                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                             : pass.status === 'Partially Approved'
-                                                            ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                                            ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                             : 'bg-amber-50 text-amber-700 border border-amber-200'
                                                     }`}>
                                                         {pass.status}
@@ -2468,12 +2474,12 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                     {!hasStoreKeeper && isStoreManager ? (
                                                         <button
                                                             onClick={() => handleApproveGoodsPass(pass.id)}
-                                                            className='rounded-lg bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition'
+                                                            className='rounded-lg bg-[var(--erp-indigo)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] transition'
                                                         >
                                                             Sign as Store Keeper
                                                         </button>
                                                     ) : (
-                                                        <span className='text-[11px] text-emerald-700 font-semibold'>✓ Verified</span>
+                                                        <span className='text-xs text-emerald-700 font-semibold'>Verified</span>
                                                     )}
                                                 </td>
                                             </tr>
@@ -2502,9 +2508,9 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
 
                     <div className='rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden'>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-left text-xs'>
+                            <table className='w-full text-left text-xs tabular-nums'>
                                 <thead>
-                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                                    <tr className='border-b border-slate-100 bg-slate-50/50 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                         <th className='py-3 px-4'>Pass #</th>
                                         <th className='py-3 px-4'>Type</th>
                                         <th className='py-3 px-4'>Date & Time</th>
@@ -2523,9 +2529,9 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                             <tr key={pass.id} className='hover:bg-slate-50/70'>
                                                 <td className='py-3 px-4 font-mono font-bold text-slate-900'>{pass.mgpNo}</td>
                                                 <td className='py-3 px-4'>
-                                                    <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-bold ${
+                                                    <span className={`inline-flex px-2 py-0.5 rounded text-xs font-bold ${
                                                         pass.passType === 'Returnable'
-                                                            ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                                            ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                             : 'bg-slate-100 text-slate-700'
                                                     }`}>
                                                         {pass.passType}
@@ -2534,13 +2540,13 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                 <td className='py-3 px-4 text-slate-500 whitespace-nowrap'>{pass.date} {pass.time} {pass.timePeriod}</td>
                                                 <td className='py-3 px-4'>
                                                     <div className='font-semibold text-slate-800'>{pass.vendorDepartment}</div>
-                                                    <div className='text-[11px] text-slate-400'>{pass.destination}</div>
+                                                    <div className='text-xs text-slate-500'>{pass.destination}</div>
                                                 </td>
                                                 <td className='py-3 px-4'>
                                                     <div className='text-slate-800 font-medium'>
                                                         {pass.materials?.map((m) => `${m.description} (${m.quantity})`).join(', ')}
                                                     </div>
-                                                    <div className='text-[11px] text-slate-500 italic mt-0.5'>{pass.reason}</div>
+                                                    <div className='text-xs text-slate-500 italic mt-0.5'>{pass.reason}</div>
                                                 </td>
                                                 <td className='py-3 px-4 text-slate-600'>{pass.expectedReturnDate || 'N/A'}</td>
                                                 <td className='py-3 px-4'>
@@ -2554,11 +2560,11 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                     )}
                                                 </td>
                                                 <td className='py-3 px-4 text-center'>
-                                                    <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-bold ${
+                                                    <span className={`inline-flex px-2 py-0.5 rounded text-xs font-bold ${
                                                         pass.status === 'Approved'
                                                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                             : pass.status === 'Partially Approved'
-                                                            ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                                            ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                             : 'bg-amber-50 text-amber-700 border border-amber-200'
                                                     }`}>
                                                         {pass.status}
@@ -2568,12 +2574,12 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                     {!hasStoreKeeper && isStoreManager ? (
                                                         <button
                                                             onClick={() => handleApproveMaterialGatePass(pass.id)}
-                                                            className='rounded-lg bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition'
+                                                            className='rounded-lg bg-[var(--erp-indigo)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--erp-indigo-strong)] transition'
                                                         >
                                                             Sign Store Approval
                                                         </button>
                                                     ) : (
-                                                        <span className='text-[11px] text-emerald-700 font-semibold'>✓ Approved</span>
+                                                        <span className='text-xs text-emerald-700 font-semibold'>Approved</span>
                                                     )}
                                                 </td>
                                             </tr>
@@ -2590,11 +2596,11 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* MODAL: SUBMIT REQUISITION                                                 */}
             {/* ========================================================================= */}
             {isRequisitionModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Raise Material Requisition</h3>
-                            <button onClick={() => setIsRequisitionModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsRequisitionModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -2606,7 +2612,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <select
                                         value={reqFormData.department}
                                         onChange={(e) => setReqFormData({ ...reqFormData, department: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Academic - Secondary'>Academic - Secondary</option>
                                         <option value='Academic - Primary'>Academic - Primary</option>
@@ -2622,7 +2628,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='date'
                                         value={reqFormData.requiredByDate}
                                         onChange={(e) => setReqFormData({ ...reqFormData, requiredByDate: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                         required
                                     />
                                 </div>
@@ -2634,7 +2640,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <select
                                         value={reqFormData.urgency}
                                         onChange={(e) => setReqFormData({ ...reqFormData, urgency: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Low'>Low Priority</option>
                                         <option value='Medium'>Medium Priority</option>
@@ -2648,7 +2654,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         placeholder='e.g., Mid-term examination answer sheets'
                                         value={reqFormData.purpose}
                                         onChange={(e) => setReqFormData({ ...reqFormData, purpose: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                         required
                                     />
                                 </div>
@@ -2658,18 +2664,18 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             <div>
                                 <div className='flex items-center justify-between mb-2'>
                                     <label className='font-semibold text-slate-700'>Material Items</label>
-                                    <div className='flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-medium'>
+                                    <div className='flex rounded-lg bg-slate-100 p-0.5 text-xs font-medium'>
                                         <button
                                             type='button'
                                             onClick={() => setRequisitionMode('STOCK')}
-                                            className={`px-2.5 py-1 rounded-md transition ${requisitionMode === 'STOCK' ? 'bg-white text-blue-700 font-bold shadow-2xs' : 'text-slate-600'}`}
+                                            className={`px-2.5 py-1 rounded-md transition ${requisitionMode === 'STOCK' ? 'bg-white text-[var(--erp-indigo)] font-bold shadow-2xs' : 'text-slate-600'}`}
                                         >
                                             Select from Store Stock
                                         </button>
                                         <button
                                             type='button'
                                             onClick={() => setRequisitionMode('NEW_PRODUCT')}
-                                            className={`px-2.5 py-1 rounded-md transition ${requisitionMode === 'NEW_PRODUCT' ? 'bg-white text-indigo-700 font-bold shadow-2xs' : 'text-slate-600'}`}
+                                            className={`px-2.5 py-1 rounded-md transition ${requisitionMode === 'NEW_PRODUCT' ? 'bg-white text-[var(--erp-indigo)] font-bold shadow-2xs' : 'text-slate-600'}`}
                                         >
                                             + Request New Product
                                         </button>
@@ -2677,11 +2683,11 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 </div>
 
                                 {requisitionMode === 'NEW_PRODUCT' ? (
-                                    <div className='p-3 bg-indigo-50/50 rounded-xl border border-indigo-100 space-y-2 mb-3'>
-                                        <div className='text-[11px] font-bold text-indigo-900'>New / Unlisted Product Details</div>
+                                    <div className='p-3 bg-[#EEF2FF]/50 rounded-xl border border-[#C7D2FE] space-y-2 mb-3'>
+                                        <div className='text-xs font-bold text-[var(--erp-indigo)]'>New / Unlisted Product Details</div>
                                         <div className='grid grid-cols-2 gap-2'>
                                             <div>
-                                                <label className='text-[10px] font-semibold text-slate-600'>Product Name *</label>
+                                                <label className='text-xs font-semibold text-slate-600'>Product Name *</label>
                                                 <input
                                                     type='text'
                                                     placeholder='e.g. Digital Thermometer / Drawing Paper'
@@ -2691,7 +2697,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                 />
                                             </div>
                                             <div>
-                                                <label className='text-[10px] font-semibold text-slate-600'>Category</label>
+                                                <label className='text-xs font-semibold text-slate-600'>Category</label>
                                                 <select
                                                     value={customItemForm.category}
                                                     onChange={(e) => setCustomItemForm({ ...customItemForm, category: e.target.value })}
@@ -2708,7 +2714,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         </div>
                                         <div className='grid grid-cols-1 sm:grid-cols-3 gap-2'>
                                             <div>
-                                                <label className='text-[10px] font-semibold text-slate-600'>Quantity</label>
+                                                <label className='text-xs font-semibold text-slate-600'>Quantity</label>
                                                 <input
                                                     type='number'
                                                     min={1}
@@ -2718,7 +2724,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                 />
                                             </div>
                                             <div>
-                                                <label className='text-[10px] font-semibold text-slate-600'>Unit (UOM)</label>
+                                                <label className='text-xs font-semibold text-slate-600'>Unit (UOM)</label>
                                                 <select
                                                     value={customItemForm.unit}
                                                     onChange={(e) => setCustomItemForm({ ...customItemForm, unit: e.target.value })}
@@ -2767,7 +2773,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                             purpose: ''
                                                         });
                                                     }}
-                                                    className='w-full rounded-lg bg-indigo-600 px-3 py-1.5 font-bold text-white hover:bg-indigo-700 text-xs shadow-2xs'
+                                                    className='w-full rounded-lg bg-[var(--erp-indigo)] px-3 py-1.5 font-bold text-white hover:bg-[var(--erp-indigo-strong)] text-xs shadow-2xs'
                                                 >
                                                     + Add to List
                                                 </button>
@@ -2780,7 +2786,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 <div className='flex gap-2 items-center mb-3'>
                                     <select
                                         id='requisitionItemSelect'
-                                        className='flex-1 rounded-xl border border-slate-200 p-2 text-xs focus:border-blue-500 focus:outline-hidden bg-white'
+                                        className='flex-1 rounded-xl border border-slate-200 p-2 text-xs focus:border-[var(--erp-indigo)] focus:outline-hidden bg-white'
                                     >
                                         {catalog.map((i) => (
                                             <option key={i.itemCode} value={i.itemCode}>
@@ -2793,7 +2799,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='number'
                                         defaultValue={1}
                                         min={1}
-                                        className='w-16 text-center rounded-xl border border-slate-200 p-2 text-xs focus:border-blue-500 focus:outline-hidden'
+                                        className='w-16 text-center rounded-xl border border-slate-200 p-2 text-xs focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                     <button
                                         type='button'
@@ -2838,7 +2844,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                 })
                                             }
                                         }}
-                                        className='rounded-xl bg-blue-600 px-3.5 py-2 font-semibold text-white hover:bg-blue-700 text-xs shadow-2xs whitespace-nowrap'
+                                        className='rounded-xl bg-[var(--erp-indigo)] px-3.5 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)] text-xs shadow-2xs whitespace-nowrap'
                                     >
                                         + Add Product
                                     </button>
@@ -2848,8 +2854,8 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 {reqFormData.selectedItems.length > 0 ? (
                                     <div className='rounded-xl border border-slate-200 bg-white overflow-hidden shadow-2xs'>
                                         <div className='overflow-x-auto max-h-64'>
-                                            <table className='w-full text-left text-xs'>
-                                                <thead className='bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 sticky top-0'>
+                                            <table className='w-full text-left text-xs tabular-nums'>
+                                                <thead className='bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 sticky top-0'>
                                                     <tr>
                                                         <th className='py-2 px-3'>Item Code & Description</th>
                                                         <th className='py-2 px-3'>Category</th>
@@ -2869,11 +2875,11 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                             <tr key={it.itemCode} className='hover:bg-slate-50/70'>
                                                                 <td className='py-2 px-3'>
                                                                     <div className='font-semibold text-slate-900'>{it.itemName}</div>
-                                                                    <div className='text-[10px] font-mono text-slate-400'>
+                                                                    <div className='text-xs font-mono text-slate-500'>
                                                                         {it.itemCode} {it.isCustomItem ? '• (Unlisted SKU)' : ''}
                                                                     </div>
                                                                 </td>
-                                                                <td className='py-2 px-3 text-slate-500 text-[11px]'>{it.category || 'General Store'}</td>
+                                                                <td className='py-2 px-3 text-slate-500 text-xs'>{it.category || 'General Store'}</td>
                                                                 <td className='py-2 px-3 text-center'>
                                                                     <div className='inline-flex items-center gap-1'>
                                                                         <button
@@ -2946,7 +2952,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                                         className='size-6 rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 inline-flex items-center justify-center'
                                                                         title='Remove item from request'
                                                                     >
-                                                                        ✕
+                                                                        ×
                                                                     </button>
                                                                 </td>
                                                             </tr>
@@ -2958,10 +2964,10 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                         <td colSpan={2} className='py-2.5 px-3 text-slate-800'>
                                                             Consolidated Summary ({reqFormData.selectedItems.length} Products)
                                                         </td>
-                                                        <td className='py-2.5 px-3 text-center text-blue-700 font-bold'>
+                                                        <td className='py-2.5 px-3 text-center text-[var(--erp-indigo)] font-bold'>
                                                             {reqSummaryTotals.totalItemsCount} units
                                                         </td>
-                                                        <td colSpan={2} className='py-2.5 px-3 text-right text-slate-500 text-[11px]'>
+                                                        <td colSpan={2} className='py-2.5 px-3 text-right text-slate-500 text-xs'>
                                                             Total Valuation:
                                                         </td>
                                                         <td className='py-2.5 px-3 text-right font-mono font-bold text-slate-900 text-sm'>
@@ -2974,7 +2980,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className='p-6 text-center text-slate-400 border border-dashed border-slate-200 rounded-xl bg-slate-50/50 text-xs'>
+                                    <div className='p-6 text-center text-slate-500 border border-dashed border-slate-200 rounded-xl bg-slate-50/50 text-xs'>
                                         No items currently added. Select from store stock above or use the product catalog multi-select tray to batch add items.
                                     </div>
                                 )}
@@ -2990,7 +2996,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                 >
                                     Submit Requisition
                                 </button>
@@ -3004,18 +3010,18 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* MODAL: ISSUE STOCK & GATE PASS DISPATCH                                   */}
             {/* ========================================================================= */}
             {isIssueModalOpen && selectedReqForIssue && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Issue Material from Stores</h3>
-                            <button onClick={() => setIsIssueModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsIssueModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
 
                         <form onSubmit={handleIssueStockSubmit} className='space-y-4 text-xs'>
-                            <div className='p-3 rounded-xl bg-blue-50/70 border border-blue-100 space-y-1'>
-                                <div className='font-bold text-blue-900'>Requisition {selectedReqForIssue.id}</div>
+                            <div className='p-3 rounded-xl bg-[#EEF2FF]/70 border border-[#C7D2FE] space-y-1'>
+                                <div className='font-bold text-[var(--erp-indigo)]'>Requisition {selectedReqForIssue.id}</div>
                                 <div className='text-slate-600'>Beneficiary: {selectedReqForIssue.requestingEmployeeName} ({selectedReqForIssue.department})</div>
                                 <div className='text-slate-600 font-medium'>
                                     Items: {selectedReqForIssue.items.map((i) => `${i.itemName} (${i.requestedQuantity})`).join(', ')}
@@ -3027,35 +3033,35 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <label className='font-bold text-slate-900 block mb-1 text-xs'>
                                         Item Classification (Mandatory) <span className='text-rose-500'>*</span>
                                     </label>
-                                    <p className='text-[11px] text-slate-500 mb-2'>
+                                    <p className='text-xs text-slate-500 mb-2'>
                                         Select whether the issued inventory or asset must be returned to the store or is consumable.
                                     </p>
                                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-2.5'>
-                                        <label className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${issueFormData.isReturnable ? 'bg-blue-50 border-blue-500 text-blue-900 ring-2 ring-blue-500/20' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
+                                        <label className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${issueFormData.isReturnable ? 'bg-[#EEF2FF] border-[var(--erp-indigo)] text-[var(--erp-indigo)] ring-2 ring-[#C7D2FE]/20' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
                                             <input
                                                 type='radio'
                                                 name='mandatory-classification'
                                                 checked={issueFormData.isReturnable === true}
                                                 onChange={() => setIssueFormData({ ...issueFormData, isReturnable: true })}
-                                                className='mt-0.5 text-blue-600 focus:ring-blue-500'
+                                                className='mt-0.5 text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)]'
                                             />
                                             <div>
                                                 <span className='font-bold text-xs block'>Returnable Goods / Asset</span>
-                                                <span className='text-[10px] text-slate-500'>Projectors, laptops, lab instruments, sports gear, tools</span>
+                                                <span className='text-xs text-slate-500'>Projectors, laptops, lab instruments, sports gear, tools</span>
                                             </div>
                                         </label>
 
-                                        <label className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${issueFormData.isReturnable === false ? 'bg-blue-50 border-blue-500 text-blue-900 ring-2 ring-blue-500/20' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
+                                        <label className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${issueFormData.isReturnable === false ? 'bg-[#EEF2FF] border-[var(--erp-indigo)] text-[var(--erp-indigo)] ring-2 ring-[#C7D2FE]/20' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
                                             <input
                                                 type='radio'
                                                 name='mandatory-classification'
                                                 checked={issueFormData.isReturnable === false}
                                                 onChange={() => setIssueFormData({ ...issueFormData, isReturnable: false })}
-                                                className='mt-0.5 text-blue-600 focus:ring-blue-500'
+                                                className='mt-0.5 text-[var(--erp-indigo)] focus:ring-[var(--erp-indigo)]'
                                             />
                                             <div>
                                                 <span className='font-bold text-xs block'>Non-Returnable Consumable</span>
-                                                <span className='text-[10px] text-slate-500'>Stationery, paper, chalk, chemicals, printer toners</span>
+                                                <span className='text-xs text-slate-500'>Stationery, paper, chalk, chemicals, printer toners</span>
                                             </div>
                                         </label>
                                     </div>
@@ -3071,12 +3077,12 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                 type='date'
                                                 value={issueFormData.expectedReturnDate}
                                                 onChange={(e) => setIssueFormData({ ...issueFormData, expectedReturnDate: e.target.value })}
-                                                className='w-full rounded-xl border border-slate-200 bg-white p-2.5 focus:border-blue-500 focus:outline-hidden text-xs'
+                                                className='w-full rounded-xl border border-slate-200 bg-white p-2.5 focus:border-[var(--erp-indigo)] focus:outline-hidden text-xs'
                                                 required
                                             />
                                         </div>
-                                        <p className='text-[10px] text-indigo-700 bg-indigo-50 p-2 rounded-lg border border-indigo-100 font-medium'>
-                                            ✓ An automated Returnable Gate Pass will be linked and custodial return tracking activated.
+                                        <p className='text-xs text-[var(--erp-indigo)] bg-[#EEF2FF] p-2 rounded-lg border border-[#C7D2FE] font-medium'>
+                                            An automated Returnable Gate Pass will be linked and custodial return tracking activated.
                                         </p>
                                     </div>
                                 )}
@@ -3089,7 +3095,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     placeholder='Voucher notes or serial numbers...'
                                     value={issueFormData.remarks}
                                     onChange={(e) => setIssueFormData({ ...issueFormData, remarks: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -3103,7 +3109,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                 >
                                     Confirm Issue & Decrement Inventory
                                 </button>
@@ -3117,11 +3123,11 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* MODAL: PO BUILDER WITH TAX & GST MATH                                     */}
             {/* ========================================================================= */}
             {isPOModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Enterprise Purchase Order (PO) Builder</h3>
-                            <button onClick={() => setIsPOModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsPOModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -3133,7 +3139,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <select
                                         value={poFormData.vendorId}
                                         onChange={(e) => setPOFormData({ ...poFormData, vendorId: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {vendors.map((v) => (
                                             <option key={v.id} value={v.id}>
@@ -3148,7 +3154,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='date'
                                         value={poFormData.deliveryDueDate}
                                         onChange={(e) => setPOFormData({ ...poFormData, deliveryDueDate: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                         required
                                     />
                                 </div>
@@ -3161,7 +3167,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='text'
                                         value={poFormData.paymentTerms}
                                         onChange={(e) => setPOFormData({ ...poFormData, paymentTerms: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -3170,7 +3176,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='number'
                                         value={poFormData.discountAmount}
                                         onChange={(e) => setPOFormData({ ...poFormData, discountAmount: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -3223,7 +3229,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                     }}
                                                     className='text-rose-500 hover:text-rose-700'
                                                 >
-                                                    ✕
+                                                    ×
                                                 </button>
                                             </div>
                                         </div>
@@ -3258,7 +3264,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                     }))
                                                 }
                                             }}
-                                            className='rounded-lg bg-blue-50 px-3 py-1 font-semibold text-blue-700 hover:bg-blue-100'
+                                            className='rounded-lg bg-[#EEF2FF] px-3 py-1 font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF]'
                                         >
                                             + Add Item
                                         </button>
@@ -3276,7 +3282,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                 >
                                     Generate & Forward for Approval
                                 </button>
@@ -3290,11 +3296,11 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* MODAL: GOODS RECEIPT NOTE (GRN)                                           */}
             {/* ========================================================================= */}
             {isGRNModalOpen && selectedPOForGRN && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-xl rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Process Goods Receipt Note (GRN)</h3>
-                            <button onClick={() => setIsGRNModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsGRNModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -3332,7 +3338,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='text'
                                         value={grnFormData.invoiceNumber}
                                         onChange={(e) => setGRNFormData({ ...grnFormData, invoiceNumber: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                         required
                                     />
                                 </div>
@@ -3342,7 +3348,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='text'
                                         value={grnFormData.deliveryChallanNumber}
                                         onChange={(e) => setGRNFormData({ ...grnFormData, deliveryChallanNumber: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                         required
                                     />
                                 </div>
@@ -3358,7 +3364,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         </div>
                                         <div className='grid grid-cols-1 sm:grid-cols-3 gap-2'>
                                             <div>
-                                                <label className='text-[10px] text-slate-500 block'>Accepted Qty</label>
+                                                <label className='text-xs text-slate-500 block'>Accepted Qty</label>
                                                 <input
                                                     type='number'
                                                     value={it.acceptedQuantity}
@@ -3371,7 +3377,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                 />
                                             </div>
                                             <div>
-                                                <label className='text-[10px] text-slate-500 block'>Damaged Qty</label>
+                                                <label className='text-xs text-slate-500 block'>Damaged Qty</label>
                                                 <input
                                                     type='number'
                                                     value={it.damagedQuantity}
@@ -3384,7 +3390,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                                 />
                                             </div>
                                             <div>
-                                                <label className='text-[10px] text-slate-500 block'>Putaway Bin</label>
+                                                <label className='text-xs text-slate-500 block'>Putaway Bin</label>
                                                 <input
                                                     type='text'
                                                     value={it.storageLocation}
@@ -3425,14 +3431,14 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* MODAL: VIEW PO DETAILS                                                    */}
             {/* ========================================================================= */}
             {viewPODetail && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div>
                                 <h3 className='text-base font-bold text-slate-900'>PO: {viewPODetail.poNumber}</h3>
                                 <p className='text-xs text-slate-500'>{viewPODetail.vendorName} • {viewPODetail.poDate}</p>
                             </div>
-                            <button onClick={() => setViewPODetail(null)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setViewPODetail(null)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -3451,14 +3457,14 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <div key={idx} className='flex items-center justify-between border-b border-slate-100 pb-1'>
                                         <div>
                                             <div className='font-semibold text-slate-900'>{i.itemName}</div>
-                                            <div className='text-[11px] text-slate-500'>{i.orderedQuantity} × ₹{i.unitPrice} (+{i.gstPercentage}% GST)</div>
+                                            <div className='text-xs text-slate-500'>{i.orderedQuantity} × ₹{i.unitPrice} (+{i.gstPercentage}% GST)</div>
                                         </div>
                                         <div className='font-mono font-bold text-slate-900'>₹{i.totalPrice.toLocaleString('en-IN')}</div>
                                     </div>
                                 ))}
                             </div>
 
-                            <div className='p-3 rounded-xl bg-blue-50 border border-blue-100 text-blue-950 font-bold flex items-center justify-between'>
+                            <div className='p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-blue-950 font-bold flex items-center justify-between'>
                                 <span>Grand Total Payable:</span>
                                 <span className='text-base'>₹{viewPODetail.grandTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
                             </div>
@@ -3480,11 +3486,11 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* MODAL: ADD VENDOR                                                         */}
             {/* ========================================================================= */}
             {isAddVendorModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900'>Register New Supplier</h3>
-                            <button onClick={() => setIsAddVendorModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsAddVendorModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -3496,7 +3502,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     type='text'
                                     value={vendorFormData.name}
                                     onChange={(e) => setVendorFormData({ ...vendorFormData, name: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     required
                                 />
                             </div>
@@ -3507,7 +3513,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='text'
                                         value={vendorFormData.contactPerson}
                                         onChange={(e) => setVendorFormData({ ...vendorFormData, contactPerson: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                         required
                                     />
                                 </div>
@@ -3517,7 +3523,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='text'
                                         value={vendorFormData.phone}
                                         onChange={(e) => setVendorFormData({ ...vendorFormData, phone: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                         required
                                     />
                                 </div>
@@ -3529,7 +3535,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='email'
                                         value={vendorFormData.email}
                                         onChange={(e) => setVendorFormData({ ...vendorFormData, email: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                         required
                                     />
                                 </div>
@@ -3539,7 +3545,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         type='text'
                                         value={vendorFormData.gstin}
                                         onChange={(e) => setVendorFormData({ ...vendorFormData, gstin: e.target.value })}
-                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                        className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -3548,7 +3554,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 <select
                                     value={vendorFormData.category}
                                     onChange={(e) => setVendorFormData({ ...vendorFormData, category: e.target.value })}
-                                    className='w-full rounded-xl border border-slate-200 p-2 focus:border-blue-500 focus:outline-hidden'
+                                    className='w-full rounded-xl border border-slate-200 p-2 focus:border-[var(--erp-indigo)] focus:outline-hidden'
                                 >
                                     <option value='Stationery & Printing'>Stationery & Printing</option>
                                     <option value='IT & Electronics'>IT & Electronics</option>
@@ -3568,7 +3574,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700'
+                                    className='rounded-xl bg-[var(--erp-indigo)] px-4 py-2 font-semibold text-white hover:bg-[var(--erp-indigo-strong)]'
                                 >
                                     Save Supplier
                                 </button>
@@ -3582,7 +3588,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* MODAL: MARK READY TO COLLECT & DISPATCH ANNOUNCEMENT                       */}
             {/* ========================================================================= */}
             {isReadyModalOpen && selectedReqForReady && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div className='flex items-center gap-2'>
@@ -3594,7 +3600,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <p className='text-xs text-slate-500'>Notifies employee via announcement to collect items</p>
                                 </div>
                             </div>
-                            <button onClick={() => setIsReadyModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsReadyModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -3603,12 +3609,12 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                             <div className='p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5'>
                                 <div className='flex items-center justify-between'>
                                     <span className='font-mono font-bold text-slate-900'>{selectedReqForReady.id}</span>
-                                    <span className='font-semibold text-blue-700'>{selectedReqForReady.department}</span>
+                                    <span className='font-semibold text-[var(--erp-indigo)]'>{selectedReqForReady.department}</span>
                                 </div>
                                 <div className='text-slate-700'>
                                     Requester: <b>{selectedReqForReady.requestingEmployeeName}</b>
                                 </div>
-                                <div className='text-[11px] text-slate-500 pt-1'>
+                                <div className='text-xs text-slate-500 pt-1'>
                                     Items: {selectedReqForReady.items.map(i => `${i.requestedQuantity || 1}x ${i.itemName}`).join(', ')}
                                 </div>
                             </div>
@@ -3635,7 +3641,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 />
                             </div>
 
-                            <div className='p-3 rounded-xl bg-emerald-50/60 border border-emerald-100 text-[11px] text-emerald-800 flex items-start gap-2'>
+                            <div className='p-3 rounded-xl bg-emerald-50/60 border border-emerald-100 text-xs text-emerald-800 flex items-start gap-2'>
                                 <CheckCircle2 size={16} className='text-emerald-600 shrink-0 mt-0.5' />
                                 <span>
                                     Marking ready automatically posts a notice to the school <b>Announcement</b> board under <i>Stores & Material Collection</i> so the requester knows to collect.
@@ -3654,7 +3660,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     type='submit'
                                     className='rounded-xl bg-emerald-600 px-4 py-2 font-semibold text-white hover:bg-emerald-700 shadow-2xs'
                                 >
-                                    Confirm & Dispatch Notice 📦
+                                    Confirm & Dispatch Notice
                                 </button>
                             </div>
                         </form>
@@ -3666,7 +3672,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
             {/* MODAL: AUDIT QUANTITIES RECONCILIATION (GIVE / RECEIVE)                   */}
             {/* ========================================================================= */}
             {isAuditModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <div>
@@ -3679,7 +3685,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                         : 'Deduct and log stock issued for physical verification testing'}
                                 </p>
                             </div>
-                            <button onClick={() => setIsAuditModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button onClick={() => setIsAuditModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -3749,7 +3755,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     className={`rounded-xl px-4 py-2 font-semibold text-white shadow-xs ${
                                         auditModalMode === 'RECEIVE'
                                             ? 'bg-emerald-600 hover:bg-emerald-700'
-                                            : 'bg-blue-600 hover:bg-blue-700'
+                                            : 'bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)]'
                                     }`}
                                 >
                                     {auditModalMode === 'RECEIVE' ? 'Post Receiving & Replenish Stock' : 'Confirm Issue to Audit'}
@@ -3762,14 +3768,14 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
 
             {/* Stock Adjustment Modal */}
             {isAdjustModalOpen && selectedItemForAdjust && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900 flex items-center gap-2'>
                                 <Tag size={18} className='text-amber-600' />
                                 Inventory Stock Adjustment
                             </h3>
-                            <button type='button' onClick={() => setIsAdjustModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button type='button' onClick={() => setIsAdjustModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -3799,7 +3805,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                     <select
                                         value={adjustFormData.direction}
                                         onChange={(e) => setAdjustFormData(prev => ({ ...prev, direction: e.target.value }))}
-                                        className='w-full rounded-xl border border-slate-200 p-2 font-bold text-indigo-700'
+                                        className='w-full rounded-xl border border-slate-200 p-2 font-bold text-[var(--erp-indigo)]'
                                     >
                                         <option value='DECREASE'>DECREASE (-) Write-down</option>
                                         <option value='INCREASE'>INCREASE (+) Count Overage</option>
@@ -3851,14 +3857,14 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
 
             {/* Inter-Department Stock Transfer Modal */}
             {isTransferModalOpen && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
                             <h3 className='text-base font-bold text-slate-900 flex items-center gap-2'>
-                                <Truck size={18} className='text-purple-600' />
+                                <Truck size={18} className='text-[var(--erp-indigo)]' />
                                 Inter-Department Stock Transfer
                             </h3>
-                            <button type='button' onClick={() => setIsTransferModalOpen(false)} className='text-slate-400 hover:text-slate-600'>
+                            <button type='button' onClick={() => setIsTransferModalOpen(false)} className='text-slate-500 hover:text-slate-600'>
                                 <X size={18} />
                             </button>
                         </div>
@@ -3940,7 +3946,7 @@ export default function StoresProcurementWorkspace({ defaultTab = 'overview', ro
                                 </button>
                                 <button
                                     type='submit'
-                                    className='rounded-xl px-4 py-2 font-semibold text-white bg-purple-600 hover:bg-purple-700 shadow-xs cursor-pointer'
+                                    className='rounded-xl px-4 py-2 font-semibold text-white bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] shadow-xs cursor-pointer'
                                 >
                                     Execute Transfer
                                 </button>

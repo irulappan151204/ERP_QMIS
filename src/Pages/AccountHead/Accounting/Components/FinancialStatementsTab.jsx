@@ -64,9 +64,9 @@ const StatementCards = ({ activeType, onSelect }) => (
                     key={card.id}
                     type='button'
                     onClick={() => onSelect(card.id)}
-                    className={`text-left bg-white rounded-2xl shadow-md p-4 transition-all cursor-pointer border-2 ${
+                    className={`text-left bg-white rounded-2xl shadow-md p-4 transition-colors cursor-pointer border-2 ${
                         isActive
-                            ? 'border-[#515DEF] ring-2 ring-[#515DEF33]'
+                            ? 'border-[var(--erp-indigo)] ring-2 ring-[#515DEF33]'
                             : 'border-transparent hover:border-[#515DEF66]'
                     }`}
                 >
@@ -75,8 +75,8 @@ const StatementCards = ({ activeType, onSelect }) => (
                             <Icon size={18} />
                         </div>
                     </div>
-                    <p className='text-sm font-semibold text-[#1E1E1E]'>{card.label}</p>
-                    <p className='text-xs text-[#667085] mt-1'>{card.description}</p>
+                    <p className='text-sm font-semibold text-[var(--erp-ink)]'>{card.label}</p>
+                    <p className='text-xs text-[var(--erp-slate)] mt-1'>{card.description}</p>
                 </button>
             )
         })}
@@ -84,8 +84,8 @@ const StatementCards = ({ activeType, onSelect }) => (
 )
 
 const SectionReportTable = ({ rows }) => (
-    <table className='w-full text-sm text-left mt-4'>
-        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+    <table className='w-full text-sm text-left mt-4 tabular-nums'>
+        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
             <tr>
                 <th className={`${thClass} rounded-s-lg`}>Particulars</th>
                 <th className={`${thClass} rounded-e-lg w-44 text-right`}>Amount (₹)</th>
@@ -95,18 +95,18 @@ const SectionReportTable = ({ rows }) => (
             {rows.map((row, index) => (
                 <tr
                     key={`${row.label}-${index}`}
-                    className={`border-b border-[#f2f4f7] ${
-                        row.type === 'total' || row.type === 'net' ? 'bg-[#EDEEF5] font-semibold text-[#1E1E1E]' : ''
+                    className={`border-b border-[var(--erp-line)] ${
+                        row.type === 'total' || row.type === 'net' ? 'bg-[var(--erp-canvas)] font-semibold text-[var(--erp-ink)]' : ''
                     }`}
                 >
                     <td className={`${tdClass} rounded-s-lg ${
                         row.indent ? 'pl-8' : ''
-                    } ${row.type === 'section' ? 'font-semibold text-[#1E1E1E] pt-5' : ''}`}>
+                    } ${row.type === 'section' ? 'font-semibold text-[var(--erp-ink)] pt-5' : ''}`}>
                         {row.label}
                     </td>
                     <td className={`${tdClass} rounded-e-lg text-right ${
-                        row.type === 'net' && row.profit ? 'text-[#4CAF50]' : ''
-                    } ${row.type === 'net' && row.profit === false ? 'text-[#FF5722]' : ''}`}>
+                        row.type === 'net' && row.profit ? 'text-[#047857]' : ''
+                    } ${row.type === 'net' && row.profit === false ? 'text-[#DC2626]' : ''}`}>
                         {row.amount ?? ''}
                     </td>
                 </tr>
@@ -116,8 +116,8 @@ const SectionReportTable = ({ rows }) => (
 )
 
 const TrialBalanceTable = ({ rows, totals }) => (
-    <table className='w-full text-sm text-left mt-4 min-w-[600px]'>
-        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+    <table className='w-full text-sm text-left mt-4 min-w-[600px] tabular-nums'>
+        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
             <tr>
                 <th className={`${thClass} rounded-s-lg`}>Account</th>
                 <th className={`${thClass} text-right`}>Debit</th>
@@ -127,20 +127,20 @@ const TrialBalanceTable = ({ rows, totals }) => (
         <tbody>
             {rows.length === 0 ? (
                 <tr>
-                    <td colSpan={3} className='px-2 py-8 text-center text-[#667085]'>
+                    <td colSpan={3} className='px-2 py-8 text-center text-[var(--erp-slate)]'>
                         No accounts match the selected filters.
                     </td>
                 </tr>
             ) : (
                 <>
                     {rows.map((row) => (
-                        <tr key={row.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                            <td className={`${tdClass} rounded-s-lg font-medium text-[#1E1E1E]`}>{row.account}</td>
+                        <tr key={row.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                            <td className={`${tdClass} rounded-s-lg font-medium text-[var(--erp-ink)]`}>{row.account}</td>
                             <td className={`${tdClass} text-right`}>{row.debit}</td>
                             <td className={`${tdClass} rounded-e-lg text-right`}>{row.credit}</td>
                         </tr>
                     ))}
-                    <tr className='bg-[#EDEEF5] font-semibold text-[#1E1E1E]'>
+                    <tr className='bg-[var(--erp-canvas)] font-semibold text-[var(--erp-ink)]'>
                         <td className={`${tdClass} rounded-s-lg`}>Total</td>
                         <td className={`${tdClass} text-right`}>{totals.debit}</td>
                         <td className={`${tdClass} rounded-e-lg text-right`}>{totals.credit}</td>
@@ -191,7 +191,7 @@ const FinancialStatementsTab = ({
                         <select
                             value={filters.financialYear}
                             onChange={(event) => onFilterChange('financialYear', event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[120px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[120px]'
                         >
                             {['2025–26', '2024–25', '2023–24'].map((year) => (
                                 <option key={year} value={year}>{year}</option>
@@ -201,20 +201,20 @@ const FinancialStatementsTab = ({
                             type='date'
                             value={filters.dateFrom}
                             onChange={(event) => onFilterChange('dateFrom', event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                             aria-label='Date from'
                         />
                         <input
                             type='date'
                             value={filters.dateTo}
                             onChange={(event) => onFilterChange('dateTo', event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[140px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[140px]'
                             aria-label='Date to'
                         />
                         <select
                             value={filters.department}
                             onChange={(event) => onFilterChange('department', event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[160px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[160px]'
                         >
                             {FINANCIAL_STATEMENT_DEPARTMENTS.map((item) => (
                                 <option key={item} value={item}>{item}</option>
@@ -223,7 +223,7 @@ const FinancialStatementsTab = ({
                         <select
                             value={filters.campus}
                             onChange={(event) => onFilterChange('campus', event.target.value)}
-                            className='text-sm border border-[#D9D9D9] rounded-md px-3 py-2 min-w-[150px]'
+                            className='text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2 min-w-[150px]'
                         >
                             {FINANCIAL_STATEMENT_CAMPUSES.map((item) => (
                                 <option key={item} value={item}>{item}</option>
@@ -232,8 +232,8 @@ const FinancialStatementsTab = ({
                     </div>
                 )}
             >
-                <p className='text-sm text-[#667085] mt-4'>
-                    Select filters above, then use <span className='font-medium text-[#1E1E1E]'>Generate Report</span> in the page header to refresh the report.
+                <p className='text-sm text-[var(--erp-slate)] mt-4'>
+                    Select filters above, then use <span className='font-medium text-[var(--erp-ink)]'>Generate Report</span> in the page header to refresh the report.
                 </p>
             </TableCard>
 
@@ -241,9 +241,9 @@ const FinancialStatementsTab = ({
                 title={reportTitle}
                 action={(
                     <div className='text-right'>
-                        <p className='text-xs text-[#667085]'>{filterSummary}</p>
+                        <p className='text-xs text-[var(--erp-slate)]'>{filterSummary}</p>
                         {lastGeneratedAt && (
-                            <p className='text-xs text-[#808080] mt-0.5'>
+                            <p className='text-xs text-slate-600 mt-0.5'>
                                 {isGenerating ? 'Generating...' : `Generated ${lastGeneratedAt}`}
                             </p>
                         )}
@@ -251,7 +251,7 @@ const FinancialStatementsTab = ({
                 )}
             >
                 {isGenerating ? (
-                    <div className='py-16 text-center text-[#667085] text-sm animate-pulse'>
+                    <div className='py-16 text-center text-[var(--erp-slate)] text-sm animate-pulse'>
                         Compiling {STATEMENT_LABELS[statementType].toLowerCase()}...
                     </div>
                 ) : statementType === 'trial-balance' ? (

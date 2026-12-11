@@ -16,12 +16,12 @@ const WalletOverviewTab = () => (
                     {BALANCE_BY_ROLE.map((item) => (
                         <div key={item.label}>
                             <div className='flex items-center justify-between text-sm mb-1.5'>
-                                <span className='text-[#667085]'>{item.label}</span>
-                                <span className='font-semibold text-[#1E1E1E]'>{item.amount}</span>
+                                <span className='text-[var(--erp-slate)]'>{item.label}</span>
+                                <span className='font-semibold text-[var(--erp-ink)]'>{item.amount}</span>
                             </div>
-                            <div className='h-2 rounded-full bg-[#EDEEF5] overflow-hidden'>
+                            <div className='h-2 rounded-full bg-[var(--erp-canvas)] overflow-hidden'>
                                 <div
-                                    className='h-full rounded-full bg-[#515DEF]'
+                                    className='h-full rounded-full bg-[var(--erp-indigo)]'
                                     style={{ width: `${item.value}%` }}
                                 />
                             </div>
@@ -34,10 +34,10 @@ const WalletOverviewTab = () => (
                 <div className='space-y-3'>
                     {SPEND_CATEGORIES.map((item) => (
                         <div key={item.label} className='flex items-center justify-between text-sm'>
-                            <span className='text-[#667085]'>{item.label}</span>
-                            <span className='font-semibold text-[#1E1E1E]'>
+                            <span className='text-[var(--erp-slate)]'>{item.label}</span>
+                            <span className='font-semibold text-[var(--erp-ink)]'>
                                 {item.amount}
-                                <span className='text-xs font-normal text-[#667085] ml-1'>({item.percent})</span>
+                                <span className='text-xs font-normal text-[var(--erp-slate)] ml-1'>({item.percent})</span>
                             </span>
                         </div>
                     ))}

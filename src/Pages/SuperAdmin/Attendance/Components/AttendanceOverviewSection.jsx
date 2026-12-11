@@ -9,23 +9,23 @@ const CHART_COLORS = {
 }
 
 const StatCard = ({ title, value, description, icon: Icon, color }) => (
-    <div className='bg-white rounded-2xl shadow-md p-5'>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-5'>
         <div className='flex items-start justify-between gap-4'>
             <div>
-                <p className='text-sm font-medium text-[#808080]'>{title}</p>
-                <p className='text-3xl font-bold text-[#0C1E5B] mt-2'>{value}</p>
+                <p className='text-sm font-medium text-slate-600'>{title}</p>
+                <p className='text-3xl font-bold text-[var(--erp-ink)] mt-2'>{value}</p>
             </div>
             <span className={`flex size-11 items-center justify-center rounded-xl ${color}`}>
                 <Icon size={22} />
             </span>
         </div>
-        {description && <p className='text-sm text-[#667085] mt-4'>{description}</p>}
+        {description && <p className='text-sm text-[var(--erp-slate)] mt-4'>{description}</p>}
     </div>
 )
 
 const Panel = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4 h-full'>
-        <h3 className='text-lg font-semibold text-black mb-4'>{title}</h3>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 h-full'>
+        <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>{title}</h3>
         {children}
     </div>
 )
@@ -164,21 +164,21 @@ const AttendanceOverviewSection = ({ records, groupKey, groupChartTitle, weeklyT
                     value={summary.total}
                     description='Records in current view'
                     icon={Users}
-                    color='bg-[#515DEF]/10 text-[#515DEF]'
+                    color='bg-[var(--erp-indigo)]/10 text-[var(--erp-indigo)]'
                 />
                 <StatCard
                     title='Present'
                     value={summary.present}
                     description='Marked present today'
                     icon={UserCheck}
-                    color='bg-[#4CAF50]/10 text-[#4CAF50]'
+                    color='bg-[#047857]/10 text-[#047857]'
                 />
                 <StatCard
                     title='Absent'
                     value={summary.absent}
                     description='Marked absent today'
                     icon={UserX}
-                    color='bg-[#FF0000]/10 text-[#FF0000]'
+                    color='bg-[#DC2626]/10 text-[#DC2626]'
                 />
                 <StatCard
                     title='Attendance Rate'

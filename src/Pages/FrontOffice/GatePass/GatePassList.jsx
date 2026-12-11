@@ -122,7 +122,7 @@ const GatePassList = () => {
                         </button>
                         <NavLink
                             to='/front-office/add-gate-pass'
-                            className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition cursor-pointer'
+                            className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                         >
                             <Plus size={14} /> + Request Student Gate Pass
                         </NavLink>
@@ -135,7 +135,7 @@ const GatePassList = () => {
                             Quick Search
                         </label>
                         <div className='relative'>
-                            <Search size={14} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400' />
+                            <Search size={14} className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500' />
                             <input
                                 id='search'
                                 type='text'
@@ -145,7 +145,7 @@ const GatePassList = () => {
                                     setCurrentPage(1)
                                 }}
                                 placeholder='Student ID, Name, Pass ID, Class...'
-                                className='w-full rounded-xl border border-slate-200 pl-8 pr-3 py-2 text-xs focus:border-blue-500 focus:outline-none'
+                                className='w-full rounded-xl border border-slate-200 pl-8 pr-3 py-2 text-xs focus:border-[var(--erp-indigo)] focus:outline-none'
                             />
                         </div>
                     </div>
@@ -161,7 +161,7 @@ const GatePassList = () => {
                                 setStatus(e.target.value)
                                 setCurrentPage(1)
                             }}
-                            className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none'
+                            className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-[var(--erp-indigo)] focus:outline-none'
                         >
                             <option value=''>All Statuses</option>
                             {STATUS_OPTIONS.map((item) => (
@@ -181,9 +181,9 @@ const GatePassList = () => {
                                 isClearable
                                 dateFormat='dd-MM-yyyy'
                                 placeholderText='Start Date'
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none pr-8'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-[var(--erp-indigo)] focus:outline-none pr-8'
                             />
-                            <Calendar size={14} className='absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Calendar size={14} className='absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
 
@@ -196,9 +196,9 @@ const GatePassList = () => {
                                 isClearable
                                 dateFormat='dd-MM-yyyy'
                                 placeholderText='End Date'
-                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none pr-8'
+                                className='w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-[var(--erp-indigo)] focus:outline-none pr-8'
                             />
-                            <Calendar size={14} className='absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none' />
+                            <Calendar size={14} className='absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' />
                         </div>
                     </div>
                 </div>
@@ -207,9 +207,9 @@ const GatePassList = () => {
             {/* Passes Table */}
             <div className='rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden'>
                 <div className='overflow-x-auto'>
-                    <table className='w-full text-left text-xs'>
+                    <table className='w-full text-left text-xs tabular-nums'>
                         <thead>
-                            <tr className='border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+                            <tr className='border-b border-slate-100 bg-slate-50/60 text-xs font-semibold uppercase tracking-wider text-slate-500'>
                                 <th className='py-3.5 px-4'>Gate Pass / Request ID</th>
                                 <th className='py-3.5 px-4'>Student Information</th>
                                 <th className='py-3.5 px-4'>Class &amp; Dept</th>
@@ -224,7 +224,7 @@ const GatePassList = () => {
                         <tbody className='divide-y divide-slate-100 text-slate-700'>
                             {visibleRecords.length === 0 ? (
                                 <tr>
-                                    <td colSpan={9} className='py-8 text-center text-slate-400'>
+                                    <td colSpan={9} className='py-8 text-center text-slate-500'>
                                         No student gate passes found matching your filters.
                                     </td>
                                 </tr>
@@ -235,22 +235,22 @@ const GatePassList = () => {
                                         <tr key={r.id} className='hover:bg-slate-50/70 transition-colors'>
                                             <td className='py-3.5 px-4'>
                                                 <div className='font-mono font-bold text-slate-900'>{r.gatePassId || r.id}</div>
-                                                <div className='text-[10px] text-slate-400'>{r.date}</div>
+                                                <div className='text-xs text-slate-500'>{r.date}</div>
                                             </td>
                                             <td className='py-3.5 px-4'>
                                                 <div className='font-semibold text-slate-900'>{r.studentName}</div>
-                                                <div className='font-mono text-[11px] text-blue-600'>{r.studentId}</div>
+                                                <div className='font-mono text-xs text-[var(--erp-indigo)]'>{r.studentId}</div>
                                             </td>
                                             <td className='py-3.5 px-4'>
                                                 <div className='font-medium text-slate-800'>{r.classSection}</div>
-                                                <div className='text-[10px] text-slate-400'>{r.department || 'Academics'}</div>
+                                                <div className='text-xs text-slate-500'>{r.department || 'Academics'}</div>
                                             </td>
                                             <td className='py-3.5 px-4 max-w-xs'>
                                                 <p className='truncate text-slate-700 font-medium' title={r.reason}>
                                                     {r.reason}
                                                 </p>
                                                 {r.remarks && (
-                                                    <p className='truncate text-[10px] text-slate-400' title={r.remarks}>
+                                                    <p className='truncate text-xs text-slate-500' title={r.remarks}>
                                                         Note: {r.remarks}
                                                     </p>
                                                 )}
@@ -259,11 +259,11 @@ const GatePassList = () => {
                                                 <div className='text-slate-700'>
                                                     <span className='font-semibold'>Out:</span> {formatOutTimeForDisplay(r.expectedDepartureTime || r.outTime)}
                                                 </div>
-                                                <div className='text-slate-500 text-[11px]'>
+                                                <div className='text-slate-500 text-xs'>
                                                     <span className='font-semibold'>Exp Return:</span> {formatOutTimeForDisplay(r.expectedReturnTime)}
                                                 </div>
                                                 {r.actualDepartureTime && (
-                                                    <div className='text-[10px] text-indigo-600 font-mono'>
+                                                    <div className='text-xs text-[var(--erp-indigo)] font-mono'>
                                                         Actual Exit: {r.actualDepartureTime}
                                                     </div>
                                                 )}
@@ -271,7 +271,7 @@ const GatePassList = () => {
                                             <td className='py-3.5 px-4 text-slate-600'>
                                                 <div>{r.accompanyingPerson || 'Parent / Guardian'}</div>
                                                 {r.parentGuardianInfo && (
-                                                    <div className='text-[10px] text-slate-400 truncate max-w-[150px]' title={r.parentGuardianInfo}>
+                                                    <div className='text-xs text-slate-500 truncate max-w-[150px]' title={r.parentGuardianInfo}>
                                                         {r.parentGuardianInfo}
                                                     </div>
                                                 )}
@@ -280,17 +280,17 @@ const GatePassList = () => {
                                                 {r.approvedBy ? (
                                                     <div>
                                                         <div className='font-semibold text-emerald-800'>{r.approvedBy.name}</div>
-                                                        <div className='text-[10px] text-emerald-600'>{r.approvedBy.roleLabel || r.approvedBy.role}</div>
-                                                        <div className='text-[10px] text-slate-400 font-mono'>{r.approvedBy.timestamp}</div>
+                                                        <div className='text-xs text-emerald-600'>{r.approvedBy.roleLabel || r.approvedBy.role}</div>
+                                                        <div className='text-xs text-slate-500 font-mono'>{r.approvedBy.timestamp}</div>
                                                     </div>
                                                 ) : (
-                                                    <span className='inline-flex items-center gap-1 text-[11px] text-amber-600 italic'>
+                                                    <span className='inline-flex items-center gap-1 text-xs text-amber-600 italic'>
                                                         <Clock size={11} /> Awaiting Exec
                                                     </span>
                                                 )}
                                             </td>
                                             <td className='py-3.5 px-4 text-center'>
-                                                <span className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${badgeClass}`}>
+                                                <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold ${badgeClass}`}>
                                                     {r.displayStatus || r.status}
                                                 </span>
                                             </td>
@@ -299,7 +299,7 @@ const GatePassList = () => {
                                                     <button
                                                         type='button'
                                                         onClick={() => setSelectedPass(r)}
-                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-blue-600 hover:bg-blue-50 transition cursor-pointer'
+                                                        className='inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition cursor-pointer'
                                                         title='View & Print Gate Pass'
                                                     >
                                                         <Eye size={12} /> View Pass
@@ -308,7 +308,7 @@ const GatePassList = () => {
                                                         <button
                                                             type='button'
                                                             onClick={() => handleDelete(r.id)}
-                                                            className='rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition cursor-pointer'
+                                                            className='rounded-lg p-1 text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition cursor-pointer'
                                                             title='Cancel Request'
                                                         >
                                                             <Trash2 size={13} />
@@ -340,7 +340,7 @@ const GatePassList = () => {
                             <option value={10}>10</option>
                             <option value={20}>20</option>
                         </select>
-                        <span className='ml-2 text-slate-400'>
+                        <span className='ml-2 text-slate-500'>
                             Showing {visibleRecords.length} of {filteredRecords.length} records
                         </span>
                     </div>
@@ -371,20 +371,21 @@ const GatePassList = () => {
 
             {/* Printable Official Student Gate Pass Modal */}
             {selectedPass && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs'>
-                    <div className='w-full max-w-lg rounded-2xl bg-white shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto'>
+                    <div className='w-full max-w-lg rounded-2xl border border-[var(--erp-line)] bg-white shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150'>
                         {/* Modal Header */}
-                        <div className='flex items-center justify-between bg-slate-900 px-5 py-3.5 text-white'>
+                        <div className='flex items-center justify-between bg-[#EEF2FF] border-b border-[#C7D2FE] px-5 py-3.5 text-[var(--erp-ink)]'>
                             <div className='flex items-center gap-2'>
-                                <Shield size={18} className='text-blue-400' />
-                                <span className='text-xs font-bold uppercase tracking-wider'>
+                                <Shield size={18} className='text-[var(--erp-indigo)]' />
+                                <span className='text-xs font-bold uppercase tracking-wider text-[var(--erp-indigo)]'>
                                     Official Campus Student Gate Pass
                                 </span>
                             </div>
                             <button
                                 type='button'
+                                aria-label='Close pass modal'
                                 onClick={() => setSelectedPass(null)}
-                                className='rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white transition cursor-pointer'
+                                className='rounded-lg p-1 text-slate-500 hover:bg-white hover:text-[var(--erp-ink)] transition cursor-pointer'
                             >
                                 <X size={16} />
                             </button>
@@ -397,10 +398,10 @@ const GatePassList = () => {
                                 <h3 className='text-base font-extrabold tracking-tight text-slate-900'>
                                     {CAMPUS_NAME}
                                 </h3>
-                                <p className='text-[11px] text-slate-500 uppercase tracking-widest font-semibold mt-0.5'>
+                                <p className='text-xs text-slate-500 uppercase tracking-widest font-semibold mt-0.5'>
                                     Authorized Student Security Gate Pass
                                 </p>
-                                <div className='inline-block mt-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-0.5 font-mono text-xs font-bold text-blue-800'>
+                                <div className='inline-block mt-2 rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-0.5 font-mono text-xs font-bold text-[var(--erp-indigo)]'>
                                     Pass ID: {selectedPass.gatePassId || selectedPass.id}
                                 </div>
                             </div>
@@ -408,7 +409,7 @@ const GatePassList = () => {
                             {/* Student Profile & QR Visual */}
                             <div className='flex items-start justify-between gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100'>
                                 <div className='space-y-1 text-xs'>
-                                    <div className='text-[10px] font-bold uppercase tracking-wider text-slate-400'>
+                                    <div className='text-xs font-bold uppercase tracking-wider text-slate-500'>
                                         Student Information
                                     </div>
                                     <div className='text-sm font-bold text-slate-900'>{selectedPass.studentName}</div>
@@ -451,19 +452,19 @@ const GatePassList = () => {
                             {/* Details Grid */}
                             <div className='grid grid-cols-2 gap-3 text-xs'>
                                 <div className='rounded-lg border border-slate-100 p-2.5'>
-                                    <span className='text-[10px] uppercase font-bold text-slate-400 block'>Reason for Exit</span>
+                                    <span className='text-xs uppercase font-bold text-slate-500 block'>Reason for Exit</span>
                                     <span className='font-medium text-slate-800'>{selectedPass.reason}</span>
                                 </div>
                                 <div className='rounded-lg border border-slate-100 p-2.5'>
-                                    <span className='text-[10px] uppercase font-bold text-slate-400 block'>Accompanying Escort</span>
+                                    <span className='text-xs uppercase font-bold text-slate-500 block'>Accompanying Escort</span>
                                     <span className='font-medium text-slate-800'>{selectedPass.accompanyingPerson || 'Parent / Guardian'}</span>
                                 </div>
                                 <div className='rounded-lg border border-slate-100 p-2.5'>
-                                    <span className='text-[10px] uppercase font-bold text-slate-400 block'>Date &amp; Expected Departure</span>
+                                    <span className='text-xs uppercase font-bold text-slate-500 block'>Date &amp; Expected Departure</span>
                                     <span className='font-medium text-slate-800'>{selectedPass.date} at {formatOutTimeForDisplay(selectedPass.expectedDepartureTime || selectedPass.outTime)}</span>
                                 </div>
                                 <div className='rounded-lg border border-slate-100 p-2.5'>
-                                    <span className='text-[10px] uppercase font-bold text-slate-400 block'>Expected Return</span>
+                                    <span className='text-xs uppercase font-bold text-slate-500 block'>Expected Return</span>
                                     <span className='font-medium text-slate-800'>{formatOutTimeForDisplay(selectedPass.expectedReturnTime)}</span>
                                 </div>
                             </div>
@@ -471,11 +472,11 @@ const GatePassList = () => {
                             {/* Approval Stamp */}
                             <div className='rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 flex items-center justify-between text-xs'>
                                 <div>
-                                    <div className='text-[10px] uppercase font-bold tracking-wider text-emerald-800'>Sanctioning Authority</div>
+                                    <div className='text-xs uppercase font-bold tracking-wider text-emerald-800'>Sanctioning Authority</div>
                                     <div className='font-bold text-emerald-950'>
                                         {selectedPass.approvedBy ? selectedPass.approvedBy.name : 'Pending Sanction'}
                                     </div>
-                                    <div className='text-[11px] text-emerald-700'>
+                                    <div className='text-xs text-emerald-700'>
                                         {selectedPass.approvedBy ? `${selectedPass.approvedBy.roleLabel} • Approved on ${selectedPass.approvedBy.timestamp}` : 'Awaiting Principal or Director Approval'}
                                     </div>
                                 </div>
@@ -486,9 +487,9 @@ const GatePassList = () => {
                             <div className='rounded-xl border border-slate-200 bg-slate-50/80 p-3 text-xs space-y-1.5'>
                                 <div className='flex items-center justify-between font-bold text-slate-700'>
                                     <span>Gate Security Verification</span>
-                                    <span className='font-mono font-normal text-[11px]'>Status: {selectedPass.displayStatus || selectedPass.status}</span>
+                                    <span className='font-mono font-normal text-xs'>Status: {selectedPass.displayStatus || selectedPass.status}</span>
                                 </div>
-                                <div className='grid grid-cols-2 gap-2 text-[11px] text-slate-600'>
+                                <div className='grid grid-cols-2 gap-2 text-xs text-slate-600'>
                                     <div>Actual Departure: <span className='font-medium text-slate-900'>{selectedPass.actualDepartureTime || 'Pending Gate Scan'}</span></div>
                                     <div>Actual Return: <span className='font-medium text-slate-900'>{selectedPass.actualReturnTime || 'Pending Return'}</span></div>
                                     <div>Clearance Officer: <span className='font-medium text-slate-900'>{selectedPass.exitGatekeeper || 'Ram Singh (Gate #1)'}</span></div>
@@ -509,7 +510,7 @@ const GatePassList = () => {
                             <button
                                 type='button'
                                 onClick={handlePrint}
-                                className='inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition cursor-pointer'
+                                className='inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-indigo)] px-4 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[var(--erp-indigo-strong)] transition cursor-pointer'
                             >
                                 <Printer size={14} /> Print Gate Pass
                             </button>

@@ -209,12 +209,12 @@ const DriverConductorNoc = () => {
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.staffName}</div>
                     <div className='flex items-center gap-1.5 mt-1'>
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                            row.staffType === 'Driver' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-purple-50 text-purple-700 border border-purple-200'
+                        <span className={`px-2 py-0.5 rounded text-xs font-bold ${
+                            row.staffType === 'Driver' ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]' : 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                         }`}>
                             {row.staffType}
                         </span>
-                        <span className='text-[10px] text-slate-400 font-mono'>{row.staffId}</span>
+                        <span className='text-xs text-slate-500 font-mono'>{row.staffId}</span>
                     </div>
                 </div>
             ),
@@ -226,10 +226,10 @@ const DriverConductorNoc = () => {
             render: (row) => (
                 <div className='text-xs'>
                     <div className='font-medium text-slate-800 flex items-center gap-1'>
-                        <Bus className='w-3.5 h-3.5 text-teal-600' />
+                        <Bus className='w-3.5 h-3.5 text-[var(--erp-indigo)]' />
                         {row.vehicleAssigned}
                     </div>
-                    <div className='text-[10px] text-slate-500 font-mono mt-0.5'>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>
                         Badge / DL: {row.licenseNo}
                     </div>
                 </div>
@@ -246,13 +246,13 @@ const DriverConductorNoc = () => {
 
                 return (
                     <div className='text-xs w-36'>
-                        <div className='flex items-center justify-between text-[11px] font-semibold text-slate-700 mb-1'>
+                        <div className='flex items-center justify-between text-xs font-semibold text-slate-700 mb-1'>
                             <span>{clearedCount} of 7 Cleared</span>
                             <span className={clearedCount === 7 ? 'text-emerald-700' : 'text-amber-700'}>{percent}%</span>
                         </div>
                         <div className='w-full bg-slate-100 rounded-full h-1.5 overflow-hidden'>
                             <div
-                                className={`h-full rounded-full transition-all duration-300 ${clearedCount === 7 ? 'bg-emerald-500' : 'bg-amber-500'}`}
+                                className={`h-full rounded-full transition-[width] duration-300 ${clearedCount === 7 ? 'bg-emerald-500' : 'bg-amber-500'}`}
                                 style={{ width: `${percent}%` }}
                             />
                         </div>
@@ -268,7 +268,7 @@ const DriverConductorNoc = () => {
                 <div>
                     <StatusBadge status={row.nocStatus} />
                     {row.certificateNo && (
-                        <div className='text-[10px] text-emerald-700 font-mono mt-0.5'>
+                        <div className='text-xs text-emerald-700 font-mono mt-0.5'>
                             {row.certificateNo}
                         </div>
                     )}
@@ -309,7 +309,7 @@ const DriverConductorNoc = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <FileCheck className='w-4 h-4' />
                             Fleet Human Resources &amp; Custodial Handover
                         </div>
@@ -332,7 +332,7 @@ const DriverConductorNoc = () => {
                         <button
                             type='button'
                             onClick={() => setShowInitiateModal(true)}
-                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Initiate Crew NOC
@@ -341,8 +341,8 @@ const DriverConductorNoc = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -353,22 +353,22 @@ const DriverConductorNoc = () => {
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Total NOC Requests</div>
                     <div className='text-2xl font-bold text-slate-900 mt-1 font-mono'>{kpiMetrics.total}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Drivers &amp; conductors registered</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Drivers &amp; conductors registered</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Clearances In Progress</div>
                     <div className='text-2xl font-bold text-amber-600 mt-1 font-mono'>{kpiMetrics.inProgress}</div>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>Checklist audit active</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>Checklist audit active</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>Cleared / NOC Issued</div>
                     <div className='text-2xl font-bold text-emerald-600 mt-1 font-mono'>{kpiMetrics.issued}</div>
-                    <div className='text-[10px] text-emerald-600 mt-0.5 font-medium'>Official certificates granted</div>
+                    <div className='text-xs text-emerald-600 mt-0.5 font-medium'>Official certificates granted</div>
                 </div>
                 <div className='p-4 bg-white rounded-2xl border border-slate-200 shadow-xs'>
                     <div className='text-xs font-medium text-slate-500'>On Hold / Fines Pending</div>
                     <div className='text-2xl font-bold text-rose-600 mt-1 font-mono'>{kpiMetrics.onHold}</div>
-                    <div className='text-[10px] text-rose-500 mt-0.5 font-semibold'>Penalty or fuel mismatch</div>
+                    <div className='text-xs text-rose-500 mt-0.5 font-semibold'>Penalty or fuel mismatch</div>
                 </div>
             </div>
 
@@ -376,20 +376,20 @@ const DriverConductorNoc = () => {
             <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3'>
                 <div className='flex items-center gap-3 w-full md:w-auto flex-wrap'>
                     <div className='relative w-full md:w-64'>
-                        <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                        <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                         <input
                             type='text'
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder='Search crew name, ID, vehicle...'
-                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                            className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
 
                     <select
                         value={selectedStaffType}
                         onChange={(e) => setSelectedStaffType(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         {STAFF_TYPES.map((t) => (
                             <option key={t} value={t}>{t}</option>
@@ -399,7 +399,7 @@ const DriverConductorNoc = () => {
                     <select
                         value={selectedStatus}
                         onChange={(e) => setSelectedStatus(e.target.value)}
-                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     >
                         {STATUSES.map((s) => (
                             <option key={s} value={s}>{s}</option>
@@ -430,17 +430,17 @@ const DriverConductorNoc = () => {
 
             {/* Initiate Modal */}
             {showInitiateModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div className='flex items-center gap-2'>
-                                <FileCheck className='w-5 h-5 text-teal-600' />
+                                <FileCheck className='w-5 h-5 text-[var(--erp-indigo)]' />
                                 <h3 className='text-base font-bold text-slate-900'>Initiate Crew Relieving &amp; NOC</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setShowInitiateModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -453,7 +453,7 @@ const DriverConductorNoc = () => {
                                     <select
                                         value={form.staffType}
                                         onChange={(e) => setForm({ ...form, staffType: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         <option value='Driver'>Driver</option>
                                         <option value='Conductor'>Conductor</option>
@@ -465,7 +465,7 @@ const DriverConductorNoc = () => {
                                         type='text'
                                         value={form.staffId}
                                         onChange={(e) => setForm({ ...form, staffId: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -479,7 +479,7 @@ const DriverConductorNoc = () => {
                                         value={form.staffName}
                                         onChange={(e) => setForm({ ...form, staffName: e.target.value })}
                                         placeholder='e.g. T. Shanmugam'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -490,7 +490,7 @@ const DriverConductorNoc = () => {
                                         value={form.licenseNo}
                                         onChange={(e) => setForm({ ...form, licenseNo: e.target.value })}
                                         placeholder='e.g. TN-58-2015-004921'
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -503,7 +503,7 @@ const DriverConductorNoc = () => {
                                     value={form.vehicleAssigned}
                                     onChange={(e) => setForm({ ...form, vehicleAssigned: e.target.value })}
                                     placeholder='e.g. BUS-04 (TN-58-BZ-4190)'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -514,7 +514,7 @@ const DriverConductorNoc = () => {
                                     value={form.remarks}
                                     onChange={(e) => setForm({ ...form, remarks: e.target.value })}
                                     placeholder='Specify relieving reason, resignation date, or transfer notice...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -528,7 +528,7 @@ const DriverConductorNoc = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Start Clearance Workflow
                                 </button>
@@ -540,11 +540,11 @@ const DriverConductorNoc = () => {
 
             {/* Clearance Checklist Modal */}
             {selectedClearance && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
-                                <span className='text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded font-mono'>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded font-mono'>
                                     {selectedClearance.id}
                                 </span>
                                 <h3 className='text-sm font-bold text-slate-900 mt-1'>
@@ -554,7 +554,7 @@ const DriverConductorNoc = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedClearance(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -563,19 +563,19 @@ const DriverConductorNoc = () => {
                         <div className='mt-4 space-y-4 text-xs'>
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 grid grid-cols-2 gap-2 text-xs'>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Designation:</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Designation:</span>
                                     <span className='font-semibold text-slate-900'>{selectedClearance.staffType} ({selectedClearance.staffId})</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Vehicle Assigned:</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Vehicle Assigned:</span>
                                     <span className='font-semibold text-slate-900'>{selectedClearance.vehicleAssigned}</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>License / Badge:</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>License / Badge:</span>
                                     <span className='font-mono text-slate-800'>{selectedClearance.licenseNo}</span>
                                 </div>
                                 <div>
-                                    <span className='text-slate-400 block text-[11px] font-medium'>Current Status:</span>
+                                    <span className='text-slate-500 block text-xs font-medium'>Current Status:</span>
                                     <StatusBadge status={selectedClearance.nocStatus} />
                                 </div>
                             </div>
@@ -593,14 +593,14 @@ const DriverConductorNoc = () => {
                                             <div
                                                 key={item.key}
                                                 onClick={() => handleChecklistToggle(item.key)}
-                                                className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+                                                className={`p-3 rounded-xl border transition-colors cursor-pointer flex items-center justify-between ${
                                                     isChecked
                                                         ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
                                                         : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
                                                 }`}
                                             >
                                                 <div className='flex items-center gap-2.5'>
-                                                    <ItemIcon className={`w-4 h-4 ${isChecked ? 'text-emerald-600' : 'text-slate-400'}`} />
+                                                    <ItemIcon className={`w-4 h-4 ${isChecked ? 'text-emerald-600' : 'text-slate-500'}`} />
                                                     <span className={`text-xs ${isChecked ? 'font-semibold' : ''}`}>{item.label}</span>
                                                 </div>
                                                 <div className='shrink-0 ml-2'>
@@ -617,7 +617,7 @@ const DriverConductorNoc = () => {
                             </div>
 
                             <div className='p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1'>
-                                <span className='text-[11px] text-slate-500 block font-medium'>Remarks:</span>
+                                <span className='text-xs text-slate-500 block font-medium'>Remarks:</span>
                                 <p className='text-slate-900'>{selectedClearance.remarks || 'No remarks recorded.'}</p>
                             </div>
                         </div>
@@ -634,7 +634,7 @@ const DriverConductorNoc = () => {
                                 <button
                                     type='button'
                                     onClick={() => handleIssueCertificate(selectedClearance)}
-                                    className='inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     <Award className='w-4 h-4' />
                                     Issue Official NOC Certificate
@@ -659,7 +659,7 @@ const DriverConductorNoc = () => {
 
             {/* Official NOC Certificate View Modal */}
             {certificateViewRecord && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl border border-slate-200 max-h-[95vh] overflow-y-auto print:p-2 print:shadow-none'>
                         <div className='flex items-center justify-between pb-4 border-b border-slate-200 print:hidden'>
                             <span className='text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full'>
@@ -677,7 +677,7 @@ const DriverConductorNoc = () => {
                                 <button
                                     type='button'
                                     onClick={() => setCertificateViewRecord(null)}
-                                    className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                    className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                                 >
                                     <X className='w-5 h-5' />
                                 </button>
@@ -689,17 +689,17 @@ const DriverConductorNoc = () => {
                             {/* Certificate Header */}
                             <div className='text-center space-y-1 pb-4 border-b-2 border-slate-300'>
                                 <div className='flex justify-center'>
-                                    <div className='w-12 h-12 rounded-full bg-teal-700 flex items-center justify-center text-white mb-2 shadow-sm'>
+                                    <div className='w-12 h-12 rounded-full bg-[var(--erp-indigo)] flex items-center justify-center text-white mb-2 shadow-sm'>
                                         <ShieldCheck className='w-7 h-7' />
                                     </div>
                                 </div>
                                 <h2 className='text-lg font-black uppercase tracking-wider text-slate-900'>
                                     School ERP Transport &amp; Fleet Directorate
                                 </h2>
-                                <p className='text-xs font-semibold text-teal-800 uppercase tracking-widest'>
+                                <p className='text-xs font-semibold text-[var(--erp-indigo)] uppercase tracking-widest'>
                                     Official Transport Custodial Handover Certificate
                                 </p>
-                                <div className='text-[11px] font-mono font-bold text-slate-600 pt-1'>
+                                <div className='text-xs font-mono font-bold text-slate-600 pt-1'>
                                     Certificate Ref: {certificateViewRecord.certificateNo}
                                 </div>
                             </div>
@@ -707,12 +707,12 @@ const DriverConductorNoc = () => {
                             {/* Body Paragraph */}
                             <div className='text-xs leading-relaxed space-y-3 text-slate-800'>
                                 <p>
-                                    This is to certify that <span className='font-bold uppercase text-slate-900'>{certificateViewRecord.staffName}</span>, bearing Staff ID <span className='font-mono font-bold'>{certificateViewRecord.staffId}</span> and License / Badge No. <span className='font-mono font-bold'>{certificateViewRecord.licenseNo}</span>, serving as <span className='font-bold text-slate-900'>{certificateViewRecord.staffType}</span> assigned to Vehicle <span className='font-bold text-teal-800'>{certificateViewRecord.vehicleAssigned}</span>, has formally completed all mandatory equipment surrenders and transport clearances.
+                                    This is to certify that <span className='font-bold uppercase text-slate-900'>{certificateViewRecord.staffName}</span>, bearing Staff ID <span className='font-mono font-bold'>{certificateViewRecord.staffId}</span> and License / Badge No. <span className='font-mono font-bold'>{certificateViewRecord.licenseNo}</span>, serving as <span className='font-bold text-slate-900'>{certificateViewRecord.staffType}</span> assigned to Vehicle <span className='font-bold text-[var(--erp-indigo)]'>{certificateViewRecord.vehicleAssigned}</span>, has formally completed all mandatory equipment surrenders and transport clearances.
                                 </p>
 
                                 {/* Checklist Verification Grid */}
-                                <div className='p-3 bg-white rounded-xl border border-slate-200 space-y-1 text-[11px]'>
-                                    <div className='font-bold text-slate-800 mb-1.5 uppercase tracking-wide text-[10px]'>
+                                <div className='p-3 bg-white rounded-xl border border-slate-200 space-y-1 text-xs'>
+                                    <div className='font-bold text-slate-800 mb-1.5 uppercase tracking-wide text-xs'>
                                         Verified Inventory &amp; Clearances:
                                     </div>
                                     <div className='grid grid-cols-2 gap-y-1.5 gap-x-3'>
@@ -743,7 +743,7 @@ const DriverConductorNoc = () => {
                                     </div>
                                 </div>
 
-                                <p className='text-slate-600 text-[11px] italic'>
+                                <p className='text-slate-600 text-xs italic'>
                                     The transport maintenance and fleet records confirm zero outstanding financial liabilities or missing equipment against this crew member.
                                 </p>
                             </div>
@@ -751,14 +751,14 @@ const DriverConductorNoc = () => {
                             {/* Signatures */}
                             <div className='pt-6 border-t border-slate-300 flex items-end justify-between text-xs'>
                                 <div>
-                                    <div className='font-mono text-slate-500 text-[10px]'>Date of Issuance:</div>
+                                    <div className='font-mono text-slate-500 text-xs'>Date of Issuance:</div>
                                     <div className='font-bold font-mono text-slate-800'>{certificateViewRecord.issuedDate || '2026-03-10'}</div>
-                                    <div className='text-[10px] text-emerald-700 font-semibold mt-0.5'>Digitally Certified</div>
+                                    <div className='text-xs text-emerald-700 font-semibold mt-0.5'>Digitally Certified</div>
                                 </div>
                                 <div className='text-right'>
                                     <div className='font-bold text-slate-900'>{certificateViewRecord.issuedBy || 'A. David Raj'}</div>
-                                    <div className='text-[10px] text-slate-500 font-medium'>Transport Manager &amp; Fleet In-charge</div>
-                                    <div className='text-[10px] text-teal-800 font-semibold'>School ERP Fleet Directorate</div>
+                                    <div className='text-xs text-slate-500 font-medium'>Transport Manager &amp; Fleet In-charge</div>
+                                    <div className='text-xs text-[var(--erp-indigo)] font-semibold'>School ERP Fleet Directorate</div>
                                 </div>
                             </div>
                         </div>

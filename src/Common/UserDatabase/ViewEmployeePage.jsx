@@ -43,7 +43,7 @@ const statusColorMap = {
     Active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     Resigned: 'bg-amber-50 text-amber-700 border-amber-200',
     Inactive: 'bg-slate-100 text-slate-700 border-slate-300',
-    Probation: 'bg-blue-50 text-blue-700 border-blue-200',
+    Probation: 'bg-[#EEF2FF] text-[var(--erp-indigo)] border-[#C7D2FE]',
     Approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     Completed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
 }
@@ -68,7 +68,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                 <button
                     type='button'
                     onClick={() => navigate(routeBase)}
-                    className='inline-flex items-center gap-2 text-sm text-indigo-600 border border-indigo-200 bg-white rounded-lg px-4 py-2 hover:bg-indigo-50 transition-colors cursor-pointer shadow-xs font-medium'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[#C7D2FE] bg-white rounded-lg px-4 py-2 hover:bg-[#EEF2FF] transition-colors cursor-pointer shadow-xs font-medium'
                 >
                     <ArrowLeft size={16} />
                     Back to Teacher Directory
@@ -98,7 +98,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                     <select
                         value={selectedYear}
                         onChange={(e) => setSelectedYear(e.target.value)}
-                        className='text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none cursor-pointer'
+                        className='text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none cursor-pointer'
                     >
                         {teacher.availableAcademicYears.map((yr) => (
                             <option key={yr} value={yr}>
@@ -116,7 +116,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                         <img
                             src={teacher.photo || mo_user}
                             alt={teacher.name}
-                            className='w-24 h-24 rounded-full object-cover ring-4 ring-indigo-50 border border-slate-200 shadow-xs shrink-0'
+                            className='w-24 h-24 rounded-full object-cover ring-4 ring-[#C7D2FE] border border-slate-200 shadow-xs shrink-0'
                         />
                         <div>
                             <div className='flex flex-wrap items-center gap-3'>
@@ -141,7 +141,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                                 </div>
                                 <div>
                                     <span className='text-slate-500'>Designation:</span>{' '}
-                                    <span className='font-medium text-indigo-700'>{teacher.designation}</span>
+                                    <span className='font-medium text-[var(--erp-indigo)]'>{teacher.designation}</span>
                                 </div>
                                 <div>
                                     <span className='text-slate-500'>Employment Type:</span>{' '}
@@ -179,9 +179,9 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                                     key={tab.id}
                                     type='button'
                                     onClick={() => setActiveTab(tab.id)}
-                                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                                         isActive
-                                            ? 'bg-indigo-600 text-white shadow-xs'
+                                            ? 'bg-[var(--erp-indigo)] text-white shadow-xs'
                                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                                     }`}
                                 >
@@ -220,14 +220,14 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                         <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-500 uppercase'>Weekly Teaching Periods</span>
-                                <span className='p-2 bg-indigo-50 text-indigo-600 rounded-lg'>
+                                <span className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg'>
                                     <Clock size={18} />
                                 </span>
                             </div>
                             <div className='text-2xl font-bold text-slate-900 mt-2'>
                                 {teacher.overviewKPIs.weeklyTeachingPeriods}
                             </div>
-                            <div className='text-xs text-indigo-700 font-medium mt-1'>
+                            <div className='text-xs text-[var(--erp-indigo)] font-medium mt-1'>
                                 Across 3 Assigned Grades
                             </div>
                         </div>
@@ -235,14 +235,14 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                         <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-500 uppercase'>Total Teaching Hours</span>
-                                <span className='p-2 bg-blue-50 text-blue-600 rounded-lg'>
+                                <span className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg'>
                                     <TrendingUp size={18} />
                                 </span>
                             </div>
                             <div className='text-2xl font-bold text-slate-900 mt-2'>
                                 {teacher.overviewKPIs.totalTeachingHours}
                             </div>
-                            <div className='text-xs text-blue-700 font-medium mt-1'>
+                            <div className='text-xs text-[var(--erp-indigo)] font-medium mt-1'>
                                 Workload: {teacher.overviewKPIs.workloadLevel}
                             </div>
                         </div>
@@ -250,14 +250,14 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                         <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs'>
                             <div className='flex items-center justify-between'>
                                 <span className='text-xs font-semibold text-slate-500 uppercase'>Remaining Leaves</span>
-                                <span className='p-2 bg-purple-50 text-purple-600 rounded-lg'>
+                                <span className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg'>
                                     <CalendarDays size={18} />
                                 </span>
                             </div>
                             <div className='text-2xl font-bold text-slate-900 mt-2'>
                                 {teacher.overviewKPIs.remainingLeaveBalance}
                             </div>
-                            <div className='text-xs text-purple-700 font-medium mt-1'>
+                            <div className='text-xs text-[var(--erp-indigo)] font-medium mt-1'>
                                 Sourced from Central HR Ledger
                             </div>
                         </div>
@@ -274,7 +274,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                             </div>
                             <div className='p-4 rounded-xl bg-slate-50 border border-slate-200'>
                                 <div className='text-xs font-semibold text-slate-500 uppercase'>Assigned Grade Rosters</div>
-                                <div className='text-base font-bold text-indigo-700 mt-1'>{teacher.overviewKPIs.assignedClassesSummary}</div>
+                                <div className='text-base font-bold text-[var(--erp-indigo)] mt-1'>{teacher.overviewKPIs.assignedClassesSummary}</div>
                                 <div className='text-xs text-slate-600 mt-0.5'>Subject: {teacher.classesAndSubjects.subjectSpecialization}</div>
                             </div>
                             <div className='p-4 rounded-xl bg-slate-50 border border-slate-200'>
@@ -312,7 +312,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                             </div>
                             <div className='lg:col-span-2'>
                                 <span className='text-xs text-slate-500 block'>Highest Qualification</span>
-                                <span className='font-semibold text-indigo-700'>{teacher.personalInfo.highestQualification}</span>
+                                <span className='font-semibold text-[var(--erp-indigo)]'>{teacher.personalInfo.highestQualification}</span>
                             </div>
                             <div className='lg:col-span-2'>
                                 <span className='text-xs text-slate-500 block'>Teaching Experience</span>
@@ -383,7 +383,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                     </div>
 
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-sm text-left'>
+                        <table className='w-full text-sm text-left tabular-nums'>
                             <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                 <tr>
                                     <th className='px-4 py-3'>Effective Date</th>
@@ -401,7 +401,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                                         <td className='px-4 py-3 font-mono text-xs text-slate-800'>{hist.date}</td>
                                         <td className='px-4 py-3 font-semibold text-slate-900'>{hist.event}</td>
                                         <td className='px-4 py-3 text-slate-600'>{hist.department}</td>
-                                        <td className='px-4 py-3 font-medium text-indigo-700'>{hist.designation}</td>
+                                        <td className='px-4 py-3 font-medium text-[var(--erp-indigo)]'>{hist.designation}</td>
                                         <td className='px-4 py-3 text-slate-600'>{hist.reportingManager}</td>
                                         <td className='px-4 py-3 text-center'>
                                             <span className='px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700'>
@@ -435,16 +435,16 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                             <div className='text-xl font-bold text-rose-700'>{teacher.attendance.absentDays}</div>
                         </div>
                         <div className='bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs'>
-                            <div className='text-xs text-blue-600 font-medium'>Approved Leaves</div>
-                            <div className='text-xl font-bold text-blue-700'>{teacher.attendance.approvedLeaveDays}</div>
+                            <div className='text-xs text-[var(--erp-indigo)] font-medium'>Approved Leaves</div>
+                            <div className='text-xl font-bold text-[var(--erp-indigo)]'>{teacher.attendance.approvedLeaveDays}</div>
                         </div>
                         <div className='bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs'>
                             <div className='text-xs text-amber-600 font-medium'>Late Arrivals</div>
                             <div className='text-xl font-bold text-amber-700'>{teacher.attendance.lateArrivals}</div>
                         </div>
                         <div className='bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs'>
-                            <div className='text-xs text-indigo-600 font-medium'>Attendance %</div>
-                            <div className='text-xl font-bold text-indigo-700'>{teacher.attendance.attendancePercentage}</div>
+                            <div className='text-xs text-[var(--erp-indigo)] font-medium'>Attendance %</div>
+                            <div className='text-xl font-bold text-[var(--erp-indigo)]'>{teacher.attendance.attendancePercentage}</div>
                         </div>
                     </div>
 
@@ -470,7 +470,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
 
                         <div className='grid grid-cols-7 gap-2 text-center text-xs'>
                             {['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'].map((d) => (
-                                <div key={d} className='font-bold text-slate-400 py-1 uppercase tracking-wider text-[11px]'>
+                                <div key={d} className='font-bold text-slate-500 py-1 uppercase tracking-wider text-xs'>
                                     {d}
                                 </div>
                             ))}
@@ -481,10 +481,10 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                                         : c.status === 'Absent'
                                         ? 'bg-rose-50 border-rose-200 text-rose-800'
                                         : c.status === 'Leave'
-                                        ? 'bg-blue-50 border-blue-200 text-blue-800'
+                                        ? 'bg-[#EEF2FF] border-[#C7D2FE] text-[var(--erp-indigo)]'
                                         : c.status === 'Late'
                                         ? 'bg-amber-50 border-amber-200 text-amber-800'
-                                        : 'bg-slate-50 border-slate-200 text-slate-400'
+                                        : 'bg-slate-50 border-slate-200 text-slate-500'
 
                                 return (
                                     <div
@@ -493,7 +493,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                                         className={`p-2 rounded-xl border flex flex-col justify-between h-14 ${bg}`}
                                     >
                                         <span className='font-bold text-sm'>{c.day}</span>
-                                        <span className='text-[10px] truncate font-medium'>{c.label}</span>
+                                        <span className='text-xs truncate font-medium'>{c.label}</span>
                                     </div>
                                 )
                             })}
@@ -504,7 +504,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                     <div className='bg-white rounded-2xl border border-slate-200 shadow-xs p-6'>
                         <h2 className='text-base font-bold text-slate-900 mb-3'>Recent Shift & Punch Log</h2>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-sm text-left'>
+                            <table className='w-full text-sm text-left tabular-nums'>
                                 <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                     <tr>
                                         <th className='px-4 py-3'>Date</th>
@@ -529,7 +529,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                                                             ? 'bg-emerald-50 text-emerald-700'
                                                             : att.status === 'Late'
                                                             ? 'bg-amber-50 text-amber-700'
-                                                            : 'bg-blue-50 text-blue-700'
+                                                            : 'bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                     }`}
                                                 >
                                                     {att.status}
@@ -552,7 +552,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                     <div className='grid grid-cols-2 sm:grid-cols-5 gap-3'>
                         <div className='bg-white p-4 rounded-xl border border-slate-200 shadow-xs'>
                             <div className='text-xs text-slate-500 font-semibold uppercase'>Total Weekly Periods</div>
-                            <div className='text-2xl font-bold text-indigo-700 mt-1'>
+                            <div className='text-2xl font-bold text-[var(--erp-indigo)] mt-1'>
                                 {teacher.timetableAndWorkload.totalWeeklyPeriods}
                             </div>
                             <div className='text-xs text-slate-500 mt-0.5'>6 Teaching Days</div>
@@ -580,7 +580,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                         </div>
                         <div className='bg-white p-4 rounded-xl border border-slate-200 shadow-xs'>
                             <div className='text-xs text-slate-500 font-semibold uppercase'>Daily Workload</div>
-                            <div className='text-2xl font-bold text-purple-700 mt-1'>
+                            <div className='text-2xl font-bold text-[var(--erp-indigo)] mt-1'>
                                 4 Periods / Day
                             </div>
                             <div className='text-xs text-slate-500 mt-0.5'>Balanced Distribution</div>
@@ -599,7 +599,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                         </div>
 
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden'>
+                            <table className='w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden tabular-nums'>
                                 <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold border-b border-slate-200'>
                                     <tr>
                                         <th className='px-3 py-3 w-16 text-center'>Period</th>
@@ -641,7 +641,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                     <div className='bg-white rounded-2xl border border-slate-200 shadow-xs p-6'>
                         <h2 className='text-base font-bold text-slate-900 mb-3'>Assigned Classes & Academic Scope</h2>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-sm text-left'>
+                            <table className='w-full text-sm text-left tabular-nums'>
                                 <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                     <tr>
                                         <th className='px-4 py-3'>Class</th>
@@ -657,7 +657,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                                     {teacher.timetableAndWorkload.assignedClasses.map((cls, idx) => (
                                         <tr key={idx} className='hover:bg-slate-50'>
                                             <td className='px-4 py-3 font-bold text-slate-900'>{cls.className}</td>
-                                            <td className='px-4 py-3 font-semibold text-indigo-700'>{cls.section}</td>
+                                            <td className='px-4 py-3 font-semibold text-[var(--erp-indigo)]'>{cls.section}</td>
                                             <td className='px-4 py-3 text-slate-800'>{cls.subject}</td>
                                             <td className='px-4 py-3 font-medium text-slate-700'>{cls.role}</td>
                                             <td className='px-4 py-3 text-center font-bold text-slate-900'>{cls.periodsPerWeek}</td>
@@ -687,11 +687,11 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                             <div key={idx} className='p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2'>
                                 <div className='flex items-center justify-between'>
                                     <div className='text-lg font-bold text-slate-900'>{c.className} - {c.section}</div>
-                                    <span className='px-2.5 py-0.5 bg-indigo-100 text-indigo-800 rounded-full text-xs font-semibold'>
+                                    <span className='px-2.5 py-0.5 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-full text-xs font-semibold'>
                                         {c.room}
                                     </span>
                                 </div>
-                                <div className='text-sm font-semibold text-indigo-700'>{c.subject}</div>
+                                <div className='text-sm font-semibold text-[var(--erp-indigo)]'>{c.subject}</div>
                                 <div className='text-xs text-slate-600'>{c.role}</div>
                                 <div className='pt-2 border-t border-slate-200 text-xs font-medium text-slate-700 flex justify-between'>
                                     <span>Weekly Load:</span>
@@ -720,7 +720,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
 
                         <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs'>
                             <div className='text-xs text-slate-500 font-semibold uppercase'>Sick Leave (SL)</div>
-                            <div className='text-2xl font-bold text-blue-700 mt-2'>
+                            <div className='text-2xl font-bold text-[var(--erp-indigo)] mt-2'>
                                 {teacher.leaveHistory.balances.sick.remaining} / {teacher.leaveHistory.balances.sick.total}
                             </div>
                             <div className='text-xs text-slate-500 mt-1'>
@@ -730,17 +730,17 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
 
                         <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs'>
                             <div className='text-xs text-slate-500 font-semibold uppercase'>Earned Leave (EL)</div>
-                            <div className='text-2xl font-bold text-indigo-700 mt-2'>
+                            <div className='text-2xl font-bold text-[var(--erp-indigo)] mt-2'>
                                 {teacher.leaveHistory.balances.earned.remaining} / {teacher.leaveHistory.balances.earned.total}
                             </div>
-                            <div className='text-xs text-indigo-600 font-medium mt-1'>
+                            <div className='text-xs text-[var(--erp-indigo)] font-medium mt-1'>
                                 Carried Forward: +{teacher.leaveHistory.balances.earned.carriedOver} Days
                             </div>
                         </div>
 
                         <div className='bg-white p-5 rounded-2xl border border-slate-200 shadow-xs'>
                             <div className='text-xs text-slate-500 font-semibold uppercase'>Maternity / Paternity</div>
-                            <div className='text-2xl font-bold text-purple-700 mt-2'>
+                            <div className='text-2xl font-bold text-[var(--erp-indigo)] mt-2'>
                                 {teacher.leaveHistory.balances.maternityPaternity.remaining} Days
                             </div>
                             <div className='text-xs text-slate-500 mt-1'>Statutory Policy Sourced</div>
@@ -751,7 +751,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                     <div className='bg-white rounded-2xl border border-slate-200 shadow-xs p-6'>
                         <h2 className='text-base font-bold text-slate-900 mb-3'>Leave Carry-Forward History</h2>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-sm text-left'>
+                            <table className='w-full text-sm text-left tabular-nums'>
                                 <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                     <tr>
                                         <th className='px-4 py-3'>Academic Year</th>
@@ -784,7 +784,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                     <div className='bg-white rounded-2xl border border-slate-200 shadow-xs p-6'>
                         <h2 className='text-base font-bold text-slate-900 mb-3'>Leave Applications & Approvals</h2>
                         <div className='overflow-x-auto'>
-                            <table className='w-full text-sm text-left'>
+                            <table className='w-full text-sm text-left tabular-nums'>
                                 <thead className='text-xs uppercase bg-slate-100 text-slate-700 font-semibold'>
                                     <tr>
                                         <th className='px-4 py-3'>Leave Type</th>
@@ -830,7 +830,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                             <div key={idx} className='p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2'>
                                 <div className='flex items-start justify-between gap-2'>
                                     <div className='font-bold text-slate-900 text-sm'>{act.title}</div>
-                                    <span className='px-2 py-0.5 bg-indigo-100 text-indigo-800 rounded-md text-[11px] font-semibold shrink-0'>
+                                    <span className='px-2 py-0.5 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-md text-xs font-semibold shrink-0'>
                                         {act.category}
                                     </span>
                                 </div>
@@ -859,7 +859,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                         {teacher.documents.map((doc, idx) => (
                             <div key={idx} className='py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
                                 <div className='flex items-center gap-3'>
-                                    <div className='p-2 bg-indigo-50 text-indigo-600 rounded-lg'>
+                                    <div className='p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] rounded-lg'>
                                         <FileText size={18} />
                                     </div>
                                     <div>
@@ -877,7 +877,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                                     <button
                                         type='button'
                                         onClick={() => toast.info(`Downloading credential: ${doc.name}`)}
-                                        className='p-1.5 text-slate-600 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer'
+                                        className='p-1.5 text-slate-600 hover:text-[var(--erp-indigo)] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer'
                                         title='Download Document'
                                     >
                                         <Download size={16} />
@@ -904,7 +904,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                             <select
                                 value={historyFilterType}
                                 onChange={(e) => setHistoryFilterType(e.target.value)}
-                                className='text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none'
+                                className='text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-none'
                             >
                                 <option value='All'>All Event Types</option>
                                 <option value='Attendance Milestone'>Attendance</option>
@@ -922,7 +922,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                             .filter((item) => (historyFilterType === 'All' ? true : item.category === historyFilterType))
                             .map((ev) => (
                                 <div key={ev.id} className='relative pl-4'>
-                                    <span className='absolute -left-[1.625rem] top-1.5 w-3 h-3 rounded-full bg-indigo-600 ring-4 ring-indigo-50'></span>
+                                    <span className='absolute -left-[1.625rem] top-1.5 w-3 h-3 rounded-full bg-[var(--erp-indigo)] ring-4 ring-[#C7D2FE]'></span>
                                     <div className='p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5'>
                                         <div className='flex flex-wrap items-center justify-between gap-2'>
                                             <div className='font-bold text-slate-900 text-sm'>{ev.title}</div>
@@ -931,7 +931,7 @@ const ViewEmployeePage = ({ routeBase = '/front-office/teacher-management' }) =>
                                             </span>
                                         </div>
                                         <p className='text-xs text-slate-700'>{ev.description}</p>
-                                        <div className='flex flex-wrap items-center gap-3 text-[11px] text-slate-500 pt-1'>
+                                        <div className='flex flex-wrap items-center gap-3 text-xs text-slate-500 pt-1'>
                                             <span>
                                                 Category: <strong className='text-slate-700'>{ev.category}</strong>
                                             </span>

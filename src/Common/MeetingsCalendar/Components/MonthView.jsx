@@ -70,17 +70,17 @@ function MonthView({ currentDate, events, onDayClick, onEventClick, onEventUpdat
     }, []);
 
     return (
-        <div className="flex flex-col flex-1 overflow-hidden">
+        <div className="flex flex-col flex-1 overflow-auto bg-[var(--erp-paper)]">
             {/* Day headers */}
-            <div className="grid grid-cols-7 border-b border-slate-200">
+            <div className="grid grid-cols-7 border-b border-[var(--erp-line)] bg-[var(--erp-canvas)]">
                 {DAYS_SHORT.map((d) => (
-                    <div key={d} className="py-2 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    <div key={d} className="py-2.5 text-center text-[11px] font-semibold text-[var(--erp-slate)] uppercase tracking-wider">
                         {d}
                     </div>
                 ))}
             </div>
             {/* Cells */}
-            <div className="grid grid-cols-7 flex-1" style={{ gridAutoRows: "minmax(100px, 1fr)" }}>
+            <div className="grid grid-cols-7 flex-1" style={{ gridAutoRows: "minmax(96px, 1fr)" }}>
                 {cells.map((d, idx) => {
                     const key = d ? toDateKey(d) : null;
                     const evs = key ? (eventsByDay.get(key) ?? []) : [];
@@ -90,21 +90,30 @@ function MonthView({ currentDate, events, onDayClick, onEventClick, onEventUpdat
                         <div
                             key={idx}
                             data-datekey={key ?? undefined}
-                            className={`border-b border-r border-slate-100 p-1 cursor-pointer transition-colors ${!d ? "bg-slate-50/50" : "hover:bg-slate-50"} ${isDropTarget ? "bg-indigo-50 ring-2 ring-inset ring-indigo-400" : ""
+                            className={`border-b border-r border-[var(--erp-line)]/70 p-1.5 cursor-pointer transition-colors ${!d ? "bg-[var(--erp-canvas)]/60" : "hover:bg-[var(--erp-canvas)]"} ${isDropTarget ? "bg-[var(--erp-indigo-soft)] ring-2 ring-inset ring-[var(--erp-indigo)]" : ""
                                 }`}
                             onClick={() => d && onDayClick(d)}
                         >
                             {d && (
                                 <>
-                                    <span
-                                        className={`inline-flex items-center justify-center w-7 h-7 text-sm font-medium rounded-full mb-1 ${today_
-                                                ? "bg-indigo-600 text-white"
-                                                : "text-slate-700 hover:bg-slate-200"
-                                            }`}
-                                    >
-                                        {d.getDate()}
-                                    </span>
-                                    <div className="space-y-0.5">
+                                    <div className="flex items-center justify-between mb-1">
+                                        <span
+                                            className={`inline-flex items-center justify-center w-7 h-7 text-xs sm:text-sm font-semibold rounded-full transition ${today_
+                                                    ? "bg-[var(--erp-indigo)] text-white"
+                                                    : "text-[var(--erp-ink)] hover:bg-[var(--erp-line)]/60"
+                                                }`}
+                                        >
+                                            {d.getDate()}
+                                        </span>
+                                        {evs.length > 0 && (
+                                            <span className="sm:hidden inline-flex items-center gap-0.5 pr-1">
+                                                {evs.slice(0, 3).map((ev) => (
+                                                    <span key={ev.id} className={`w-1.5 h-1.5 rounded-full ${EVENT_COLORS[ev.colorIdx ?? 0].solid}`} />
+                                                ))}
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div className="hidden sm:block space-y-1">
                                         {evs.slice(0, 3).map((ev) => {
                                             const c = EVENT_COLORS[ev.colorIdx ?? 0];
                                             return (
@@ -112,7 +121,7 @@ function MonthView({ currentDate, events, onDayClick, onEventClick, onEventUpdat
                                                     key={ev.id}
                                                     onPointerDown={(e) => onChipPointerDown(e, ev)}
                                                     onClick={(e) => e.stopPropagation()}
-                                                    className={`truncate text-xs px-1.5 py-0.5 rounded ${c.bg} ${c.text} border-l-2 ${c.border} cursor-grab active:cursor-grabbing hover:opacity-80`}
+                                                    className={`truncate text-[11px] font-medium px-1.5 py-0.5 rounded-md ${c.bg} ${c.text} border-l-2 ${c.border} cursor-grab active:cursor-grabbing hover:brightness-95 transition`}
                                                     style={{ touchAction: "none" }}
                                                 >
                                                     {formatTime(ev.startTime)} {ev.title}
@@ -120,7 +129,7 @@ function MonthView({ currentDate, events, onDayClick, onEventClick, onEventUpdat
                                             );
                                         })}
                                         {evs.length > 3 && (
-                                            <div className="text-xs text-slate-500 px-1">
+                                            <div className="text-[11px] font-medium text-[var(--erp-slate)] px-1">
                                                 +{evs.length - 3} more
                                             </div>
                                         )}
@@ -135,10 +144,10 @@ function MonthView({ currentDate, events, onDayClick, onEventClick, onEventUpdat
             {/* Floating drag preview */}
             {drag && (
                 <div
-                    className="fixed z-50 pointer-events-none px-2 py-1 rounded-md shadow-lg text-xs font-semibold text-white max-w-[180px] truncate"
+                    className="fixed z-50 pointer-events-none px-2 py-1 rounded-lg shadow-sm text-xs font-semibold text-white max-w-[180px] truncate"
                     style={{ left: drag.x + 12, top: drag.y + 12 }}
                 >
-                    <span className={`inline-block px-2 py-1 rounded-md ${drag.solid}`}>{drag.title}</span>
+                    <span className={`inline-block px-2 py-1 rounded-lg ${drag.solid}`}>{drag.title}</span>
                 </div>
             )}
         </div>

@@ -146,10 +146,10 @@ const CCTVManagement = () => {
 
     return (
         <section className='space-y-5'>
-            <div className='flex flex-wrap items-center justify-between gap-3 bg-white p-5 rounded-2xl shadow-md'>
+            <div className='flex flex-wrap items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-[var(--erp-line)] shadow-xs'>
                 <div>
                     <div className='flex items-center gap-2'>
-                        <span className='rounded-lg bg-slate-900 p-2 text-white'>
+                        <span className='rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] p-2 text-[var(--erp-indigo)]'>
                             <Camera size={22} />
                         </span>
                         <h1 className='text-xl font-bold text-[var(--erp-ink)]'>
@@ -173,25 +173,25 @@ const CCTVManagement = () => {
 
             {/* Quick KPI stats */}
             <div className='grid grid-cols-2 md:grid-cols-4 gap-3'>
-                <div className='bg-white p-4 rounded-2xl shadow-md'>
-                    <p className='text-xs text-[#808080] uppercase'>Active Cameras</p>
+                <div className='bg-white p-4 rounded-2xl border border-[var(--erp-line)] shadow-xs'>
+                    <p className='text-xs text-slate-600 uppercase'>Active Cameras</p>
                     <p className='text-2xl font-bold text-emerald-600 mt-1'>64 / 64</p>
                 </div>
-                <div className='bg-white p-4 rounded-2xl shadow-md'>
-                    <p className='text-xs text-[#808080] uppercase'>NVR Storage Health</p>
+                <div className='bg-white p-4 rounded-2xl border border-[var(--erp-line)] shadow-xs'>
+                    <p className='text-xs text-slate-600 uppercase'>NVR Storage Health</p>
                     <p className='text-2xl font-bold text-[var(--erp-indigo)] mt-1'>100% OK</p>
                 </div>
-                <div className='bg-white p-4 rounded-2xl shadow-md'>
-                    <p className='text-xs text-[#808080] uppercase'>Active Footage Requests</p>
+                <div className='bg-white p-4 rounded-2xl border border-[var(--erp-line)] shadow-xs'>
+                    <p className='text-xs text-slate-600 uppercase'>Active Footage Requests</p>
                     <p className='text-2xl font-bold text-amber-600 mt-1'>{incidents.length}</p>
                 </div>
-                <div className='bg-white p-4 rounded-2xl shadow-md'>
-                    <p className='text-xs text-[#808080] uppercase'>Retention Buffer</p>
+                <div className='bg-white p-4 rounded-2xl border border-[var(--erp-line)] shadow-xs'>
+                    <p className='text-xs text-slate-600 uppercase'>Retention Buffer</p>
                     <p className='text-2xl font-bold text-slate-800 mt-1'>45 Days</p>
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md overflow-hidden'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs overflow-hidden'>
                 <div className='flex border-b border-[var(--erp-line)] px-5 pt-3 gap-5'>
                     <button
                         type='button'
@@ -238,7 +238,7 @@ const CCTVManagement = () => {
 
             {/* Request Footage Modal */}
             {requestModal && (
-                <div className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-250 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto'>
                     <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl'>
                         <div className='flex items-center justify-between border-b border-[var(--erp-line)] pb-3'>
                             <h3 className='text-base font-bold text-[var(--erp-ink)]'>

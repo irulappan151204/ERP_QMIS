@@ -23,9 +23,9 @@ import { academicService } from '../../../services/modules/academicService'
 import { getStudentSomHistory } from '../../../Common/StudentStarRatings/somChecklist'
 
 const Section = ({ title, icon: Icon, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-6 border border-slate-100 print:shadow-none print:border-slate-300 print:p-4'>
+    <div className='bg-white rounded-2xl shadow-xs p-6 border border-slate-100 print:shadow-none print:border-slate-300 print:p-4'>
         <div className='flex items-center gap-2 mb-6 border-b border-slate-100 pb-3 print:pb-2'>
-            {Icon && <Icon className='text-[#515DEF] print:text-black shrink-0' size={20} />}
+            {Icon && <Icon className='text-[var(--erp-indigo)] print:text-[var(--erp-ink)] shrink-0' size={20} />}
             <h2 className='text-lg font-bold text-slate-900'>{title}</h2>
         </div>
         {children}
@@ -99,12 +99,12 @@ const ViewStudentFullDetails = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/teacher/user-management/students-list')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Student record not found or could not be loaded.
                 </div>
             </section>
@@ -142,7 +142,7 @@ const ViewStudentFullDetails = () => {
                 <button
                     type='button'
                     onClick={() => navigate(`/teacher/user-management/students-list/view/${id}`)}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-lg px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer font-medium'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-lg px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer font-medium'
                 >
                     <ArrowLeft size={18} />
                     Back to student profile
@@ -151,7 +151,7 @@ const ViewStudentFullDetails = () => {
                     <button
                         type='button'
                         onClick={() => window.print()}
-                        className='inline-flex items-center gap-2 text-sm bg-[#515DEF] text-white rounded-lg px-5 py-2.5 hover:bg-indigo-700 transition-colors font-semibold shadow-sm cursor-pointer'
+                        className='inline-flex items-center gap-2 text-sm bg-[var(--erp-indigo)] text-white rounded-lg px-5 py-2.5 hover:bg-[var(--erp-indigo-strong)] transition-colors font-semibold shadow-sm cursor-pointer'
                     >
                         <Printer size={18} />
                         Print Student Dossier / Export PDF
@@ -161,30 +161,30 @@ const ViewStudentFullDetails = () => {
 
             {/* Print Only Institutional Banner */}
             <div className='hidden print:block border-b-2 border-slate-900 pb-4 mb-4 text-center'>
-                <h1 className='text-xl font-bold uppercase tracking-wider text-slate-900'>
+                <p className='text-xl font-bold uppercase tracking-wider text-slate-900'>
                     Queens Matriculation & Higher Secondary School
-                </h1>
+                </p>
                 <p className='text-xs text-slate-600 mt-0.5'>
                     Affiliated to CBSE, New Delhi • Institutional Code: QMIS-600028 • Academic Year 2025-2026
                 </p>
-                <p className='text-sm font-semibold uppercase tracking-wide text-indigo-900 mt-2 bg-slate-100 py-1 rounded'>
+                <p className='text-sm font-semibold uppercase tracking-wide text-[var(--erp-indigo)] mt-2 bg-slate-100 py-1 rounded'>
                     Comprehensive Student Academic & Administrative Dossier
                 </p>
             </div>
 
             {/* Profile Overview Card */}
-            <div className='bg-white rounded-2xl shadow-md p-6 border border-slate-100 print:shadow-none print:border-slate-300'>
+            <div className='bg-white rounded-2xl shadow-xs p-6 border border-slate-100 print:shadow-none print:border-slate-300'>
                 <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-6'>
                     <div className='flex items-center gap-5'>
                         <img
                             src={a.profileImage || mo_user}
                             alt=''
-                            className='w-24 h-24 rounded-full object-cover ring-4 ring-indigo-50 print:ring-0 print:w-20 print:h-20'
+                            className='w-24 h-24 rounded-full object-cover ring-4 ring-[#C7D2FE] print:ring-0 print:w-20 print:h-20'
                         />
                         <div>
                             <div className='flex items-center gap-2.5'>
                                 <h1 className='text-2xl font-bold text-slate-900'>{displayName}</h1>
-                                <span className='px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#515DEF] text-white print:bg-slate-200 print:text-black'>
+                                <span className='px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--erp-indigo)] text-white print:bg-slate-200 print:text-[var(--erp-ink)]'>
                                     {a.class} - {a.classSection}
                                 </span>
                             </div>
@@ -200,7 +200,7 @@ const ViewStudentFullDetails = () => {
                                     <CheckCircle2 size={13} /> Status: {a.status}
                                 </span>
                                 {hostelEnrolment ? (
-                                    <span className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200'>
+                                    <span className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                         <Bed size={13} /> Hostel Resident ({hostelEnrolment.hostelBlockName || 'Block A'})
                                     </span>
                                 ) : (
@@ -243,7 +243,7 @@ const ViewStudentFullDetails = () => {
 
                 <h3 className='text-sm font-bold text-slate-800 uppercase tracking-wider mb-3'>Recent Biometric / Class Register Logs</h3>
                 <div className='overflow-x-auto border border-slate-200 rounded-xl print:border-slate-300'>
-                    <table className='w-full text-left text-sm'>
+                    <table className='w-full text-left text-sm tabular-nums'>
                         <thead className='bg-slate-50 text-slate-700 font-semibold text-xs border-b border-slate-200'>
                             <tr>
                                 <th className='px-4 py-2.5'>Date</th>
@@ -276,17 +276,17 @@ const ViewStudentFullDetails = () => {
 
             {/* Academic Examination Marks & Results Section */}
             <Section title='Academic Examination Marks & Results (CBSE Assessment)' icon={GraduationCap}>
-                <div className='flex flex-wrap items-center justify-between gap-4 p-4 mb-5 rounded-xl bg-indigo-50/60 border border-indigo-100 print:bg-white print:border-slate-300'>
+                <div className='flex flex-wrap items-center justify-between gap-4 p-4 mb-5 rounded-xl bg-[#EEF2FF]/60 border border-[#C7D2FE] print:bg-white print:border-slate-300'>
                     <div>
-                        <span className='text-xs font-bold text-indigo-900 uppercase block'>Summative Assessment Evaluation</span>
-                        <span className='text-sm font-medium text-indigo-800'>Academic Session: 2025-2026 • Term 2 Comprehensive Evaluation</span>
+                        <span className='text-xs font-bold text-[var(--erp-indigo)] uppercase block'>Summative Assessment Evaluation</span>
+                        <span className='text-sm font-medium text-[var(--erp-indigo)]'>Academic Session: 2025-2026 • Term 2 Comprehensive Evaluation</span>
                     </div>
                     <div className='flex items-center gap-4 text-right'>
                         <div>
                             <span className='text-xs text-slate-500 block uppercase'>Grand Total</span>
                             <span className='text-lg font-bold text-slate-900'>{grandTotal} / {grandMax} ({overallPct}%)</span>
                         </div>
-                        <div className='pl-4 border-l border-indigo-200'>
+                        <div className='pl-4 border-l border-[#C7D2FE]'>
                             <span className='text-xs text-slate-500 block uppercase'>Overall Grade</span>
                             <span className='text-lg font-bold text-emerald-700'>A+ (Distinction)</span>
                         </div>
@@ -294,7 +294,7 @@ const ViewStudentFullDetails = () => {
                 </div>
 
                 <div className='overflow-x-auto border border-slate-200 rounded-xl print:border-slate-300 mb-4'>
-                    <table className='w-full text-left text-sm'>
+                    <table className='w-full text-left text-sm tabular-nums'>
                         <thead className='bg-slate-50 text-slate-700 font-semibold text-xs border-b border-slate-200'>
                             <tr>
                                 <th className='px-4 py-2.5'>Subject Name</th>
@@ -317,7 +317,7 @@ const ViewStudentFullDetails = () => {
                                     <td className='px-4 py-2.5 text-center text-slate-700'>{sub.practical}</td>
                                     <td className='px-4 py-2.5 text-center font-bold text-slate-900'>{sub.total} / {sub.max}</td>
                                     <td className='px-4 py-2.5 text-center'>
-                                        <span className='px-2 py-0.5 rounded text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200'>
+                                        <span className='px-2 py-0.5 rounded text-xs font-bold bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'>
                                             {sub.grade}
                                         </span>
                                     </td>
@@ -334,7 +334,7 @@ const ViewStudentFullDetails = () => {
                         <tfoot className='bg-slate-50 font-semibold text-xs border-t border-slate-200 text-slate-900'>
                             <tr>
                                 <td colSpan={4} className='px-4 py-2.5 text-right font-bold'>Aggregate Marks & Percentage:</td>
-                                <td className='px-4 py-2.5 text-center font-extrabold text-sm text-indigo-700'>{grandTotal} / {grandMax}</td>
+                                <td className='px-4 py-2.5 text-center font-extrabold text-sm text-[var(--erp-indigo)]'>{grandTotal} / {grandMax}</td>
                                 <td className='px-4 py-2.5 text-center font-extrabold text-sm text-emerald-700'>A+</td>
                                 <td className='px-4 py-2.5 text-center font-extrabold text-sm text-slate-900'>GPA {gpa}</td>
                                 <td colSpan={2} className='px-4 py-2.5 text-center font-bold text-emerald-700 uppercase'>Result: PASS (FIRST CLASS)</td>
@@ -358,12 +358,12 @@ const ViewStudentFullDetails = () => {
             <Section title='Boarding & Residential Accommodation Status' icon={Bed}>
                 {hostelEnrolment ? (
                     <div className='space-y-4'>
-                        <div className='p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 flex items-center justify-between'>
+                        <div className='p-4 rounded-xl bg-[#EEF2FF]/60 border border-[#C7D2FE] flex items-center justify-between'>
                             <div>
-                                <span className='text-xs font-bold text-indigo-900 uppercase block'>Residential Classification</span>
-                                <span className='text-base font-bold text-indigo-800'>Resident Scholar / Full Boarder</span>
+                                <span className='text-xs font-bold text-[var(--erp-indigo)] uppercase block'>Residential Classification</span>
+                                <span className='text-base font-bold text-[var(--erp-indigo)]'>Resident Scholar / Full Boarder</span>
                             </div>
-                            <span className='px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white'>
+                            <span className='px-3 py-1 rounded-full text-xs font-bold bg-[var(--erp-indigo)] text-white'>
                                 Active Enrolment
                             </span>
                         </div>
@@ -398,7 +398,7 @@ const ViewStudentFullDetails = () => {
             <Section title='Star of the Month Recognition & Monthly Accolades' icon={Trophy}>
                 {somHistory.length > 0 ? (
                     <div className='overflow-x-auto'>
-                        <table className='w-full text-xs text-left border-collapse'>
+                        <table className='w-full text-xs text-left border-collapse tabular-nums'>
                             <thead className='bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider'>
                                 <tr>
                                     <th className='px-4 py-2.5'>Period</th>
@@ -414,18 +414,18 @@ const ViewStudentFullDetails = () => {
                                 {somHistory.map((rec, idx) => (
                                     <tr key={rec.id || idx} className='hover:bg-slate-50/50'>
                                         <td className='px-4 py-2.5 font-bold text-slate-900'>{rec.month}</td>
-                                        <td className='px-4 py-2.5 font-medium text-indigo-700'>{rec.classSection}</td>
+                                        <td className='px-4 py-2.5 font-medium text-[var(--erp-indigo)]'>{rec.classSection}</td>
                                         <td className='px-4 py-2.5 text-center font-bold text-amber-600'>
                                             {'⭐'.repeat(rec.ratingStars || 3)}
                                         </td>
                                         <td className='px-4 py-2.5 text-center font-bold text-slate-800'>{rec.score}%</td>
                                         <td className='px-4 py-2.5 font-semibold text-slate-800'>
-                                            <span className='px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-900'>
+                                            <span className='px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900'>
                                                 {rec.awardTitle}
                                             </span>
                                         </td>
                                         <td className='px-4 py-2.5 text-slate-600 max-w-[260px] truncate' title={rec.citation}>{rec.citation}</td>
-                                        <td className='px-4 py-2.5 text-slate-500 text-[11px]'>{rec.nominatedBy}</td>
+                                        <td className='px-4 py-2.5 text-slate-500 text-xs'>{rec.nominatedBy}</td>
                                     </tr>
                                 ))}
                             </tbody>

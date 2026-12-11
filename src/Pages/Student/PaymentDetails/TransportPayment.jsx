@@ -38,10 +38,10 @@ const DEFAULT_TRANSPORT_RECORDS = [
 ]
 
 const badgeColor = {
-    Paid: 'bg-[#4CAF5033] text-[#4CAF50]',
+    Paid: 'bg-[#4CAF5033] text-[#047857]',
     Pending: 'bg-[#FF980033] text-[#FF9800]',
     'Partially Paid': 'bg-[#FF980033] text-[#FF9800]',
-    'Not Paid': 'bg-[#FF000033] text-[#FF0000]',
+    'Not Paid': 'bg-[#FF000033] text-[#DC2626]',
 }
 
 const TransportPayment = () => {
@@ -203,7 +203,7 @@ const TransportPayment = () => {
             {/* KPI Dues & Route Summary */}
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
                 <div className='bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4'>
-                    <div className='w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0'>
+                    <div className='w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center shrink-0'>
                         <Bus className='w-6 h-6' />
                     </div>
                     <div className='min-w-0'>
@@ -233,37 +233,37 @@ const TransportPayment = () => {
                 </div>
 
                 <div className='bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4'>
-                    <div className='w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0'>
+                    <div className='w-12 h-12 rounded-xl bg-[#EEF2FF] text-[var(--erp-indigo)] flex items-center justify-center shrink-0'>
                         <Receipt className='w-6 h-6' />
                     </div>
                     <div>
                         <p className='text-xs text-slate-500 font-medium'>Payment Receipts</p>
-                        <p className='text-xl font-bold text-purple-600'>{records.filter((r) => r.status === 'Paid').length} Issued</p>
+                        <p className='text-xl font-bold text-[var(--erp-indigo)]'>{records.filter((r) => r.status === 'Paid').length} Issued</p>
                     </div>
                 </div>
             </div>
 
             {/* Filter Toolbar */}
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
                     <button
                         type='button'
                         onClick={handleClearFilters}
-                        className='bg-[#515DEF] text-white uppercase text-sm px-6 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'
                     >
                         Clear Filters
                     </button>
                     <select
                         name=''
                         id=''
-                        className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full md:max-w-xs sm:max-w-full'
+                        className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full md:max-w-xs sm:max-w-full'
                     >
                         <option value=''>From Beginning</option>
                     </select>
                 </div>
                 <div className='grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='search' className='text-base font-medium text-[#808080]'>
+                        <label htmlFor='search' className='text-sm font-medium text-slate-600'>
                             Search
                         </label>
                         <input
@@ -272,18 +272,18 @@ const TransportPayment = () => {
                             value={searchTerm}
                             placeholder='Search by route, bus, or invoice...'
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='class' className='text-base font-medium text-[#808080]'>
+                        <label htmlFor='class' className='text-sm font-medium text-slate-600'>
                             Status
                         </label>
                         <select
                             id='class'
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             <option value='Paid'>Paid</option>
@@ -293,7 +293,7 @@ const TransportPayment = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>From</label>
+                        <label className='text-sm font-medium text-slate-600'>From</label>
                         <div className='relative w-full'>
                             <DatePicker
                                 selected={fromDate}
@@ -301,17 +301,17 @@ const TransportPayment = () => {
                                 isClearable={true}
                                 showMonthYearDropdown={true}
                                 scrollableMonthYearDropdown={true}
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </div>
 
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>To</label>
+                        <label className='text-sm font-medium text-slate-600'>To</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={toDate}
@@ -319,11 +319,11 @@ const TransportPayment = () => {
                                 isClearable={true}
                                 showMonthYearDropdown={true}
                                 scrollableMonthYearDropdown={true}
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
                             <Calendar
                                 size={16}
-                                className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                             />
                         </div>
                     </div>
@@ -331,15 +331,15 @@ const TransportPayment = () => {
             </div>
 
             {/* Table Area */}
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
-                    <h2 className='text-xl font-medium text-black'>Transport Fees Payment List</h2>
+                    <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Transport Fees Payment List</h2>
                 </div>
                 <div className='flex gap-x-2 items-center my-2'>
                     <select
                         name=''
                         id=''
-                        className='px-2 py-1.5 bg-white text-[#515DEF] border border-[#515DEF] rounded-md'
+                        className='px-2 py-1.5 bg-white text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl'
                     >
                         <option value='10'>10</option>
                         <option value='20'>20</option>
@@ -347,21 +347,21 @@ const TransportPayment = () => {
                         <option value='40'>40</option>
                         <option value='50'>50</option>
                     </select>
-                    <span className='text-sm font-normal text-[#515DEF]'>Entries Per Page</span>
+                    <span className='text-sm font-normal text-[var(--erp-indigo)]'>Entries Per Page</span>
                 </div>
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left rtl:text-right'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr className='rounded-lg'>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>
                                     Route Name
                                 </th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Vehicle Number</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Transport Fee</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Due Date</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Payment Status</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Payment Method</th>
-                                <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-e-lg text-center'>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Vehicle Number</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Transport Fee</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Due Date</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Payment Status</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Payment Method</th>
+                                <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-e-lg text-center'>
                                     Actions
                                 </th>
                             </tr>
@@ -371,11 +371,11 @@ const TransportPayment = () => {
                             {filteredRecords.map((row) => (
                                 <tr
                                     key={row.id}
-                                    className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7] rounded-lg'
+                                    className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50 rounded-lg'
                                 >
                                     <td className='px-2 py-4 rounded-s-lg font-medium text-slate-800'>
                                         {row.routeName}
-                                        <div className='text-xs text-slate-400'>{row.invoiceNumber}</div>
+                                        <div className='text-xs text-slate-500'>{row.invoiceNumber}</div>
                                     </td>
                                     <td className='px-2 py-4'>{row.vehicleNumber}</td>
                                     <td className='px-2 py-4 font-semibold text-slate-900'>
@@ -402,7 +402,7 @@ const TransportPayment = () => {
                                             <button
                                                 type='button'
                                                 onClick={() => setViewReceiptItem(row)}
-                                                className='px-3 py-1.5 text-xs font-semibold rounded-lg border border-purple-300 bg-purple-50 text-purple-700 hover:bg-purple-100 transition cursor-pointer'
+                                                className='px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] transition cursor-pointer'
                                             >
                                                 Receipt
                                             </button>
@@ -410,7 +410,7 @@ const TransportPayment = () => {
                                             <button
                                                 type='button'
                                                 onClick={() => handleOpenPayModal(row)}
-                                                className='px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#515DEF] text-white hover:opacity-90 transition cursor-pointer shadow-sm'
+                                                className='px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--erp-indigo)] text-white hover:opacity-90 transition cursor-pointer shadow-sm'
                                             >
                                                 Pay Now
                                             </button>
@@ -425,26 +425,26 @@ const TransportPayment = () => {
 
             {/* Pagination */}
             <div className='flex justify-between items-center px-4 mt-4'>
-                <p className='text-sm font-medium text-[#515DEF]'>
+                <p className='text-sm font-medium text-[var(--erp-indigo)]'>
                     Showing 1 to {filteredRecords.length} of {records.length} entries
                 </p>
 
                 <div className='flex justify-center gap-x-2 flex-wrap'>
                     <button
                         type='button'
-                        className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer'
+                        className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer'
                     >
                         <ChevronLeft size={16} />
                     </button>
                     <button
                         type='button'
-                        className='size-8 flex justify-center items-center p-2 bg-[#EDEDF5] text-[#515DEF] hover:bg-[#515DEF] hover:text-white border border-[#E2E8F0] rounded-full cursor-pointer'
+                        className='size-8 flex justify-center items-center p-2 bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white border border-[#E2E8F0] rounded-full cursor-pointer'
                     >
                         1
                     </button>
                     <button
                         type='button'
-                        className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer'
+                        className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer'
                     >
                         <ChevronRight size={16} />
                     </button>
@@ -453,17 +453,17 @@ const TransportPayment = () => {
 
             {/* Payment Modal */}
             {payModalItem && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 animate-fade-in'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 animate-fade-in overflow-y-auto'>
                     <div className='relative w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden p-6 space-y-4'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <h3 className='text-lg font-bold text-slate-800 flex items-center gap-2'>
-                                <CreditCard className='w-5 h-5 text-indigo-600' />
+                                <CreditCard className='w-5 h-5 text-[var(--erp-indigo)]' />
                                 Pay Transport Fee
                             </h3>
                             <button
                                 type='button'
                                 onClick={() => setPayModalItem(null)}
-                                className='text-slate-400 hover:text-slate-600'
+                                className='text-slate-500 hover:text-slate-600'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -500,7 +500,7 @@ const TransportPayment = () => {
                                         onClick={() => setSelectedMethod(method)}
                                         className={`p-2.5 rounded-lg border font-medium transition cursor-pointer text-center ${
                                             selectedMethod === method
-                                                ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+                                                ? 'border-[var(--erp-indigo)] bg-[#EEF2FF] text-[var(--erp-indigo)]'
                                                 : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                                         }`}
                                     >
@@ -522,7 +522,7 @@ const TransportPayment = () => {
                                 type='button'
                                 disabled={isProcessing}
                                 onClick={handleConfirmPayment}
-                                className='flex-1 px-4 py-2.5 text-sm font-medium bg-[#515DEF] text-white rounded-xl hover:opacity-90 disabled:opacity-50 transition cursor-pointer'
+                                className='flex-1 px-4 py-2.5 text-sm font-medium bg-[var(--erp-indigo)] text-white rounded-xl hover:opacity-90 disabled:opacity-50 transition cursor-pointer'
                             >
                                 {isProcessing ? 'Processing...' : 'Confirm & Pay'}
                             </button>
@@ -533,7 +533,7 @@ const TransportPayment = () => {
 
             {/* View Receipt Modal */}
             {viewReceiptItem && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 animate-fade-in'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 animate-fade-in overflow-y-auto'>
                     <div className='relative w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden p-6 space-y-4 border border-slate-200'>
                         <div className='flex items-center justify-between border-b pb-3'>
                             <h3 className='text-lg font-bold text-slate-800 flex items-center gap-2'>
@@ -543,7 +543,7 @@ const TransportPayment = () => {
                             <button
                                 type='button'
                                 onClick={() => setViewReceiptItem(null)}
-                                className='text-slate-400 hover:text-slate-600'
+                                className='text-slate-500 hover:text-slate-600'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -585,7 +585,7 @@ const TransportPayment = () => {
                                     toast.success(`Receipt ${viewReceiptItem.receiptNumber} download initiated`)
                                     setViewReceiptItem(null)
                                 }}
-                                className='w-full px-4 py-2.5 text-sm font-medium bg-[#515DEF] text-white rounded-xl hover:opacity-90 transition cursor-pointer'
+                                className='w-full px-4 py-2.5 text-sm font-medium bg-[var(--erp-indigo)] text-white rounded-xl hover:opacity-90 transition cursor-pointer'
                             >
                                 Download Receipt PDF
                             </button>

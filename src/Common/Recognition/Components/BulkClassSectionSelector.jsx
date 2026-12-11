@@ -10,7 +10,6 @@ import {
     Shield,
     Check,
     Lock,
-    Sparkles,
     User
 } from 'lucide-react'
 import { CLASS_ASSIGNMENTS, getAuthorizedClassesForUser } from '../recognitionData'
@@ -67,13 +66,13 @@ const BulkClassSectionSelector = ({
             {/* Header controls: Search & Bulk selection buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div className="relative flex-1 max-w-md">
-                    <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                     <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search class, section, mentor or student name..."
-                        className="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-white placeholder:text-slate-400 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                        className="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-white placeholder:text-slate-500 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]/20 focus:border-[var(--erp-indigo)]"
                     />
                 </div>
 
@@ -82,7 +81,7 @@ const BulkClassSectionSelector = ({
                         <button
                             type="button"
                             onClick={handleSelectAll}
-                            className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 font-semibold hover:bg-blue-100 transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] font-semibold hover:bg-[#EEF2FF] transition-colors cursor-pointer"
                         >
                             Select All ({authorizedKeys.length})
                         </button>
@@ -106,15 +105,15 @@ const BulkClassSectionSelector = ({
             <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-600">
                 <span className="font-semibold text-slate-700">Selected Classes ({selectedClassKeys.length}):</span>
                 {selectedClassKeys.length === 0 ? (
-                    <span className="text-slate-400 italic">None selected. Check classes below to view students.</span>
+                    <span className="text-slate-500 italic">None selected. Check classes below to view students.</span>
                 ) : (
                     selectedClassKeys.map((key) => (
                         <span
                             key={key}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-medium"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EEF2FF] text-[var(--erp-indigo)] font-medium"
                         >
                             <span>{key}</span>
-                            <span className="size-1.5 rounded-full bg-blue-600" />
+                            <span className="size-1.5 rounded-full bg-[var(--erp-indigo)]" />
                             <span>{CLASS_ASSIGNMENTS[key]?.studentCount || 0} students</span>
                         </span>
                     ))
@@ -133,9 +132,9 @@ const BulkClassSectionSelector = ({
                     return (
                         <div
                             key={classKey}
-                            className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                            className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
                                 isSelected
-                                    ? 'border-blue-400/90 bg-white shadow-xs ring-2 ring-blue-500/10'
+                                    ? 'border-blue-400/90 bg-white shadow-xs ring-2 ring-[#C7D2FE]/10'
                                     : 'border-slate-200 bg-white hover:border-slate-300'
                             }`}
                         >
@@ -145,13 +144,13 @@ const BulkClassSectionSelector = ({
                                     <button
                                         type="button"
                                         onClick={() => handleToggleClass(classKey)}
-                                        className="text-blue-600 hover:text-blue-700 transition-colors cursor-pointer"
+                                        className="text-[var(--erp-indigo)] hover:text-[var(--erp-indigo)] transition-colors cursor-pointer"
                                         aria-label={`Select ${classKey}`}
                                     >
                                         {isSelected ? (
-                                            <CheckSquare size={20} className="text-blue-600 fill-blue-50" />
+                                            <CheckSquare size={20} className="text-[var(--erp-indigo)] fill-blue-50" />
                                         ) : (
-                                            <Square size={20} className="text-slate-400" />
+                                            <Square size={20} className="text-slate-500" />
                                         )}
                                     </button>
 
@@ -160,11 +159,11 @@ const BulkClassSectionSelector = ({
                                             <h3 className="text-sm font-bold text-slate-900 tracking-tight">
                                                 {classKey}
                                             </h3>
-                                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[10px] font-semibold text-slate-600">
+                                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-xs font-semibold text-slate-600">
                                                 {classInfo?.wing || 'Academic'}
                                             </span>
                                             {isSelected && (
-                                                <span className="px-2 py-0.5 rounded-md bg-blue-100 text-[10px] font-bold text-blue-700">
+                                                <span className="px-2 py-0.5 rounded-md bg-[#EEF2FF] text-xs font-bold text-[var(--erp-indigo)]">
                                                     Active
                                                 </span>
                                             )}
@@ -177,9 +176,9 @@ const BulkClassSectionSelector = ({
 
                                 <div className="flex items-center justify-between sm:justify-end gap-3 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100">
                                     <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">
-                                        <Users size={13} className="text-blue-600" />
+                                        <Users size={13} className="text-[var(--erp-indigo)]" />
                                         <span className="font-semibold">{studentCount}</span>
-                                        <span className="text-slate-400">Enrolled Students</span>
+                                        <span className="text-slate-500">Enrolled Students</span>
                                     </div>
 
                                     <button
@@ -198,16 +197,16 @@ const BulkClassSectionSelector = ({
                                 <div className="p-4 border-t border-slate-100 bg-white">
                                     <div className="mb-3 flex items-center justify-between">
                                         <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                                            <Sparkles size={14} className="text-blue-600" />
+                                            <Users size={14} className="text-[var(--erp-indigo)]" />
                                             <span>Roster for {classKey} ({students.length} profile records)</span>
                                         </div>
-                                        <span className="text-[11px] text-slate-400">
+                                        <span className="text-xs text-slate-500">
                                             Select a student below to review performance or nominate for Star of the Month.
                                         </span>
                                     </div>
 
                                     {students.length === 0 ? (
-                                        <div className="p-6 text-center text-xs text-slate-400 bg-slate-50 rounded-xl">
+                                        <div className="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-xl">
                                             No student records available for this section.
                                         </div>
                                     ) : (
@@ -218,7 +217,7 @@ const BulkClassSectionSelector = ({
                                                 return (
                                                     <div
                                                         key={student.id}
-                                                        className={`p-3.5 rounded-xl border transition-all ${
+                                                        className={`p-3.5 rounded-xl border transition-colors ${
                                                             isNominated
                                                                 ? 'border-emerald-500 bg-emerald-50/40 ring-2 ring-emerald-500/20'
                                                                 : 'border-slate-200 bg-slate-50/50 hover:bg-white hover:border-slate-300'
@@ -236,32 +235,32 @@ const BulkClassSectionSelector = ({
                                                                     <h4 className="text-xs font-bold text-slate-900 truncate">
                                                                         {student.name}
                                                                     </h4>
-                                                                    <span className="text-[10px] font-mono text-slate-400">
+                                                                    <span className="text-xs font-mono text-slate-500">
                                                                         #{student.rollNumber}
                                                                     </span>
                                                                 </div>
-                                                                <p className="text-[11px] text-slate-500 font-mono">
+                                                                <p className="text-xs text-slate-500 font-mono">
                                                                     {student.id}
                                                                 </p>
 
-                                                                <div className="mt-2 grid grid-cols-3 gap-1 text-[10px] text-slate-600 bg-white p-1.5 rounded-lg border border-slate-100">
+                                                                <div className="mt-2 grid grid-cols-3 gap-1 text-xs text-slate-600 bg-white p-1.5 rounded-lg border border-slate-100">
                                                                     <div>
-                                                                        <span className="text-slate-400 block">GPA</span>
-                                                                        <strong className="text-blue-700">{student.gpa}</strong>
+                                                                        <span className="text-slate-500 block">GPA</span>
+                                                                        <strong className="text-[var(--erp-indigo)]">{student.gpa}</strong>
                                                                     </div>
                                                                     <div>
-                                                                        <span className="text-slate-400 block">Attd</span>
+                                                                        <span className="text-slate-500 block">Attd</span>
                                                                         <strong className="text-emerald-700">{student.attendance}%</strong>
                                                                     </div>
                                                                     <div>
-                                                                        <span className="text-slate-400 block">SOM Wins</span>
+                                                                        <span className="text-slate-500 block">SOM Wins</span>
                                                                         <strong className="text-amber-700 font-bold">
                                                                             {student.somWins}x
                                                                         </strong>
                                                                     </div>
                                                                 </div>
 
-                                                                <p className="text-[10px] text-slate-500 mt-2 line-clamp-2 leading-relaxed">
+                                                                <p className="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
                                                                     {student.citation}
                                                                 </p>
 
@@ -273,7 +272,7 @@ const BulkClassSectionSelector = ({
                                                                             className={`w-full py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                                                                                 isNominated
                                                                                     ? 'bg-emerald-600 text-white'
-                                                                                    : 'bg-blue-600 hover:bg-blue-700 text-white'
+                                                                                    : 'bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white'
                                                                             }`}
                                                                         >
                                                                             {isNominated ? (

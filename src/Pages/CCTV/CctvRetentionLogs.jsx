@@ -91,7 +91,7 @@ const CctvRetentionLogs = () => {
             render: (row) => (
                 <div>
                     <span className='font-mono font-bold text-xs text-slate-900'>{row.id}</span>
-                    <div className='text-[10px] text-slate-400 font-mono mt-0.5'>{row.purgeDate}</div>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>{row.purgeDate}</div>
                 </div>
             ),
         },
@@ -102,7 +102,7 @@ const CctvRetentionLogs = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.retentionPolicy}</div>
-                    <div className='text-[11px] text-slate-500 font-mono mt-0.5'>{row.purgedTimeRange}</div>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>{row.purgedTimeRange}</div>
                 </div>
             ),
         },
@@ -112,10 +112,10 @@ const CctvRetentionLogs = () => {
             required: true,
             render: (row) => (
                 <div className='text-xs font-mono'>
-                    <span className='font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded'>
+                    <span className='font-bold text-[var(--erp-indigo)] bg-[#EEF2FF] px-2 py-0.5 rounded'>
                         {row.storageFreedTB}
                     </span>
-                    <div className='text-[10px] text-slate-400 mt-0.5'>{row.totalCamerasPurged} Cameras Cleaned</div>
+                    <div className='text-xs text-slate-500 mt-0.5'>{row.totalCamerasPurged} Cameras Cleaned</div>
                 </div>
             ),
         },
@@ -151,7 +151,7 @@ const CctvRetentionLogs = () => {
                 <button
                     type='button'
                     onClick={() => handleCertifyPurge(row.id)}
-                    className='text-xs px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100 font-semibold transition-colors'
+                    className='text-xs px-2.5 py-1.5 rounded-lg bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[#EEF2FF] font-semibold transition-colors'
                 >
                     Re-Certify
                 </button>
@@ -165,7 +165,7 @@ const CctvRetentionLogs = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <CalendarOff className='w-4 h-4' />
                             Automated Storage Lifecycle &amp; Governance
                         </div>
@@ -179,8 +179,8 @@ const CctvRetentionLogs = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -190,13 +190,13 @@ const CctvRetentionLogs = () => {
             <div className='bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-center justify-between gap-4'>
                 <span className='text-xs font-semibold text-slate-600'>Certified Purge Cycles: {filtered.length}</span>
                 <div className='relative w-full md:w-72'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search purge cycle ref or auditor...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>

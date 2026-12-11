@@ -11,7 +11,7 @@ const STATUSES = ['Scheduled', 'Completed', 'Selected', 'Rejected', 'On Hold', '
 const empty = { candidateId: '', level: 'Screening', interviewer: '', date: '2026-09-25', time: '10:00', mode: 'In Person', status: 'Scheduled', score: 0, remarks: '', strengths: '', concerns: '', recommendation: '', nextStep: '', technical: 0, communication: 0, experienceMatch: 0, roleFit: 0, finalDecision: '' }
 
 const Rating = ({ label, value, onChange }) => (
-    <label className='text-sm text-[#808080]'>{label}
+    <label className='text-sm text-slate-600'>{label}
         <select className={`${inputClass} mt-1`} value={value} onChange={(e) => onChange(Number(e.target.value))}>{[1, 2, 3].map((n) => <option key={n} value={n}>{n}</option>)}</select>
     </label>
 )
@@ -62,7 +62,7 @@ const Interviews = () => {
                 </div>
             </PageIntro>
             <TableWrap title={feedbackMode ? 'Interview Feedback' : 'Interviews'} action={<PrimaryButton onClick={() => setForm({ ...empty, candidateId: candidates[0]?.id || '' })}>{feedbackMode ? 'Add Feedback' : 'Schedule Interview'}</PrimaryButton>}>
-                <DataTable caption='HR interview register' rows={filtered} columns={columns} rowKey='id' emptyTitle='No interviews found' emptyDescription='Change level, status or search to review other interviews.' renderActions={(row) => <button type='button' className='min-h-9 rounded-md border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)]' onClick={() => setForm(row)}>Feedback</button>} />
+                <DataTable caption='HR interview register' rows={filtered} columns={columns} rowKey='id' emptyTitle='No interviews found' emptyDescription='Change level, status or search to review other interviews.' renderActions={(row) => <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)]' onClick={() => setForm(row)}>Feedback</button>} />
             </TableWrap>
             {form && <Modal title='Interview' onClose={() => setForm(null)} wide>
                 <form onSubmit={save} className='grid md:grid-cols-2 gap-3'>

@@ -1,10 +1,11 @@
 import noProfile from '../../assets/images/no-profile.png'
-import { getAdmissionById } from '../../Pages/Admin/FrontOffice/AdminssionList/admissionListData'
 import { getClasses, getSections } from '../RBAC/academicsCatalogData'
 import {
     getAllEnrolledStudents,
     updateEnrolledStudentRecord,
 } from '../StudentDatabase/enrolledStudentsData'
+
+const ADMISSIONS_STORAGE_KEY = 'schoolerp-admin-admissions'
 
 const STORAGE_KEY = 'school-erp-student-allocation'
 const LEGACY_STORAGE_KEY = 'director-student-allocation'
@@ -91,9 +92,15 @@ export const completeStudentAllocation = (id, className, section) => {
     return updated
 }
 
+const readAdmissionById = (admissionId) => {
+    const records = readJson(ADMISSIONS_STORAGE_KEY)
+    if (!Array.isArray(records)) return null
+    return records.find((item) => item.id === admissionId) ?? null
+}
+
 const resolveAdmissionSource = (enrolled) => {
     if (enrolled.admissionId) {
-        const live = getAdmissionById(enrolled.admissionId)
+        const live = readAdmissionById(enrolled.admissionId)
         if (live) return live
     }
     return enrolled.admissionSnapshot || enrolled

@@ -7,9 +7,9 @@ import IntegrationNotice from '../../../../Common/ui/IntegrationNotice'
 import Drawer from '../../../../Common/ui/Drawer'
 
 const Field = ({ label, value }) => (
-    <div className='flex items-center justify-between py-2 border-b border-[#F2F4F7] text-sm'>
-        <span className='text-[#667085]'>{label}</span>
-        <span className='font-medium text-[#1E1E1E] text-right'>{value || '—'}</span>
+    <div className='flex items-center justify-between py-2 border-b border-[var(--erp-line)] text-sm'>
+        <span className='text-[var(--erp-slate)]'>{label}</span>
+        <span className='font-medium text-[var(--erp-ink)] text-right'>{value || '—'}</span>
     </div>
 )
 
@@ -58,17 +58,17 @@ const ReceiptDetailsDrawer = ({
                     value={reason}
                     onChange={(event) => setReason(event.target.value)}
                     placeholder='Reprint reason (optional)'
-                    className='mt-4 w-full text-sm border border-[#D9D9D9] rounded-md px-3 py-2'
+                    className='mt-4 w-full text-sm border border-[var(--erp-line-strong)] rounded-md px-3 py-2'
                 />
 
                 <div className='grid grid-cols-2 gap-2 mt-4'>
-                    <button type='button' onClick={() => onPrint?.(receipt)} className='inline-flex items-center justify-center gap-2 text-sm border border-[#515DEF] text-[#515DEF] px-3 py-2 rounded-md cursor-pointer'>
+                    <button type='button' onClick={() => onPrint?.(receipt)} className='inline-flex items-center justify-center gap-2 text-sm border border-[var(--erp-indigo)] text-[var(--erp-indigo)] px-3 py-2 rounded-xl cursor-pointer'>
                         <Printer size={14} /> Print
                     </button>
                     <button type='button' disabled title='PDF download requires the connected document service.' className='inline-flex items-center justify-center gap-2 rounded-md border border-[var(--erp-line-strong)] px-3 py-2 text-sm text-[var(--erp-muted)] opacity-60'>
                         <Download size={14} /> PDF unavailable
                     </button>
-                    <button type='button' onClick={reprint} className='inline-flex items-center justify-center gap-2 text-sm border border-[#515DEF] text-[#515DEF] px-3 py-2 rounded-md cursor-pointer'>
+                    <button type='button' onClick={reprint} className='inline-flex items-center justify-center gap-2 text-sm border border-[var(--erp-indigo)] text-[var(--erp-indigo)] px-3 py-2 rounded-xl cursor-pointer'>
                         <RotateCcw size={14} /> Reprint
                     </button>
                     <button type='button' disabled title='Email delivery requires the connected messaging service.' className='inline-flex items-center justify-center gap-2 rounded-md border border-[var(--erp-line-strong)] px-3 py-2 text-sm text-[var(--erp-muted)] opacity-60'>

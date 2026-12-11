@@ -44,7 +44,7 @@ const TransportRegister = ({
 
     return (
         <section className='space-y-5'>
-            <div className='rounded-2xl bg-white p-4 shadow-md sm:p-5'>
+            <div className='rounded-2xl bg-white p-4 shadow-2xs sm:p-5'>
                 <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>{title}</h2>
                 <p className='mt-1 text-sm text-[var(--erp-slate)]'>{description}</p>
                 <ol className='mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-[var(--erp-slate)] sm:grid-cols-4' aria-label='Transport operational hierarchy'>
@@ -60,7 +60,7 @@ const TransportRegister = ({
                 />
             </div>
 
-            <div className='overflow-hidden rounded-2xl bg-white shadow-md'>
+            <div className='overflow-hidden rounded-2xl bg-white shadow-2xs'>
                 <DataToolbar
                     query={query}
                     onQueryChange={setQuery}

@@ -139,7 +139,7 @@ export default function PaymentVouchers() {
                 <div className='flex items-center gap-2'>
                     <span className='font-semibold text-[var(--erp-ink)]'>{row.voucherNo || 'Not assigned'}</span>
                     {row.isVendorLiability && (
-                        <span className='px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-700 uppercase'>
+                        <span className='px-1.5 py-0.5 rounded text-xs font-bold bg-[#EEF2FF] text-[var(--erp-indigo)] uppercase'>
                             Vendor AP
                         </span>
                     )}
@@ -171,7 +171,7 @@ export default function PaymentVouchers() {
                 <button
                     type='button'
                     onClick={() => setVoucherTab('all')}
-                    className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${voucherTab === 'all' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                    className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${voucherTab === 'all' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
                 >
                     <Layers size={14} />
                     All Vouchers ({allVouchers.length})
@@ -179,17 +179,17 @@ export default function PaymentVouchers() {
                 <button
                     type='button'
                     onClick={() => setVoucherTab('vendors')}
-                    className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${voucherTab === 'vendors' ? 'bg-white text-purple-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                    className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${voucherTab === 'vendors' ? 'bg-white text-[var(--erp-indigo)] shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
                 >
-                    <ShoppingCart size={14} className='text-purple-600' />
+                    <ShoppingCart size={14} className='text-[var(--erp-indigo)]' />
                     Vendor AP Liabilities ({mappedLiabilities.length})
                 </button>
                 <button
                     type='button'
                     onClick={() => setVoucherTab('students')}
-                    className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${voucherTab === 'students' ? 'bg-white text-blue-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                    className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${voucherTab === 'students' ? 'bg-white text-[var(--erp-indigo)] shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
                 >
-                    <UserCheck size={14} className='text-blue-600' />
+                    <UserCheck size={14} className='text-[var(--erp-indigo)]' />
                     Student Fee Receipts ({transactions.length})
                 </button>
             </div>
@@ -215,7 +215,7 @@ export default function PaymentVouchers() {
                                 safeRecordVoucherAction(row.id, 'View')
                                 setSelectedId(row.id)
                             }}
-                            className='min-h-9 rounded-md border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)] hover:bg-indigo-50 cursor-pointer'
+                            className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-sm font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] cursor-pointer'
                         >
                             View voucher
                         </button>
@@ -232,7 +232,7 @@ export default function PaymentVouchers() {
                                     Voucher {selected.voucherNo || selected.id}
                                 </h3>
                                 {selected.isVendorLiability && (
-                                    <span className='px-2 py-0.5 rounded text-xs font-bold bg-purple-100 text-purple-700'>
+                                    <span className='px-2 py-0.5 rounded text-xs font-bold bg-[#EEF2FF] text-[var(--erp-indigo)]'>
                                         Procurement AP Liability
                                     </span>
                                 )}
@@ -262,14 +262,14 @@ export default function PaymentVouchers() {
                         <button
                             type='button'
                             onClick={() => print(selected)}
-                            className='inline-flex min-h-10 items-center gap-2 rounded-lg bg-[var(--erp-indigo)] px-4 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer'
+                            className='inline-flex min-h-10 items-center gap-2 rounded-lg bg-[var(--erp-indigo)] px-4 text-sm font-semibold text-white hover:bg-[var(--erp-indigo-strong)] cursor-pointer'
                         >
                             <Printer aria-hidden='true' size={16} /> Print voucher
                         </button>
                         <button
                             type='button'
                             onClick={() => download(selected)}
-                            className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--erp-indigo)] px-4 text-sm font-semibold text-[var(--erp-indigo)] hover:bg-indigo-50 cursor-pointer'
+                            className='inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--erp-indigo)] px-4 text-sm font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF] cursor-pointer'
                         >
                             <Download aria-hidden='true' size={16} /> Download text copy
                         </button>

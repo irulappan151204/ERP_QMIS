@@ -11,10 +11,10 @@ import {
 } from '../studentReEnrollmentData'
 
 const inputClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'
 
 const selectClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const parseDisplayDate = (value) => {
     if (!value) return null
@@ -37,7 +37,7 @@ const formatDisplayDate = (value) => {
 
 const DateField = ({ label, value, onChange, readOnly }) => (
     <div className='flex flex-col gap-y-2'>
-        <label className='text-base font-medium text-[#1E1E1E]'>{label}</label>
+        <label className='text-sm font-medium text-[var(--erp-ink)]'>{label}</label>
         {readOnly ? (
             <input type='text' value={formatDisplayDate(value)} readOnly className={inputClass} />
         ) : (
@@ -47,9 +47,9 @@ const DateField = ({ label, value, onChange, readOnly }) => (
                     onChange={onChange}
                     dateFormat='dd/MM/yyyy'
                     isClearable
-                    className='w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none'
+                    className='w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none'
                 />
-                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
             </div>
         )}
     </div>
@@ -57,7 +57,7 @@ const DateField = ({ label, value, onChange, readOnly }) => (
 
 const Field = ({ label, value, onChange, readOnly, type = 'text', placeholder, as = 'input', options = [] }) => (
     <div className='flex flex-col gap-y-2'>
-        <label className='text-base font-medium text-[#1E1E1E]'>{label}</label>
+        <label className='text-sm font-medium text-[var(--erp-ink)]'>{label}</label>
         {readOnly ? (
             <input type='text' value={value || '—'} readOnly className={inputClass} />
         ) : as === 'select' ? (
@@ -80,8 +80,8 @@ const Field = ({ label, value, onChange, readOnly, type = 'text', placeholder, a
 )
 
 const Section = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h3 className='text-lg font-semibold text-black mb-4'>{title}</h3>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>{title}</h3>
         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6'>{children}</div>
     </div>
 )

@@ -12,34 +12,34 @@ const AdmissionInfo = () => {
     return (
         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 lg:mt-8 mt-2'>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Admission Date:</label>
+                <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Admission Date:</label>
                 <div className='relative'>
                     <DatePicker
                         selected={admissionDate}
                         onChange={(date) => setAdmissionDate(date)}
                         dateFormat="dd/MM/yyyy"
                         isClearable
-                        className="w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none"
+                        className="w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none"
                     />
 
                     <Calendar
                         size={16}
-                        className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                        className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                     />
                 </div>
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Class:</label>
-                <select name="" id="" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full'>
+                <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Class:</label>
+                <select name="" id="" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full'>
                     <option value="">Select Class</option>
                 </select>
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Registration Fees:</label>
-                <input type='text' name="" id="" className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full' />
+                <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Registration Fees:</label>
+                <input type='text' name="" id="" className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full' />
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Batch Start Year:</label>
+                <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Batch Start Year:</label>
                 <div className='relative'>
                     <DatePicker
                         selected={startYear}
@@ -48,17 +48,17 @@ const AdmissionInfo = () => {
                         dateFormat="yyyy"
                         isClearable
                         yearItemNumber={12}
-                        className="w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none"
+                        className="w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none"
                     />
 
                     <Calendar
                         size={16}
-                        className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                        className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                     />
                 </div>
             </div>
             <div className='flex flex-col gap-y-2'>
-                <label htmlFor="" className='text-base font-medium text-[#1E1E1E]'>Batch End Year:</label>
+                <label htmlFor="" className='text-sm font-medium text-[var(--erp-ink)]'>Batch End Year:</label>
                 <div className='relative'>
                     <DatePicker
                         selected={endYear}
@@ -67,12 +67,12 @@ const AdmissionInfo = () => {
                         dateFormat="yyyy"
                         isClearable
                         yearItemNumber={12}
-                        className="w-full text-sm text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 pr-10 focus:outline-none"
+                        className="w-full text-sm text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 pr-10 focus:outline-none"
                     />
 
                     <Calendar
                         size={16}
-                        className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none'
+                        className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none'
                     />
                 </div>
             </div>

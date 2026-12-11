@@ -11,8 +11,8 @@ import {
 } from './attendanceHistoryData'
 import { ATTENDANCE_PERIODS, ATTENDANCE_PHASES, SCHOOL_NAME } from './studentAttendanceData'
 
-const thClass = 'px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'
-const tdClass = 'px-2 py-4 text-[#667085]'
+const thClass = 'px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'
+const tdClass = 'px-2 py-4 text-[var(--erp-slate)]'
 
 const AttendanceHistory = () => {
     const [period, setPeriod] = useState('Morning')
@@ -52,19 +52,19 @@ const AttendanceHistory = () => {
 
     return (
         <section className='space-y-6'>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center md:flex-row flex-col gap-y-4'>
                     <button
                         type='button'
                         onClick={clearFilters}
-                        className='bg-[#515DEF] text-white uppercase text-sm px-6 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors cursor-pointer'
                     >
                         Clear Filters
                     </button>
                     <select
                         value={timeframe}
                         onChange={(event) => setTimeframe(event.target.value)}
-                        className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full md:max-w-xs'
+                        className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full md:max-w-xs'
                     >
                         <option value=''>From Beginning</option>
                         <option value='week'>This Week</option>
@@ -74,23 +74,23 @@ const AttendanceHistory = () => {
 
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:mt-8 mt-2'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='history-search' className='text-base font-medium text-[#808080]'>Search</label>
+                        <label htmlFor='history-search' className='text-sm font-medium text-slate-600'>Search</label>
                         <input
                             id='history-search'
                             type='text'
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder='Student ID, name, bus stop...'
-                            className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='status-filter' className='text-base font-medium text-[#808080]'>Status</label>
+                        <label htmlFor='status-filter' className='text-sm font-medium text-slate-600'>Status</label>
                         <select
                             id='status-filter'
                             value={status}
                             onChange={(event) => setStatus(event.target.value)}
-                            className='text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         >
                             <option value=''>All</option>
                             {MARKED_STATUSES.map((item) => (
@@ -99,7 +99,7 @@ const AttendanceHistory = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>From</label>
+                        <label className='text-sm font-medium text-slate-600'>From</label>
                         <div className='relative w-full'>
                             <DatePicker
                                 selected={fromDate}
@@ -109,13 +109,13 @@ const AttendanceHistory = () => {
                                 scrollableMonthYearDropdown
                                 dateFormat='dd-MM-yyyy'
                                 placeholderText='Select date'
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label className='text-base font-medium text-[#808080]'>To</label>
+                        <label className='text-sm font-medium text-slate-600'>To</label>
                         <div className='relative'>
                             <DatePicker
                                 selected={toDate}
@@ -125,38 +125,38 @@ const AttendanceHistory = () => {
                                 scrollableMonthYearDropdown
                                 dateFormat='dd-MM-yyyy'
                                 placeholderText='Select date'
-                                className='w-full text-sm text-[#808080] border border-[#D9D9D9] rounded-md px-3 py-2 pr-10 focus:outline-none'
+                                className='w-full text-sm text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-3 py-2 pr-10 focus:outline-none'
                             />
-                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#808080] pointer-events-none' />
+                            <Calendar size={16} className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none' />
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4'>
-                    <h2 className='text-xl font-semibold text-black'>Attendance History</h2>
+                    <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Attendance History</h2>
                     <button
                         type='button'
                         onClick={() => setExportModal(true)}
-                        className='inline-flex items-center gap-2 bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all cursor-pointer uppercase'
+                        className='inline-flex items-center gap-2 bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors cursor-pointer uppercase'
                     >
                         <Download size={16} />
                         Export
                     </button>
                 </div>
 
-                <div className='rounded-xl border border-[#EDEEF5] bg-[#FAFBFF] p-4 mb-4 space-y-4'>
+                <div className='rounded-xl border border-[var(--erp-canvas)] bg-[var(--erp-canvas)] p-4 mb-4 space-y-4'>
                     <div className='flex flex-wrap gap-2'>
                         {ATTENDANCE_PERIODS.map((item) => (
                             <button
                                 key={item}
                                 type='button'
                                 onClick={() => handlePeriodChange(item)}
-                                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                                     period === item
-                                        ? 'bg-[#515DEF] text-white shadow-sm'
-                                        : 'bg-white text-[#515DEF] border border-[#515DEF33] hover:bg-[#515DEF0D]'
+                                        ? 'bg-[var(--erp-indigo)] text-white shadow-sm'
+                                        : 'bg-white text-[var(--erp-indigo)] border border-[#515DEF33] hover:bg-[#EEF2FF]'
                                 }`}
                             >
                                 {item === 'Morning' ? <Sun size={16} /> : <Moon size={16} />}
@@ -173,28 +173,28 @@ const AttendanceHistory = () => {
                                 key={item.key}
                                 type='button'
                                 onClick={() => setPhase(item.key)}
-                                className={`text-left rounded-xl px-4 py-3 border transition-all cursor-pointer ${
+                                className={`text-left rounded-xl px-4 py-3 border transition-colors cursor-pointer ${
                                     phase === item.key
-                                        ? 'bg-[#515DEF] text-white border-[#515DEF] shadow-sm'
-                                        : 'bg-white text-[#1E1E1E] border-[#D9D9D9] hover:border-[#515DEF66]'
+                                        ? 'bg-[var(--erp-indigo)] text-white border-[var(--erp-indigo)] shadow-sm'
+                                        : 'bg-white text-[var(--erp-ink)] border-[var(--erp-line-strong)] hover:border-[#515DEF66]'
                                 }`}
                             >
                                 <p className='font-semibold text-sm'>{item.label} Attendance</p>
-                                <p className={`text-xs mt-0.5 ${phase === item.key ? 'text-white/85' : 'text-[#667085]'}`}>
+                                <p className={`text-xs mt-0.5 ${phase === item.key ? 'text-white/85' : 'text-[var(--erp-slate)]'}`}>
                                     {item.subtitle}
                                 </p>
                             </button>
                         ))}
                     </div>
 
-                    <p className='text-sm text-[#667085]'>
+                    <p className='text-sm text-[var(--erp-slate)]'>
                         Showing marked records for
                         {' '}
-                        <span className='font-medium text-[#1E1E1E]'>{period}</span>
+                        <span className='font-medium text-[var(--erp-ink)]'>{period}</span>
                         {' '}
                         ·
                         {' '}
-                        <span className='font-medium text-[#1E1E1E]'>{activePhase?.label}</span>
+                        <span className='font-medium text-[var(--erp-ink)]'>{activePhase?.label}</span>
                         {period === 'Morning' && phase === 'pickup' && ' at each student\'s bus stop'}
                         {period === 'Morning' && phase === 'drop' && ` at ${SCHOOL_NAME}`}
                         {period === 'Evening' && phase === 'pickup' && ` at ${SCHOOL_NAME}`}
@@ -204,17 +204,17 @@ const AttendanceHistory = () => {
                 </div>
 
                 <div className='flex gap-x-2 items-center mb-4'>
-                    <select className='px-2 py-1.5 bg-white text-[#515DEF] border border-[#515DEF] rounded-md text-sm'>
+                    <select className='px-2 py-1.5 bg-white text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl text-sm'>
                         <option value='10'>10</option>
                         <option value='20'>20</option>
                         <option value='30'>30</option>
                     </select>
-                    <span className='text-sm text-[#515DEF]'>Entries Per Page</span>
+                    <span className='text-sm text-[var(--erp-indigo)]'>Entries Per Page</span>
                 </div>
 
                 <div className='relative overflow-x-auto'>
-                    <table className='w-full text-sm text-left min-w-[1100px]'>
-                        <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                    <table className='w-full text-sm text-left min-w-[1100px] tabular-nums'>
+                        <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                             <tr>
                                 <th className={`${thClass} rounded-s-lg`}>Date</th>
                                 <th className={thClass}>Student ID</th>
@@ -229,18 +229,18 @@ const AttendanceHistory = () => {
                         <tbody>
                             {filteredRecords.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className='px-2 py-8 text-center text-[#667085]'>
+                                    <td colSpan={8} className='px-2 py-8 text-center text-[var(--erp-slate)]'>
                                         No marked attendance records found for the selected filters.
                                     </td>
                                 </tr>
                             ) : (
                                 filteredRecords.map((record) => (
-                                    <tr key={record.id} className='border-b border-[#f2f4f7] hover:bg-[#f2f4f7]'>
-                                        <td className={`${tdClass} rounded-s-lg font-medium text-[#1E1E1E]`}>
+                                    <tr key={record.id} className='border-b border-[var(--erp-line)] hover:bg-slate-50'>
+                                        <td className={`${tdClass} rounded-s-lg font-medium text-[var(--erp-ink)]`}>
                                             {record.attendanceDate}
                                         </td>
                                         <td className={tdClass}>{record.studentId}</td>
-                                        <td className={`${tdClass} font-medium text-[#1E1E1E]`}>{record.studentName}</td>
+                                        <td className={`${tdClass} font-medium text-[var(--erp-ink)]`}>{record.studentName}</td>
                                         <td className={tdClass}>{record.classSection}</td>
                                         <td className={tdClass}>{record.busStop}</td>
                                         <td className={`${tdClass} max-w-[220px] truncate`} title={record.location}>
@@ -260,17 +260,17 @@ const AttendanceHistory = () => {
                 </div>
 
                 <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-4 pt-2'>
-                    <p className='text-sm font-medium text-[#515DEF]'>
+                    <p className='text-sm font-medium text-[var(--erp-indigo)]'>
                         Showing 1 to {filteredRecords.length} of {filteredRecords.length} entries
                     </p>
                     <div className='flex items-center gap-2'>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                             <ChevronLeft size={16} />
                         </button>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-full bg-[#515DEF] text-white text-sm font-medium cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-full bg-[var(--erp-indigo)] text-white text-sm font-medium cursor-pointer'>
                             1
                         </button>
-                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'>
+                        <button type='button' className='size-8 flex items-center justify-center rounded-full border border-[#E2E8F0] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'>
                             <ChevronRight size={16} />
                         </button>
                     </div>

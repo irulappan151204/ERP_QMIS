@@ -7,17 +7,17 @@ function WeekView({ currentDate, events, onSlotClick, onEventClick, onEventUpdat
     const days = useMemo(() => getWeekDays(currentDate), [currentDate]);
 
     const header = (
-        <div className="flex border-b border-slate-200 bg-white">
+        <div className="flex border-b border-[var(--erp-line)] bg-[var(--erp-paper)]">
             <div className="w-14 flex-none" />
             {days.map((d, i) => {
                 const today_ = isToday(d);
                 return (
-                    <div key={i} className="flex-1 min-w-0 py-2 text-center border-l border-slate-100">
-                        <p className="text-xs text-slate-500 font-medium">{DAYS_SHORT[d.getDay()]}</p>
+                    <div key={i} className={`flex-1 min-w-[76px] py-2.5 text-center border-l border-[var(--erp-line)]/70 ${today_ ? 'bg-[var(--erp-indigo-soft)]/50' : ''}`}>
+                        <p className={`text-[11px] font-semibold uppercase tracking-wider ${today_ ? 'text-[var(--erp-indigo)]' : 'text-[var(--erp-slate)]'}`}>{DAYS_SHORT[d.getDay()]}</p>
                         <span
-                            className={`inline-flex items-center justify-center w-8 h-8 text-sm font-semibold rounded-full mx-auto mt-0.5 ${today_
-                                    ? "bg-indigo-600 text-white"
-                                    : "text-slate-700"
+                            className={`inline-flex items-center justify-center w-8 h-8 text-sm font-semibold rounded-full mx-auto mt-1 transition ${today_
+                                    ? "bg-[var(--erp-indigo)] text-white"
+                                    : "text-[var(--erp-ink)]"
                                 }`}
                         >
                             {d.getDate()}

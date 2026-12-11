@@ -183,12 +183,12 @@ const RequestApprovals = () => {
     return (
         <section className='space-y-6 pb-12'>
             {/* Filter Section */}
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4'>
                     <button
                         type='button'
                         onClick={handleClearFilters}
-                        className='inline-flex items-center gap-2 bg-[#515DEF] text-white uppercase text-xs font-semibold px-4 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer shadow-sm'
+                        className='inline-flex items-center gap-2 bg-[var(--erp-indigo)] text-white uppercase text-xs font-semibold px-4 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer shadow-sm'
                     >
                         <RotateCcw className='w-3.5 h-3.5' />
                         Clear Filters
@@ -212,7 +212,7 @@ const RequestApprovals = () => {
                                 setCurrentPage(1)
                             }}
                             placeholder='ID, vehicle, driver...'
-                            className='text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                            className='text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         />
                     </div>
 
@@ -227,7 +227,7 @@ const RequestApprovals = () => {
                                 setStatusFilter(e.target.value)
                                 setCurrentPage(1)
                             }}
-                            className='text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                            className='text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                         >
                             <option value=''>All Statuses</option>
                             {REQUEST_STATUSES.map((status) => (
@@ -250,7 +250,7 @@ const RequestApprovals = () => {
                                     setIssueTypeFilter(e.target.value)
                                     setCurrentPage(1)
                                 }}
-                                className='text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                className='text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             >
                                 <option value=''>All Issue Types</option>
                                 {ISSUE_TYPES.map((type) => (
@@ -275,7 +275,7 @@ const RequestApprovals = () => {
                                 placeholderText='Start Date'
                                 showMonthYearDropdown
                                 scrollableMonthYearDropdown
-                                className='w-full text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                className='w-full text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={15}
@@ -297,7 +297,7 @@ const RequestApprovals = () => {
                                 placeholderText='End Date'
                                 showMonthYearDropdown
                                 scrollableMonthYearDropdown
-                                className='w-full text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[#515DEF]'
+                                className='w-full text-sm text-gray-700 border border-[var(--erp-line)] rounded-lg px-3 py-2 pr-9 focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
                             />
                             <Calendar
                                 size={15}
@@ -317,13 +317,13 @@ const RequestApprovals = () => {
                         onClick={() => setToastMessage('')}
                         className='text-emerald-700 hover:text-emerald-900 font-bold ml-4'
                     >
-                        ✕
+                        ×
                     </button>
                 </div>
             )}
 
             {/* Content Table Card */}
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-6'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-6'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-3 mb-4'>
                     <div>
                         <h2 className='text-xl font-bold text-gray-900'>Request & Approvals</h2>
@@ -334,7 +334,7 @@ const RequestApprovals = () => {
                     <div className='flex items-center gap-2'>
                         <Link
                             to='/transport-manager/request-approvals/add-request'
-                            className='inline-flex items-center gap-1.5 bg-[#515DEF] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-opacity-95 transition-all shadow-sm'
+                            className='inline-flex items-center gap-1.5 bg-[var(--erp-indigo)] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-opacity-95 transition-colors shadow-sm'
                         >
                             <Plus className='w-4 h-4' />
                             Create Request
@@ -342,7 +342,7 @@ const RequestApprovals = () => {
                         <button
                             type='button'
                             onClick={() => setExportModal(true)}
-                            className='inline-flex items-center gap-1.5 bg-gray-100 text-gray-700 text-sm font-medium px-3.5 py-2 rounded-lg hover:bg-gray-200 transition-all cursor-pointer'
+                            className='inline-flex items-center gap-1.5 bg-gray-100 text-gray-700 text-sm font-medium px-3.5 py-2 rounded-lg hover:bg-gray-200 transition-colors cursor-pointer'
                         >
                             <Download size={15} />
                             Export
@@ -357,7 +357,7 @@ const RequestApprovals = () => {
                             setEntriesPerPage(Number(e.target.value))
                             setCurrentPage(1)
                         }}
-                        className='px-2.5 py-1 text-sm bg-white text-[#515DEF] border border-[#515DEF] rounded-md font-medium'
+                        className='px-2.5 py-1 text-sm bg-white text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl font-medium'
                     >
                         <option value={10}>10</option>
                         <option value={20}>20</option>
@@ -368,7 +368,7 @@ const RequestApprovals = () => {
                 </div>
 
                 {/* Tab Navigation */}
-                <div className='flex gap-6 border-b border-gray-200 overflow-x-auto no-scrollbar my-4'>
+                <div className='flex gap-6 border-b border-[var(--erp-line)] overflow-x-auto no-scrollbar my-4'>
                     {TABS.map((tab) => (
                         <button
                             key={tab.id}
@@ -377,9 +377,9 @@ const RequestApprovals = () => {
                                 setActiveTab(tab.id)
                                 setCurrentPage(1)
                             }}
-                            className={`whitespace-nowrap px-2 pb-2 text-sm md:text-base font-semibold cursor-pointer transition-all duration-200 ${
+                            className={`whitespace-nowrap px-2 pb-2 text-sm md:text-base font-semibold cursor-pointer transition-colors duration-200 ${
                                 activeTab === tab.id
-                                    ? 'text-[#515DEF] border-b-2 border-[#515DEF]'
+                                    ? 'text-[var(--erp-indigo)] border-b-2 border-[var(--erp-indigo)]'
                                     : 'text-gray-500 hover:text-gray-700'
                             }`}
                         >
@@ -392,8 +392,8 @@ const RequestApprovals = () => {
                 {/* Tab 1: Maintenance Table */}
                 {activeTab === 1 && (
                     <div className='relative overflow-x-auto rounded-lg border border-gray-100'>
-                        <table className='w-full text-sm text-left'>
-                            <thead className='text-xs bg-[#EDEEF5] text-[#0C1E5B] uppercase font-semibold'>
+                        <table className='w-full text-sm text-left tabular-nums'>
+                            <thead className='text-xs bg-[var(--erp-canvas)] text-[var(--erp-ink)] uppercase font-semibold'>
                                 <tr>
                                     <th className='px-3 py-3.5'>Request ID</th>
                                     <th className='px-3 py-3.5'>Vehicle</th>
@@ -464,7 +464,7 @@ const RequestApprovals = () => {
                                                 <div className='inline-flex items-center gap-1.5'>
                                                     <Link
                                                         to={`/transport-manager/request-approvals/view-request/${request.id}`}
-                                                        className='p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-md transition-colors'
+                                                        className='p-1.5 text-[var(--erp-indigo)] hover:bg-[#EEF2FF] rounded-md transition-colors'
                                                         title='View Details'
                                                     >
                                                         <Eye className='w-4 h-4' />
@@ -502,8 +502,8 @@ const RequestApprovals = () => {
                 {/* Tab 2: Fuel Table */}
                 {activeTab === 2 && (
                     <div className='relative overflow-x-auto rounded-lg border border-gray-100'>
-                        <table className='w-full text-sm text-left'>
-                            <thead className='text-xs bg-[#EDEEF5] text-[#0C1E5B] uppercase font-semibold'>
+                        <table className='w-full text-sm text-left tabular-nums'>
+                            <thead className='text-xs bg-[var(--erp-canvas)] text-[var(--erp-ink)] uppercase font-semibold'>
                                 <tr>
                                     <th className='px-3 py-3.5'>Request ID</th>
                                     <th className='px-3 py-3.5'>Driver</th>
@@ -568,7 +568,7 @@ const RequestApprovals = () => {
                                                 <div className='inline-flex items-center gap-1.5'>
                                                     <Link
                                                         to={`/transport-manager/request-approvals/view-request/${request.id}`}
-                                                        className='p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-md transition-colors'
+                                                        className='p-1.5 text-[var(--erp-indigo)] hover:bg-[#EEF2FF] rounded-md transition-colors'
                                                         title='View Details'
                                                     >
                                                         <Eye className='w-4 h-4' />
@@ -606,7 +606,7 @@ const RequestApprovals = () => {
 
             {/* Pagination Controls */}
             <div className='flex justify-between items-center px-4 mt-4'>
-                <p className='text-sm font-medium text-[#515DEF]'>
+                <p className='text-sm font-medium text-[var(--erp-indigo)]'>
                     Showing {paginatedList.length === 0 ? 0 : (currentPage - 1) * entriesPerPage + 1} to{' '}
                     {Math.min(currentPage * entriesPerPage, currentList.length)} of {currentList.length} entries
                 </p>
@@ -615,18 +615,18 @@ const RequestApprovals = () => {
                         type='button'
                         disabled={currentPage <= 1}
                         onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                        className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'
+                        className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'
                     >
                         <ChevronLeft size={16} />
                     </button>
-                    <span className='size-8 flex justify-center items-center p-2 bg-[#515DEF] text-white border border-[#515DEF] rounded-full text-xs font-semibold'>
+                    <span className='size-8 flex justify-center items-center p-2 bg-[var(--erp-indigo)] text-white border border-[var(--erp-indigo)] rounded-full text-xs font-semibold'>
                         {currentPage}
                     </span>
                     <button
                         type='button'
                         disabled={currentPage >= totalPages}
                         onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-                        className='size-8 flex justify-center items-center p-2 bg-white text-[#515DEF] border border-[#E2E8F0] hover:bg-[#515DEF] hover:text-white rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'
+                        className='size-8 flex justify-center items-center p-2 bg-white text-[var(--erp-indigo)] border border-[#E2E8F0] hover:bg-[var(--erp-indigo)] hover:text-white rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'
                     >
                         <ChevronRight size={16} />
                     </button>

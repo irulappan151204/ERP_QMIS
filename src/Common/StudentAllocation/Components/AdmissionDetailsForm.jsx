@@ -2,14 +2,14 @@ import React from 'react'
 import { getSectionOptions } from '../studentAllocationData'
 
 const readOnlyClass =
-    'text-sm font-normal text-[#667085] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-[#F9FAFB] cursor-not-allowed'
+    'text-sm font-normal text-[var(--erp-slate)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-[var(--erp-canvas)] cursor-not-allowed'
 
 const editableClass =
-    'text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-2 py-3 w-full bg-white'
+    'text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-2 py-3 w-full bg-white'
 
 const ReadOnlyField = ({ label, value }) => (
     <div className='flex flex-col gap-y-2'>
-        <label className='text-base font-medium text-[#1E1E1E]'>{label}</label>
+        <label className='text-sm font-medium text-[var(--erp-ink)]'>{label}</label>
         <input type='text' readOnly value={value ?? '—'} className={readOnlyClass} />
     </div>
 )
@@ -26,7 +26,7 @@ const AdmissionDetailsForm = ({ record, section, onSectionChange, sectionEditabl
                 <ReadOnlyField label='Admission Date:' value={admission.admissionDate} />
                 <ReadOnlyField label='Class:' value={admission.className} />
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='class-section' className='text-base font-medium text-[#1E1E1E]'>
+                    <label htmlFor='class-section' className='text-sm font-medium text-[var(--erp-ink)]'>
                         Class Section:
                     </label>
                     {sectionEditable ? (
@@ -61,7 +61,7 @@ const AdmissionDetailsForm = ({ record, section, onSectionChange, sectionEditabl
             ) : null}
 
             <div>
-                <h3 className='text-lg font-semibold text-black mb-4'>Student Information</h3>
+                <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Student Information</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <ReadOnlyField label='First Name:' value={student.firstName} />
                     <ReadOnlyField label='Middle Name:' value={student.middleName || '—'} />
@@ -87,7 +87,7 @@ const AdmissionDetailsForm = ({ record, section, onSectionChange, sectionEditabl
             </div>
 
             <div>
-                <h3 className='text-lg font-semibold text-black mb-4'>Transport Information</h3>
+                <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Transport Information</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 gap-6'>
                     <ReadOnlyField label='Route List:' value={transport.routeList} />
                     <ReadOnlyField label='Bus Stop:' value={transport.busStop} />
@@ -95,7 +95,7 @@ const AdmissionDetailsForm = ({ record, section, onSectionChange, sectionEditabl
             </div>
 
             <div>
-                <h3 className='text-lg font-semibold text-black mb-4'>Parents Information</h3>
+                <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Parents Information</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <ReadOnlyField label="Father's Name:" value={parents.fatherName} />
                     <ReadOnlyField label="Mother's Name:" value={parents.motherName} />
@@ -115,7 +115,7 @@ const AdmissionDetailsForm = ({ record, section, onSectionChange, sectionEditabl
             </div>
 
             <div>
-                <h3 className='text-lg font-semibold text-black mb-4'>Fees Timeline</h3>
+                <h3 className='text-lg font-semibold text-[var(--erp-ink)] mb-4'>Fees Timeline</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 gap-6'>
                     <ReadOnlyField label='Fees Group:' value={feesTimeline} />
                 </div>

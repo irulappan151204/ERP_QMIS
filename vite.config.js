@@ -20,6 +20,25 @@ export default defineConfig({
     tailwindcss(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  optimizeDeps: {
+    include: [
+      'react',
+      'react-dom',
+      'react-dom/client',
+      'react-router-dom',
+      'lucide-react',
+      'react-toastify',
+      'echarts',
+      'echarts-for-react',
+      'react-datepicker',
+      'react-select',
+      'date-fns',
+      'leaflet',
+      'react-leaflet',
+      'html5-qrcode',
+      'tslib',
+    ],
+  },
   build: {
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
@@ -32,8 +51,17 @@ export default defineConfig({
             if (id.includes('lucide-react')) {
               return 'vendor-icons'
             }
-            if (id.includes('chart.js') || id.includes('react-chartjs-2')) {
-              return 'vendor-charts'
+            if (id.includes('echarts')) {
+              return 'vendor-echarts'
+            }
+            if (id.includes('leaflet')) {
+              return 'vendor-leaflet'
+            }
+            if (id.includes('html5-qrcode')) {
+              return 'vendor-qr'
+            }
+            if (id.includes('react-datepicker') || id.includes('date-fns') || id.includes('react-select')) {
+              return 'vendor-inputs'
             }
             return 'vendor'
           }

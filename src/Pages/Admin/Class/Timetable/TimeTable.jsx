@@ -77,12 +77,12 @@ const TimeTable = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex justify-between md:items-center sm:items-stretch md:flex-row sm:flex-col flex-col gap-y-4 mb-4'>
                     <button
                         type='button'
                         onClick={clearFilters}
-                        className='bg-[#515DEF] text-white uppercase text-sm px-6 py-2 border border-[#515DEF] rounded-lg hover:opacity-90 transition-all duration-200 cursor-pointer'
+                        className='bg-[var(--erp-indigo)] text-white uppercase text-sm px-6 py-2 border border-[var(--erp-indigo)] rounded-lg hover:opacity-90 transition-colors duration-200 cursor-pointer'
                     >
                         Clear Filters
                     </button>
@@ -99,23 +99,23 @@ const TimeTable = () => {
 
                 <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4'>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='search-input' className='text-base font-medium text-[#808080]'>Search</label>
+                        <label htmlFor='search-input' className='text-sm font-medium text-slate-600'>Search</label>
                         <input
                             id='search-input'
                             type='text'
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             placeholder='Subject, Teacher, Class...'
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full'
                         />
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='class-filter' className='text-base font-medium text-[#808080]'>Class</label>
+                        <label htmlFor='class-filter' className='text-sm font-medium text-slate-600'>Class</label>
                         <select
                             id='class-filter'
                             value={selectedClass}
                             onChange={(e) => setSelectedClass(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full bg-white'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full bg-white'
                         >
                             <option value=''>All Classes</option>
                             {GRADES.map((g) => (
@@ -124,12 +124,12 @@ const TimeTable = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='section-filter' className='text-base font-medium text-[#808080]'>Section</label>
+                        <label htmlFor='section-filter' className='text-sm font-medium text-slate-600'>Section</label>
                         <select
                             id='section-filter'
                             value={selectedSection}
                             onChange={(e) => setSelectedSection(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full bg-white'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full bg-white'
                         >
                             <option value=''>All Sections</option>
                             {SECTIONS.map((s) => (
@@ -138,12 +138,12 @@ const TimeTable = () => {
                         </select>
                     </div>
                     <div className='flex flex-col gap-y-2'>
-                        <label htmlFor='day-filter' className='text-base font-medium text-[#808080]'>Day</label>
+                        <label htmlFor='day-filter' className='text-sm font-medium text-slate-600'>Day</label>
                         <select
                             id='day-filter'
                             value={selectedDay}
                             onChange={(e) => setSelectedDay(e.target.value)}
-                            className='text-sm font-normal text-[#808080] border border-[#D9D9D9] rounded-md px-2 py-2 w-full bg-white'
+                            className='text-sm font-normal text-slate-600 border border-[var(--erp-line-strong)] rounded-md px-2 py-2 w-full bg-white'
                         >
                             <option value=''>All Days</option>
                             {DAYS.map((d) => (
@@ -154,10 +154,10 @@ const TimeTable = () => {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl shadow-md p-4 mt-8'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mt-8'>
                 <div className='flex justify-between items-center sm:flex-row flex-col gap-y-2 mb-4'>
                     <div>
-                        <h2 className='text-xl font-medium text-black'>Class Timetable & Periods</h2>
+                        <h2 className='text-xl font-medium text-[var(--erp-ink)]'>Class Timetable & Periods</h2>
                         <p className='text-xs text-slate-500'>
                             Managing period allocations, subjects, and teachers class-wise.
                         </p>
@@ -165,7 +165,7 @@ const TimeTable = () => {
                     <div className='flex gap-x-2'>
                         <NavLink
                             to='/admin/class/add-timetable'
-                            className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                            className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                         >
                             <Plus size={16} />
                             Add New Period
@@ -173,7 +173,7 @@ const TimeTable = () => {
                         <button
                             type='button'
                             onClick={() => setExportModal(true)}
-                            className='bg-[#515DEF] text-white text-sm px-4 py-2 rounded-md hover:opacity-90 transition-all duration-200 cursor-pointer flex items-center gap-x-2'
+                            className='bg-[var(--erp-indigo)] text-white text-sm px-4 py-2 rounded-xl hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer flex items-center gap-x-2'
                         >
                             <Download size={16} />
                             Export
@@ -183,29 +183,29 @@ const TimeTable = () => {
 
                 {viewMode === 'periods' ? (
                     <div className='relative overflow-x-auto'>
-                        <table className='w-full text-sm text-left rtl:text-right'>
-                            <thead className='text-xs bg-[#EDEEF5] whitespace-nowrap rounded-lg'>
+                        <table className='w-full text-sm text-left rtl:text-right tabular-nums'>
+                            <thead className='text-xs bg-[var(--erp-canvas)] whitespace-nowrap rounded-lg'>
                                 <tr className='rounded-lg'>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase rounded-s-lg'>Class & Sec</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Day</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Period</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Time Duration</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Subject</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase'>Teacher</th>
-                                    <th className='px-2 py-3.5 text-[#0C1E5B] font-medium uppercase text-right rounded-e-lg'>Actions</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase rounded-s-lg'>Class & Sec</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Day</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Period</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Time Duration</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Subject</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase'>Teacher</th>
+                                    <th className='px-2 py-3.5 text-[var(--erp-ink)] font-medium uppercase text-right rounded-e-lg'>Actions</th>
                                 </tr>
                             </thead>
 
                             <tbody>
                                 {flattenedPeriods.length === 0 ? (
                                     <tr>
-                                        <td colSpan={7} className='py-8 text-center text-slate-400'>
+                                        <td colSpan={7} className='py-8 text-center text-slate-500'>
                                             No periods found matching filters.
                                         </td>
                                     </tr>
                                 ) : (
                                     flattenedPeriods.map((item) => (
-                                        <tr key={`${item.timetableId}-${item.timelineId}`} className='border-b text-[#667085] border-[#f2f4f7] hover:bg-[#f2f4f7] rounded-lg'>
+                                        <tr key={`${item.timetableId}-${item.timelineId}`} className='border-b text-[var(--erp-slate)] border-[var(--erp-line)] hover:bg-slate-50 rounded-lg'>
                                             <td className='px-2 py-4 font-semibold text-slate-900 rounded-s-lg'>{item.className} - {item.section}</td>
                                             <td className='px-2 py-4 font-medium text-slate-700'>{item.day}</td>
                                             <td className='px-2 py-4 font-mono'>Period {item.periodNumber}</td>
@@ -234,7 +234,7 @@ const TimeTable = () => {
                             <div key={tt.id} className='p-4 rounded-xl border border-slate-200 bg-slate-50'>
                                 <div className='flex items-center justify-between mb-2'>
                                     <h3 className='font-bold text-slate-900'>{tt.className} - {tt.section}</h3>
-                                    <span className='px-2 py-0.5 rounded text-xs bg-blue-100 text-blue-700 font-semibold'>
+                                    <span className='px-2 py-0.5 rounded text-xs bg-[#EEF2FF] text-[var(--erp-indigo)] font-semibold'>
                                         {tt.timelines?.length || 0} periods scheduled
                                     </span>
                                 </div>
@@ -247,7 +247,7 @@ const TimeTable = () => {
                                         </div>
                                     ))}
                                     {(tt.timelines?.length || 0) > 4 && (
-                                        <p className='text-[11px] text-slate-400 italic pt-1'>+ {tt.timelines.length - 4} more periods</p>
+                                        <p className='text-xs text-slate-500 italic pt-1'>+ {tt.timelines.length - 4} more periods</p>
                                     )}
                                 </div>
                             </div>

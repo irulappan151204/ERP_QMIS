@@ -1,18 +1,19 @@
 import React, { useMemo } from 'react'
 import ReactECharts from 'echarts-for-react'
+import FeedbackState from './FeedbackState'
 
-/**
- * EnterpriseBarChart - Vertical rounded bar chart with soft blue bars.
- * Matches the reference layout's "Traffic by Device" / "Grade-Wise Strength" widget.
- * Supports interactive drill-down on bar click.
- */
+const prefersReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 const EnterpriseBarChart = ({
-    title = 'Traffic by Device',
-    categories = ['Linux', 'Mac', 'iOS', 'Windows', 'Android', 'Other'],
-    data = [18, 32, 22, 33, 16, 28],
-    barColor = '#BAE6FD',
+    title = 'Category Comparison',
+    categories = [],
+    data = [],
+    barColor = '#3F46C7',
     height = 240,
-    unit = 'K',
+    unit = '',
     onBarClick,
     onItemClick,
     className = '',
@@ -30,6 +31,7 @@ const EnterpriseBarChart = ({
     }, [isInteractive, onBarClick, onItemClick])
 
     const option = useMemo(() => ({
+        animation: !prefersReducedMotion(),
         tooltip: {
             trigger: 'axis',
             backgroundColor: '#1E293B',
@@ -37,8 +39,9 @@ const EnterpriseBarChart = ({
             textStyle: { color: '#FFFFFF', fontSize: 12 },
             formatter: (params) => {
                 const item = params[0]
+                if (!item) return ''
                 return `<div class="p-1 text-xs"><b>${item.name}</b>: ${item.value}${unit}${
-                    isInteractive ? '<br/><span style="color:#94A3B8;font-size:10px;">Click to filter details</span>' : ''
+                    isInteractive ? '<br/><span style="color:#CBD5E1;font-size:11px;">Click to filter details</span>' : ''
                 }</div>`
             },
         },
@@ -54,7 +57,7 @@ const EnterpriseBarChart = ({
             data: categories,
             axisLine: { show: false },
             axisTick: { show: false },
-            axisLabel: { color: '#94A3B8', fontSize: 11 },
+            axisLabel: { color: '#5B6475', fontSize: 12 },
         },
         yAxis: {
             type: 'value',
@@ -65,8 +68,8 @@ const EnterpriseBarChart = ({
                 },
             },
             axisLabel: {
-                color: '#94A3B8',
-                fontSize: 11,
+                color: '#5B6475',
+                fontSize: 12,
                 formatter: (val) => (val === 0 ? '0' : `${val}${unit}`),
             },
         },
@@ -82,7 +85,7 @@ const EnterpriseBarChart = ({
                 },
                 emphasis: {
                     itemStyle: {
-                        color: '#60A5FA',
+                        color: '#3038A8',
                     },
                 },
             },
@@ -91,20 +94,55 @@ const EnterpriseBarChart = ({
 
     return (
         <div className={`rounded-[1.25rem] border border-slate-200/80 bg-white p-5 shadow-xs ${className}`}>
-            <div className='flex items-center justify-between mb-2'>
+            <div className='flex items-center justify-between mb-2 gap-2'>
                 <h3 className='text-sm font-semibold tracking-tight text-slate-900'>
                     {title}
                 </h3>
                 {isInteractive && (
-                    <span className='text-[10px] text-slate-400 font-medium'>Click bar to filter</span>
+                    <span className='text-xs text-slate-600 font-medium'>Select bar to filter</span>
                 )}
             </div>
-            <ReactECharts
-                option={option}
-                onEvents={onEvents}
-                style={{ height, width: '100%', cursor: isInteractive ? 'pointer' : 'default' }}
-                opts={{ renderer: 'svg' }}
-            />
+
+            {!data.length ? (
+                <FeedbackState
+                    kind='empty'
+                    compact
+                    title='No comparison data'
+                    description='Records will populate this chart once available.'
+                />
+            ) : (
+                <>
+                    <ReactECharts
+                        option={option}
+                        onEvents={onEvents}
+                        style={{ height, width: '100%', cursor: isInteractive ? 'pointer' : 'default' }}
+                        opts={{ renderer: 'svg' }}
+                    />
+                    <details className='mt-2 text-xs text-slate-600'>
+                        <summary className='cursor-pointer font-medium hover:text-[var(--erp-indigo)]'>
+                            View data table
+                        </summary>
+                        <div className='mt-2 overflow-x-auto'>
+                            <table className='w-full text-left text-xs tabular-nums border-collapse'>
+                                <thead>
+                                    <tr className='border-b border-slate-200 text-slate-600'>
+                                        <th className='py-1.5 pr-3 font-semibold'>Category</th>
+                                        <th className='py-1.5 font-semibold'>Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody className='divide-y divide-slate-100'>
+                                    {categories.map((cat, idx) => (
+                                        <tr key={cat}>
+                                            <td className='py-1.5 pr-3 font-medium text-slate-800'>{cat}</td>
+                                            <td className='py-1.5'>{data[idx] ?? '—'}{unit}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+                </>
+            )}
         </div>
     )
 }

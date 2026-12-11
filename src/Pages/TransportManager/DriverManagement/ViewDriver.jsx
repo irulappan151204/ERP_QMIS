@@ -5,16 +5,16 @@ import mo_user from '../../../assets/images/no-profile.png'
 import { getDriverById, getDriverDisplayName } from './driverManagementData'
 
 const Section = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h2 className='text-xl font-semibold text-black mb-6'>{title}</h2>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-6'>{title}</h2>
         {children}
     </div>
 )
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] whitespace-pre-wrap wrap-break-word'>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] whitespace-pre-wrap wrap-break-word'>
             {value || '—'}
         </span>
     </div>
@@ -31,7 +31,7 @@ const ViewDriver = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/transport-manager/driver-management')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
@@ -39,15 +39,15 @@ const ViewDriver = () => {
             </div>
 
             {!driver ? (
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Driver not found or could not be loaded.
                 </div>
             ) : (
                 <>
-                    <div className='bg-white rounded-2xl shadow-md p-4'>
-                        <h1 className='text-2xl font-semibold text-black'>{getDriverDisplayName(driver)}</h1>
-                        <p className='text-sm text-[#667085] mt-2'>
-                            <span className='font-medium text-[#1E1E1E]'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{getDriverDisplayName(driver)}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-2'>
+                            <span className='font-medium text-[var(--erp-ink)]'>
                                 Driver ID: {driver.id}
                             </span>
                             {' · '}
@@ -79,13 +79,13 @@ const ViewDriver = () => {
                             <Field label='Weight' value={driver.weight} />
                             <div className='lg:col-span-3'>
                                 <div className='flex flex-col gap-y-1'>
-                                    <span className='text-base font-medium text-[#808080]'>
+                                    <span className='text-base font-medium text-slate-600'>
                                         Profile Image
                                     </span>
                                     <img
                                         src={driver.profileImage || mo_user}
                                         alt={getDriverDisplayName(driver)}
-                                        className='w-24 h-24 rounded-xl object-cover border border-[#D9D9D9]'
+                                        className='w-24 h-24 rounded-xl object-cover border border-[var(--erp-line-strong)]'
                                     />
                                 </div>
                             </div>
@@ -125,7 +125,7 @@ const ViewDriver = () => {
                     </Section>
 
                     <Section title='Documents Upload'>
-                        <p className='text-sm text-[#808080] mb-6 -mt-2'>
+                        <p className='text-sm text-slate-600 mb-6 -mt-2'>
                             Uploaded document files
                         </p>
                         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>

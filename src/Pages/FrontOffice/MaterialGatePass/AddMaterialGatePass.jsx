@@ -22,9 +22,9 @@ const AddMaterialGatePass = () => {
 
     return (
         <section>
-            <div className='bg-white rounded-2xl shadow-md p-4 mb-6'>
-                <h2 className='text-xl font-semibold text-black'>Add Material Gate Pass</h2>
-                <p className='text-sm text-[#667085] mt-1'>Create a new material gate pass entry. Select Returnable or Non-Returnable pass type.</p>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4 mb-6'>
+                <h2 className='text-xl font-semibold text-[var(--erp-ink)]'>Add Material Gate Pass</h2>
+                <p className='text-sm text-[var(--erp-slate)] mt-1'>Create a new material gate pass entry. Select Returnable or Non-Returnable pass type.</p>
             </div>
 
             <MaterialGatePassForm formData={formData} onChange={setFormData} errors={errors} />
@@ -33,14 +33,14 @@ const AddMaterialGatePass = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/front-office/material-gate-pass-list')}
-                    className='bg-white text-[#515DEF] text-sm px-12 py-2 rounded-md border border-[#515DEF] hover:bg-[#515DEF] hover:text-white transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-white text-[var(--erp-indigo)] text-sm px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Discard Changes
                 </button>
                 <button
                     type='button'
                     onClick={handleSubmit}
-                    className='bg-[#515DEF] text-white text-sm px-12 py-2 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer md:w-auto w-full'
+                    className='bg-[var(--erp-indigo)] text-white text-sm px-6 py-2.5 min-h-10 rounded-xl font-medium border border-[var(--erp-indigo)] hover:opacity-90 transition-colors duration-200 cursor-pointer md:w-auto w-full'
                 >
                     Save Gate Pass
                 </button>

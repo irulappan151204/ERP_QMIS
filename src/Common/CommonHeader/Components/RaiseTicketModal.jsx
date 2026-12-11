@@ -11,7 +11,7 @@ import { ENTERPRISE_EMPLOYEES } from '../../AttendanceAndLeave/attendanceLeaveDa
 import { Button } from '../../ui'
 
 const inputClass =
-    'w-full rounded-lg border border-[var(--erp-line-strong)] bg-white px-3 py-2 text-xs text-[var(--erp-ink)] focus:outline-none focus:ring-2 focus:ring-blue-500'
+    'w-full rounded-lg border border-[var(--erp-line-strong)] bg-white px-3 py-2 text-xs text-[var(--erp-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--erp-indigo)]'
 
 const RaiseTicketModal = () => {
     const { user, role } = useAuth()
@@ -140,7 +140,7 @@ const RaiseTicketModal = () => {
                     <div className='w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl overflow-hidden'>
                         <div className='flex items-center justify-between border-b border-slate-200 px-6 py-4 bg-slate-50'>
                             <div className='flex items-center gap-3'>
-                                <span className='rounded-xl bg-blue-100 p-2 text-blue-600'>
+                                <span className='rounded-xl bg-[#EEF2FF] p-2 text-[var(--erp-indigo)]'>
                                     <LifeBuoy size={20} />
                                 </span>
                                 <div>
@@ -155,7 +155,7 @@ const RaiseTicketModal = () => {
                             <button
                                 type='button'
                                 onClick={() => setIsOpen(false)}
-                                className='rounded-lg p-1.5 text-slate-400 hover:text-slate-600 cursor-pointer'
+                                className='rounded-lg p-1.5 text-slate-500 hover:text-slate-600 cursor-pointer'
                             >
                                 <X size={20} />
                             </button>
@@ -265,10 +265,10 @@ const RaiseTicketModal = () => {
                             <div>
                                 <div className='flex items-center justify-between mb-1.5'>
                                     <label className='font-semibold text-slate-700 flex items-center gap-1.5'>
-                                        <Users size={14} className='text-blue-600' />
+                                        <Users size={14} className='text-[var(--erp-indigo)]' />
                                         Include Concerned Staff / Collaborators (Multi-Select)
                                     </label>
-                                    <span className='text-[11px] text-slate-500'>
+                                    <span className='text-xs text-slate-500'>
                                         {selectedMemberIds.length} member{selectedMemberIds.length === 1 ? '' : 's'} selected
                                     </span>
                                 </div>
@@ -281,20 +281,20 @@ const RaiseTicketModal = () => {
                                                 onClick={() => toggleMemberSelection(emp.id)}
                                                 className={`flex items-center justify-between p-2 rounded-lg cursor-pointer text-xs transition-colors ${
                                                     isSelected
-                                                        ? 'bg-blue-100 text-blue-900 border border-blue-300'
+                                                        ? 'bg-[#EEF2FF] text-[var(--erp-indigo)] border border-[#C7D2FE]'
                                                         : 'bg-white hover:bg-slate-100 border border-slate-200 text-slate-700'
                                                 }`}
                                             >
                                                 <div>
                                                     <span className='font-bold'>{emp.name}</span>
-                                                    <span className='text-[10px] text-slate-500 ml-1.5 font-mono'>
+                                                    <span className='text-xs text-slate-500 ml-1.5 font-mono'>
                                                         ({emp.id}) • {emp.designation} [{emp.department}]
                                                     </span>
                                                 </div>
                                                 <div
                                                     className={`w-4 h-4 rounded flex items-center justify-center border ${
                                                         isSelected
-                                                            ? 'bg-blue-600 border-blue-600 text-white'
+                                                            ? 'bg-[var(--erp-indigo)] border-[var(--erp-indigo)] text-white'
                                                             : 'border-slate-300 bg-white'
                                                     }`}
                                                 >

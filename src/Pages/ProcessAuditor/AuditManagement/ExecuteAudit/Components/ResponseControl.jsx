@@ -14,17 +14,17 @@ const ResponseControl = ({ parameter, value, onChange }) => {
                         value={option}
                         checked={value.response === option}
                         onChange={() => update(option)}
-                        className='size-4 accent-[#515DEF]'
+                        className='size-4 accent-[var(--erp-indigo)]'
                     />
                     <span
                         className={`text-sm ${
                             value.response === option
                                 ? option === 'Yes'
-                                    ? 'text-[#4CAF50] font-semibold'
+                                    ? 'text-[#047857] font-semibold'
                                     : option === 'No'
-                                      ? 'text-[#FF0000] font-semibold'
+                                      ? 'text-[#DC2626] font-semibold'
                                       : 'text-[#FF9800] font-semibold'
-                                : 'text-[#667085] group-hover:text-[#1E1E1E]'
+                                : 'text-[var(--erp-slate)] group-hover:text-[var(--erp-ink)]'
                         }`}
                     >
                         {option}

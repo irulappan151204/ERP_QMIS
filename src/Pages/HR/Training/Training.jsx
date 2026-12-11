@@ -53,7 +53,7 @@ const Training = () => {
             key: 'title',
             label: 'Title',
             required: true,
-            render: (row) => <span className='block'><span className='block font-medium text-[#1E1E1E]'>{row.title}</span><span className='block text-xs text-[#667085]'>{row.category} · {row.trainer || 'Trainer pending'}</span></span>,
+            render: (row) => <span className='block'><span className='block font-medium text-[var(--erp-ink)]'>{row.title}</span><span className='block text-xs text-[var(--erp-slate)]'>{row.category} · {row.trainer || 'Trainer pending'}</span></span>,
         },
         { key: 'department', label: 'Department' },
         { key: 'startDate', label: 'When', render: (row) => `${row.startDate} ${row.time || ''}`.trim() },
@@ -70,7 +70,7 @@ const Training = () => {
                         {mode === 'records' && participants.map((id) => (
                             <label key={id} className='flex flex-wrap items-center gap-2 text-xs'>
                                 <span>{employeeName(id)}</span>
-                                <select aria-label={`Attendance for ${employeeName(id)} in ${row.title}`} className='min-h-9 rounded border border-[#D9D9D9] px-2' value={attendance[id] || ''} onChange={(event) => mark(row, id, event.target.value)}>
+                                <select aria-label={`Attendance for ${employeeName(id)} in ${row.title}`} className='min-h-9 rounded border border-[var(--erp-line-strong)] px-2' value={attendance[id] || ''} onChange={(event) => mark(row, id, event.target.value)}>
                                     <option value=''>Mark attendance</option><option>Present</option><option>Absent</option>
                                 </select>
                             </label>
@@ -79,7 +79,7 @@ const Training = () => {
                 )
             },
         },
-        { key: 'status', label: 'Status', render: (row) => <span className='block'><Badge value={row.status} /><span className='mt-1 block text-xs text-[#667085]'>{(row.feedback || []).filter((entry) => entry && typeof entry === 'object').length} feedback</span></span> },
+        { key: 'status', label: 'Status', render: (row) => <span className='block'><Badge value={row.status} /><span className='mt-1 block text-xs text-[var(--erp-slate)]'>{(row.feedback || []).filter((entry) => entry && typeof entry === 'object').length} feedback</span></span> },
     ]
 
     return (
@@ -97,7 +97,7 @@ const Training = () => {
                     emptyDescription='Schedule a training session to create the first record.'
                     renderActions={mode === 'feedback' ? (row) => {
                         const participants = row.participantIds || []
-                        return <button type='button' className='min-h-9 rounded-md border border-[#515DEF] px-3 text-xs font-semibold text-[#515DEF] hover:bg-[#F1F2FF]' onClick={() => setFeedback({ trainingId: row.id, employeeId: participants[0] || employees[0]?.id || '', relevance: 3, trainer: 3, content: 3, usefulness: 3, overall: 3, comments: '' })}>Add feedback</button>
+                        return <button type='button' className='min-h-9 rounded-xl border border-[var(--erp-indigo)] px-3 text-xs font-semibold text-[var(--erp-indigo)] hover:bg-[#EEF2FF]' onClick={() => setFeedback({ trainingId: row.id, employeeId: participants[0] || employees[0]?.id || '', relevance: 3, trainer: 3, content: 3, usefulness: 3, overall: 3, comments: '' })}>Add feedback</button>
                     } : undefined}
                 />
             </TableWrap>

@@ -186,7 +186,7 @@ const CctvOperationalStatus = () => {
             render: (row) => (
                 <div>
                     <div className='font-mono font-bold text-xs text-slate-900'>{row.checkDate}</div>
-                    <div className='text-[11px] text-teal-700 font-semibold mt-0.5'>{row.shift}</div>
+                    <div className='text-xs text-[var(--erp-indigo)] font-semibold mt-0.5'>{row.shift}</div>
                 </div>
             ),
         },
@@ -197,7 +197,7 @@ const CctvOperationalStatus = () => {
             render: (row) => (
                 <div>
                     <div className='font-bold text-slate-900 text-xs'>{row.inspectorName}</div>
-                    <div className='text-[10px] text-slate-400 font-mono mt-0.5'>{row.inspectorId}</div>
+                    <div className='text-xs text-slate-500 font-mono mt-0.5'>{row.inspectorId}</div>
                 </div>
             ),
         },
@@ -263,7 +263,7 @@ const CctvOperationalStatus = () => {
             <div className='rounded-2xl bg-white p-5 border border-slate-200 shadow-xs'>
                 <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
                     <div>
-                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700'>
+                        <div className='flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--erp-indigo)]'>
                             <ShieldCheck className='w-4 h-4' />
                             Operational Health Monitoring
                         </div>
@@ -286,7 +286,7 @@ const CctvOperationalStatus = () => {
                         <button
                             type='button'
                             onClick={() => setShowLogModal(true)}
-                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                            className='inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                         >
                             <Plus className='w-4 h-4' />
                             Log Shift Health Check
@@ -295,8 +295,8 @@ const CctvOperationalStatus = () => {
                 </div>
 
                 {feedbackMessage && (
-                    <div className='mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 flex items-center gap-2'>
-                        <CheckCircle2 className='w-4 h-4 text-teal-600' />
+                    <div className='mt-4 p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-xs font-semibold text-[var(--erp-indigo)] flex items-center gap-2'>
+                        <CheckCircle2 className='w-4 h-4 text-[var(--erp-indigo)]' />
                         {feedbackMessage}
                     </div>
                 )}
@@ -309,13 +309,13 @@ const CctvOperationalStatus = () => {
                 </div>
 
                 <div className='relative w-full md:w-72'>
-                    <Search className='w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2' />
+                    <Search className='w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2' />
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder='Search shift, date, or inspector...'
-                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-teal-500'
+                        className='w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--erp-indigo)]'
                     />
                 </div>
             </div>
@@ -338,14 +338,14 @@ const CctvOperationalStatus = () => {
 
             {/* Log Shift Health Check Modal */}
             {showLogModal && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <h3 className='text-base font-bold text-slate-900'>Log Operational Shift Health Check</h3>
                             <button
                                 type='button'
                                 onClick={() => setShowLogModal(false)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-5 h-5' />
                             </button>
@@ -360,7 +360,7 @@ const CctvOperationalStatus = () => {
                                         required
                                         value={form.checkDate}
                                         onChange={(e) => setForm({ ...form, checkDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -368,7 +368,7 @@ const CctvOperationalStatus = () => {
                                     <select
                                         value={form.shift}
                                         onChange={(e) => setForm({ ...form, shift: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     >
                                         {SHIFTS.map((s) => (
                                             <option key={s} value={s}>{s}</option>
@@ -385,7 +385,7 @@ const CctvOperationalStatus = () => {
                                         required
                                         value={form.inspectorName}
                                         onChange={(e) => setForm({ ...form, inspectorName: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -394,7 +394,7 @@ const CctvOperationalStatus = () => {
                                         type='text'
                                         value={form.inspectorId}
                                         onChange={(e) => setForm({ ...form, inspectorId: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden font-mono'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden font-mono'
                                     />
                                 </div>
                             </div>
@@ -406,7 +406,7 @@ const CctvOperationalStatus = () => {
                                 </span>
                                 <div className='grid grid-cols-3 gap-2'>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-emerald-700 mb-1'>Online Count</label>
+                                        <label className='block text-xs font-semibold text-emerald-700 mb-1'>Online Count</label>
                                         <input
                                             type='number'
                                             value={form.onlineCount}
@@ -415,7 +415,7 @@ const CctvOperationalStatus = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-rose-700 mb-1'>Offline Count</label>
+                                        <label className='block text-xs font-semibold text-rose-700 mb-1'>Offline Count</label>
                                         <input
                                             type='number'
                                             value={form.offlineCount}
@@ -424,7 +424,7 @@ const CctvOperationalStatus = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className='block text-[11px] font-semibold text-amber-700 mb-1'>Maintenance</label>
+                                        <label className='block text-xs font-semibold text-amber-700 mb-1'>Maintenance</label>
                                         <input
                                             type='number'
                                             value={form.underMaintenanceCount}
@@ -440,7 +440,7 @@ const CctvOperationalStatus = () => {
                                 <select
                                     value={form.nvrStorageBufferHealth}
                                     onChange={(e) => setForm({ ...form, nvrStorageBufferHealth: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 >
                                     <option value='100% OK'>100% OK (Healthy Buffer)</option>
                                     <option value='Warning > 85% Full'>Warning &gt; 85% Full</option>
@@ -455,7 +455,7 @@ const CctvOperationalStatus = () => {
                                     value={form.anomaliesText}
                                     onChange={(e) => setForm({ ...form, anomaliesText: e.target.value })}
                                     placeholder='Specify camera ID and symptom (e.g. CAM-02 offline due to power surge)...'
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                 />
                             </div>
 
@@ -465,7 +465,7 @@ const CctvOperationalStatus = () => {
                                         type='checkbox'
                                         checked={form.raiseTicket}
                                         onChange={(e) => setForm({ ...form, raiseTicket: e.target.checked })}
-                                        className='rounded text-teal-600'
+                                        className='rounded text-[var(--erp-indigo)]'
                                     />
                                     Automatically raise high-priority Maintenance ticket for offline hardware
                                 </label>
@@ -481,7 +481,7 @@ const CctvOperationalStatus = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Submit Shift Log
                                 </button>
@@ -493,7 +493,7 @@ const CctvOperationalStatus = () => {
 
             {/* Inspection Review Modal */}
             {selectedCheck && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div>
@@ -503,7 +503,7 @@ const CctvOperationalStatus = () => {
                             <button
                                 type='button'
                                 onClick={() => setSelectedCheck(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -527,18 +527,18 @@ const CctvOperationalStatus = () => {
 
                             {selectedCheck.findingsAndAnomalies?.length > 0 ? (
                                 <div className='space-y-2'>
-                                    <span className='font-bold text-rose-800 block text-[11px]'>Reported Anomalies &amp; Rectification:</span>
+                                    <span className='font-bold text-rose-800 block text-xs'>Reported Anomalies &amp; Rectification:</span>
                                     {selectedCheck.findingsAndAnomalies.map((a, idx) => (
                                         <div key={idx} className={`p-3 rounded-xl border text-xs ${a.isRectified ? 'bg-emerald-50/60 border-emerald-200 text-slate-800' : 'bg-rose-50 border-rose-100 text-rose-900'}`}>
                                             <div className='flex items-start justify-between gap-2'>
                                                 <div className='font-semibold'>{a.anomalyDescription}</div>
-                                                <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${a.isRectified ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
+                                                <span className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 ${a.isRectified ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
                                                     {a.isRectified ? 'Rectified' : 'Unresolved'}
                                                 </span>
                                             </div>
-                                            <div className='text-[10px] text-slate-600 mt-1'>Action: {a.actionTaken}</div>
+                                            <div className='text-xs text-slate-600 mt-1'>Action: {a.actionTaken}</div>
                                             {a.isRectified ? (
-                                                <div className='mt-2 p-2 bg-white/80 rounded-lg border border-emerald-100 text-[11px] space-y-0.5'>
+                                                <div className='mt-2 p-2 bg-white/80 rounded-lg border border-emerald-100 text-xs space-y-0.5'>
                                                     <div className='font-semibold text-emerald-800 flex items-center gap-1'>
                                                         <CheckCircle2 className='w-3.5 h-3.5 text-emerald-600' />
                                                         Rectified on {a.rectifiedDate} at {a.rectifiedTime} by {a.rectifiedBy}
@@ -552,7 +552,7 @@ const CctvOperationalStatus = () => {
                                                     <button
                                                         type='button'
                                                         onClick={() => openResolveModal(selectedCheck, idx)}
-                                                        className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                                        className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                                     >
                                                         <Wrench className='w-3.5 h-3.5' />
                                                         Mark Rectified / Resolved
@@ -585,17 +585,17 @@ const CctvOperationalStatus = () => {
 
             {/* Rectify Anomaly Modal */}
             {resolvingAnomaly && (
-                <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4'>
+                <div role='dialog' aria-modal='true' className='fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto'>
                     <div className='bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200'>
                         <div className='flex items-center justify-between pb-3 border-b border-slate-100'>
                             <div className='flex items-center gap-2'>
-                                <Wrench className='w-4 h-4 text-teal-600' />
+                                <Wrench className='w-4 h-4 text-[var(--erp-indigo)]' />
                                 <h3 className='text-sm font-bold text-slate-900'>Record Anomaly Rectification</h3>
                             </div>
                             <button
                                 type='button'
                                 onClick={() => setResolvingAnomaly(null)}
-                                className='p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                className='p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100'
                             >
                                 <X className='w-4 h-4' />
                             </button>
@@ -615,7 +615,7 @@ const CctvOperationalStatus = () => {
                                         required
                                         value={resolveForm.rectifiedDate}
                                         onChange={(e) => setResolveForm({ ...resolveForm, rectifiedDate: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                                 <div>
@@ -625,7 +625,7 @@ const CctvOperationalStatus = () => {
                                         required
                                         value={resolveForm.rectifiedTime}
                                         onChange={(e) => setResolveForm({ ...resolveForm, rectifiedTime: e.target.value })}
-                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                        className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     />
                                 </div>
                             </div>
@@ -637,7 +637,7 @@ const CctvOperationalStatus = () => {
                                     required
                                     value={resolveForm.rectifiedBy}
                                     onChange={(e) => setResolveForm({ ...resolveForm, rectifiedBy: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     placeholder='e.g. S. Selvakumar / IT Network Technician'
                                 />
                             </div>
@@ -649,7 +649,7 @@ const CctvOperationalStatus = () => {
                                     required
                                     value={resolveForm.resolutionNotes}
                                     onChange={(e) => setResolveForm({ ...resolveForm, resolutionNotes: e.target.value })}
-                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-hidden'
+                                    className='w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden'
                                     placeholder='Specify steps taken to rectify the hardware/network issue...'
                                 />
                             </div>
@@ -664,7 +664,7 @@ const CctvOperationalStatus = () => {
                                 </button>
                                 <button
                                     type='submit'
-                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition-colors shadow-xs'
+                                    className='px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white transition-colors shadow-xs'
                                 >
                                     Confirm Rectification
                                 </button>

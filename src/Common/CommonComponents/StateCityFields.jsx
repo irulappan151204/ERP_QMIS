@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react'
 import { STATE_OPTIONS, getCitiesByState } from '../stateCityData'
 
 const defaultSelectClass =
-    'w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-hidden transition-all'
+    'w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[var(--erp-indigo)] focus:ring-2 focus:ring-[var(--erp-indigo)] focus:outline-hidden transition-colors'
 
 const readOnlySelectClass =
     'w-full rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 text-xs font-medium text-slate-600 cursor-not-allowed'

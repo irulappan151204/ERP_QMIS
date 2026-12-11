@@ -2,15 +2,6 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { TrendingUp, TrendingDown, ArrowUpRight } from 'lucide-react'
 
-/**
- * EnterpriseKpiCard - Soft Pastel Blue Metric Card directly replicating the reference design.
- * Features:
- * - Soft pastel blue surface (#E8F1FD)
- * - Large rounded-2xl radius (1.25rem)
- * - Subtle border (#D0E3FA)
- * - High-contrast bold numeric values with subtle change indicator
- * - Clickable drill-down support via `to` or `onClick`
- */
 const EnterpriseKpiCard = ({
     title,
     value,
@@ -51,37 +42,37 @@ const EnterpriseKpiCard = ({
             onKeyDown={isInteractive ? handleKeyDown : undefined}
             role={isInteractive ? 'button' : undefined}
             tabIndex={isInteractive ? 0 : undefined}
-            aria-label={isInteractive ? `${title}: ${value}. Click to view details.` : undefined}
-            className={`group relative flex flex-col justify-between rounded-[1.25rem] border border-[#D0E3FA]/90 bg-[#E8F1FD] p-5 shadow-xs transition-all duration-200 ${
+            aria-label={isInteractive ? `${title}: ${value}. Open details.` : undefined}
+            className={`group relative flex flex-col justify-between rounded-[1.25rem] border border-[#C7D2FE]/90 bg-[#EEF2FF] p-5 shadow-xs transition-[transform,box-shadow,border-color] duration-200 ${
                 isInteractive
-                    ? 'cursor-pointer hover:shadow-md hover:border-[#515DEF]/40 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-[#515DEF]/50'
+                    ? 'cursor-pointer hover:shadow-md hover:border-[var(--erp-indigo)]/50 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-[var(--erp-indigo)]'
                     : ''
             } ${className}`}
         >
             <div>
                 <div className='flex items-center justify-between gap-2'>
-                    <p className='text-xs font-medium text-slate-600 tracking-wide'>
+                    <p className='text-xs font-medium text-slate-700 tracking-wide'>
                         {title}
                     </p>
                     {isInteractive && (
                         <ArrowUpRight
                             size={14}
-                            className='text-slate-400 group-hover:text-[#515DEF] transition-colors shrink-0'
+                            className='text-slate-600 group-hover:text-[var(--erp-indigo)] transition-colors shrink-0'
                             aria-hidden='true'
                         />
                     )}
                 </div>
                 <div className='mt-2.5 flex items-baseline justify-between gap-3'>
-                    <span className='text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 group-hover:text-[#0C1E5B] transition-colors'>
+                    <span className='text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 tabular-nums group-hover:text-[var(--erp-ink)] transition-colors'>
                         {value}
                     </span>
                     {hasChange && (
-                        <div className='flex items-center gap-1 text-xs font-semibold text-slate-700 shrink-0'>
+                        <div className='flex items-center gap-1 text-xs font-semibold text-slate-700 tabular-nums shrink-0'>
                             <span>{change}</span>
                             {positive ? (
-                                <TrendingUp size={13} className='text-emerald-700' />
+                                <TrendingUp size={13} aria-hidden='true' className='text-emerald-700' />
                             ) : (
-                                <TrendingDown size={13} className='text-rose-700' />
+                                <TrendingDown size={13} aria-hidden='true' className='text-rose-700' />
                             )}
                         </div>
                     )}
@@ -89,7 +80,7 @@ const EnterpriseKpiCard = ({
             </div>
 
             {context && (
-                <p className='mt-2 text-[11px] text-slate-500 line-clamp-1'>
+                <p className='mt-2 text-xs text-slate-600 line-clamp-1'>
                     {context}
                 </p>
             )}

@@ -11,8 +11,8 @@ import AuditReviewPanel from '../../../../Common/AuditReview/AuditReviewPanel'
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-sm font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E]'>{value || '—'}</span>
+        <span className='text-sm font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)]'>{value || '—'}</span>
     </div>
 )
 
@@ -27,12 +27,12 @@ const ViewRca = () => {
                 <button
                     type='button'
                     onClick={() => navigate('/quality-auditor/corrective-actions/root-cause-analysis')}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
                 </button>
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Root cause analysis not found.
                 </div>
             </section>
@@ -44,22 +44,22 @@ const ViewRca = () => {
             <button
                 type='button'
                 onClick={() => navigate('/quality-auditor/corrective-actions/root-cause-analysis')}
-                className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
             >
                 <ArrowLeft size={18} />
                 Back to Root Cause Analysis
             </button>
 
-            <div className='bg-white rounded-2xl shadow-md p-4'>
+            <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                 <div className='flex flex-wrap items-start justify-between gap-3 mb-6'>
                     <div>
-                        <p className='text-sm font-medium text-[#515DEF]'>{record.id}</p>
-                        <h1 className='text-2xl font-semibold text-black mt-1'>{record.observationTitle}</h1>
-                        <p className='text-sm text-[#667085] mt-1'>
+                        <p className='text-sm font-medium text-[var(--erp-indigo)]'>{record.id}</p>
+                        <h1 className='text-2xl font-semibold text-[var(--erp-ink)] mt-1'>{record.observationTitle}</h1>
+                        <p className='text-sm text-[var(--erp-slate)] mt-1'>
                             Observation:{' '}
                             <NavLink
                                 to={`/quality-auditor/observations/view/${record.observationId}`}
-                                className='text-[#515DEF] hover:underline'
+                                className='text-[var(--erp-indigo)] hover:underline'
                             >
                                 {record.observationId}
                             </NavLink>
@@ -77,7 +77,7 @@ const ViewRca = () => {
                     </div>
                 </div>
 
-                <h3 className='text-base font-semibold text-black mb-4'>Observation Context</h3>
+                <h3 className='text-base font-semibold text-[var(--erp-ink)] mb-4'>Observation Context</h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <Field label='Observation ID' value={record.observationId} />
                     <Field label='Audit Number' value={record.auditNumber} />

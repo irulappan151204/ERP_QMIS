@@ -19,16 +19,16 @@ import {
 import { useActiveStudent } from '../../../../context/ActiveStudentContext'
 
 const Section = ({ title, children }) => (
-    <div className='bg-white rounded-2xl shadow-md p-4'>
-        <h2 className='text-xl font-semibold text-black mb-6'>{title}</h2>
+    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
+        <h2 className='text-xl font-semibold text-[var(--erp-ink)] mb-6'>{title}</h2>
         {children}
     </div>
 )
 
 const Field = ({ label, value }) => (
     <div className='flex flex-col gap-y-1'>
-        <span className='text-base font-medium text-[#808080]'>{label}</span>
-        <span className='text-sm text-[#1E1E1E] whitespace-pre-wrap wrap-break-word'>
+        <span className='text-base font-medium text-slate-600'>{label}</span>
+        <span className='text-sm text-[var(--erp-ink)] whitespace-pre-wrap wrap-break-word'>
             {value || '—'}
         </span>
     </div>
@@ -38,8 +38,8 @@ const SubmissionStatButton = ({ label, count, colorClass, statusType, record, on
     const canView = count > 0
 
     return (
-        <div className='flex flex-col gap-y-2 p-4 rounded-xl border border-[#EEF0F6] bg-[#FAFBFD]'>
-            <span className='text-sm font-medium text-[#808080]'>{label}</span>
+        <div className='flex flex-col gap-y-2 p-4 rounded-xl border border-[var(--erp-line)] bg-[var(--erp-canvas)]'>
+            <span className='text-sm font-medium text-slate-600'>{label}</span>
             <div className='flex items-center justify-between gap-3'>
                 <span className={`text-2xl font-semibold ${colorClass}`}>{count}</span>
                 <button
@@ -47,9 +47,9 @@ const SubmissionStatButton = ({ label, count, colorClass, statusType, record, on
                     title={canView ? 'View students' : 'No students to show'}
                     disabled={!canView}
                     onClick={() => canView && onView(record, statusType)}
-                    className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-all duration-200 shrink-0 ${
+                    className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-colors duration-200 shrink-0 ${
                         canView
-                            ? 'border-[#515DEF33] bg-[#515DEF0D] text-[#515DEF] hover:bg-[#515DEF] hover:text-white hover:border-[#515DEF] cursor-pointer'
+                            ? 'border-[#515DEF33] bg-[#EEF2FF] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo)] hover:text-white hover:border-[var(--erp-indigo)] cursor-pointer'
                             : 'border-[#E2E8F0] bg-white text-[#C4C4C4] cursor-not-allowed'
                     }`}
                 >
@@ -132,14 +132,14 @@ const StudentSubmissionSection = ({ record }) => {
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     <Field label='Submitted On' value={submission.submittedAt} />
                     <div className='flex flex-col gap-y-1'>
-                        <span className='text-base font-medium text-[#808080]'>Status</span>
-                        <span className={`inline-flex w-fit px-2 py-1 rounded-lg text-xs font-semibold ${submission.isLate ? 'bg-[#F4433633] text-[#F44336]' : 'bg-[#4CAF5033] text-[#4CAF50]'}`}>
+                        <span className='text-base font-medium text-slate-600'>Status</span>
+                        <span className={`inline-flex w-fit px-2 py-1 rounded-lg text-xs font-semibold ${submission.isLate ? 'bg-[#F4433633] text-[#F44336]' : 'bg-[#4CAF5033] text-[#047857]'}`}>
                             {submission.isLate ? 'Late Submission' : 'Submitted'}
                         </span>
                     </div>
                     <div className='flex flex-col gap-y-1'>
-                        <span className='text-base font-medium text-[#808080]'>Uploaded File</span>
-                        <span className='flex items-center gap-x-2 text-sm text-[#515DEF]'>
+                        <span className='text-base font-medium text-slate-600'>Uploaded File</span>
+                        <span className='flex items-center gap-x-2 text-sm text-[var(--erp-indigo)]'>
                             <img src={pdf_icon} alt='attachment' className='w-6 h-6' />
                             {submission.fileName}
                             {submission.fileSize ? ` (${submission.fileSize})` : ''}
@@ -156,11 +156,11 @@ const StudentSubmissionSection = ({ record }) => {
     return (
         <Section title='Submit Assignment'>
             {successMessage && (
-                <p className='mb-4 text-sm font-medium text-[#4CAF50]'>{successMessage}</p>
+                <p className='mb-4 text-sm font-medium text-[#047857]'>{successMessage}</p>
             )}
             <form onSubmit={handleSubmit} className='space-y-6'>
                 <div className='flex flex-col gap-y-2'>
-                    <label htmlFor='submission-note' className='text-base font-medium text-[#808080]'>
+                    <label htmlFor='submission-note' className='text-sm font-medium text-slate-600'>
                         Additional Note
                     </label>
                     <textarea
@@ -168,15 +168,15 @@ const StudentSubmissionSection = ({ record }) => {
                         value={note}
                         onChange={(event) => setNote(event.target.value)}
                         placeholder='Add any notes for your teacher (optional)'
-                        className='text-sm font-normal text-[#1E1E1E] border border-[#D9D9D9] rounded-md px-3 py-3 w-full min-h-[100px] resize-y'
+                        className='text-sm font-normal text-[var(--erp-ink)] border border-[var(--erp-line-strong)] rounded-md px-3 py-3 w-full min-h-[100px] resize-y'
                     />
                 </div>
 
                 <div className='flex flex-col gap-y-2'>
-                    <span className='text-base font-medium text-[#808080]'>Upload Your Answer</span>
+                    <span className='text-base font-medium text-slate-600'>Upload Your Answer</span>
                     <div
                         onClick={() => !fileData && inputRef.current?.click()}
-                        className={`relative flex flex-col items-center justify-center w-full min-h-[140px] rounded-xl border-2 border-dashed transition-all duration-200 ${fileData ? 'cursor-default border-gray-200 bg-white' : 'cursor-pointer border-gray-200 bg-white hover:border-[#515DEF] hover:bg-[#515DEF0D]'}`}
+                        className={`relative flex flex-col items-center justify-center w-full min-h-[140px] rounded-xl border-2 border-dashed transition-colors duration-200 ${fileData ? 'cursor-default border-[var(--erp-line)] bg-white' : 'cursor-pointer border-[var(--erp-line)] bg-white hover:border-[var(--erp-indigo)] hover:bg-[#EEF2FF]'}`}
                     >
                         <input
                             ref={inputRef}
@@ -187,11 +187,11 @@ const StudentSubmissionSection = ({ record }) => {
                         />
                         {fileData ? (
                             <div className='flex flex-col items-center gap-2 py-6'>
-                                <div className='w-14 h-14 rounded-full bg-[#EDEEF5] flex items-center justify-center'>
-                                    <Upload size={24} className='text-[#515DEF]' />
+                                <div className='w-14 h-14 rounded-full bg-[var(--erp-canvas)] flex items-center justify-center'>
+                                    <Upload size={24} className='text-[var(--erp-indigo)]' />
                                 </div>
-                                <span className='text-sm font-semibold text-[#1E1E1E]'>{fileData.name}</span>
-                                <span className='text-xs text-[#667085]'>{fileData.size}</span>
+                                <span className='text-sm font-semibold text-[var(--erp-ink)]'>{fileData.name}</span>
+                                <span className='text-xs text-[var(--erp-slate)]'>{fileData.size}</span>
                                 <button
                                     type='button'
                                     onClick={(event) => {
@@ -199,21 +199,21 @@ const StudentSubmissionSection = ({ record }) => {
                                         setFileData(null)
                                         if (inputRef.current) inputRef.current.value = ''
                                     }}
-                                    className='text-sm text-[#515DEF] hover:underline cursor-pointer'
+                                    className='text-sm text-[var(--erp-indigo)] hover:underline cursor-pointer'
                                 >
                                     Remove file
                                 </button>
                             </div>
                         ) : (
                             <div className='flex flex-col items-center gap-2 py-8 px-4'>
-                                <div className='w-12 h-12 rounded-full border border-gray-200 bg-white shadow-sm flex items-center justify-center'>
-                                    <FileUp className='w-6 h-6 text-[#515DEF]' />
+                                <div className='w-12 h-12 rounded-full border border-[var(--erp-line)] bg-white shadow-sm flex items-center justify-center'>
+                                    <FileUp className='w-6 h-6 text-[var(--erp-indigo)]' />
                                 </div>
-                                <p className='text-sm text-[#667085] text-center'>
-                                    <span className='text-[#515DEF] font-medium'>Click to Upload</span>
+                                <p className='text-sm text-[var(--erp-slate)] text-center'>
+                                    <span className='text-[var(--erp-indigo)] font-medium'>Click to Upload</span>
                                     {' '}or drag and drop
                                 </p>
-                                <p className='text-xs text-[#667085] text-center'>
+                                <p className='text-xs text-[var(--erp-slate)] text-center'>
                                     Supported formats: PDF, JPG, PNG — up to 5 MB
                                 </p>
                             </div>
@@ -225,7 +225,7 @@ const StudentSubmissionSection = ({ record }) => {
                     <button
                         type='submit'
                         disabled={submitting}
-                        className='bg-[#515DEF] text-white text-sm px-8 py-2.5 rounded-md border border-[#515DEF] hover:opacity-90 transition-all duration-200 cursor-pointer disabled:opacity-60'
+                        className='bg-[var(--erp-indigo)] text-white text-sm px-8 py-2.5 rounded-xl border border-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] transition-colors duration-200 cursor-pointer disabled:opacity-60'
                     >
                         {submitting ? 'Submitting...' : 'Submit Assignment'}
                     </button>
@@ -258,7 +258,7 @@ const ViewHomeFun = ({ routeBase = DEFAULT_ROUTE_BASE, viewMode = 'teacher' }) =
                 <button
                     type='button'
                     onClick={() => navigate(routeBase)}
-                    className='inline-flex items-center gap-2 text-sm text-[#515DEF] border border-[#515DEF] rounded-md px-4 py-2 hover:bg-[#515DEF] hover:text-white transition-colors cursor-pointer'
+                    className='inline-flex items-center gap-2 text-sm text-[var(--erp-indigo)] border border-[var(--erp-indigo)] rounded-xl px-4 py-2 hover:bg-[var(--erp-indigo)] hover:text-white transition-colors cursor-pointer'
                 >
                     <ArrowLeft size={18} />
                     Back to list
@@ -266,23 +266,23 @@ const ViewHomeFun = ({ routeBase = DEFAULT_ROUTE_BASE, viewMode = 'teacher' }) =
             </div>
 
             {!record || (!isStudent && !submissionRecord) ? (
-                <div className='bg-white rounded-2xl shadow-md p-8 text-center text-[#667085]'>
+                <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-8 text-center text-[var(--erp-slate)]'>
                     Record not found or could not be loaded.
                 </div>
             ) : (
                 <>
-                    <div className='bg-white rounded-2xl shadow-md p-4'>
+                    <div className='bg-white rounded-2xl border border-[var(--erp-line)] shadow-xs p-4'>
                         <div className='flex flex-wrap items-center gap-3'>
-                            <h1 className='text-2xl font-semibold text-black'>{record.assignmentId}</h1>
-                            <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${typeBadgeColor[assessmentType] ?? 'bg-[#EDEEF5] text-[#667085]'}`}>
+                            <h1 className='text-2xl font-semibold text-[var(--erp-ink)]'>{record.assignmentId}</h1>
+                            <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${typeBadgeColor[assessmentType] ?? 'bg-[var(--erp-canvas)] text-[var(--erp-slate)]'}`}>
                                 {assessmentType}
                             </span>
                             <span className={`px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${statusBadgeColor[record.status]}`}>
                                 {record.status}
                             </span>
                         </div>
-                        <p className='text-sm text-[#667085] mt-2'>
-                            <span className='font-medium text-[#1E1E1E]'>{record.assignmentTitle}</span>
+                        <p className='text-sm text-[var(--erp-slate)] mt-2'>
+                            <span className='font-medium text-[var(--erp-ink)]'>{record.assignmentTitle}</span>
                             {' · '}
                             <span>{record.subject}</span>
                             {' · '}
@@ -308,14 +308,14 @@ const ViewHomeFun = ({ routeBase = DEFAULT_ROUTE_BASE, viewMode = 'teacher' }) =
                             <Field label='Assigned Date' value={record.assignedDate} />
                             <Field label='Due Date' value={record.dueDate} />
                             <div className='flex flex-col gap-y-1'>
-                                <span className='text-base font-medium text-[#808080]'>Upload Document</span>
+                                <span className='text-base font-medium text-slate-600'>Upload Document</span>
                                 {record.attachment && record.attachment !== '—' ? (
                                     <span className='flex items-center gap-x-2'>
                                         <img src={pdf_icon} alt='attachment' className='w-6 h-6' />
-                                        <span className='text-sm text-[#515DEF]'>{record.attachment}</span>
+                                        <span className='text-sm text-[var(--erp-indigo)]'>{record.attachment}</span>
                                     </span>
                                 ) : (
-                                    <span className='text-sm text-[#1E1E1E]'>—</span>
+                                    <span className='text-sm text-[var(--erp-ink)]'>—</span>
                                 )}
                             </div>
                         </div>
@@ -326,14 +326,14 @@ const ViewHomeFun = ({ routeBase = DEFAULT_ROUTE_BASE, viewMode = 'teacher' }) =
                     {showTeacherSubmissions && (
                         <Section title='Student Submissions'>
                             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
-                                <div className='flex flex-col gap-y-2 p-4 rounded-xl border border-[#EEF0F6] bg-[#FAFBFD]'>
-                                    <span className='text-sm font-medium text-[#808080]'>Total Students</span>
-                                    <span className='text-2xl font-semibold text-[#1E1E1E]'>{submissionRecord.totalStudents}</span>
+                                <div className='flex flex-col gap-y-2 p-4 rounded-xl border border-[var(--erp-line)] bg-[var(--erp-canvas)]'>
+                                    <span className='text-sm font-medium text-slate-600'>Total Students</span>
+                                    <span className='text-2xl font-semibold text-[var(--erp-ink)]'>{submissionRecord.totalStudents}</span>
                                 </div>
                                 <SubmissionStatButton
                                     label='Submitted Students'
                                     count={submissionRecord.submittedStudents}
-                                    colorClass='text-[#4CAF50]'
+                                    colorClass='text-[#047857]'
                                     statusType='submitted'
                                     record={submissionRecord}
                                     onView={openStudentsModal}
@@ -341,7 +341,7 @@ const ViewHomeFun = ({ routeBase = DEFAULT_ROUTE_BASE, viewMode = 'teacher' }) =
                                 <SubmissionStatButton
                                     label='Pending Students'
                                     count={submissionRecord.pendingStudents}
-                                    colorClass={submissionRecord.pendingStudents > 0 ? 'text-[#FF9800]' : 'text-[#667085]'}
+                                    colorClass={submissionRecord.pendingStudents > 0 ? 'text-[#FF9800]' : 'text-[var(--erp-slate)]'}
                                     statusType='pending'
                                     record={submissionRecord}
                                     onView={openStudentsModal}
@@ -349,7 +349,7 @@ const ViewHomeFun = ({ routeBase = DEFAULT_ROUTE_BASE, viewMode = 'teacher' }) =
                                 <SubmissionStatButton
                                     label='Late Submissions'
                                     count={submissionRecord.lateSubmissions}
-                                    colorClass={submissionRecord.lateSubmissions > 0 ? 'text-[#F44336]' : 'text-[#667085]'}
+                                    colorClass={submissionRecord.lateSubmissions > 0 ? 'text-[#F44336]' : 'text-[var(--erp-slate)]'}
                                     statusType='late'
                                     record={submissionRecord}
                                     onView={openStudentsModal}

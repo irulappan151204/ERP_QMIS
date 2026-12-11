@@ -1,5 +1,14 @@
-import { useCallback, useState } from "react";
-import { SNAP_OPTIONS, VIEW_BTNS } from "./utils/constants";
+import { useCallback, useMemo, useState } from "react";
+import {
+    Calendar,
+    ChevronLeft,
+    ChevronRight,
+    PanelRightClose,
+    PanelRightOpen,
+    Plus,
+    X,
+} from "lucide-react";
+import { EVENT_COLORS, SNAP_OPTIONS, VIEW_BTNS } from "./utils/constants";
 import { generateId, toDateKey, toMinutes } from "./utils/dateHelpers";
 import { useCalendarState } from "./hooks/useCalendarState";
 import EventModal from "./Components/EventModal";
@@ -19,8 +28,14 @@ export default function MeetingsCalendar({
 
     const [events, setEvents] = useState(seedEvents);
     const [modal, setModal] = useState(null); // { mode: "create"|"edit", event }
-    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [sidebarOpen, setSidebarOpen] = useState(() => (typeof window !== "undefined" ? window.innerWidth >= 1024 : true));
     const [snapMinutes, setSnapMinutes] = useState(SNAP_OPTIONS[0]);
+    const [colorFilter, setColorFilter] = useState(null);
+
+    const visibleEvents = useMemo(
+        () => (colorFilter === null ? events : events.filter((e) => (e.colorIdx ?? 0) === colorFilter)),
+        [events, colorFilter]
+    );
 
     // Stable callbacks so the memoized view components don't re-render needlessly.
     const openCreateModal = useCallback((date, startTime = "09:00", endTime = "10:00") => {
@@ -85,119 +100,130 @@ export default function MeetingsCalendar({
     }, [goToDay, setCurrentDate]);
 
     return (
-        <div className={`flex flex-col bg-slate-50 font-inter select-none rounded-2xl shadow-lg ${embedded ? 'h-[680px]' : 'h-screen'}`}>
+        <div className={`relative flex flex-col bg-[var(--erp-paper)] select-none rounded-2xl border border-[var(--erp-line)] shadow-2xs overflow-hidden ${embedded ? 'h-[680px]' : 'min-h-[600px] h-[calc(100vh-8.75rem)]'}`}>
             {/* ── Top bar ── */}
-            <header className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 bg-white flex-none rounded-t-2xl">
-                {/* Hamburger for sidebar */}
-                <button
-                    onClick={() => setSidebarOpen((v) => !v)}
-                    className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition cursor-pointer"
-                    aria-label="Toggle sidebar"
-                >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
+            <header className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-3 border-b border-[var(--erp-line)] bg-[var(--erp-paper)] flex-none">
+                <div className="flex items-center gap-2.5 min-w-0">
+                    {/* Sidebar toggle */}
+                    <button
+                        type="button"
+                        onClick={() => setSidebarOpen((v) => !v)}
+                        className="p-2 rounded-xl border border-[var(--erp-line)] bg-white hover:bg-[var(--erp-canvas)] text-[var(--erp-slate)] transition cursor-pointer"
+                        aria-label="Toggle sidebar"
+                        title={sidebarOpen ? "Hide mini calendar & upcoming" : "Show mini calendar & upcoming"}
+                    >
+                        {sidebarOpen ? <PanelRightClose className="w-4 h-4" /> : <PanelRightOpen className="w-4 h-4" />}
+                    </button>
 
-                {/* Logo / title */}
-                <div className="flex items-center gap-2 mr-2">
-                    <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center">
-                        <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                            <line x1="16" y1="2" x2="16" y2="6" />
-                            <line x1="8" y1="2" x2="8" y2="6" />
-                            <line x1="3" y1="10" x2="21" y2="10" />
-                        </svg>
+                    {/* Title badge */}
+                    <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-xl bg-[var(--erp-indigo-soft)] text-[var(--erp-indigo)] flex items-center justify-center shrink-0">
+                            <Calendar className="w-4 h-4" />
+                        </div>
+                        <span className="text-sm font-bold text-[var(--erp-ink)] hidden sm:block">{title}</span>
                     </div>
-                    <span className="text-sm font-semibold text-slate-800 hidden sm:block">{title}</span>
-                </div>
 
-                {/* Nav */}
-                <div className="flex items-center gap-1">
-                    <button
-                        onClick={goToday}
-                        className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition cursor-pointer"
-                    >
-                        Today
-                    </button>
-                    <button
-                        onClick={() => navigate(-1)}
-                        className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition cursor-pointer"
-                        aria-label="Previous"
-                    >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                    </button>
-                    <button
-                        onClick={() => navigate(1)}
-                        className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition cursor-pointer"
-                        aria-label="Next"
-                    >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
-                </div>
+                    <div className="h-5 w-px bg-[var(--erp-line)] hidden sm:block" />
 
-                <h1 className="text-sm font-semibold text-slate-700 flex-1 min-w-0 truncate">
-                    {headerLabel}
-                </h1>
-
-                {/* Snap-to-grid selector (only meaningful in week/day) */}
-                {view !== "month" && (
-                    <label className="hidden md:flex items-center gap-1.5 text-xs text-slate-500">
-                        Snap
-                        <select
-                            value={snapMinutes}
-                            onChange={(e) => setSnapMinutes(Number(e.target.value))}
-                            className="px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                        >
-                            {SNAP_OPTIONS.map((s) => (
-                                <option key={s} value={s}>{s} min</option>
-                            ))}
-                        </select>
-                    </label>
-                )}
-
-                {/* View switcher */}
-                <div className="flex rounded-lg border border-slate-200 overflow-hidden text-xs font-medium">
-                    {VIEW_BTNS.map((btn) => (
+                    {/* Date navigation */}
+                    <div className="flex items-center gap-1">
                         <button
-                            key={btn.key}
-                            onClick={() => setView(btn.key)}
-                            className={`px-3 py-1.5 transition cursor-pointer ${view === btn.key
-                                    ? "bg-indigo-600 text-white"
-                                    : "text-slate-600 hover:bg-slate-50"
-                                }`}
+                            type="button"
+                            onClick={goToday}
+                            className="px-3 py-1.5 text-xs font-semibold rounded-xl border border-[var(--erp-line)] bg-white text-[var(--erp-ink)] hover:bg-[var(--erp-canvas)] transition cursor-pointer"
                         >
-                            {btn.label}
+                            Today
                         </button>
-                    ))}
+                        <button
+                            type="button"
+                            onClick={() => navigate(-1)}
+                            className="p-1.5 rounded-xl hover:bg-[var(--erp-canvas)] text-[var(--erp-slate)] transition cursor-pointer"
+                            aria-label="Previous"
+                        >
+                            <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => navigate(1)}
+                            className="p-1.5 rounded-xl hover:bg-[var(--erp-canvas)] text-[var(--erp-slate)] transition cursor-pointer"
+                            aria-label="Next"
+                        >
+                            <ChevronRight className="w-4 h-4" />
+                        </button>
+                    </div>
+
+                    <h1 className="text-sm sm:text-base font-bold text-[var(--erp-ink)] min-w-0 truncate">
+                        {headerLabel}
+                    </h1>
+
+                    {colorFilter !== null && (
+                        <button
+                            type="button"
+                            onClick={() => setColorFilter(null)}
+                            className="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--erp-indigo-soft)] text-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-light)] transition cursor-pointer"
+                        >
+                            <span>{EVENT_COLORS[colorFilter]?.label}</span>
+                            <X className="w-3 h-3" />
+                        </button>
+                    )}
                 </div>
 
-                {/* New meeting */}
-                {showCreateButton && (
-                <button
-                    onClick={() => openCreateModal(currentDate)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg transition cursor-pointer"
-                >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                    </svg>
-                    <span className="hidden sm:inline">New meeting</span>
-                </button>
-                )}
+                <div className="flex items-center gap-2 flex-wrap">
+                    {/* Snap-to-grid selector */}
+                    {view !== "month" && (
+                        <label className="hidden md:flex items-center gap-1.5 text-xs font-medium text-[var(--erp-slate)]">
+                            <span>Snap</span>
+                            <select
+                                value={snapMinutes}
+                                onChange={(e) => setSnapMinutes(Number(e.target.value))}
+                                className="px-2.5 py-1.5 rounded-xl border border-[var(--erp-line)] bg-white text-[var(--erp-ink)] font-medium focus:outline-none focus:border-[var(--erp-indigo)]"
+                            >
+                                {SNAP_OPTIONS.map((s) => (
+                                    <option key={s} value={s}>{s} min</option>
+                                ))}
+                            </select>
+                        </label>
+                    )}
+
+                    {/* View switcher */}
+                    <div className="inline-flex p-0.5 rounded-xl border border-[var(--erp-line)] bg-[var(--erp-canvas)] text-xs font-semibold">
+                        {VIEW_BTNS.map((btn) => (
+                            <button
+                                key={btn.key}
+                                type="button"
+                                onClick={() => setView(btn.key)}
+                                className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${view === btn.key
+                                        ? "bg-[var(--erp-paper)] text-[var(--erp-indigo)] shadow-2xs"
+                                        : "text-[var(--erp-slate)] hover:text-[var(--erp-ink)]"
+                                    }`}
+                            >
+                                {btn.label}
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* New meeting */}
+                    {showCreateButton && (
+                        <button
+                            type="button"
+                            onClick={() => openCreateModal(currentDate)}
+                            className="flex items-center gap-1.5 px-3.5 py-2 bg-[var(--erp-indigo)] hover:bg-[var(--erp-indigo-strong)] text-white text-xs font-semibold rounded-xl transition cursor-pointer"
+                        >
+                            <Plus className="w-4 h-4" />
+                            <span className="hidden sm:inline">New meeting</span>
+                        </button>
+                    )}
+                </div>
             </header>
 
             {/* ── Body ── */}
-            <div className="flex flex-1 overflow-hidden rounded-b-2xl">
+            <div className="flex flex-1 min-h-0 overflow-hidden relative">
                 {/* Calendar area */}
-                <main className="flex flex-col flex-1 overflow-hidden bg-white">
+                <main className="flex flex-col flex-1 min-w-0 overflow-hidden bg-[var(--erp-paper)]">
                     {view === "month" && (
                         <MonthView
                             currentDate={currentDate}
-                            events={events}
+                            events={visibleEvents}
                             onDayClick={handleMonthDayClick}
                             onEventClick={openEditModal}
                             onEventUpdate={handleEventUpdate}
@@ -206,7 +232,7 @@ export default function MeetingsCalendar({
                     {view === "week" && (
                         <WeekView
                             currentDate={currentDate}
-                            events={events}
+                            events={visibleEvents}
                             onSlotClick={openCreateModal}
                             onEventClick={openEditModal}
                             onEventUpdate={handleEventUpdate}
@@ -216,7 +242,7 @@ export default function MeetingsCalendar({
                     {view === "day" && (
                         <DayView
                             currentDate={currentDate}
-                            events={events}
+                            events={visibleEvents}
                             onSlotClick={openCreateModal}
                             onEventClick={openEditModal}
                             onEventUpdate={handleEventUpdate}
@@ -225,14 +251,42 @@ export default function MeetingsCalendar({
                     )}
                 </main>
 
-                {/* Sidebar */}
+                {/* Desktop docked sidebar */}
                 {sidebarOpen && (
-                    <Sidebar
-                        events={events}
-                        onEventClick={openEditModal}
-                        currentDate={currentDate}
-                        onDateChange={handleSidebarDateChange}
-                    />
+                    <div className="hidden lg:flex">
+                        <Sidebar
+                            events={events}
+                            onEventClick={openEditModal}
+                            currentDate={currentDate}
+                            onDateChange={handleSidebarDateChange}
+                            colorFilter={colorFilter}
+                            onColorFilterChange={setColorFilter}
+                            onCreateClick={showCreateButton ? () => openCreateModal(currentDate) : null}
+                        />
+                    </div>
+                )}
+
+                {/* Mobile/tablet slide-over sidebar */}
+                {sidebarOpen && (
+                    <div className="lg:hidden fixed inset-0 z-50 flex justify-end bg-slate-900/25" onClick={() => setSidebarOpen(false)}>
+                        <div className="h-full bg-[var(--erp-paper)] shadow-lg" onClick={(e) => e.stopPropagation()}>
+                            <Sidebar
+                                events={events}
+                                onEventClick={(ev) => {
+                                    setSidebarOpen(false);
+                                    openEditModal(ev);
+                                }}
+                                currentDate={currentDate}
+                                onDateChange={handleSidebarDateChange}
+                                colorFilter={colorFilter}
+                                onColorFilterChange={setColorFilter}
+                                onCreateClick={showCreateButton ? () => {
+                                    setSidebarOpen(false);
+                                    openCreateModal(currentDate);
+                                } : null}
+                            />
+                        </div>
+                    </div>
                 )}
             </div>
 
